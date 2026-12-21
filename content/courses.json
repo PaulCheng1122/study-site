@@ -63,6 +63,13 @@
           "source": "Topic 1 Part 3，第 1–37 页"
         },
         {
+          "id": "w09-4",
+          "label": "第 9 周 ④",
+          "en": "Transparencies in a DDBMS",
+          "zh": "透明性：分布、事务、性能、DBMS 四大类",
+          "source": "Topic 1 Part 3，第 38–62 页"
+        },
+        {
           "id": "w10-1",
           "label": "第 10 周 ①",
           "en": "Distributed Transaction Management and Concurrency Control",
