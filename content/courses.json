@@ -89,6 +89,13 @@
           "en": "Distributed Deadlock, Timestamping, Recovery and Query Optimization",
           "zh": "分布式死锁检测、时间戳、故障恢复、查询优化",
           "source": "Topic 1 Part 5，24 页"
+        },
+        {
+          "id": "w11-1",
+          "label": "第 11 周 ①",
+          "en": "Introduction to OODBMSs",
+          "zh": "面向对象数据库入门：几家定义、函数数据模型、阻抗失配",
+          "source": "Topic 2 Part 1，第 1–21 页"
         }
       ]
     }

@@ -1,0 +1,1926 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "Parsaye 等人的定义（1989）",
+      "en": "Parsaye et al. (1989)",
+      "pages": "1–3",
+      "gist": "OODBMS = **面向对象的系统** 加 3 样数据库的本事：查询语言、事务那一套、复杂对象的存取。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "① **高级查询语言**，而且底层系统有**查询优化**的能力。",
+              "en": "A **high-level query language**; the system underneath must be able to do **query optimization**."
+            },
+            {
+              "zh": "② 支持**持久性**、**原子事务**、**并发和恢复控制**。",
+              "en": "It supports **persistence** and **atomic transactions**, and it controls **concurrency and recovery**."
+            },
+            {
+              "zh": "③ 支持**复杂对象**的存储、**索引**和**存取方法**，为了取数据又快又高效。",
+              "en": "It can store **complex objects** and offers **indexes** and **access methods**, so that retrieval is fast and efficient."
+            },
+            {
+              "zh": "④ 合起来：OODBMS = 面向对象的系统 + ① + ② + ③。",
+              "en": "Put together: **OODBMS = object-oriented system + 1 + 2 + 3**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这个定义的特点是**列了 3 条数据库功能**。选项里出现 encapsulation、object identity，是别人的定义（见后面几张卡）。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "Khoshafian 和 Abnous 的定义（1990）",
+      "en": "Khoshafian and Abnous (1990)",
+      "pages": "4",
+      "gist": "两个等式：**面向对象** = 抽象数据类型 + 继承 + 对象标识；**OODBMS** = 面向对象 + 数据库能力。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "面向对象 = **抽象数据类型** + **继承** + **对象标识**。",
+              "en": "**Object-orientation = abstract data types + inheritance + object identity**."
+            },
+            {
+              "zh": "OODBMS = 面向对象 + **数据库能力**。",
+              "en": "**OODBMS = object-orientation + database capabilities**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第一个等式的三样里**没有 encapsulation**（封装），也没有 polymorphism（多态）。题目问“哪三样”，认准 abstract data types、inheritance、object identity。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "Zdonik 和 Maier 的门槛模型（1990）",
+      "en": "Zdonik and Maier (1990): threshold model",
+      "pages": "5",
+      "gist": "**门槛模型**：一个 OODBMS **最少**要满足 4 条。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "前面两个定义都**说得很笼统**。这反映了一个事实：没有哪**一个**面向对象数据模型，能像关系模型之于关系系统那样被公认。",
+              "en": "The earlier definitions are very **nondescriptive**. This reflects the fact that there is **no single object-oriented data model** that plays the role the relational model plays for relational systems."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Database functionality",
+              "name": "① 提供数据库的功能"
+            },
+            {
+              "term": "Object identity",
+              "name": "② 支持对象标识"
+            },
+            {
+              "term": "Encapsulation",
+              "name": "③ 提供封装"
+            },
+            {
+              "term": "Objects with complex state",
+              "name": "④ 支持状态复杂的对象"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "threshold 是“门槛、最低要求”：这 4 条是**至少**要满足的（at a minimum），不是全部。\n4 条里**没有 inheritance**（继承）。继承在 Khoshafian 和 Abnous 的等式里。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "Kim 的三个定义（1991）",
+      "en": "Kim (1991): OODM · OODB · OODBMS",
+      "pages": "6",
+      "gist": "三个词一层套一层：**模型**（OODM）→ 按模型建的**对象集合**（OODB）→ 管它的**系统**（OODBMS）。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "OODM",
+              "name": "面向对象数据模型",
+              "zh": "一种（逻辑）数据模型，抓住面向对象编程里所支持的对象的**语义**。",
+              "en": "Object-Oriented Data Model: a (logical) data model that **captures the semantics of the objects** found in object-oriented programming."
+            },
+            {
+              "term": "OODB",
+              "name": "面向对象数据库",
+              "zh": "由 OODM 定义的、**持久的、可共享的**对象集合。",
+              "en": "Object-Oriented Database: a collection of objects that is **persistent and sharable**, and that an OODM defines."
+            },
+            {
+              "term": "OODBMS",
+              "name": "面向对象数据库管理系统",
+              "zh": "OODB 的**管理者**。",
+              "en": "Object-Oriented DBMS: the **manager of an OODB**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "三个缩写只差一两个字母：**M** 结尾的 OODM 是**模型**；OODB 是**对象的集合**（数据）；OODBMS 是**管理的软件**。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "四家定义放在一起",
+      "en": "four definitions compared",
+      "pages": "3–6",
+      "gist": "考“谁说了什么”。记每家的招牌词。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "谁（年份）",
+            "招牌说法"
+          ],
+          "rows": [
+            [
+              "Parsaye et al. (1989)",
+              "OODBMS = object-oriented system + 3 样数据库功能（查询语言；持久性、事务、并发和恢复；复杂对象存储、索引、存取方法）"
+            ],
+            [
+              "Khoshafian and Abnous (1990)",
+              "Object-orientation = abstract data types + inheritance + object identity；OODBMS = object-orientation + database capabilities"
+            ],
+            [
+              "Zdonik and Maier (1990)",
+              "threshold model：最少 4 条（database functionality、object identity、encapsulation、complex state）"
+            ],
+            [
+              "Kim (1991)",
+              "OODM、OODB、OODBMS 三个定义"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**object identity** 在两家的说法里都有（Khoshafian 和 Abnous、Zdonik 和 Maier）。区分靠另外的词：有 inheritance 的是前者，有 encapsulation 的是后者。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "面向对象数据模型的概念从哪来",
+      "en": "origins of the object-oriented data model",
+      "pages": "7",
+      "gist": "看商用的 OODBMS 就知道，面向对象数据模型的概念来自 **4 个方面**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Traditional database systems",
+              "zh": "传统数据库系统",
+              "items": [
+                {
+                  "term": "Persistence, Sharing, Transactions",
+                  "name": "持久性、共享、事务"
+                },
+                {
+                  "term": "Concurrency control, Recovery control",
+                  "name": "并发控制、恢复控制"
+                },
+                {
+                  "term": "Security, Integrity, Querying",
+                  "name": "安全、完整性、查询"
+                }
+              ]
+            },
+            {
+              "en": "Semantic data models",
+              "zh": "语义数据模型",
+              "items": [
+                {
+                  "term": "Generalization, Aggregation",
+                  "name": "泛化、聚合"
+                }
+              ]
+            },
+            {
+              "en": "Object-oriented programming",
+              "zh": "面向对象编程",
+              "items": [
+                {
+                  "term": "Object identity, Encapsulation, Inheritance",
+                  "name": "对象标识、封装、继承"
+                },
+                {
+                  "term": "Types and classes, Methods, Complex objects",
+                  "name": "类型和类、方法、复杂对象"
+                },
+                {
+                  "term": "Polymorphism, Extensibility",
+                  "name": "多态、可扩展性"
+                }
+              ]
+            },
+            {
+              "en": "Special requirements",
+              "zh": "特殊需求",
+              "items": [
+                {
+                  "term": "Versioning, Schema evolution",
+                  "name": "版本管理、模式演化"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "最容易放错栏的两组：**generalization、aggregation** 来自 semantic data models（不是面向对象编程）；**versioning、schema evolution** 来自 special requirements（不是传统数据库）。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "函数数据模型（FDM）是什么",
+      "en": "functional data model (FDM)",
+      "pages": "8",
+      "gist": "FDM 是最简单的**语义数据模型**之一。在它眼里，取数据就是**求一个函数的值**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "FDM 是语义数据模型这一族里**最简单**的之一。",
+              "en": "Among the **semantic data models**, the FDM is **one of the simplest**."
+            },
+            {
+              "zh": "它和面向对象的做法有一些共同的想法：**对象标识**、**继承**、**重载**、**导航式访问**。",
+              "en": "It shares certain ideas with the object approach: **object identity**, **inheritance**, **overloading**, and **navigational access**."
+            },
+            {
+              "zh": "在 FDM 里，任何取数据的任务，都可以看成：**求出并返回一个函数的结果**。这个函数可以有零个、一个或多个参数。",
+              "en": "In the FDM, any data retrieval task is seen as **evaluating a function and returning its result**; the function has **zero, one, or more arguments**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "FDM 属于 **semantic data models**（语义数据模型），不是关系模型，也不是面向对象编程语言。\n它和对象做法**共有**的 4 样里没有 encapsulation（封装）。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "FDM 的实体和属性",
+      "en": "FDM: entities and attributes",
+      "pages": "9–10",
+      "gist": "实体类型是**零个参数**的函数；属性是**以实体类型为参数**、返回可打印类型的函数。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Entity types",
+              "name": "（抽象）实体类型",
+              "zh": "对应现实世界里的一类对象。声明成**零个参数**、返回 ENTITY 类型的函数。",
+              "en": "Each one stands for a class of **real-world objects**. It is declared as a function that takes **zero arguments** and returns the type **ENTITY**."
+            },
+            {
+              "term": "Printable entity types",
+              "name": "可打印的实体类型",
+              "zh": "相当于编程语言里的**基本类型**：INTEGER、CHARACTER、STRING、REAL、DATE。",
+              "en": "They are like the **base types** of a programming language: INTEGER, CHARACTER, STRING, REAL and DATE."
+            },
+            {
+              "term": "Attribute",
+              "name": "属性",
+              "zh": "一种函数关系：拿实体类型当**参数**，**返回**一个可打印的实体类型。",
+              "en": "A **functional relationship** that takes the **entity type as an argument** and **returns a printable entity type**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "实体类型：Staff() → ENTITY，PropertyForRent() → ENTITY。\n属性：salary(Staff) → REAL，staffNo(Staff) → STRING，sex(Staff) → CHAR。\n把函数 staffNo 用在一个 Staff 实体上，返回这个员工的编号，是一个 STRING 类型的可打印值。"
+        },
+        {
+          "type": "trap",
+          "text": "看括号里有没有东西：**括号是空的**（Staff()）是在声明**实体类型**；**括号里有实体类型**（staffNo(Staff)）是在声明**属性**。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "FDM 的复合属性",
+      "en": "FDM: composite attribute",
+      "pages": "11",
+      "gist": "复合属性分两步声明：先把它声明成**实体类型**，再把它的各部分声明成函数。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Name() → ENTITY",
+              "zh": "先把 Name 声明成实体类型"
+            },
+            {
+              "en": "Name(Staff) → NAME",
+              "zh": "Staff 的 Name 属性返回这个类型"
+            },
+            {
+              "en": "fName(Name) → STRING",
+              "zh": "再声明它的组成部分"
+            },
+            {
+              "en": "lName(Name) → STRING",
+              "zh": "每个部分是 Name 上的一个函数"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "声明复合属性：先把这个属性声明成一个**实体类型**，再把它的**组成部分**声明成这个实体类型的函数关系。",
+              "en": "To declare a **composite attribute**, first declare the attribute to be an **entity type**, then declare its **components** as functional relationships of that entity type."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "复合属性（比如姓名由 fName、lName 组成）在 FDM 里**被当成一个实体类型**来声明，而不是直接返回一个可打印类型。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "FDM 的关系",
+      "en": "FDM: relationships",
+      "pages": "12–13",
+      "gist": "带参数的函数既表示属性也表示关系：FDM 里两者**没有区别**。**双箭头**表示“多”。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "带参数的函数不只表示实体类型的性质（属性），也表示实体类型之间的**关系**。FDM 里属性和关系**没有区别**。",
+              "en": "Functions with arguments model not only the attributes of entity types but also the **relationships** between them. The FDM draws **no distinction** between an **attribute** and a **relationship**."
+            },
+            {
+              "zh": "每个关系都可以定义一个**逆关系**。",
+              "en": "Each relationship may have an **inverse relationship** defined."
+            },
+            {
+              "zh": "**双头箭头**表示**一对多**的关系。**多对多**：两个方向都用双头箭头。",
+              "en": "A **double-headed arrow** stands for a **one-to-many** relationship. A **many-to-many** relationship uses the double-headed arrow **in both directions**."
+            },
+            {
+              "zh": "一个实体（实例）是某种标记，标识数据库里一个唯一的对象，通常也代表现实世界里一个唯一的对象。",
+              "en": "An entity (instance) is a kind of **token** that identifies a unique object in the database and usually represents a unique real-world object."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "一对多：Manages(Staff) —>> PropertyForRent。它的逆关系叫 ManagedBy，声明时在后面写上 INVERSE OF Manages：ManagedBy(PropertyForRent) —>> Staff。\n多对多：Views(Client) <<—>> PropertyForRent；ViewedBy(PropertyForRent) <<—>> Client INVERSE OF Views。\n课件还说 FDM 支持 multi-valued functions，给的例子是带两个参数的 viewDate(Client, PropertyForRent) → DATE。"
+        },
+        {
+          "type": "trap",
+          "text": "箭头的头数：**单头**（→）返回一个值；**双头**（—>>）是一对多；**两边都是双头**（<<—>>）是多对多。\n逆关系用 **INVERSE OF** 写明是谁的逆。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "FDM 的继承和路径表达式",
+      "en": "FDM: inheritance and path expressions",
+      "pages": "14–15",
+      "gist": "子类型**继承**超类型上定义的所有函数。函数一层套一层，叫**路径表达式**，可以写成点号形式。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "FDM 通过**实体类型**支持继承。比如 Staff() 返回的是 ENTITY 类型的一个子集，所以 Staff 是 ENTITY 的**子类型**。",
+              "en": "The FDM supports **inheritance through entity types**. Staff() returns a subset of the ENTITY type, so Staff is a **subtype** of ENTITY."
+            },
+            {
+              "zh": "子类型**继承**在它所有超类型上定义的**全部函数**。",
+              "en": "A subtype **inherits every function** that is defined on any of its **supertypes**."
+            },
+            {
+              "zh": "**可替换性**原则：子类型的一个实例，也是它的超类型的实例。",
+              "en": "The principle of **substitutability**: an instance of a subtype is **also an instance of its supertypes**."
+            },
+            {
+              "zh": "可以用几个函数的**复合**来定义**派生函数**。这种复合叫**路径表达式**，写成**点号**形式更好认。",
+              "en": "**Derived functions** can be defined from the **composition** of several functions. The composition is called a **path expression**, which is easier to recognize in **dot notation**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Supervisor() → ENTITY，Staff() → ENTITY，再加上 IS-A-STAFF(Supervisor) → Staff：Supervisor 是 Staff 的子类型。\n派生函数：fName(Staff) → fName(Name(Staff))；fName(Supervisor) → fName(IS-A-STAFF(Supervisor))，展开就是 fName(Name(IS-A-STAFF(Supervisor)))。\n写成点号：Supervisor.IS-A-STAFF.Name.fName。"
+        },
+        {
+          "type": "trap",
+          "text": "点号形式和函数嵌套的**顺序相反**：最里面的 Supervisor 写在最左边，最外面的 fName 写在最右边。\nsubstitutability 的方向：**子类型**的实例也是**超类型**的实例，反过来不成立。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "FDM 的 6 个优点",
+      "en": "advantages of the FDM",
+      "pages": "16–17",
+      "gist": "6 个优点：有面向对象的概念、参照完整性、不可约、容易扩展、适合整合模式、查询语言是声明式的。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Support for some object-oriented concepts",
+              "name": "支持一些面向对象的概念",
+              "zh": "对象标识、通过实体类的层次实现的继承、函数名重载、导航式访问。"
+            },
+            {
+              "term": "Support for referential integrity",
+              "name": "支持参照完整性",
+              "zh": "它是基于实体的数据模型，天然（隐含地）支持参照完整性。"
+            },
+            {
+              "term": "Irreducibility",
+              "name": "不可约",
+              "zh": "数据库模式的组织方式，把**冗余和依赖**降到最低。"
+            },
+            {
+              "term": "Easy extensibility",
+              "name": "容易扩展",
+              "zh": "增删实体类和函数，**不用改**已有的模式对象。"
+            },
+            {
+              "term": "Suitability for schema integration",
+              "name": "适合做模式整合",
+              "zh": "能表示好几种数据模型：关系、网状、层次、面向对象。"
+            },
+            {
+              "term": "Declarative query language",
+              "name": "声明式的查询语言",
+              "zh": "查询语言是声明式的，语义清楚，基于 **lambda 演算**。"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Irreducibility** 说的是模式里冗余和依赖最少；**Easy extensibility** 说的是加减东西不用动已有的。两个词常被互相当干扰项。\n看到 lambda calculus，选 declarative query language。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "持久化编程语言和数据库编程语言",
+      "en": "persistent programming language · database programming language",
+      "pages": "18",
+      "gist": "**持久化语言**：数据能活过程序。**数据库编程语言**在持久之外还有事务、并发、恢复。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "persistent programming language",
+          "zh": "这种语言让用户能（透明地）把数据**保留**到程序的**下一次执行**，甚至让这些数据被**很多不同的程序**使用。",
+          "en": "With such a language, data is (transparently) **preserved from one execution of a program to the next**, and **many different programs** can even use it."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "持久化语言里的数据**不依赖任何程序**：创建它的代码运行完了、不在了，数据还在。",
+              "en": "Data in such a language is **independent of any program**: it can **outlive** the code that created it, both its execution and its lifetime."
+            },
+            {
+              "zh": "**数据库编程语言**：把数据库编程模型的一些想法，和传统编程语言的特性**结合**起来的语言。",
+              "en": "A **database programming language** combines some ideas of the **database programming model** with the features of a **traditional programming language**."
+            },
+            {
+              "zh": "区别：数据库编程语言除了持久性，还包含**事务管理、并发控制、恢复**这些特性。",
+              "en": "The difference: besides **persistence**, a database programming language also has **transaction management**, **concurrency control** and **recovery**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两个名字很像。只管“数据活得比程序久”的是 **persistent** programming language；还带事务、并发、恢复的是 **database** programming language。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "阻抗失配",
+      "en": "impedance mismatch",
+      "pages": "19–20",
+      "gist": "程序语言和查询语言是**两种不同的范式**，配不上，这叫**阻抗失配**。持久化语言就是来消除它的。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "impedance mismatch",
+          "zh": "应用编程语言和数据库查询语言是**两种不同的语言范式**，一起用会出的那些问题，合起来叫阻抗失配。",
+          "en": "The collective name for the problems of using **two different language paradigms** together: the **application programming language** and the **database query language**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "ISO 的 SQL 标准规定，SQL 可以**嵌入**这些编程语言：C、Fortran、Pascal、COBOL、Ada、MUMPS、PL/1。",
+              "en": "According to the ISO SQL standard, SQL can be **embedded** in languages such as C, COBOL, Fortran, Pascal, Ada, PL/1 and MUMPS."
+            },
+            {
+              "zh": "有人说，多达 **30%** 的编程工作量和代码，花在数据**格式转换**上：在数据库或文件的格式和程序内部的格式之间来回转。",
+              "en": "Some claim that up to **30% of programming effort and code space** goes into **converting data** between database or file formats and program-internal formats."
+            },
+            {
+              "zh": "持久化编程语言想**消除**阻抗失配，办法是给编程语言**加上数据库能力**。",
+              "en": "Persistent programming languages try to **remove the impedance mismatch**: they **add database capabilities to the programming language** itself."
+            },
+            {
+              "zh": "在持久化语言里，语言的**类型系统**就是数据模型。",
+              "en": "In such a language, the **type system** of the language **serves as the data model**."
+            },
+            {
+              "zh": "另一个目标：数据在应用的**内存**里，和在**外存**的持久存储里，用**同一种表示**。",
+              "en": "Another aim: data should have the **same representation** in the application's memory as it has in the persistent store on **secondary storage**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "30% 说的是**转换数据格式**花掉的工作量，不是性能损失，也不是出错率。\n消除阻抗失配的方向：是**扩展编程语言**（加数据库能力），不是把查询语言扩展成编程语言。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "开发 OODBMS 的 5 种策略",
+      "en": "strategies for developing an OODBMS",
+      "pages": "21",
+      "gist": "5 条路：扩展面向对象语言、提供库、把构件嵌进宿主语言、扩展数据库语言、全新设计。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Extend an existing OO programming language",
+              "name": "扩展已有的面向对象编程语言",
+              "zh": "给它加上数据库能力。例子：Smalltalk、C++、Java。"
+            },
+            {
+              "term": "Provide extensible OODBMS libraries",
+              "name": "提供可扩展的 OODBMS 库",
+              "zh": "用库来支持持久性、聚合、数据类型、事务、并发、安全等。"
+            },
+            {
+              "term": "Embed OO database language constructs in a host language",
+              "name": "把面向对象数据库语言的构件嵌进传统的宿主语言",
+              "zh": "例子：C。"
+            },
+            {
+              "term": "Extend an existing database language",
+              "name": "扩展已有的数据库语言",
+              "zh": "给它加上面向对象的能力。"
+            },
+            {
+              "term": "Develop a novel data model or data language",
+              "name": "开发全新的数据模型或数据语言",
+              "zh": "从头做一个新的。"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第 1 条和第 4 条方向相反：一个是给**编程语言**加**数据库**能力，一个是给**数据库语言**加**面向对象**能力。\n第 1 条的例子语言是 Smalltalk、C++、Java（面向对象的）；第 3 条的宿主语言是 C（传统的）。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "object-oriented DBMS",
+      "abbr": "OODBMS",
+      "forms": [
+        "OODBMS"
+      ],
+      "zh": "面向对象数据库管理系统",
+      "note": "管理面向对象数据库的软件"
+    },
+    {
+      "id": "t02",
+      "en": "object-oriented data model",
+      "abbr": "OODM",
+      "forms": [
+        "OODM"
+      ],
+      "zh": "面向对象数据模型",
+      "note": "抓住对象语义的（逻辑）数据模型"
+    },
+    {
+      "id": "t03",
+      "en": "object-oriented database",
+      "abbr": "OODB",
+      "forms": [
+        "OODB"
+      ],
+      "zh": "面向对象数据库",
+      "note": "持久的、可共享的对象集合"
+    },
+    {
+      "id": "t04",
+      "en": "persistence",
+      "forms": [
+        "persistent"
+      ],
+      "zh": "持久（程序结束后数据还在）",
+      "note": "程序结束以后数据还在"
+    },
+    {
+      "id": "t05",
+      "en": "atomic transaction",
+      "zh": "原子事务",
+      "note": "要么全做、要么不做的事务"
+    },
+    {
+      "id": "t06",
+      "en": "complex object",
+      "zh": "复杂对象",
+      "note": "里面还包含别的对象的对象"
+    },
+    {
+      "id": "t07",
+      "en": "index",
+      "forms": [
+        "indexes"
+      ],
+      "zh": "索引",
+      "note": "帮助快速找到数据的结构"
+    },
+    {
+      "id": "t08",
+      "en": "access method",
+      "zh": "存取方法",
+      "note": "取数据的具体办法"
+    },
+    {
+      "id": "t09",
+      "en": "abstract data type",
+      "zh": "抽象数据类型",
+      "note": "把数据和能对它做的操作包在一起的类型"
+    },
+    {
+      "id": "t10",
+      "en": "inheritance",
+      "forms": [
+        "inherit",
+        "inherits"
+      ],
+      "zh": "继承",
+      "note": "子类型自动得到超类型的东西"
+    },
+    {
+      "id": "t11",
+      "en": "object identity",
+      "zh": "对象标识",
+      "note": "每个对象有一个唯一的身份，和它的值无关"
+    },
+    {
+      "id": "t12",
+      "en": "encapsulation",
+      "zh": "封装",
+      "note": "把状态和行为包在对象里，外面只看接口"
+    },
+    {
+      "id": "t13",
+      "en": "threshold model",
+      "zh": "门槛模型",
+      "note": "Zdonik 和 Maier：OODBMS 最少要满足的 4 条"
+    },
+    {
+      "id": "t14",
+      "en": "complex state",
+      "zh": "复杂状态"
+    },
+    {
+      "id": "t15",
+      "en": "semantics",
+      "zh": "语义",
+      "note": "东西真正的含义"
+    },
+    {
+      "id": "t16",
+      "en": "semantic data model",
+      "zh": "语义数据模型",
+      "note": "FDM 属于这一族"
+    },
+    {
+      "id": "t18",
+      "en": "aggregation",
+      "zh": "聚合",
+      "note": "整体和部分的关系"
+    },
+    {
+      "id": "t19",
+      "en": "polymorphism",
+      "zh": "多态",
+      "note": "同一个操作，不同的对象有不同的做法"
+    },
+    {
+      "id": "t20",
+      "en": "extensibility",
+      "zh": "可扩展性（能加新东西）"
+    },
+    {
+      "id": "t21",
+      "en": "versioning",
+      "zh": "版本管理"
+    },
+    {
+      "id": "t22",
+      "en": "schema evolution",
+      "zh": "模式演化",
+      "note": "不停机地修改模式"
+    },
+    {
+      "id": "t23",
+      "en": "functional data model",
+      "abbr": "FDM",
+      "forms": [
+        "FDM"
+      ],
+      "zh": "函数数据模型",
+      "note": "把取数据看成求函数的值"
+    },
+    {
+      "id": "t24",
+      "en": "overloading",
+      "zh": "重载",
+      "note": "同一个名字用在几个不同的函数上"
+    },
+    {
+      "id": "t25",
+      "en": "navigational access",
+      "zh": "导航式访问",
+      "note": "从一个对象顺着引用走到下一个"
+    },
+    {
+      "id": "t26",
+      "en": "entity type",
+      "zh": "实体类型",
+      "note": "对应现实世界里的一类对象"
+    },
+    {
+      "id": "t27",
+      "en": "printable entity type",
+      "zh": "可打印的实体类型",
+      "note": "相当于基本类型：INTEGER、STRING 等"
+    },
+    {
+      "id": "t28",
+      "en": "composite attribute",
+      "zh": "复合属性",
+      "note": "由几个部分组成的属性"
+    },
+    {
+      "id": "t29",
+      "en": "inverse relationship",
+      "zh": "逆关系",
+      "note": "同一个关系反过来看"
+    },
+    {
+      "id": "t30",
+      "en": "one-to-many",
+      "zh": "一对多"
+    },
+    {
+      "id": "t31",
+      "en": "many-to-many",
+      "zh": "多对多"
+    },
+    {
+      "id": "t32",
+      "en": "subtype",
+      "zh": "子类型"
+    },
+    {
+      "id": "t33",
+      "en": "supertype",
+      "zh": "超类型"
+    },
+    {
+      "id": "t34",
+      "en": "substitutability",
+      "zh": "可替换性",
+      "note": "子类型的实例也是超类型的实例"
+    },
+    {
+      "id": "t35",
+      "en": "derived function",
+      "zh": "派生函数",
+      "note": "用几个函数复合出来的函数"
+    },
+    {
+      "id": "t36",
+      "en": "path expression",
+      "zh": "路径表达式",
+      "note": "函数一层套一层，可以写成点号形式"
+    },
+    {
+      "id": "t37",
+      "en": "dot notation",
+      "zh": "点号写法"
+    },
+    {
+      "id": "t38",
+      "en": "referential integrity",
+      "zh": "参照完整性",
+      "note": "引用的东西必须存在"
+    },
+    {
+      "id": "t39",
+      "en": "irreducibility",
+      "zh": "不可约",
+      "note": "模式里的冗余和依赖降到最低"
+    },
+    {
+      "id": "t40",
+      "en": "schema integration",
+      "zh": "模式整合",
+      "note": "把几个不同的模式合成一个"
+    },
+    {
+      "id": "t41",
+      "en": "declarative",
+      "zh": "声明式的",
+      "note": "只说要什么，不说怎么做"
+    },
+    {
+      "id": "t42",
+      "en": "lambda calculus",
+      "zh": "lambda 演算",
+      "note": "一种关于函数的数学理论"
+    },
+    {
+      "id": "t43",
+      "en": "persistent programming language",
+      "zh": "持久化编程语言",
+      "note": "数据能保留到程序的下一次执行"
+    },
+    {
+      "id": "t44",
+      "en": "database programming language",
+      "zh": "数据库编程语言",
+      "note": "除了持久性，还有事务、并发、恢复"
+    },
+    {
+      "id": "t45",
+      "en": "impedance mismatch",
+      "zh": "阻抗失配",
+      "note": "编程语言和查询语言两种范式配不上"
+    },
+    {
+      "id": "t46",
+      "en": "type system",
+      "zh": "类型系统"
+    },
+    {
+      "id": "t47",
+      "en": "secondary storage",
+      "zh": "外存（磁盘这类）"
+    },
+    {
+      "id": "t48",
+      "en": "host language",
+      "zh": "宿主语言",
+      "note": "别的语言被嵌在它里面"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "nondescriptive",
+      "zh": "说得很笼统的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "capability",
+      "forms": [
+        "capabilities"
+      ],
+      "zh": "能力、本事"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "analogous",
+      "zh": "类似的、相当于"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "composition",
+      "zh": "复合、组合"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "token",
+      "zh": "标记"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "redundancy",
+      "zh": "冗余、多余的重复"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "paradigm",
+      "zh": "范式、一整套做法"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "eliminate",
+      "zh": "消除"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "novel",
+      "zh": "全新的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "conventional",
+      "zh": "传统的、常规的"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "successive",
+      "zh": "接连的、一次接一次的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "lifetime",
+      "zh": "存在的时间"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "embed",
+      "forms": [
+        "embedded",
+        "embedding"
+      ],
+      "zh": "嵌入"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "evaluate",
+      "forms": [
+        "evaluating",
+        "evaluated"
+      ],
+      "zh": "求值、算出来"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "argument",
+      "zh": "参数（函数括号里的东西）"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "declare",
+      "forms": [
+        "declared",
+        "declares",
+        "declaring"
+      ],
+      "zh": "声明"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "instance",
+      "zh": "实例、具体的一个"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "sharable",
+      "zh": "可共享的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "distinction",
+      "zh": "区别"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "representation",
+      "zh": "表示方式"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "effort",
+      "zh": "工作量、努力"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "claimed",
+      "forms": [
+        "claim"
+      ],
+      "zh": "有人声称"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "library",
+      "forms": [
+        "libraries"
+      ],
+      "zh": "库（现成的代码集合）"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "According to Parsaye et al. (1989), an OODBMS is an object-oriented system plus three things. Which of the following is NOT one of the three?",
+        "zh": "按 Parsaye 等人（1989）的说法，OODBMS 是面向对象的系统加上三样东西。下面哪一项不在这三样里？"
+      },
+      "options": [
+        {
+          "en": "A high-level query language with query optimization",
+          "zh": "带查询优化的高级查询语言",
+          "why": "是第 1 样。"
+        },
+        {
+          "en": "Support for persistence, atomic transactions, concurrency and recovery",
+          "zh": "支持持久性、原子事务、并发和恢复",
+          "why": "是第 2 样。"
+        },
+        {
+          "en": "Storing complex objects, with indexes and access methods",
+          "zh": "支持复杂对象的存储、索引和存取方法",
+          "why": "是第 3 样。"
+        },
+        {
+          "en": "Support for versioning and schema evolution",
+          "zh": "支持版本管理和模式演化",
+          "why": "这两样不在 Parsaye 的定义里；它们是面向对象数据模型来源图里“特殊需求”那一栏的。"
+        }
+      ],
+      "answer": 3,
+      "explain": "Parsaye 的三样：① **高级查询语言**加查询优化；② **持久性、原子事务、并发和恢复控制**；③ **复杂对象存储、索引、存取方法**。",
+      "pages": "3",
+      "topic": "Parsaye 的定义"
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "In the definition by Khoshafian and Abnous (1990), object-orientation is the sum of which three things?",
+        "zh": "在 Khoshafian 和 Abnous（1990）的定义里，面向对象等于哪三样东西相加？"
+      },
+      "options": [
+        {
+          "en": "Abstract data types, inheritance and object identity",
+          "zh": "抽象数据类型、继承和对象标识",
+          "why": "课件的等式：abstract data types + inheritance + object identity。"
+        },
+        {
+          "en": "Encapsulation, polymorphism and inheritance",
+          "zh": "封装、多态和继承",
+          "why": "这是平时说的面向对象三大特性，但不是这个定义里的三样。"
+        },
+        {
+          "en": "Persistence, transactions and recovery",
+          "zh": "持久性、事务和恢复",
+          "why": "这些是数据库那一边的能力。"
+        },
+        {
+          "en": "Object identity, encapsulation and complex state",
+          "zh": "对象标识、封装和复杂状态",
+          "why": "这是 Zdonik 和 Maier 门槛模型里的三条。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Object-orientation = abstract data types + inheritance + object identity**；**OODBMS = object-orientation + database capabilities**。",
+      "trap": "按平时学的“封装、继承、多态”来选就错了。这道题问的是课件上这一家的等式。",
+      "pages": "4",
+      "topic": "Khoshafian 和 Abnous 的定义"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Which of the following is NOT one of the four minimum requirements in the threshold model of Zdonik and Maier (1990)?",
+        "zh": "下面哪一项不在 Zdonik 和 Maier（1990）门槛模型的四条最低要求里？"
+      },
+      "options": [
+        {
+          "en": "It must provide database functionality.",
+          "zh": "它必须提供数据库的功能。",
+          "why": "是四条之一。"
+        },
+        {
+          "en": "It must support inheritance.",
+          "zh": "它必须支持继承。",
+          "why": "四条里没有继承。继承在 Khoshafian 和 Abnous 的等式里。"
+        },
+        {
+          "en": "It must provide encapsulation.",
+          "zh": "它必须提供封装。",
+          "why": "是四条之一。"
+        },
+        {
+          "en": "It must support objects with complex state.",
+          "zh": "它必须支持状态复杂的对象。",
+          "why": "是四条之一。"
+        }
+      ],
+      "answer": 1,
+      "explain": "门槛模型的四条：**database functionality**、**object identity**、**encapsulation**、**objects with complex state**。",
+      "trap": "inheritance 看着理所当然，但它不在这四条里。",
+      "pages": "5",
+      "topic": "threshold model"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "Whose threshold model lists the minimum that any OODBMS has to satisfy?",
+        "zh": "是谁提出了一个 OODBMS 最少必须满足的门槛模型？"
+      },
+      "options": [
+        {
+          "en": "Parsaye et al. (1989)",
+          "zh": "Parsaye 等人（1989）",
+          "why": "他们的定义是：面向对象的系统加三样数据库功能。"
+        },
+        {
+          "en": "Khoshafian and Abnous (1990)",
+          "zh": "Khoshafian 和 Abnous（1990）",
+          "why": "他们给的是两个等式。"
+        },
+        {
+          "en": "Zdonik and Maier (1990)",
+          "zh": "Zdonik 和 Maier（1990）",
+          "why": "门槛模型是他们提出的。"
+        },
+        {
+          "en": "Kim (1991)",
+          "zh": "Kim（1991）",
+          "why": "他定义了 OODM、OODB、OODBMS 三个词。"
+        }
+      ],
+      "answer": 2,
+      "explain": "四家：Parsaye（3 样数据库功能）；Khoshafian 和 Abnous（两个等式）；**Zdonik 和 Maier（threshold model）**；Kim（OODM、OODB、OODBMS）。",
+      "pages": "3–6",
+      "topic": "四家定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who defined an OODBMS as object-orientation plus database capabilities?",
+            "zh": "是谁把 OODBMS 定义为“面向对象加数据库能力”？"
+          },
+          "answer": 1,
+          "explain": "OODBMS = object-orientation + database capabilities：**Khoshafian 和 Abnous (1990)**。"
+        },
+        {
+          "stem": {
+            "en": "Who gave separate definitions for an OODM, an OODB and an OODBMS?",
+            "zh": "是谁分别给出了 OODM、OODB 和 OODBMS 的定义？"
+          },
+          "answer": 3,
+          "explain": "三个词一层套一层的定义：**Kim (1991)**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "In Kim's definitions, what is an OODB?",
+        "zh": "在 Kim 的定义里，OODB 是什么？"
+      },
+      "options": [
+        {
+          "en": "A logical data model that captures the semantics of objects",
+          "zh": "一种抓住对象语义的逻辑数据模型",
+          "why": "这是 OODM（模型）。"
+        },
+        {
+          "en": "A collection of objects, persistent and sharable, that an OODM defines",
+          "zh": "由 OODM 定义的、持久的、可共享的对象集合",
+          "why": "OODB 的定义。"
+        },
+        {
+          "en": "The manager of a collection of persistent objects",
+          "zh": "一批持久对象的管理者",
+          "why": "这是 OODBMS（管理者）。"
+        },
+        {
+          "en": "A programming language that has been extended with database capabilities",
+          "zh": "加上了数据库能力的编程语言",
+          "why": "这是开发 OODBMS 的一种策略，不是 OODB 的定义。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**OODM**：模型。**OODB**：按 OODM 定义的、**持久的、可共享的对象集合**。**OODBMS**：OODB 的管理者。",
+      "pages": "6",
+      "topic": "Kim 的定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "In Kim's definitions, what is an OODM?",
+            "zh": "在 Kim 的定义里，OODM 是什么？"
+          },
+          "answer": 0,
+          "explain": "**OODM** 是一种（逻辑）**数据模型**，抓住面向对象编程里对象的语义。"
+        },
+        {
+          "stem": {
+            "en": "In Kim's definitions, what is an OODBMS?",
+            "zh": "在 Kim 的定义里，OODBMS 是什么？"
+          },
+          "answer": 2,
+          "explain": "**OODBMS** 是 OODB 的**管理者**（the manager of an OODB）。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "The concepts of the object-oriented data model are drawn from four areas. From which area do versioning and schema evolution come?",
+        "zh": "面向对象数据模型的概念来自四个方面。版本管理（versioning）和模式演化（schema evolution）来自哪个方面？"
+      },
+      "options": [
+        {
+          "en": "Traditional database systems",
+          "zh": "传统数据库系统",
+          "why": "这一栏是持久性、共享、事务、并发和恢复控制、安全、完整性、查询。"
+        },
+        {
+          "en": "Semantic data models",
+          "zh": "语义数据模型",
+          "why": "这一栏是泛化和聚合。"
+        },
+        {
+          "en": "Object-oriented programming",
+          "zh": "面向对象编程",
+          "why": "这一栏是对象标识、封装、继承、多态等。"
+        },
+        {
+          "en": "Special requirements",
+          "zh": "特殊需求",
+          "why": "这一栏只有两样：versioning 和 schema evolution。"
+        }
+      ],
+      "answer": 3,
+      "explain": "四栏：**traditional database systems**（持久性、事务等）、**semantic data models**（泛化、聚合）、**object-oriented programming**（对象标识、封装、继承等）、**special requirements**（版本管理、模式演化）。",
+      "pages": "7",
+      "topic": "面向对象数据模型的来源",
+      "variants": [
+        {
+          "stem": {
+            "en": "The concepts of the object-oriented data model are drawn from four areas. From which area do generalization and aggregation come?",
+            "zh": "面向对象数据模型的概念来自四个方面。泛化（generalization）和聚合（aggregation）来自哪个方面？"
+          },
+          "answer": 1,
+          "explain": "generalization 和 aggregation 来自 **semantic data models**（语义数据模型），不是面向对象编程。",
+          "trap": "泛化听起来像继承，容易选成 object-oriented programming。"
+        },
+        {
+          "stem": {
+            "en": "The concepts of the object-oriented data model are drawn from four areas. From which area do persistence, transactions and concurrency control come?",
+            "zh": "面向对象数据模型的概念来自四个方面。持久性、事务和并发控制来自哪个方面？"
+          },
+          "answer": 0,
+          "explain": "持久性、共享、事务、并发和恢复控制、安全、完整性、查询，都来自 **traditional database systems**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "In the functional data model (FDM), how is any data retrieval task viewed?",
+        "zh": "在函数数据模型（FDM）里，任何取数据的任务被看成什么？"
+      },
+      "options": [
+        {
+          "en": "As evaluating a function and returning its result",
+          "zh": "求一个函数的值并返回结果",
+          "why": "课件：求值并返回一个带零个、一个或多个参数的函数的结果。"
+        },
+        {
+          "en": "As joining two or more relations on a common key attribute",
+          "zh": "按一个键连接两个或更多关系",
+          "why": "这是关系模型的做法。"
+        },
+        {
+          "en": "As sending a message to an encapsulated object",
+          "zh": "给一个封装好的对象发消息",
+          "why": "这是面向对象编程的说法，不是 FDM 的。"
+        },
+        {
+          "en": "As locking a tuple and then reading it",
+          "zh": "先锁住一个元组再读它",
+          "why": "这是并发控制的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "FDM 的核心想法：**取数据 = 求函数的值**。实体类型、属性、关系，全都写成函数。",
+      "pages": "8",
+      "topic": "FDM"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "Which of the following is NOT an idea that the FDM shares with the object approach?",
+        "zh": "下面哪一项不是 FDM 和面向对象做法共有的想法？"
+      },
+      "options": [
+        {
+          "en": "Object identity",
+          "zh": "对象标识",
+          "why": "是共有的。"
+        },
+        {
+          "en": "Inheritance",
+          "zh": "继承",
+          "why": "是共有的。"
+        },
+        {
+          "en": "Normalization",
+          "zh": "规范化",
+          "why": "课件列的四样里没有它；它是关系数据库设计里的概念。"
+        },
+        {
+          "en": "Navigational access",
+          "zh": "导航式访问",
+          "why": "是共有的。"
+        }
+      ],
+      "answer": 2,
+      "explain": "FDM 和面向对象做法共有的 4 样：**object identity、inheritance、overloading、navigational access**。",
+      "pages": "8",
+      "topic": "FDM"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "In the FDM, what does the declaration Staff() → ENTITY define?",
+        "zh": "在 FDM 里，声明 Staff() → ENTITY 定义的是什么？"
+      },
+      "options": [
+        {
+          "en": "An entity type, as a function with zero arguments",
+          "zh": "一个实体类型：一个零参数的函数",
+          "why": "实体类型声明成零个参数、返回 ENTITY 的函数。"
+        },
+        {
+          "en": "An attribute of the entity type ENTITY",
+          "zh": "实体类型 ENTITY 的一个属性",
+          "why": "属性要拿实体类型当参数，比如 staffNo(Staff) → STRING。"
+        },
+        {
+          "en": "A one-to-many relationship between Staff and ENTITY",
+          "zh": "Staff 和 ENTITY 之间的一对多关系",
+          "why": "一对多关系用双头箭头，而且括号里有参数。"
+        },
+        {
+          "en": "A printable entity type called Staff",
+          "zh": "一个叫 Staff 的可打印实体类型",
+          "why": "可打印实体类型是 INTEGER、STRING 这类基本类型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**括号是空的** + 返回 **ENTITY**：声明一个**实体类型**。",
+      "pages": "9",
+      "topic": "FDM 的实体类型",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the FDM, what does the declaration salary(Staff) → REAL define?",
+            "zh": "在 FDM 里，声明 salary(Staff) → REAL 定义的是什么？"
+          },
+          "options": [
+            {
+              "en": "An entity type called salary",
+              "zh": "一个叫 salary 的实体类型",
+              "why": "实体类型的括号是空的，返回 ENTITY。"
+            },
+            {
+              "en": "An attribute of Staff that returns a printable entity type",
+              "zh": "Staff 的一个属性，返回一个可打印的实体类型",
+              "why": "拿实体类型 Staff 当参数，返回可打印类型 REAL：这是属性。"
+            },
+            {
+              "en": "An inverse relationship of Staff",
+              "zh": "Staff 的一个逆关系",
+              "why": "逆关系要写 INVERSE OF。"
+            },
+            {
+              "en": "A path expression over two functions",
+              "zh": "跨两个函数的路径表达式",
+              "why": "路径表达式是几个函数的复合。这里只有一个函数。"
+            }
+          ],
+          "answer": 1,
+          "explain": "属性 = 函数关系：**参数是实体类型**，**返回可打印的实体类型**（这里是 REAL）。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which of the following is a printable entity type in the FDM?",
+        "zh": "下面哪一个是 FDM 里的可打印实体类型？"
+      },
+      "options": [
+        {
+          "en": "Staff",
+          "zh": "Staff",
+          "why": "Staff 是（抽象）实体类型，对应现实世界里的一类对象。"
+        },
+        {
+          "en": "PropertyForRent",
+          "zh": "PropertyForRent",
+          "why": "它也是（抽象）实体类型。"
+        },
+        {
+          "en": "STRING",
+          "zh": "STRING",
+          "why": "可打印实体类型相当于基本类型：INTEGER、CHARACTER、STRING、REAL、DATE。"
+        },
+        {
+          "en": "Manages",
+          "zh": "Manages",
+          "why": "Manages 是一个关系（函数）的名字。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**printable entity types** 相当于编程语言的**基本类型**：INTEGER、CHARACTER、STRING、REAL、DATE。",
+      "pages": "10",
+      "topic": "printable entity type"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "In the FDM, what does the double-headed arrow in Manages(Staff) —>> PropertyForRent represent?",
+        "zh": "在 FDM 里，Manages(Staff) —>> PropertyForRent 中的双头箭头表示什么？"
+      },
+      "options": [
+        {
+          "en": "A one-to-many relationship",
+          "zh": "一对多关系",
+          "why": "课件：双头箭头表示一对多。"
+        },
+        {
+          "en": "A many-to-many relationship",
+          "zh": "多对多关系",
+          "why": "多对多要两个方向都用双头箭头（<<—>>）。"
+        },
+        {
+          "en": "An inverse relationship",
+          "zh": "逆关系",
+          "why": "逆关系用 INVERSE OF 来写明。"
+        },
+        {
+          "en": "A composite attribute",
+          "zh": "复合属性",
+          "why": "复合属性是先声明成实体类型、再声明各部分。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**—>>**（一边双头）：**一对多**。**<<—>>**（两边双头）：**多对多**。",
+      "pages": "12–13",
+      "topic": "FDM 的关系",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the FDM, how is a many-to-many relationship modelled?",
+            "zh": "在 FDM 里，多对多关系是怎么表示的？"
+          },
+          "options": [
+            {
+              "en": "With a single-headed arrow in one direction",
+              "zh": "用一个方向的单头箭头",
+              "why": "单头箭头返回一个值。"
+            },
+            {
+              "en": "With the double-headed arrow in both directions",
+              "zh": "两个方向都用双头箭头",
+              "why": "课件：多对多用两个方向的双头箭头。"
+            },
+            {
+              "en": "With a function that has zero arguments",
+              "zh": "用一个零参数的函数",
+              "why": "零参数的函数声明的是实体类型。"
+            },
+            {
+              "en": "With a separate relation that holds two foreign keys",
+              "zh": "用一张含两个外键的单独的表",
+              "why": "这是关系模型的做法，不是 FDM 的。"
+            }
+          ],
+          "answer": 1,
+          "explain": "多对多：**两个方向都用双头箭头**，比如 Views(Client) <<—>> PropertyForRent。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Which statement about attributes and relationships in the FDM is correct?",
+        "zh": "关于 FDM 里的属性和关系，下面哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "Attributes and relationships are not distinguished from each other.",
+          "zh": "属性和关系之间没有区别。",
+          "why": "课件：FDM 里两者没有区别，都是带参数的函数。"
+        },
+        {
+          "en": "Attributes are written as functions, but relationships are stored as tables.",
+          "zh": "属性是函数，关系是表。",
+          "why": "关系也是函数。"
+        },
+        {
+          "en": "A relationship can never have an inverse.",
+          "zh": "关系永远不能有逆关系。",
+          "why": "每个关系都可以定义一个逆关系。"
+        },
+        {
+          "en": "Only attributes may take an entity type as an argument.",
+          "zh": "只有属性可以拿实体类型当参数。",
+          "why": "关系也拿实体类型当参数，比如 Manages(Staff)。"
+        }
+      ],
+      "answer": 0,
+      "explain": "带参数的函数既表示属性也表示关系：在 FDM 里两者**没有区别**（no distinction）。每个关系还可以定义**逆关系**。",
+      "pages": "12",
+      "topic": "FDM 的关系"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Supervisor is a subtype of Staff. What does the principle of substitutability say?",
+        "zh": "Supervisor 是 Staff 的子类型。可替换性（substitutability）原则说的是什么？"
+      },
+      "options": [
+        {
+          "en": "An instance of Supervisor is also an instance of Staff.",
+          "zh": "Supervisor 的一个实例也是 Staff 的实例。",
+          "why": "子类型的实例也是它超类型的实例。"
+        },
+        {
+          "en": "An instance of Staff is also an instance of Supervisor.",
+          "zh": "Staff 的一个实例也是 Supervisor 的实例。",
+          "why": "方向反了：不是每个员工都是主管。"
+        },
+        {
+          "en": "Supervisor cannot use the functions defined on Staff.",
+          "zh": "Supervisor 不能使用定义在 Staff 上的函数。",
+          "why": "正相反：子类型继承超类型上的所有函数。"
+        },
+        {
+          "en": "Supervisor and Staff must have the same attributes.",
+          "zh": "Supervisor 和 Staff 的属性必须一样。",
+          "why": "子类型可以有自己多出来的东西。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**substitutability**：**子类型**的实例也是**超类型**的实例。子类型还**继承**超类型上定义的所有函数。",
+      "trap": "前两个选项只是把两个类型的位置对调。",
+      "pages": "14",
+      "topic": "继承和可替换性"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "In the FDM, what is a path expression?",
+        "zh": "在 FDM 里，什么是路径表达式（path expression）？"
+      },
+      "options": [
+        {
+          "en": "A composition of functions, often written in dot notation",
+          "zh": "几个函数的复合，常写成点号形式",
+          "why": "课件：函数的复合叫路径表达式，写成点号更好认。"
+        },
+        {
+          "en": "The list of all the sites that a distributed query has to visit",
+          "zh": "一个查询要访问的站点的清单",
+          "why": "这是分布式查询里的事，和 FDM 无关。"
+        },
+        {
+          "en": "A function that has zero arguments",
+          "zh": "一个零参数的函数",
+          "why": "那是实体类型的声明。"
+        },
+        {
+          "en": "The inverse of a one-to-many relationship",
+          "zh": "一个一对多关系的逆",
+          "why": "那是逆关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "派生函数由几个函数**复合**而成；这种复合叫 **path expression**，可以写成 Supervisor.IS-A-STAFF.Name.fName 这样的**点号**形式。",
+      "pages": "15",
+      "topic": "path expression"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "In an FDM schema, entity classes and functions can be added or deleted without changing the existing schema objects. Which advantage of the FDM is this?",
+        "zh": "在 FDM 的模式里，增删实体类和函数，不需要改已有的模式对象。这是 FDM 的哪个优点？"
+      },
+      "options": [
+        {
+          "en": "Irreducibility",
+          "zh": "不可约",
+          "why": "它说的是模式里冗余和依赖最少。"
+        },
+        {
+          "en": "Easy extensibility",
+          "zh": "容易扩展",
+          "why": "增删实体类和函数不用改已有的模式对象。"
+        },
+        {
+          "en": "Support for referential integrity",
+          "zh": "支持参照完整性",
+          "why": "它说的是基于实体的模型天然支持参照完整性。"
+        },
+        {
+          "en": "Declarative query language",
+          "zh": "声明式的查询语言",
+          "why": "它说的是查询语言语义清楚、基于 lambda 演算。"
+        }
+      ],
+      "answer": 1,
+      "explain": "加减东西**不动已有的**：**easy extensibility**。",
+      "pages": "16",
+      "topic": "FDM 的优点",
+      "variants": [
+        {
+          "stem": {
+            "en": "One FDM schema can stand for models as different as the relational, the hierarchical, the network and the object-oriented model. Which advantage of the FDM is this?",
+            "zh": "FDM 能用来表示好几种数据模型，包括关系、网状、层次和面向对象。这是 FDM 的哪个优点？"
+          },
+          "options": [
+            {
+              "en": "Suitability for schema integration",
+              "zh": "适合做模式整合",
+              "why": "能表示多种数据模型，所以适合把不同的模式整合起来。"
+            },
+            {
+              "en": "Easy extensibility",
+              "zh": "容易扩展",
+              "why": "它说的是增删实体类和函数不用改已有的。"
+            },
+            {
+              "en": "Declarative query language",
+              "zh": "声明式的查询语言",
+              "why": "它说的是查询语言语义清楚、基于 lambda 演算。"
+            },
+            {
+              "en": "Support for referential integrity",
+              "zh": "支持参照完整性",
+              "why": "它说的是基于实体的模型天然支持参照完整性。"
+            }
+          ],
+          "answer": 0,
+          "explain": "能表示**多种数据模型** → 适合**模式整合**（schema integration）。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "What distinguishes a database programming language from a persistent programming language?",
+        "zh": "数据库编程语言和持久化编程语言的区别是什么？"
+      },
+      "options": [
+        {
+          "en": "It adds features beyond persistence, such as recovery.",
+          "zh": "它在持久性之外还加了事务管理、恢复这类特性。",
+          "why": "课件：包含持久性以外的特性：事务管理、并发控制、恢复。"
+        },
+        {
+          "en": "It cannot keep any of its data after the program has ended.",
+          "zh": "程序结束以后它留不住数据。",
+          "why": "它同样有持久性，而且更多。"
+        },
+        {
+          "en": "It is always embedded in the C language.",
+          "zh": "它总是嵌在 C 语言里。",
+          "why": "课件没有这样说。"
+        },
+        {
+          "en": "It stores data without using any type system.",
+          "zh": "它存数据不用任何类型系统。",
+          "why": "课件没有这样说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**persistent programming language**：数据能活过程序。**database programming language**：在此之外还有**事务管理、并发控制、恢复**。",
+      "pages": "18",
+      "topic": "两种语言的区别"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "A program writes results to a persistent store. Next week a different program reads the same data. Which property of a persistent programming language does this show?",
+        "zh": "一个程序把结果写进持久存储。下周另一个程序读到了同样的数据。这体现了持久化编程语言的哪个性质？"
+      },
+      "options": [
+        {
+          "en": "Data exists beyond the lifetime of the code that created it.",
+          "zh": "数据在创建它的代码消失之后还存在。",
+          "why": "数据不依赖任何程序，能活过创建它的代码。"
+        },
+        {
+          "en": "Data is converted between two different formats on every single access.",
+          "zh": "每次访问数据都要在两种格式之间转换。",
+          "why": "这是阻抗失配带来的麻烦，持久化语言正是要避免它。"
+        },
+        {
+          "en": "Data is deleted when the program finishes.",
+          "zh": "程序结束时数据被删除。",
+          "why": "正相反。"
+        },
+        {
+          "en": "Data can be read only by the program that wrote it.",
+          "zh": "数据只能被写它的那个程序读。",
+          "why": "课件说这些数据可以被很多不同的程序使用。"
+        }
+      ],
+      "answer": 0,
+      "explain": "持久化语言里的数据**不依赖任何程序**：创建它的代码执行完了，数据还在，别的程序也能用。",
+      "pages": "18",
+      "topic": "persistent programming language"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "What is the impedance mismatch?",
+        "zh": "什么是阻抗失配（impedance mismatch）？"
+      },
+      "options": [
+        {
+          "en": "Problems caused by using two different language paradigms together",
+          "zh": "同时使用两种不同的语言范式（编程语言和查询语言）带来的问题",
+          "why": "课件的定义。"
+        },
+        {
+          "en": "The difference in speed between main memory and disk storage",
+          "zh": "主存和磁盘之间的速度差",
+          "why": "名字听着像硬件问题，其实说的是两种语言配不上。"
+        },
+        {
+          "en": "The conflict between two concurrent transactions that both want the same lock",
+          "zh": "两个事务抢同一把锁的冲突",
+          "why": "这是并发问题。"
+        },
+        {
+          "en": "The gap between a subtype and its supertype",
+          "zh": "子类型和超类型之间的差别",
+          "why": "这和继承有关，不是阻抗失配。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**impedance mismatch**：应用**编程语言**和数据库**查询语言**是两种范式，数据要来回转换格式。有人说多达 **30%** 的编程工作量花在这上面。",
+      "trap": "impedance（阻抗）是电学里的词，容易按字面想到硬件。",
+      "pages": "19",
+      "topic": "impedance mismatch"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "How do persistent programming languages try to eliminate the impedance mismatch?",
+        "zh": "持久化编程语言想用什么办法消除阻抗失配？"
+      },
+      "options": [
+        {
+          "en": "By adding database capabilities to the programming language itself",
+          "zh": "给编程语言加上数据库能力",
+          "why": "课件：通过扩展编程语言、加入数据库能力来消除。"
+        },
+        {
+          "en": "By embedding more SQL statements in each program",
+          "zh": "在每个程序里嵌入更多的 SQL 语句",
+          "why": "嵌入 SQL 正是两种范式并用的做法，问题就出在这里。"
+        },
+        {
+          "en": "By converting all data into text files",
+          "zh": "把所有数据转换成文本文件",
+          "why": "课件没有这样说，转换本身就是要省掉的工作。"
+        },
+        {
+          "en": "By placing a gateway between the application program and the DBMS product",
+          "zh": "在程序和 DBMS 之间用一个网关",
+          "why": "网关是异构分布式系统里的东西。"
+        }
+      ],
+      "answer": 0,
+      "explain": "办法是只用**一种**语言：把**编程语言**扩展出**数据库能力**。这时语言的**类型系统**就是数据模型，内存里和外存上的数据用同一种表示。",
+      "pages": "19–20",
+      "topic": "消除 impedance mismatch"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "A vendor builds an OODBMS by adding database capabilities to C++. Which development strategy is this?",
+        "zh": "一家厂商给 C++ 加上数据库能力，做成了一个 OODBMS。这是哪种开发策略？"
+      },
+      "options": [
+        {
+          "en": "Extending an existing object-oriented programming language",
+          "zh": "扩展已有的面向对象编程语言",
+          "why": "给 Smalltalk、C++、Java 这类语言加数据库能力。"
+        },
+        {
+          "en": "Extending an existing database language",
+          "zh": "扩展已有的数据库语言",
+          "why": "方向相反：那是给数据库语言加面向对象能力。"
+        },
+        {
+          "en": "Developing a novel data model and data language",
+          "zh": "开发全新的数据模型和数据语言",
+          "why": "这里用的是已有的 C++，不是全新的。"
+        },
+        {
+          "en": "Embedding object-oriented constructs in the conventional C language",
+          "zh": "把面向对象的构件嵌进 C 语言",
+          "why": "那一条的宿主语言是传统的 C，不是 C++。"
+        }
+      ],
+      "answer": 0,
+      "explain": "5 种策略里，给**面向对象编程语言**（Smalltalk、C++、Java）加**数据库能力**，是第 1 种。",
+      "trap": "第 1 种和“扩展数据库语言”方向相反：看被扩展的是编程语言还是数据库语言。",
+      "pages": "21",
+      "topic": "开发 OODBMS 的策略"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "In the FDM, how is a composite attribute such as a name made of fName and lName declared?",
+        "zh": "在 FDM 里，像“姓名由 fName 和 lName 组成”这样的复合属性是怎么声明的？"
+      },
+      "options": [
+        {
+          "en": "As an entity type first; then its parts as functions of it",
+          "zh": "先声明成实体类型，再把它的各部分声明成这个实体类型上的函数",
+          "why": "课件的两步：Name() → ENTITY，然后 fName(Name) → STRING 等。"
+        },
+        {
+          "en": "As a single function that returns a STRING directly",
+          "zh": "声明成一个直接返回 STRING 的函数",
+          "why": "那是普通（简单）属性的写法。"
+        },
+        {
+          "en": "As a many-to-many relationship drawn with double-headed arrows",
+          "zh": "声明成用双头箭头的多对多关系",
+          "why": "这是关系的写法。"
+        },
+        {
+          "en": "As a printable entity type with two arguments",
+          "zh": "声明成带两个参数的可打印实体类型",
+          "why": "可打印实体类型是基本类型，不带参数。"
+        }
+      ],
+      "answer": 0,
+      "explain": "复合属性两步走：① 把属性声明成**实体类型**（Name() → ENTITY）；② 把**各部分**声明成它上面的函数（fName(Name) → STRING）。",
+      "pages": "11",
+      "topic": "composite attribute"
+    }
+  ]
+}
