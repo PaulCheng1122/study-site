@@ -56,6 +56,13 @@
           "source": "Topic 1 Part 1，19 页"
         },
         {
+          "id": "w09-2",
+          "label": "第 9 周 ②",
+          "en": "Homogeneous and Heterogeneous DDBMSs, Functions and Architecture",
+          "zh": "同构和异构、多出来的功能、参考架构、4 个部件",
+          "source": "Topic 1 Part 2，18 页"
+        },
+        {
           "id": "w09-3",
           "label": "第 9 周 ③",
           "en": "Distributed Database Design: Fragmentation, Allocation, Replication",

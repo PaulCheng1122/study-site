@@ -1,0 +1,1491 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "同构的 DDBMS",
+      "en": "homogeneous DDBMS",
+      "pages": "1–3",
+      "gist": "**同构**：所有站点用**同一种 DBMS 产品**。好设计、好管理。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "homogeneous DDBMS",
+          "zh": "所有站点使用**同一种 DBMS 产品**。",
+          "en": "**All sites** use the **same DBMS product**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "设计和管理起来**容易得多**。",
+              "en": "It is **much easier to design and manage**."
+            },
+            {
+              "zh": "这种做法可以**一步一步地扩大**，也能提高性能。",
+              "en": "This approach allows **incremental growth** and gives **increased performance**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "课件标题把这两个词拼成 Homogenous、Heterogenous，考卷上一般写 homogeneous、heterogeneous，是同一个词。\nhomo- 是“相同”，hetero- 是“不同”。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "异构的 DDBMS",
+      "en": "heterogeneous DDBMS",
+      "pages": "4",
+      "gist": "**异构**：各站点可以用**不同的 DBMS 产品**，连数据模型都可能不同。所以要**翻译**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "heterogeneous DDBMS",
+          "zh": "各站点可以运行**不同的 DBMS 产品**，底层的**数据模型**也可能不同（关系、网状、层次、面向对象）。",
+          "en": "Sites may run **different DBMS products**, possibly with **different underlying data models** (relational, network, hierarchical, object-oriented)."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "什么时候出现：各站点**先各自建好了自己的数据库**，**后来**才考虑整合。",
+              "en": "It arises when sites have **already implemented their own databases** and **integration is considered later**."
+            },
+            {
+              "zh": "需要**翻译**。要取数据的那个站点可能：硬件不同；DBMS 产品不同；硬件和 DBMS 产品都不同。",
+              "en": "**Translations** are required. The other site may have **different hardware**, **different DBMS products**, or **both**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "异构系统不是“故意设计成不一样”，而是**先有各自的数据库、后来才整合**的结果。题目问 under what circumstances，选“整合是后来才考虑的”。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "翻译什么，用什么翻译：gateway",
+      "en": "translation · gateways",
+      "pages": "5",
+      "gist": "翻译要做 3 件事。关系型系统里的典型办法是用**网关**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "把**数据结构**对应起来。",
+              "en": "**Mapping of data structures**."
+            },
+            {
+              "zh": "翻译**查询语言**。",
+              "en": "**Translating the query language**."
+            },
+            {
+              "zh": "还要提供概念模式，并处理**语义异构**：名字相同的属性，可能代表不同的东西。",
+              "en": "Providing a **conceptual schema** and dealing with **semantic heterogeneity**: attributes that have the **same name** may stand for **different things**."
+            }
+          ]
+        },
+        {
+          "type": "def",
+          "term": "gateway",
+          "zh": "关系型系统里的典型解决办法。它把每种不同 DBMS 的**语言和模型**，转换成关系型的语言和模型。",
+          "en": "The typical solution in a relational system. A gateway **converts the language and model** of each different DBMS into the **relational** language and model."
+        },
+        {
+          "type": "trap",
+          "text": "**semantic heterogeneity** 的关键是：**名字一样，意思不一样**。比如两个站点都有 price 这个属性，一个含税、一个不含税。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "开放的数据库访问和互操作",
+      "en": "open database access and interoperability",
+      "pages": "6–7",
+      "gist": "目标：一个事务能跨**不同厂商**的 DBMS，而且**不用网关**。办法是定 3 个“共同的”。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "A common SQL API",
+              "name": "共同的 SQL 接口",
+              "zh": "写客户端应用时，**不用知道**要访问的 DBMS 是哪家厂商的。",
+              "en": "Client applications can be written **without knowing the vendor** of the DBMS they access."
+            },
+            {
+              "term": "A common database protocol",
+              "name": "共同的数据库协议",
+              "zh": "一家厂商的 DBMS 能和另一家的 DBMS **直接通信**，不需要网关。",
+              "en": "A DBMS from one vendor can **communicate directly** with a DBMS from another vendor, **with no gateway**."
+            },
+            {
+              "term": "A common network protocol",
+              "name": "共同的网络协议",
+              "zh": "让不同的 DBMS 之间能**通信**。",
+              "en": "It allows **communications between different DBMSs**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "这是 Open Group 成立的一个规范工作组要提供的东西，为的是建一个数据库基础设施环境。",
+              "en": "These come from a **Specification Working Group** formed by the **Open Group**, which aims to create a database infrastructure environment."
+            },
+            {
+              "zh": "**目标**：让一个事务能跨越由不同厂商的 DBMS 管理的数据库，而且**不使用网关**。",
+              "en": "The **goal**: one transaction can **span databases** that belong to DBMSs of **different vendors**, and **no gateway** is needed."
+            },
+            {
+              "zh": "这个组后来演变成**数据库互操作联盟**（DBIOP Consortium），在做 **DRDA**（分布式关系数据库架构）标准的第 3 版。",
+              "en": "The group later became the **Database Interoperability (DBIOP) Consortium**, which is working on **version 3 of the DRDA** (Distributed Relational Database Architecture) standard."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "三个 common 各管一层：**SQL API** 管应用怎么写；**database protocol** 管 DBMS 之间直接通信；**network protocol** 管网络上的通信。\n目标里的关键词是 **without a gateway**：这套做法正是为了不再靠网关。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "DDBMS 多出来的 6 项功能",
+      "en": "functions of a DDBMS",
+      "pages": "8",
+      "gist": "DDBMS 至少要有集中式 DBMS 的全部功能，另外再多 6 项，名字大多带 **extended**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Extended communication services",
+              "name": "扩展的通信服务",
+              "zh": "远程访问，以及通过网络传送查询。"
+            },
+            {
+              "term": "Extended system catalog",
+              "name": "扩展的系统目录",
+              "zh": "也就是数据字典。"
+            },
+            {
+              "term": "Extended security control",
+              "name": "扩展的安全控制",
+              "zh": "授权和访问权限。"
+            },
+            {
+              "term": "Distributed query processing",
+              "name": "分布式查询处理",
+              "zh": "要处理远程访问。"
+            },
+            {
+              "term": "Extended concurrency control",
+              "name": "扩展的并发控制",
+              "zh": "保持一致性。"
+            },
+            {
+              "term": "Extended recovery services",
+              "name": "扩展的恢复服务",
+              "zh": "应付站点故障或通信线路故障。"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "6 项里有 5 项以 Extended 开头，只有 **Distributed query processing** 不是。\n括号里的说明要配对：maintain consistency ↔ concurrency control；failure of sites or communication link ↔ recovery services；authorization ↔ security control。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "DDBMS 的参考架构：有哪些模式",
+      "en": "reference architecture for a DDBMS",
+      "pages": "9–10",
+      "gist": "DDBMS 种类太多，没有通用的架构，只能给一个**参考架构**：上面是全局的，下面是各站点本地的。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "分布式 DBMS 多种多样，很难像集中式 DBMS 的 **ANSI-SPARC 三层架构**那样，给出一个普遍适用的架构。",
+              "en": "Because distributed DBMSs are so **diverse**, it is hard to give one generally applicable architecture like the **ANSI-SPARC three-level architecture** for a centralized DBMS."
+            },
+            {
+              "zh": "所以给出一个**可能的参考架构**，专门处理数据分布。",
+              "en": "Instead, one **possible reference architecture** is presented, which deals with **data distribution**."
+            }
+          ]
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Global external schemas",
+              "zh": "一组全局外模式"
+            },
+            {
+              "en": "Global conceptual schema",
+              "zh": "全局概念模式"
+            },
+            {
+              "en": "Fragmentation schema",
+              "zh": "分片模式"
+            },
+            {
+              "en": "Allocation schema",
+              "zh": "分配模式"
+            },
+            {
+              "en": "Local schemas",
+              "zh": "每个本地 DBMS 自己的一套模式"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件第 10 页的图，从上到下：最上面是几个全局外模式，汇到一个全局概念模式；下面依次是分片模式、分配模式；再往下分成几路，每个站点一路：本地映射模式 → 本地概念模式 → 本地内模式 → 数据库。"
+        },
+        {
+          "type": "trap",
+          "text": "每个本地 DBMS 自己的那套模式，仍然符合 **ANSI-SPARC 三层架构**。全局的部分没有“全局内模式”这一层：选项里出现 global internal schema 是编出来的。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "全局概念模式（GCS）",
+      "en": "global conceptual schema",
+      "pages": "11",
+      "gist": "**GCS** 是对整个数据库的**逻辑描述**，就像它没有被分布一样。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它是数据库的**逻辑描述**，相当于 ANSI-SPARC 的**概念层**。",
+              "en": "The GCS is the **logical description of the database**; it corresponds to the **conceptual level** of ANSI-SPARC."
+            },
+            {
+              "zh": "里面有**实体、联系、约束、安全、完整性**信息的定义。",
+              "en": "It defines the **entities** and **relationships**, together with the **constraints** and the **security and integrity** information."
+            },
+            {
+              "zh": "它是所有**本地概念模式的并集**。",
+              "en": "It is the **union of all local conceptual schemas**."
+            },
+            {
+              "zh": "它提供相对于分布式环境的**物理数据独立性**。",
+              "en": "It provides **physical data independence** from the distributed environment."
+            },
+            {
+              "zh": "**全局外模式**提供**逻辑数据独立性**。",
+              "en": "The **global external schemas** provide **logical data independence**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两种独立性别配反：GCS ↔ **physical** data independence；global external schemas ↔ **logical** data independence。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "分片模式、分配模式、本地模式",
+      "en": "fragmentation schema · allocation schema · local schemas",
+      "pages": "12",
+      "gist": "**分片模式**说数据怎么切，**分配模式**说数据放哪。**本地映射模式**把片段对到本地的对象上。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Fragmentation schema",
+              "name": "分片模式",
+              "zh": "描述数据在逻辑上**怎么划分**。",
+              "en": "A description of **how the data is to be logically partitioned**."
+            },
+            {
+              "term": "Allocation schema",
+              "name": "分配模式",
+              "zh": "描述数据**放在哪里**。",
+              "en": "A description of **where the data is to be allocated**."
+            },
+            {
+              "term": "Local schemas",
+              "name": "本地模式",
+              "zh": "每个本地 DBMS 都有**自己的一套**模式。",
+              "en": "Every local DBMS keeps **a set of schemas of its own**."
+            },
+            {
+              "term": "Local mapping schema",
+              "name": "本地映射模式",
+              "zh": "把分配模式里的**片段**，对应到本地数据库里的**外部对象**。",
+              "en": "It **maps the fragments** in the allocation schema onto **external objects in the local database**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**how**（怎么切）是 fragmentation schema，**where**（放哪）是 allocation schema。题干里一个词就定答案。\nlocal mapping schema 是**本地**那一层的，不要和全局的 allocation schema 混。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "DDBMS 的 4 个组成部件",
+      "en": "components of a DDBMS",
+      "pages": "13–14",
+      "gist": "4 个部件：**LDBMS**（本地 DBMS）、**DC**（数据通信）、**GSC**（全局系统目录）、**DDBMS**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Local DBMS",
+              "abbr": "LDBMS",
+              "name": "本地 DBMS",
+              "zh": "管每个站点的本地数据。"
+            },
+            {
+              "term": "Data communication",
+              "abbr": "DC",
+              "name": "数据通信部件",
+              "zh": "让站点之间能通信。"
+            },
+            {
+              "term": "Global System Catalog",
+              "abbr": "GSC",
+              "name": "全局系统目录",
+              "zh": "记着系统是怎么分布的。"
+            },
+            {
+              "term": "Distributed DBMS",
+              "abbr": "DDBMS",
+              "name": "分布式 DBMS 部件",
+              "zh": "整个系统的控制单元。"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件第 14 页的图：几个站点连在一个计算机网络上。有的站点 DDBMS、DC、LDBMS 三个部件都有，还带着自己的数据库（DB）；有的站点只有 DDBMS 和 DC，没有本地数据库。GSC 在图上画了不止一处。"
+        },
+        {
+          "type": "trap",
+          "text": "这里的 **DDBMS** 是 4 个部件里的一个（控制单元），和“整个分布式数据库管理系统”同名。题目问 components，四个缩写都要认得：LDBMS、DC、GSC、DDBMS。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "LDBMS 部件",
+      "en": "local DBMS component",
+      "pages": "15",
+      "gist": "**LDBMS** 就是一个标准的 DBMS：管本站点的数据，有自己的**本地系统目录**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它是一个**标准的 DBMS**，负责控制每个**有数据库的站点**上的本地数据。",
+              "en": "It is a **standard DBMS**, responsible for controlling the **local data** at each site that has a database."
+            },
+            {
+              "zh": "它有自己的**本地系统目录**，存着本站点数据的信息。",
+              "en": "It has its own **local system catalog**, which stores information about the data held at that site."
+            },
+            {
+              "zh": "在**同构**系统里，各站点的 LDBMS 部件是**同一种产品**，每个站点复制一份。",
+              "en": "In a **homogeneous** system, the LDBMS component is the **same product**, replicated at each site."
+            },
+            {
+              "zh": "在**异构**系统里，至少有**两个站点**的 DBMS 或平台不一样。",
+              "en": "In a **heterogeneous** system, **at least two sites** have a different DBMS and/or platform."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "LDBMS 的目录是 **local** system catalog（只管本站点）；管整个系统分布情况的是 **global** system catalog（GSC）。两个目录别混。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "DC、GSC、DDBMS 三个部件",
+      "en": "DC · GSC · DDBMS components",
+      "pages": "16–18",
+      "gist": "**DC** 让站点能通信；**GSC** 记着数据怎么分布；**DDBMS** 部件是整个系统的**控制单元**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Data Communication component",
+              "abbr": "DC",
+              "name": "数据通信部件",
+              "zh": "让所有站点能互相通信的**软件**。里面有关于**站点和线路**的信息。",
+              "en": "The **software** that lets all the sites communicate with each other. It holds information about the **sites and links**."
+            },
+            {
+              "term": "Global System Catalog",
+              "abbr": "GSC",
+              "name": "全局系统目录",
+              "zh": "功能和集中式系统的系统目录一样；另外存着系统**分布特性**的信息：分片、复制、分配模式。",
+              "en": "It has the same functionality as the catalog of a centralized system, and it also holds information about the **distributed nature** of the system: the **fragmentation, replication and allocation schemas**."
+            },
+            {
+              "term": "Distributed DBMS component",
+              "abbr": "DDBMS",
+              "name": "分布式 DBMS 部件",
+              "zh": "整个系统的**控制单元**。",
+              "en": "The **controlling unit** of the entire system."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "GSC 自己怎么存放，有 3 种：**分片后分布**、**完全复制**、**集中**放一处。",
+              "en": "There are three ways to keep the GSC itself: **fragmented and distributed**, **fully replicated**, or **centralised**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 17 页是课堂活动：假设你是公司的 IT 经理，为公司设计一个分布式 DBMS 的拓扑（各站点怎么连、数据放哪）。不是考点。"
+        },
+        {
+          "type": "trap",
+          "text": "GSC **不是必须集中放**：它本身也可以分片、可以完全复制。选项写 must be centralised 是错的。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "homogeneous",
+      "forms": [
+        "homogenous",
+        "homogeneous DDBMS"
+      ],
+      "zh": "同构的",
+      "note": "所有站点用同一种 DBMS 产品"
+    },
+    {
+      "id": "t02",
+      "en": "heterogeneous",
+      "forms": [
+        "heterogenous",
+        "heterogeneous DDBMS"
+      ],
+      "zh": "异构的",
+      "note": "各站点可以用不同的 DBMS 产品"
+    },
+    {
+      "id": "t03",
+      "en": "gateway",
+      "zh": "网关",
+      "note": "把别的 DBMS 的语言和模型转换成关系型的"
+    },
+    {
+      "id": "t04",
+      "en": "data model",
+      "zh": "数据模型",
+      "note": "关系、网状、层次、面向对象这些组织数据的方式"
+    },
+    {
+      "id": "t05",
+      "en": "semantic heterogeneity",
+      "zh": "语义异构",
+      "note": "名字相同的属性，代表的东西不同"
+    },
+    {
+      "id": "t06",
+      "en": "conceptual schema",
+      "zh": "概念模式",
+      "note": "对数据库的逻辑描述"
+    },
+    {
+      "id": "t07",
+      "en": "SQL API",
+      "zh": "SQL 应用编程接口",
+      "note": "应用程序调用数据库的统一接口"
+    },
+    {
+      "id": "t08",
+      "en": "database protocol",
+      "zh": "数据库协议",
+      "note": "DBMS 和 DBMS 之间直接通信的规则"
+    },
+    {
+      "id": "t09",
+      "en": "network protocol",
+      "zh": "网络协议"
+    },
+    {
+      "id": "t10",
+      "en": "interoperability",
+      "zh": "互操作性",
+      "note": "不同厂商的系统能一起工作"
+    },
+    {
+      "id": "t11",
+      "en": "Database Interoperability Consortium",
+      "abbr": "DBIOP",
+      "forms": [
+        "DBIOP"
+      ],
+      "zh": "数据库互操作联盟"
+    },
+    {
+      "id": "t12",
+      "en": "Distributed Relational Database Architecture",
+      "abbr": "DRDA",
+      "forms": [
+        "DRDA"
+      ],
+      "zh": "分布式关系数据库架构",
+      "note": "一个标准的名字"
+    },
+    {
+      "id": "t13",
+      "en": "system catalog",
+      "zh": "系统目录",
+      "note": "DBMS 里记着“有哪些数据”的地方"
+    },
+    {
+      "id": "t14",
+      "en": "data dictionary",
+      "zh": "数据字典",
+      "note": "系统目录的另一个叫法"
+    },
+    {
+      "id": "t15",
+      "en": "authorization",
+      "zh": "授权",
+      "note": "规定谁能做什么"
+    },
+    {
+      "id": "t16",
+      "en": "access privilege",
+      "zh": "访问权限"
+    },
+    {
+      "id": "t17",
+      "en": "distributed query processing",
+      "zh": "分布式查询处理"
+    },
+    {
+      "id": "t18",
+      "en": "reference architecture",
+      "zh": "参考架构",
+      "note": "不是唯一的标准，只是一个可以参照的样子"
+    },
+    {
+      "id": "t19",
+      "en": "ANSI-SPARC",
+      "zh": "ANSI-SPARC 三层架构",
+      "note": "集中式 DBMS 的外模式、概念模式、内模式三层"
+    },
+    {
+      "id": "t20",
+      "en": "global external schema",
+      "zh": "全局外模式",
+      "note": "提供逻辑数据独立性"
+    },
+    {
+      "id": "t21",
+      "en": "global conceptual schema",
+      "abbr": "GCS",
+      "forms": [
+        "GCS"
+      ],
+      "zh": "全局概念模式",
+      "note": "对整个数据库的逻辑描述；所有本地概念模式的并集"
+    },
+    {
+      "id": "t22",
+      "en": "fragmentation schema",
+      "zh": "分片模式",
+      "note": "描述数据怎么划分"
+    },
+    {
+      "id": "t23",
+      "en": "allocation schema",
+      "zh": "分配模式",
+      "note": "描述数据放在哪"
+    },
+    {
+      "id": "t24",
+      "en": "local mapping schema",
+      "zh": "本地映射模式",
+      "note": "把片段对应到本地数据库里的外部对象"
+    },
+    {
+      "id": "t25",
+      "en": "local conceptual schema",
+      "zh": "本地概念模式"
+    },
+    {
+      "id": "t26",
+      "en": "physical data independence",
+      "zh": "物理数据独立性",
+      "note": "由 GCS 提供"
+    },
+    {
+      "id": "t27",
+      "en": "logical data independence",
+      "zh": "逻辑数据独立性",
+      "note": "由全局外模式提供"
+    },
+    {
+      "id": "t28",
+      "en": "local DBMS",
+      "abbr": "LDBMS",
+      "forms": [
+        "LDBMS"
+      ],
+      "zh": "本地 DBMS",
+      "note": "管一个站点本地数据的标准 DBMS"
+    },
+    {
+      "id": "t29",
+      "en": "data communication",
+      "abbr": "DC",
+      "forms": [
+        "DC"
+      ],
+      "zh": "数据通信（部件）",
+      "note": "让站点之间能通信的软件"
+    },
+    {
+      "id": "t30",
+      "en": "local system catalog",
+      "zh": "本地系统目录",
+      "note": "LDBMS 自己的目录，只管本站点的数据"
+    },
+    {
+      "id": "t31",
+      "en": "controlling unit",
+      "zh": "控制单元"
+    },
+    {
+      "id": "t32",
+      "en": "Open Group",
+      "zh": "Open Group（一个制定开放标准的组织）"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "incremental",
+      "zh": "一步一步增加的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "underlying",
+      "zh": "底层的、作为基础的"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "diverse",
+      "forms": [
+        "diversity"
+      ],
+      "zh": "多种多样的"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "specification",
+      "zh": "规范、技术说明"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "infrastructure",
+      "zh": "基础设施"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "span",
+      "zh": "跨越"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "consortium",
+      "zh": "联盟"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "privilege",
+      "zh": "权限、特权"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "platform",
+      "zh": "平台（硬件加操作系统）"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "topology",
+      "zh": "拓扑（各部分怎么连接）"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "hardware",
+      "zh": "硬件"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "translation",
+      "forms": [
+        "translate",
+        "translating"
+      ],
+      "zh": "翻译、转换"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "convert",
+      "forms": [
+        "converts",
+        "converted"
+      ],
+      "zh": "转换"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "correspond",
+      "forms": [
+        "corresponds"
+      ],
+      "zh": "对应、相当于"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "circumstance",
+      "zh": "情况、条件"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "client",
+      "zh": "客户端"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "generally applicable",
+      "zh": "普遍适用的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "stand for",
+      "zh": "代表"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "A bank runs the same DBMS product at every one of its sites. What kind of DDBMS is this?",
+        "zh": "一家银行在它的每一个站点都运行同一种 DBMS 产品。这是哪种 DDBMS？"
+      },
+      "options": [
+        {
+          "en": "Homogeneous",
+          "zh": "同构的",
+          "why": "所有站点用同一种 DBMS 产品。"
+        },
+        {
+          "en": "Heterogeneous",
+          "zh": "异构的",
+          "why": "异构是各站点可以用不同的 DBMS 产品。"
+        },
+        {
+          "en": "Centralized",
+          "zh": "集中式的",
+          "why": "集中式是数据和 DBMS 只在一处；这里每个站点都有。"
+        },
+        {
+          "en": "Parallel",
+          "zh": "并行的",
+          "why": "并行 DBMS 说的是一个 DBMS 用多个处理器。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**homogeneous**：所有站点用**同一种** DBMS 产品。**heterogeneous**：各站点可以用**不同的** DBMS 产品，数据模型也可能不同。",
+      "pages": "3–4",
+      "topic": "homogeneous 和 heterogeneous",
+      "variants": [
+        {
+          "stem": {
+            "en": "After two companies join together, one site runs a relational DBMS from one vendor and another site runs an object-oriented DBMS from a different vendor. What kind of DDBMS is this?",
+            "zh": "两家公司合并以后，一个站点运行某厂商的关系型 DBMS，另一个站点运行另一家厂商的面向对象 DBMS。这是哪种 DDBMS？"
+          },
+          "answer": 1,
+          "explain": "DBMS 产品不同，连数据模型都不同：**heterogeneous**（异构）。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "Under what circumstances does a heterogeneous DDBMS usually arise?",
+        "zh": "异构的 DDBMS 通常在什么情况下出现？"
+      },
+      "options": [
+        {
+          "en": "When all sites are designed together from the start",
+          "zh": "当所有站点从一开始就一起设计",
+          "why": "那样多半会选同一种 DBMS，得到同构系统。"
+        },
+        {
+          "en": "When sites built their own databases first and integration came later",
+          "zh": "当各站点先建了自己的数据库，后来才整合",
+          "why": "课件：各站点已经实现了自己的数据库，整合是后来才考虑的。"
+        },
+        {
+          "en": "When the designers want the highest possible performance",
+          "zh": "当设计者想要尽可能高的性能",
+          "why": "性能提高是同构系统的特点。"
+        },
+        {
+          "en": "When every site stores a complete copy of the data",
+          "zh": "当每个站点都存一份完整的数据",
+          "why": "这是完全复制，和同构异构无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "异构系统是“**先各建各的，后来才整合**”的结果（integration is considered later）。",
+      "pages": "4",
+      "topic": "heterogeneous DDBMS"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Which of the following is NOT a characteristic of a homogeneous DDBMS?",
+        "zh": "下面哪一项不是同构 DDBMS 的特点？"
+      },
+      "options": [
+        {
+          "en": "All sites use the same DBMS product.",
+          "zh": "所有站点用同一种 DBMS 产品。",
+          "why": "这是它的定义。"
+        },
+        {
+          "en": "It is much easier to design and manage.",
+          "zh": "设计和管理起来容易得多。",
+          "why": "是它的特点。"
+        },
+        {
+          "en": "It allows incremental growth.",
+          "zh": "它可以一步一步地扩大。",
+          "why": "是它的特点。"
+        },
+        {
+          "en": "It needs gateways between its sites.",
+          "zh": "它的站点之间需要网关。",
+          "why": "网关是异构系统里用来转换语言和模型的。同构系统用不着。"
+        }
+      ],
+      "answer": 3,
+      "explain": "同构：同一种 DBMS、**容易设计和管理**、可以**逐步增长**、性能提高。**gateway** 是异构系统才需要的。",
+      "pages": "3, 5",
+      "topic": "homogeneous DDBMS"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "In a heterogeneous relational system, what does a gateway do?",
+        "zh": "在异构的关系型系统里，网关（gateway）做什么？"
+      },
+      "options": [
+        {
+          "en": "It converts the language and model of another DBMS into the relational ones.",
+          "zh": "它把另一种 DBMS 的语言和模型转换成关系型的。",
+          "why": "课件：把不同 DBMS 的语言和模型转换成关系型的语言和模型。"
+        },
+        {
+          "en": "It divides a global transaction into sub-transactions.",
+          "zh": "它把全局事务拆成子事务。",
+          "why": "这是事务协调器做的事。"
+        },
+        {
+          "en": "It stores the fragmentation and allocation schemas.",
+          "zh": "它存放分片模式和分配模式。",
+          "why": "这些信息在全局系统目录（GSC）里。"
+        },
+        {
+          "en": "It replicates every relation at every site.",
+          "zh": "它把每个关系在每个站点都复制一份。",
+          "why": "这是完全复制，和网关无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**gateway**（网关）：关系型系统里处理异构的典型办法，负责把别的 DBMS 的**语言和模型**转换成关系型的。",
+      "pages": "5",
+      "topic": "gateway"
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Two sites both have an attribute called price. At one site it includes tax; at the other it does not. Which problem of heterogeneous systems is this?",
+        "zh": "两个站点都有一个叫 price 的属性。一个站点的 price 含税，另一个不含税。这是异构系统的哪个问题？"
+      },
+      "options": [
+        {
+          "en": "Semantic heterogeneity",
+          "zh": "语义异构",
+          "why": "名字相同的属性，代表的东西不同。"
+        },
+        {
+          "en": "Network partitioning",
+          "zh": "网络分割",
+          "why": "这是通信故障把网络断开，和属性的含义无关。"
+        },
+        {
+          "en": "Lost update",
+          "zh": "丢失更新",
+          "why": "这是并发问题。"
+        },
+        {
+          "en": "Local autonomy",
+          "zh": "本地自治",
+          "why": "这是 DDBMS 的一个特点，不是这里的问题。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**semantic heterogeneity**：**名字一样，意思不一样**（same name, different meaning）。",
+      "pages": "5",
+      "topic": "semantic heterogeneity"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Which specification lets client applications be written without knowing which vendor's DBMS they access?",
+        "zh": "哪一项规范让写客户端应用时不用知道访问的是哪家厂商的 DBMS？"
+      },
+      "options": [
+        {
+          "en": "A common SQL API",
+          "zh": "共同的 SQL 接口",
+          "why": "课件：有了共同的 SQL API，客户端应用不需要知道 DBMS 的厂商。"
+        },
+        {
+          "en": "A common database protocol",
+          "zh": "共同的数据库协议",
+          "why": "它让不同厂商的 DBMS 之间直接通信。"
+        },
+        {
+          "en": "A common network protocol",
+          "zh": "共同的网络协议",
+          "why": "它让不同的 DBMS 之间能通信。"
+        },
+        {
+          "en": "A common fragmentation schema",
+          "zh": "共同的分片模式",
+          "why": "这三个 common 里没有它。"
+        }
+      ],
+      "answer": 0,
+      "explain": "三个 common：**SQL API**（应用不用知道厂商）、**database protocol**（DBMS 之间直接通信，不用网关）、**network protocol**（不同 DBMS 之间的通信）。",
+      "pages": "6",
+      "topic": "open database access",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which specification lets a DBMS from one vendor communicate directly with a DBMS from another vendor, with no gateway in between?",
+            "zh": "哪一项规范让一家厂商的 DBMS 能和另一家厂商的 DBMS 直接通信，中间不需要网关？"
+          },
+          "answer": 1,
+          "explain": "DBMS 和 DBMS **直接通信**、不用网关：**a common database protocol**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "What is the goal of the open database access and interoperability work?",
+        "zh": "开放的数据库访问和互操作这项工作的目标是什么？"
+      },
+      "options": [
+        {
+          "en": "A transaction that spans different vendors' databases without a gateway",
+          "zh": "让一个事务跨越不同厂商的数据库，而不需要网关",
+          "why": "课件：让事务跨越不同厂商 DBMS 管理的数据库，不使用网关。"
+        },
+        {
+          "en": "A single vendor that supplies the DBMS for every site",
+          "zh": "由一家厂商给每个站点提供 DBMS",
+          "why": "正相反：目标是让不同厂商的产品能一起工作。"
+        },
+        {
+          "en": "A faster gateway between every pair of sites",
+          "zh": "在每两个站点之间放一个更快的网关",
+          "why": "目标是不再需要网关。"
+        },
+        {
+          "en": "A database with no network protocol at all",
+          "zh": "一个完全不用网络协议的数据库",
+          "why": "它恰恰要定一个共同的网络协议。"
+        }
+      ],
+      "answer": 0,
+      "explain": "目标的两个关键词：**different vendors**（不同厂商）和 **without a gateway**（不用网关）。",
+      "pages": "6–7",
+      "topic": "open database access"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "The Database Interoperability (DBIOP) Consortium is working on version 3 of which standard?",
+        "zh": "数据库互操作联盟（DBIOP Consortium）在做哪个标准的第 3 版？"
+      },
+      "options": [
+        {
+          "en": "DRDA",
+          "zh": "DRDA（分布式关系数据库架构）",
+          "why": "课件：在做 DRDA 标准的第 3 版。"
+        },
+        {
+          "en": "ANSI-SPARC",
+          "zh": "ANSI-SPARC",
+          "why": "这是集中式 DBMS 的三层架构，不是这个联盟在做的标准。"
+        },
+        {
+          "en": "ROWA",
+          "zh": "ROWA",
+          "why": "这是一种副本控制协议（读一个、写全部）。"
+        },
+        {
+          "en": "GSC",
+          "zh": "GSC",
+          "why": "这是全局系统目录，是一个部件，不是标准。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**DRDA** = Distributed Relational Database Architecture（分布式关系数据库架构）。",
+      "pages": "7",
+      "topic": "DBIOP 和 DRDA"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "A DDBMS must cope with the failure of a site or of a communication link. Which of its extra functions is this?",
+        "zh": "DDBMS 必须应付站点故障或通信线路故障。这是它多出来的哪一项功能？"
+      },
+      "options": [
+        {
+          "en": "Extended recovery services",
+          "zh": "扩展的恢复服务",
+          "why": "括号里的说明：站点或通信线路的故障。"
+        },
+        {
+          "en": "Extended concurrency control",
+          "zh": "扩展的并发控制",
+          "why": "它的说明是保持一致性。"
+        },
+        {
+          "en": "Extended security control",
+          "zh": "扩展的安全控制",
+          "why": "它的说明是授权和访问权限。"
+        },
+        {
+          "en": "Extended system catalog",
+          "zh": "扩展的系统目录",
+          "why": "它就是数据字典。"
+        }
+      ],
+      "answer": 0,
+      "explain": "6 项多出来的功能里，**failure of sites or communication link** 对应 **extended recovery services**。",
+      "pages": "8",
+      "topic": "DDBMS 的功能",
+      "variants": [
+        {
+          "stem": {
+            "en": "A DDBMS must control authorization and access privileges for data held at many sites. Which of its extra functions is this?",
+            "zh": "DDBMS 必须管理存在很多站点上的数据的授权和访问权限。这是它多出来的哪一项功能？"
+          },
+          "answer": 2,
+          "explain": "**authorization、access privileges** 对应 **extended security control**。"
+        },
+        {
+          "stem": {
+            "en": "A DDBMS must keep data consistent while many transactions run at different sites. Which of its extra functions is this?",
+            "zh": "很多事务在不同站点上运行时，DDBMS 必须保持数据一致。这是它多出来的哪一项功能？"
+          },
+          "answer": 1,
+          "explain": "**maintain consistency** 对应 **extended concurrency control**。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which of the following is NOT one of the extra functions expected of a DDBMS?",
+        "zh": "下面哪一项不是 DDBMS 被期望多出来的功能？"
+      },
+      "options": [
+        {
+          "en": "Extended communication services",
+          "zh": "扩展的通信服务",
+          "why": "是：远程访问、通过网络传送查询。"
+        },
+        {
+          "en": "Distributed query processing",
+          "zh": "分布式查询处理",
+          "why": "是六项之一。"
+        },
+        {
+          "en": "Extended data mining services",
+          "zh": "扩展的数据挖掘服务",
+          "why": "课件的六项里没有它。"
+        },
+        {
+          "en": "Extended system catalog",
+          "zh": "扩展的系统目录",
+          "why": "是：也就是数据字典。"
+        }
+      ],
+      "answer": 2,
+      "explain": "六项：extended **communication services**、extended **system catalog**、extended **security control**、**distributed query processing**、extended **concurrency control**、extended **recovery services**。",
+      "pages": "8",
+      "topic": "DDBMS 的功能"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Which of the following is NOT part of the reference architecture for a DDBMS?",
+        "zh": "下面哪一项不在 DDBMS 的参考架构里？"
+      },
+      "options": [
+        {
+          "en": "A set of global external schemas",
+          "zh": "一组全局外模式",
+          "why": "在参考架构里。"
+        },
+        {
+          "en": "A global conceptual schema",
+          "zh": "一个全局概念模式",
+          "why": "在参考架构里。"
+        },
+        {
+          "en": "A global internal schema",
+          "zh": "一个全局内模式",
+          "why": "参考架构里没有它。内模式只在每个本地 DBMS 那一层有。"
+        },
+        {
+          "en": "A fragmentation schema and an allocation schema",
+          "zh": "一个分片模式和一个分配模式",
+          "why": "在参考架构里。"
+        }
+      ],
+      "answer": 2,
+      "explain": "参考架构：一组**全局外模式**、一个**全局概念模式**、**分片模式**和**分配模式**、每个本地 DBMS 自己的一套模式（符合 ANSI-SPARC 三层）。",
+      "trap": "ANSI-SPARC 有外、概念、内三层，容易顺着想出一个“全局内模式”。全局部分没有这一层。",
+      "pages": "9–10",
+      "topic": "参考架构"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Which schema describes how the data is to be logically partitioned?",
+        "zh": "哪个模式描述数据在逻辑上怎么划分？"
+      },
+      "options": [
+        {
+          "en": "The fragmentation schema",
+          "zh": "分片模式",
+          "why": "how（怎么切）：fragmentation schema。"
+        },
+        {
+          "en": "The allocation schema",
+          "zh": "分配模式",
+          "why": "它描述的是数据放在哪（where）。"
+        },
+        {
+          "en": "The local mapping schema",
+          "zh": "本地映射模式",
+          "why": "它把片段对应到本地数据库里的外部对象。"
+        },
+        {
+          "en": "The global external schema",
+          "zh": "全局外模式",
+          "why": "它是用户看到的那一层。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**fragmentation schema**：数据**怎么**划分（how）。**allocation schema**：数据放在**哪里**（where）。",
+      "trap": "how 和 where 两个词决定答案。",
+      "pages": "12",
+      "topic": "fragmentation schema 和 allocation schema",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which schema describes where the data is to be allocated?",
+            "zh": "哪个模式描述数据要放在哪里？"
+          },
+          "answer": 1,
+          "explain": "where（放哪）：**allocation schema**。"
+        },
+        {
+          "stem": {
+            "en": "Which schema maps the fragments in the allocation schema onto external objects in the local database?",
+            "zh": "哪个模式把分配模式里的片段，对应到本地数据库里的外部对象？"
+          },
+          "answer": 2,
+          "explain": "把片段对应到本地对象的是 **local mapping schema**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Which statement about the global conceptual schema (GCS) is correct?",
+        "zh": "关于全局概念模式（GCS），下面哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "It is the union of all local conceptual schemas.",
+          "zh": "它是所有本地概念模式的并集。",
+          "why": "课件：union of all local conceptual schemas。"
+        },
+        {
+          "en": "It describes where each fragment is stored.",
+          "zh": "它描述每个片段存在哪里。",
+          "why": "这是分配模式（allocation schema）。"
+        },
+        {
+          "en": "It provides logical data independence.",
+          "zh": "它提供逻辑数据独立性。",
+          "why": "逻辑数据独立性是全局外模式提供的；GCS 提供的是物理数据独立性。"
+        },
+        {
+          "en": "It is kept separately by each local DBMS.",
+          "zh": "它由每个本地 DBMS 各自保存一份。",
+          "why": "各本地 DBMS 有的是自己的本地模式；GCS 是全局的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**GCS**：整个数据库的**逻辑描述**（相当于 ANSI-SPARC 的概念层）；含实体、联系、约束、安全、完整性的定义；是所有本地概念模式的**并集**；提供**物理**数据独立性。",
+      "pages": "11",
+      "topic": "GCS"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "Which pairing is correct?",
+        "zh": "下面哪一组配对是正确的？"
+      },
+      "options": [
+        {
+          "en": "GCS — physical data independence",
+          "zh": "GCS—物理数据独立性",
+          "why": "课件：GCS 提供相对于分布式环境的物理数据独立性。"
+        },
+        {
+          "en": "GCS — logical data independence",
+          "zh": "GCS—逻辑数据独立性",
+          "why": "逻辑数据独立性是全局外模式提供的。"
+        },
+        {
+          "en": "Global external schemas — physical data independence",
+          "zh": "全局外模式—物理数据独立性",
+          "why": "全局外模式提供的是逻辑数据独立性。"
+        },
+        {
+          "en": "Allocation schema — logical data independence",
+          "zh": "分配模式—逻辑数据独立性",
+          "why": "课件没有这样说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**GCS** ↔ **physical** data independence。\n**Global external schemas** ↔ **logical** data independence。",
+      "trap": "physical 和 logical 对调就是干扰项。",
+      "pages": "11",
+      "topic": "数据独立性"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "Which of the following is NOT one of the four major components of a DDBMS?",
+        "zh": "下面哪一项不是 DDBMS 的四个主要部件之一？"
+      },
+      "options": [
+        {
+          "en": "Local DBMS (LDBMS)",
+          "zh": "本地 DBMS（LDBMS）",
+          "why": "是四个部件之一。"
+        },
+        {
+          "en": "Data communication (DC)",
+          "zh": "数据通信（DC）",
+          "why": "是四个部件之一。"
+        },
+        {
+          "en": "Global System Catalog (GSC)",
+          "zh": "全局系统目录（GSC）",
+          "why": "是四个部件之一。"
+        },
+        {
+          "en": "Central Name Server (CNS)",
+          "zh": "中心名字服务器（CNS）",
+          "why": "不在四个部件里。第四个是 Distributed DBMS（DDBMS）部件。"
+        }
+      ],
+      "answer": 3,
+      "explain": "四个部件：**LDBMS、DC、GSC、DDBMS**。",
+      "pages": "13",
+      "topic": "DDBMS 的 4 个部件"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Which component of a DDBMS is the software that lets all the sites communicate and holds information about sites and links?",
+        "zh": "DDBMS 的哪个部件是让所有站点能互相通信的软件，并且存着站点和线路的信息？"
+      },
+      "options": [
+        {
+          "en": "The local DBMS component",
+          "zh": "本地 DBMS 部件",
+          "why": "它管每个站点的本地数据。"
+        },
+        {
+          "en": "The data communication component",
+          "zh": "数据通信部件",
+          "why": "让站点能通信的软件，存着站点和线路的信息。"
+        },
+        {
+          "en": "The global system catalog",
+          "zh": "全局系统目录",
+          "why": "它存着系统分布特性的信息：分片、复制、分配模式。"
+        },
+        {
+          "en": "The distributed DBMS component",
+          "zh": "分布式 DBMS 部件",
+          "why": "它是整个系统的控制单元。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**DC**：通信软件，知道**站点和线路**。**GSC**：知道数据**怎么分布**。**LDBMS**：管**本地数据**。**DDBMS** 部件：**控制单元**。",
+      "pages": "15–16",
+      "topic": "4 个部件各做什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which component of a DDBMS holds the information about the distributed nature of the system, such as the fragmentation, replication and allocation schemas?",
+            "zh": "DDBMS 的哪个部件存着系统分布特性的信息，比如分片、复制、分配模式？"
+          },
+          "answer": 2,
+          "explain": "分片、复制、分配这些“分布”的信息在 **GSC**（全局系统目录）里。"
+        },
+        {
+          "stem": {
+            "en": "Which component of a DDBMS is the controlling unit of the entire system?",
+            "zh": "DDBMS 的哪个部件是整个系统的控制单元？"
+          },
+          "answer": 3,
+          "explain": "controlling unit（控制单元）是 **DDBMS 部件**。"
+        },
+        {
+          "stem": {
+            "en": "Which component of a DDBMS is a standard DBMS that controls the local data at a site and has its own local system catalog?",
+            "zh": "DDBMS 的哪个部件是一个标准的 DBMS，控制一个站点的本地数据，并且有自己的本地系统目录？"
+          },
+          "answer": 0,
+          "explain": "管本地数据、有 local system catalog 的是 **LDBMS**。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "How can the global system catalog (GSC) itself be stored?",
+        "zh": "全局系统目录（GSC）自己可以怎么存放？"
+      },
+      "options": [
+        {
+          "en": "Only centralised at one site",
+          "zh": "只能集中放在一个站点",
+          "why": "集中只是三种存放方式之一。"
+        },
+        {
+          "en": "Fragmented and distributed, fully replicated, or centralised",
+          "zh": "分片后分布、完全复制，或者集中",
+          "why": "课件列的三种方式。"
+        },
+        {
+          "en": "Only fully replicated at every site",
+          "zh": "只能在每个站点完全复制",
+          "why": "完全复制只是三种存放方式之一。"
+        },
+        {
+          "en": "Inside each local system catalog only",
+          "zh": "只能放在每个本地系统目录里面",
+          "why": "本地系统目录是 LDBMS 自己的，和 GSC 是两回事。"
+        }
+      ],
+      "answer": 1,
+      "explain": "GSC 可以**分片后分布**（fragmented and distributed）、**完全复制**（fully replicated），或者**集中**（centralised）放一处。",
+      "trap": "两个干扰项带 only。GSC 的存放方式有三种可选。",
+      "pages": "16",
+      "topic": "GSC"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "In a homogeneous system, what is true of the LDBMS component?",
+        "zh": "在同构系统里，关于 LDBMS 部件，下面哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "It is the same product, replicated at each site.",
+          "zh": "它是同一种产品，在每个站点各有一份。",
+          "why": "课件：同构系统里 LDBMS 部件是同一种产品，每个站点复制一份。"
+        },
+        {
+          "en": "At least two sites have a different DBMS or platform.",
+          "zh": "至少有两个站点的 DBMS 或平台不同。",
+          "why": "这是异构系统的情况。"
+        },
+        {
+          "en": "It exists at one site only.",
+          "zh": "它只在一个站点上有。",
+          "why": "每个有数据库的站点都有 LDBMS。"
+        },
+        {
+          "en": "It replaces the global system catalog.",
+          "zh": "它取代了全局系统目录。",
+          "why": "两者是不同的部件，谁也不取代谁。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**同构**：各站点的 LDBMS 是**同一种产品**。**异构**：**至少两个站点**的 DBMS 和/或平台不同。",
+      "pages": "15",
+      "topic": "LDBMS"
+    }
+  ]
+}
