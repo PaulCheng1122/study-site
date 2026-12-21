@@ -1,0 +1,2263 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "WFG 的例子：3 个事务、3 个站点",
+      "en": "wait-for graph (WFG) example",
+      "pages": "1–3",
+      "gist": "每个站点都能画自己的 **WFG**（等待图）。例子：3 个事务各在一处发起，再到另一处建 **agent**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "事务",
+            "在哪发起（initiated at）",
+            "在哪建 agent"
+          ],
+          "rows": [
+            [
+              "T1",
+              "站点 S1",
+              "站点 S2"
+            ],
+            [
+              "T2",
+              "站点 S2",
+              "站点 S3"
+            ],
+            [
+              "T3",
+              "站点 S3",
+              "站点 S1"
+            ]
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "read_lock(Ti, xj)",
+              "name": "读锁",
+              "zh": "事务 Ti 在数据项 xj 上加的**共享锁**。",
+              "en": "A **shared lock** that transaction Ti holds on data item xj."
+            },
+            {
+              "term": "write_lock(Ti, xj)",
+              "name": "写锁",
+              "zh": "事务 Ti 在数据项 xj 上加的**排他锁**。",
+              "en": "An **exclusive lock** that transaction Ti holds on data item xj."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "三个事务正好转一圈：S1 → S2 → S3 → S1。\n**initiated at** 是事务从哪个站点开始；**creating an agent at** 是它又到哪个站点去干活。两个别对调：T3 的 agent 在 S1，不是 S2。"
+        },
+        {
+          "type": "note",
+          "text": "这一份课件（Topic 1 Part 5）有 4 个话题：分布式死锁管理、分布式时间戳、分布式数据库恢复、分布式查询优化。前 17 页都在讲死锁。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "每个站点自己的 WFG：都没有环",
+      "en": "local WFGs",
+      "pages": "4",
+      "gist": "按加锁的先后，三个站点各画出一张 WFG。每张只有一条边、**没有环**，看起来像没有死锁。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "时间",
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "rows": [
+            [
+              "t1",
+              "read_lock(T1, x1)",
+              "write_lock(T2, y2)",
+              "read_lock(T3, z3)"
+            ],
+            [
+              "t2",
+              "write_lock(T1, y1)",
+              "write_lock(T2, z2)",
+              "（空）"
+            ],
+            [
+              "t3",
+              "write_lock(T3, x1)",
+              "write_lock(T1, y2)",
+              "write_lock(T2, z3)"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "站点",
+            "WFG 里的边",
+            "怎么来的"
+          ],
+          "rows": [
+            [
+              "S1",
+              "**T3 → T1**",
+              "t3 时 T3 要写 x1，可是 T1 从 t1 起就拿着 x1 的读锁。T3 等 T1。"
+            ],
+            [
+              "S2",
+              "**T1 → T2**",
+              "t3 时 T1 要写 y2，可是 T2 从 t1 起就拿着 y2 的写锁。T1 等 T2。"
+            ],
+            [
+              "S3",
+              "**T2 → T3**",
+              "t3 时 T2 要写 z3，可是 T3 从 t1 起就拿着 z3 的读锁。T2 等 T3。"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "单看每个站点自己的 WFG，都**没有环**，这会让人以为死锁不存在。",
+              "en": "None of the **individual WFGs** contains a **cycle**, so it is easy to believe that there is **no deadlock**."
+            },
+            {
+              "zh": "t2 那一行的两次加锁（y1、z2）没有别的事务来抢，不产生等待，所以图里没有对应的边。"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "箭头从**等的一方**指向**被等的一方**：T3 → T1 读作“T3 在等 T1”。别按“谁先拿到锁”写成 T1 → T3。\n每张小图没有环，**不等于**整个系统没有死锁。下一张卡把三张图合起来。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "合起来就有环：要看 global WFG",
+      "en": "global WFG",
+      "pages": "5–6",
+      "gist": "把三张图**合起来**，出现环 T1 → T2 → T3 → T1：有死锁。只看本地的图不够。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "T1",
+              "zh": "在 S2 等 T2"
+            },
+            {
+              "en": "T2",
+              "zh": "在 S3 等 T3"
+            },
+            {
+              "en": "T3",
+              "zh": "在 S1 等 T1"
+            },
+            {
+              "en": "T1",
+              "zh": "回到起点：成环"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "在 DDBMS 里，每个站点只建自己的**本地 WFG** 来查死锁，是**不够的**。",
+              "en": "In a DDBMS, looking for deadlock in each site's own **local WFG** alone is **not sufficient**."
+            },
+            {
+              "zh": "还必须建一张**全局 WFG**：它是所有本地 WFG 的**并集**。",
+              "en": "A **global WFG** must be built as well. It is formed as the **union** of **all the local WFGs**."
+            },
+            {
+              "zh": "如果**锁管理不是集中式**的，分布式环境里的死锁检测可能更复杂。",
+              "en": "Deadlock detection can get **more complicated** when **lock management is not centralized**."
+            },
+            {
+              "zh": "死锁检测有 3 种方案：**集中式**、**层次式**、**分布式**。后面一种一种讲。",
+              "en": "Deadlock detection has **three schemes**: **centralized**, **hierarchical** and **distributed**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**union** 是并集（全部合在一起），不是 intersection（交集）。\n**not sufficient** 是“不够”，不是“不需要”：本地的图照样要建，只是光有它不行。\n环照箭头的方向读：T1 → T2 → T3 → T1，不能倒过来写成 T1 → T3 → T2 → T1。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "集中式检测：一个站点当 DDC",
+      "en": "centralized deadlock detection",
+      "pages": "7–8",
+      "gist": "指定**一个站点**当 **DDC**。全局 WFG 归它建、归它维护，发现环也由它来打破。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Deadlock Detection Coordinator",
+          "zh": "死锁检测协调者，缩写 **DDC**：被指定来做这件事的**那一个站点**。它负责**建立并维护全局 WFG**。",
+          "en": "This scheme appoints **a single site** as the **DDC**. The DDC has to **construct and maintain the global WFG**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每个**锁管理器**把自己的本地 WFG **定期**发给 DDC。",
+              "en": "**Periodically**, every **lock manager** sends the DDC its local WFG."
+            },
+            {
+              "zh": "为了少传数据，锁管理器**只需要发变化**：上次发过以后，本地 WFG 里改了什么。",
+              "en": "To keep the amount of data small, a lock manager sends **only the changes** made to its local WFG since the previous transmission."
+            },
+            {
+              "zh": "全局 WFG 里只要有环，DDC 就**必须打破每一个环**：选出要**回滚并重启**的事务，并通知这个事务涉及的所有站点。",
+              "en": "When the global WFG has one or more cycles, the DDC **must break each cycle**. It picks the transactions that will be **rolled back and restarted**, and all the sites involved must be told."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**优点**：更容易实现。",
+              "en": "Advantage: **easier implementation**."
+            },
+            {
+              "zh": "**缺点**：用这种做法，系统**没那么可靠**。",
+              "en": "Disadvantage: the system is **less reliable**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**a single site**：DDC 只有一个，不是每个站点各有一个。\n是 **periodically**（定期）发，不是每加一次锁就发；而且只发**变化**，不是每次整张图重发。\n优点 easier、缺点 less reliable。选项写成 more reliable 就反了。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "层次式检测：本地 WFG 交给上一层",
+      "en": "hierarchical deadlock detection",
+      "pages": "9–11",
+      "gist": "站点排成一棵**层次树**。每个站点把本地 WFG 交给**上一层**的检测站点，越往上管得越宽。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "网络里的站点被组织成一个**层次结构**。",
+              "en": "The sites of the network are arranged in a **hierarchy**."
+            },
+            {
+              "zh": "每个站点把自己的本地 WFG 发给层次里**在它上面**的那个死锁检测站点。",
+              "en": "Each site passes its own WFG up to the **deadlock detection site** on the level **above it**."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Level 1: leaves",
+              "name": "叶子：站点自己",
+              "tag": "S1–S8",
+              "zh": "叶子就是各个站点。站点在这里做**本地**死锁检测。",
+              "en": "The leaves are **the sites themselves**. **Local deadlock detection** is done here."
+            },
+            {
+              "term": "Level 2: nodes DDij",
+              "name": "管相邻两个站点",
+              "tag": "DD12 DD34 DD56 DD78",
+              "zh": "DDij 查**相邻两个站点** i 和 j 之间的死锁。",
+              "en": "A node **DDij** detects deadlock that involves the **adjacent sites i and j**."
+            },
+            {
+              "term": "Level 3 nodes",
+              "name": "管相邻四个站点",
+              "tag": "DD1234 DD5678",
+              "zh": "查**相邻四个站点**之间的死锁。",
+              "en": "These nodes detect deadlock among **four adjacent sites**."
+            },
+            {
+              "term": "Root",
+              "name": "树根：全局检测器",
+              "tag": "Level 4 · DDD",
+              "zh": "树根是**全局死锁检测器**。比如 S1 和 S8 之间的死锁，到这里才查得出。",
+              "en": "The root is a **global deadlock detector**. It would catch, for example, a deadlock between S1 and S8."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件第 10 页的树，从下往上 4 层：\n第 1 层：8 个站点 S1–S8。\n第 2 层：DD12、DD34、DD56、DD78，每个连着下面两个站点。\n第 3 层：DD1234 连着 DD12 和 DD34；DD5678 连着 DD56 和 DD78。\n第 4 层：树根 DDD，连着 DD1234 和 DD5678。"
+        },
+        {
+          "type": "trap",
+          "text": "DD 后面的下标就是它管的站点：DD34 管 S3 和 S4，DD1234 管 S1–S4。\n两个站点不在同一个 DD 下面，就得再往上一层：S2 和 S3 之间的死锁，DD12 和 DD34 各只看得到一半，要到 DD1234。\n数字别记反：level 2 是 **two**（两个站点），level 3 是 **four**（四个站点）。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "层次式的优点和缺点",
+      "en": "hierarchical: advantages and disadvantages",
+      "pages": "12",
+      "gist": "优点：**少依赖**一个集中的检测站点，通信成本也**更低**。缺点：出故障时**更复杂**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**优点 1**：减少了对**一个集中的检测站点**的依赖。",
+              "en": "Advantage: the hierarchy **reduces the dependence** that the system has on a **centralized detection site**."
+            },
+            {
+              "zh": "**优点 2**：通信成本也降低了。",
+              "en": "Advantage: it also **reduces the communication cost**."
+            },
+            {
+              "zh": "**缺点**：更复杂，特别是出现**站点故障或通信故障**的时候。",
+              "en": "Disadvantage: it is **more complex**, specifically when a **site or communication failure** is present."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两个 **reduces** 都是好事：依赖少了，通信成本低了。\n**more complex** 是层次式的缺点；集中式的优点正好是 **easier implementation**。这一对最容易被对调。\n留意 specifically（特别是）后面的条件：**出故障的时候**更复杂。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "分布式检测：外部节点 T_ext",
+      "en": "distributed deadlock detection",
+      "pages": "13",
+      "gist": "**Obermarck (1982)** 的方法：本地 WFG 里加一个外部节点 **T_ext**，代表远程站点上的 agent。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "external node T_ext",
+          "zh": "外部节点。写法是 T 加下标 ext（external 的缩写），这里写成 T_ext。它**不是一个真的事务**，只是一个记号：代表**远程站点上的 agent**。",
+          "en": "An **external node** is added to each **local WFG**. It **indicates an agent at a remote site**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "最有名的方法是 **Obermarck** 在 **1982** 年提出的。",
+              "en": "The best-known method is the one developed by **Obermarck (1982)**."
+            },
+            {
+              "zh": "什么时候加边：站点 S1 上的事务 T1 到另一个站点 S2 **建了 agent**，就在 S1 的本地 WFG 里加一条**从 T1 指向 T_ext** 的边。",
+              "en": "Suppose T1 runs at S1 and **creates an agent** at a different site, S2. Then **an edge from T1 to T_ext** is put into the local WFG."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "T_ext 不是第四个事务，别把它当成 T4。它只表示“这里连着别的站点”。\n边的方向：出去建 agent 的那个事务**指向** T_ext，写成 T1 → T_ext，不是 T_ext → T1。\n课件有的地方把它直接打成 Text，看着像英文单词 text，其实就是 T_ext。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "加了 T_ext 以后，三个站点的图",
+      "en": "local WFGs with the external node",
+      "pages": "14",
+      "gist": "每个站点的图变成 3 个节点：两个事务加 **T_ext**。连着 T_ext 的边要标上**对方站点**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "站点",
+            "本地 WFG",
+            "连 T_ext 的边上标什么"
+          ],
+          "rows": [
+            [
+              "S1",
+              "T_ext → T3 → T1 → T_ext",
+              "T_ext → T3 标 S3；T1 → T_ext 标 S2"
+            ],
+            [
+              "S2",
+              "T_ext → T1 → T2 → T_ext",
+              "T_ext → T1 标 S1；T2 → T_ext 标 S3"
+            ],
+            [
+              "S3",
+              "T_ext → T2 → T3 → T_ext",
+              "T_ext → T2 标 S2；T3 → T_ext 标 S1"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "前面那张全局 WFG，可以改画成**每个站点本地**的样子。",
+              "en": "The global WFG from before can be redrawn **local to each site**."
+            },
+            {
+              "zh": "图上的红字：本地 WFG 里，把 agent 连到 T_ext 的边，要标上**所涉及的站点**。",
+              "en": "In a local WFG, an edge that links an agent to T_ext is **labelled with the site involved**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "读 S1 的图，一共三段：\n**T_ext → T3**（标 S3）：T3 是 S3 发起的，在 S1 这里是它的 agent。\n**T3 → T1**：S1 自己原来的那条边。\n**T1 → T_ext**（标 S2）：T1 在 S2 建了 agent。"
+        },
+        {
+          "type": "trap",
+          "text": "边上标的是**对方**站点，不是本站点：S1 的图里标的是 S3 和 S2。\n每张图都从 T_ext 出发、回到 T_ext，看着是一个环。但这个环**经过 T_ext**，还不能断定是死锁（见下一张卡）。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "两条判断规则：环里有没有 T_ext",
+      "en": "a cycle with or without T_ext",
+      "pages": "15",
+      "gist": "环里**没有** T_ext：确定死锁。环里**有** T_ext：只是**可能**有全局死锁，要**合并**图才知道。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "本地 WFG 里的环",
+            "说明什么",
+            "确定吗"
+          ],
+          "rows": [
+            [
+              "**不经过** T_ext",
+              "这个站点和 DDBMS **处于死锁**",
+              "确定"
+            ],
+            [
+              "**经过** T_ext",
+              "**可能**存在全局死锁",
+              "不确定，要把图合并"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "本地 WFG 里有一个**不经过 T_ext** 的环：站点和 DDBMS 处于死锁。",
+              "en": "A cycle in a local WFG that **does not involve T_ext** means the site and the DDBMS **are in deadlock**."
+            },
+            {
+              "zh": "本地 WFG 里有一个**经过 T_ext** 的环：**可能**存在全局死锁。",
+              "en": "A cycle that **involves T_ext** means a **global deadlock may exist**."
+            },
+            {
+              "zh": "到底有没有死锁，要把这些图**合并**起来才能确定。",
+              "en": "To find out whether there really is a deadlock, the graphs **have to be merged**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**may exist** 是“可能有”，不是“一定有”。选项写成 global deadlock definitely exists 就错了。\n两种情况别对调：**没有 T_ext 的环 = 确定死锁**；**有 T_ext 的环 = 可能死锁，要合并**。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "一步一步传图、合并，直到看出死锁",
+      "en": "merging the local WFGs",
+      "pages": "16–17",
+      "gist": "S1 的图传给 S2，合并后的图再传给 S3。最后出现**不含 T_ext 的环**：死锁存在。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "S1: T_ext → T3 → T1 → T_ext",
+              "zh": "起点。T1 在等的是站点 S2，所以把这张图传给 S2"
+            },
+            {
+              "en": "S2: T_ext → T3 → T1 → T2 → T_ext",
+              "zh": "S2 把它接到自己的 T1 → T2 前面。环里还有 T_ext，再传给 S3"
+            },
+            {
+              "en": "S3: T_ext → T3 → T1 → T2 → T3 → T_ext",
+              "zh": "S3 再接上自己的 T2 → T3。出现 T3 → T1 → T2 → T3"
+            },
+            {
+              "en": "Deadlock exists",
+              "zh": "这个环不含 T_ext：确定有死锁"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**传给谁**：把 S1 的本地 WFG 传给**事务 T1 正在等的那个站点**，也就是 S2。",
+              "en": "The local WFG of S1 is **transmitted** to the site that **T1 is waiting for**, which is S2."
+            },
+            {
+              "zh": "S2 的本地 WFG 被**扩展**。它仍然含有**可能的死锁**，所以再传给 S3。",
+              "en": "The local WFG at S2 is **extended**. It still holds a **potential deadlock**, so it is sent on to S3."
+            },
+            {
+              "zh": "在 S3 合并以后，全局 WFG 里有一个**不经过 T_ext** 的环，所以**死锁存在**。",
+              "en": "After the merge at S3, the global WFG has a cycle **not involving T_ext**, so **deadlock exists**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件第 16 页用 **LWFG** 表示 local WFG。第 17 页最后一行把 T_ext 直接打成了 Text（没有下标），是同一个东西。"
+        },
+        {
+          "type": "trap",
+          "text": "图不是发给所有站点，也不是发给协调者，只传给**那个事务正在等的站点**（T1 在等 S2）。\n最后那条链里 T3 出现了两次，T3 → T1 → T2 → T3 这一段就是环，而且里面**没有 T_ext**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "三种检测方案放在一张表里",
+      "en": "centralized · hierarchical · distributed",
+      "pages": "6–15",
+      "gist": "区别在**谁来拼出全局的图**：一个 DDC、一层层的检测站点，还是各站点自己传图合并。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "方案",
+            "谁来拼全局的图",
+            "优点",
+            "缺点"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Centralized",
+                "zh": "集中式"
+              },
+              "一个站点当 **DDC**；各锁管理器定期把本地 WFG 发给它",
+              "更容易实现（**easier implementation**）",
+              "系统没那么可靠（**less reliable**）"
+            ],
+            [
+              {
+                "en": "Hierarchical",
+                "zh": "层次式"
+              },
+              "站点排成**层次**；本地 WFG 发给上一层的检测站点，树根是全局检测器",
+              "少依赖集中的检测站点；通信成本更低（**reduces**）",
+              "更复杂，特别是站点或通信出故障时（**more complex**）"
+            ],
+            [
+              {
+                "en": "Distributed",
+                "zh": "分布式"
+              },
+              "本地 WFG 加 **T_ext**；有经过 T_ext 的环，就把图传给别的站点合并（Obermarck 1982）",
+              "课件没写",
+              "课件没写"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "课件只给了前两种的优缺点，别把它们安到分布式头上。\n两对方向词常被互换：**easier**（集中式）对 **more complex**（层次式）；**less reliable**（集中式）对 **reduces the dependence**（层次式）。\n认关键词：DDC → 集中式；hierarchy、level、DDij → 层次式；T_ext、Obermarck → 分布式。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "分布式时间戳：目标和站点标识",
+      "en": "distributed timestamping",
+      "pages": "18",
+      "gist": "给事务排一个**全局**的先后：**老事务**（时间戳小）冲突时优先。时间戳在本地、全局都要唯一。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**目标**：给事务排一个全局的顺序，让**较老的事务**（时间戳**较小**）在发生冲突时**优先**。",
+              "en": "The **objective** is a global ordering of transactions in which **older transactions**, the ones with **smaller timestamps**, **get priority** when a conflict occurs."
+            },
+            {
+              "zh": "在分布式环境里，生成的时间戳要**在本地和全局都唯一**。",
+              "en": "In a distributed environment, timestamps have to be **unique both locally and globally**."
+            },
+            {
+              "zh": "**站点标识**放在**最低有效位**。这样事件按**发生的先后**排序，而不是按**发生在哪个站点**排序。",
+              "en": "The **site identifier** goes in the **least significant position**. This way events are ordered by their **occurrence**, not by their **location**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "打个比方：把时间戳看成一个数，前面几位是“时间”，最后一位是“站点号”。比大小时先比前面，所以先看谁发生得早；时间一样，才轮到站点号来分先后。"
+        },
+        {
+          "type": "trap",
+          "text": "**older = smaller timestamp**：时间戳小的是先来的、老的。别想成“数字大的优先”。\n是 **least** significant（最低位），不是 most。站点号要是放在最高位，就成了先按站点排，那是按 **location**；课件要的是按 **occurrence**。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "站点之间怎么对表",
+      "en": "synchronizing timestamps",
+      "pages": "19",
+      "gist": "不让**忙的站点**的时间戳比慢的站点大出一截：消息里带上时间戳，落后的一方把自己的**调大**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要防的事：一个**忙的站点**生成的时间戳，比**较慢的站点**的大。",
+              "en": "The thing to prevent: a **busy site** produces **larger timestamps** than **slower sites** do."
+            },
+            {
+              "zh": "办法：各站点**同步**它们的时间戳。",
+              "en": "The answer: sites **synchronize their timestamps**."
+            }
+          ]
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Include the timestamp in every message",
+              "zh": "每个站点在发出的消息里带上自己的时间戳"
+            },
+            {
+              "en": "Compare own timestamp with the one in the message",
+              "zh": "收到消息的站点拿自己的和消息里的比一比"
+            },
+            {
+              "en": "If own is smaller: set it greater than the message timestamp",
+              "zh": "自己的更小，就调成比消息里的更大的某个值"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "站点 A 的时间戳是 40，收到一条带时间戳 55 的消息。40 比 55 小，A 就把自己的时间戳调到**比 55 大**的某个值。\n如果 A 本来是 70，已经比 55 大，就不用动。"
+        },
+        {
+          "type": "trap",
+          "text": "调的是**收到消息、而且自己更小**的那个站点，不是发消息的站点。\n调成 **greater than**（比消息里的大），不是调成一样，也不是两个数相加。\n方向词：要防的是 **busy** 站点的时间戳 **larger**，不是 slower 站点的更大。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "分布式系统特有的 4 种故障",
+      "en": "four types of failure",
+      "pages": "20",
+      "gist": "4 种：**丢消息**、**通信线路坏**、**站点坏**、**网络分割**。第一种交给数据通信部件处理。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Loss of a message",
+              "name": "丢失一条消息"
+            },
+            {
+              "term": "Failure of a communication link",
+              "name": "一条通信线路出故障"
+            },
+            {
+              "term": "Failure of a site",
+              "name": "一个站点出故障"
+            },
+            {
+              "term": "Network partitioning",
+              "name": "网络分割（下一张卡）"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "这 4 种故障是分布式系统**特有**的。",
+              "en": "These four types of failure are **particular to distributed systems**."
+            },
+            {
+              "zh": "课件的假定：**第一种**（丢消息）由**数据通信部件**（Data Communication components）**透明地**处理，不在这门课的范围里。",
+              "en": "It is assumed that the **first type**, a lost message, is dealt with **transparently** by the **Data Communication components**, so it is not part of this subject."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "被“透明处理、不归这门课管”的只有**第一种：丢消息**。\n别选成 failure of a communication link：名字里也有 communication，但线路故障是第二种。\n**transparently** 在这里是“上面的人不用操心”，不是“看得见”。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "网络分割：分不清是线路坏还是站点坏",
+      "en": "network partitioning",
+      "pages": "21",
+      "gist": "通信故障会把网络**断成两块或更多块**。而且可能很难分清：是**线路**坏了，还是**站点**坏了。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "network partitioning",
+          "zh": "通信故障使网络**分裂成两个或更多个分区**（partitions）。",
+          "en": "Communication failures can leave the network **split into two or more partitions**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "DDBMS **高度依赖**一件事：所有站点之间都能**可靠地互相通信**。",
+              "en": "A DDBMS is **highly dependent** on all of its sites being able to **communicate reliably** with each other."
+            },
+            {
+              "zh": "**可能很难分清**：到底是通信线路出了故障，还是站点出了故障。",
+              "en": "It **may be difficult to distinguish** a failed **communication link** from a failed **site**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "站点 S1 给 S2 发消息，一直没有回音。可能是 S1 和 S2 之间的线路断了，也可能是 S2 自己坏了。从 S1 这边看，两种情况的表现一样。"
+        },
+        {
+          "type": "trap",
+          "text": "**partitioning** 在这里是网络被故障**断开**；不是把数据切片（那是 fragmentation）。\n是 **two or more**（两块或更多），不是只能两块。\n是 **may be difficult**（可能很难），不是 impossible（不可能）。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "查询优化的前两层：分解、数据本地化",
+      "en": "query decomposition · data localisation",
+      "pages": "22",
+      "gist": "第 1 层把查询变成基于**全局关系**的 **RAT**；第 2 层按数据的**分布情况**，把树的叶子换掉。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Query decomposition layer",
+              "name": "查询分解层",
+              "tag": "第 1 层",
+              "zh": "拿到一个写在**全局关系**上的查询，用**集中式的查询优化（QO）技术**做**部分**优化。输出：基于全局关系的某种**关系代数树（RAT）**。",
+              "en": "It takes a query expressed on **global relations**. Using **centralised QO techniques**, it produces a **relational algebra tree (RAT)** of some form, still built on global relations. The optimisation done at this layer is only **partial**."
+            },
+            {
+              "term": "Data localisation layer",
+              "name": "数据本地化层",
+              "tag": "第 2 层",
+              "zh": "考虑数据**是怎么分布的**：把 RAT **叶子**上的全局关系，换成它们的**重构算法**。",
+              "en": "It takes into account **how the data has been distributed**. The global relations at the **leaves of the RAT** are replaced by their **reconstruction algorithms**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这两页的正文用英式拼法：optimi**s**ation、locali**s**ation、centrali**s**ed。考卷上写成 optimization、localization、centralized，是同一个词。"
+        },
+        {
+          "type": "trap",
+          "text": "第 1 层的优化只是 **partial**（部分的）。\n第 1 层的输出**还是基于全局关系**，还没轮到片段。把全局关系换掉是**第 2 层**的事。\n**QO** = Query Optimisation（查询优化）；**RAT** = Relational Algebra Tree（关系代数树）。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "查询优化的后两层：全局优化、本地优化",
+      "en": "global optimisation · local optimisation",
+      "pages": "23",
+      "gist": "第 3 层用**统计信息**找一个**接近最优**的执行计划；第 4 层由**每个本地站点**自己做优化。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Global optimisation layer",
+              "name": "全局优化层",
+              "tag": "第 3 层",
+              "zh": "用**统计信息**找一个**接近最优**的执行计划。输出：基于**片段**的执行策略，里面加了**通信原语**，用来把查询的各部分发给本地 DBMS。",
+              "en": "With the help of **statistical information**, it looks for a **near-optimal execution plan**. Its output is an **execution strategy** that is **based on fragments**. **Communication primitives** are added to it, so that parts of the query can be sent to the local DBMSs."
+            },
+            {
+              "term": "Local optimisation layer",
+              "name": "本地优化层",
+              "tag": "第 4 层",
+              "zh": "前三层在**控制站点**运行，这一层在**每个本地站点**运行。每个本地 DBMS 用**集中式的 QO 技术**做自己的本地优化。",
+              "en": "Layers one to three are run at the **control site**. This fourth layer is run at **each of the local sites**: every local DBMS carries out its own local optimisation, again with **centralised QO techniques**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "是 **near-optimal**（接近最优），不是 optimal（最优）。\n**statistical information**（统计信息）是第 3 层的标志词。\n第 3 层的输出基于 **fragments**（片段）；第 1 层的输出基于 **global relations**（全局关系）。别对调。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "4 层放在一起看",
+      "en": "four layers of distributed query optimization",
+      "pages": "22–24",
+      "gist": "顺序：**分解 → 数据本地化 → 全局优化 → 本地优化**。前三层在控制站点，最后一层在各本地站点。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Query decomposition",
+              "zh": "① 查询分解"
+            },
+            {
+              "en": "Data localisation",
+              "zh": "② 数据本地化"
+            },
+            {
+              "en": "Global optimisation",
+              "zh": "③ 全局优化"
+            },
+            {
+              "en": "Local optimisation",
+              "zh": "④ 本地优化"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "层",
+            "标志词",
+            "输出",
+            "在哪运行"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Query decomposition",
+                "zh": "查询分解"
+              },
+              "global relations；**partial** optimisation；centralised QO",
+              "基于全局关系的 **RAT**",
+              "control site（控制站点）"
+            ],
+            [
+              {
+                "en": "Data localisation",
+                "zh": "数据本地化"
+              },
+              "how data has been **distributed**；**reconstruction algorithms**",
+              "课件没单独写：RAT 叶子上的全局关系被换成重构算法",
+              "control site"
+            ],
+            [
+              {
+                "en": "Global optimisation",
+                "zh": "全局优化"
+              },
+              "**statistical information**；**near-optimal** execution plan",
+              "基于片段的 **execution strategy**，加了 communication primitives",
+              "control site"
+            ],
+            [
+              {
+                "en": "Local optimisation",
+                "zh": "本地优化"
+              },
+              "each local DBMS；centralised QO",
+              "课件没写",
+              "**each local site**（每个本地站点）"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "在本地站点运行的只有**最后一层**。别被名字骗了：Data **local**isation 名字里有 local，但它在 **control site** 运行。\n用 centralised QO techniques 的是**第 1 层和第 4 层**，一头一尾。\n第 3 层和第 4 层名字只差一个词：**Global** optimisation（统计信息，控制站点）和 **Local** optimisation（各站点自己做）。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "wait-for graph",
+      "abbr": "WFG",
+      "forms": [
+        "WFG",
+        "wait for graph"
+      ],
+      "zh": "等待图",
+      "note": "画出谁在等谁放锁；有环就是死锁"
+    },
+    {
+      "id": "t02",
+      "en": "agent",
+      "zh": "代理",
+      "note": "一个事务在别的站点上替它干活的那一部分"
+    },
+    {
+      "id": "t03",
+      "en": "local WFG",
+      "forms": [
+        "LWFG"
+      ],
+      "zh": "本地等待图",
+      "note": "一个站点自己的等待图"
+    },
+    {
+      "id": "t04",
+      "en": "global WFG",
+      "zh": "全局等待图",
+      "note": "所有本地等待图的并集"
+    },
+    {
+      "id": "t05",
+      "en": "cycle",
+      "zh": "环",
+      "note": "顺着箭头走一圈回到起点"
+    },
+    {
+      "id": "t06",
+      "en": "centralized deadlock detection",
+      "zh": "集中式死锁检测",
+      "note": "一个站点当 DDC，全局图归它建"
+    },
+    {
+      "id": "t07",
+      "en": "Deadlock Detection Coordinator",
+      "abbr": "DDC",
+      "forms": [
+        "DDC"
+      ],
+      "zh": "死锁检测协调者",
+      "note": "集中式方案里被指定的那一个站点"
+    },
+    {
+      "id": "t08",
+      "en": "hierarchical deadlock detection",
+      "zh": "层次式死锁检测",
+      "note": "站点排成层次，本地图交给上一层"
+    },
+    {
+      "id": "t09",
+      "en": "distributed deadlock detection",
+      "zh": "分布式死锁检测",
+      "note": "Obermarck 的方法：加外部节点，各站点传图合并"
+    },
+    {
+      "id": "t10",
+      "en": "external node",
+      "zh": "外部节点",
+      "note": "写成 T 下标 ext；代表远程站点上的 agent，不是真的事务"
+    },
+    {
+      "id": "t11",
+      "en": "global deadlock",
+      "zh": "全局死锁",
+      "note": "跨了几个站点的死锁"
+    },
+    {
+      "id": "t12",
+      "en": "potential deadlock",
+      "zh": "可能的死锁",
+      "note": "环里有外部节点，还不能确定"
+    },
+    {
+      "id": "t13",
+      "en": "site identifier",
+      "zh": "站点标识",
+      "note": "放在时间戳的最低位"
+    },
+    {
+      "id": "t14",
+      "en": "least significant position",
+      "zh": "最低有效位",
+      "note": "一个数里最不影响大小的那一位（最右边）"
+    },
+    {
+      "id": "t15",
+      "en": "network partitioning",
+      "zh": "网络分割",
+      "note": "通信故障把网络断成两块或更多块"
+    },
+    {
+      "id": "t16",
+      "en": "query decomposition",
+      "zh": "查询分解",
+      "note": "第 1 层：输出基于全局关系的关系代数树"
+    },
+    {
+      "id": "t17",
+      "en": "data localisation",
+      "forms": [
+        "data localization"
+      ],
+      "zh": "数据本地化",
+      "note": "第 2 层：把全局关系换成重构算法"
+    },
+    {
+      "id": "t18",
+      "en": "global optimisation",
+      "forms": [
+        "global optimization"
+      ],
+      "zh": "全局优化",
+      "note": "第 3 层：用统计信息找接近最优的执行计划"
+    },
+    {
+      "id": "t19",
+      "en": "local optimisation",
+      "forms": [
+        "local optimization"
+      ],
+      "zh": "本地优化",
+      "note": "第 4 层：在每个本地站点运行"
+    },
+    {
+      "id": "t20",
+      "en": "relational algebra tree",
+      "abbr": "RAT",
+      "forms": [
+        "RAT"
+      ],
+      "zh": "关系代数树",
+      "note": "用关系代数运算画成的一棵树"
+    },
+    {
+      "id": "t21",
+      "en": "query optimisation",
+      "abbr": "QO",
+      "forms": [
+        "QO",
+        "query optimization"
+      ],
+      "zh": "查询优化"
+    },
+    {
+      "id": "t22",
+      "en": "global relation",
+      "zh": "全局关系",
+      "note": "没分片之前、用户看到的整张表"
+    },
+    {
+      "id": "t23",
+      "en": "reconstruction algorithm",
+      "zh": "重构算法",
+      "note": "怎么用片段把全局关系拼回来"
+    },
+    {
+      "id": "t24",
+      "en": "execution strategy",
+      "zh": "执行策略"
+    },
+    {
+      "id": "t25",
+      "en": "execution plan",
+      "zh": "执行计划"
+    },
+    {
+      "id": "t26",
+      "en": "communication primitive",
+      "zh": "通信原语",
+      "note": "发送、接收这类最基本的通信操作"
+    },
+    {
+      "id": "t27",
+      "en": "control site",
+      "zh": "控制站点",
+      "note": "前三层查询优化在这里运行"
+    },
+    {
+      "id": "t28",
+      "en": "statistical information",
+      "zh": "统计信息",
+      "note": "全局优化层用它"
+    },
+    {
+      "id": "t29",
+      "en": "roll back",
+      "forms": [
+        "rolled back",
+        "rollback"
+      ],
+      "zh": "回滚",
+      "note": "把事务做过的修改撤销掉"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "hierarchy",
+      "zh": "层次结构、一层管一层"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "hierarchical",
+      "zh": "分层次的"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "adjacent",
+      "zh": "相邻的、挨着的"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "periodically",
+      "zh": "定期地、每隔一段时间"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "transmit",
+      "forms": [
+        "transmits",
+        "transmitted",
+        "transmission"
+      ],
+      "zh": "传送、发过去"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "merge",
+      "forms": [
+        "merged",
+        "merging"
+      ],
+      "zh": "合并"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "involve",
+      "forms": [
+        "involves",
+        "involved",
+        "involving"
+      ],
+      "zh": "包含、涉及"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "indicate",
+      "forms": [
+        "indicates"
+      ],
+      "zh": "表示、指出"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "appoint",
+      "forms": [
+        "appoints",
+        "appointed"
+      ],
+      "zh": "指定、任命"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "construct",
+      "zh": "建立、构造"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "maintain",
+      "forms": [
+        "maintaining"
+      ],
+      "zh": "维护、保持"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "dependence",
+      "zh": "依赖"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "occurrence",
+      "zh": "发生（的时间先后）"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "priority",
+      "zh": "优先权"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "conflict",
+      "zh": "冲突"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "synchronize",
+      "forms": [
+        "synchronise",
+        "synchronizing"
+      ],
+      "zh": "同步、对表"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "distinguish",
+      "zh": "分清、区分"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "near-optimal",
+      "zh": "接近最优的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "partial",
+      "zh": "部分的、不完全的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "leaf",
+      "forms": [
+        "leaves"
+      ],
+      "zh": "叶子（树最下面的节点）"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "root",
+      "zh": "根（树最上面的节点）"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "edge",
+      "zh": "边（图里的一条箭头）"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "sufficient",
+      "zh": "足够的"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "scheme",
+      "zh": "方案"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "unique",
+      "zh": "唯一的、不重复的"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "remote",
+      "zh": "远程的、在别处的"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "labelled",
+      "forms": [
+        "label",
+        "labeled"
+      ],
+      "zh": "标上了（名字）"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "detect",
+      "forms": [
+        "detects",
+        "detected"
+      ],
+      "zh": "查出、发现"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "restarted",
+      "forms": [
+        "restart"
+      ],
+      "zh": "重新开始"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "in advance",
+      "zh": "事先、提前"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "reliably",
+      "zh": "可靠地"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "conclude",
+      "forms": [
+        "concluded",
+        "conclusion"
+      ],
+      "zh": "得出结论"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "arbitrary",
+      "zh": "任意的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Each of three sites has built its own local WFG, and none of the three graphs contains a cycle. What can be concluded?",
+        "zh": "三个站点各自建了本地等待图，三张图里都没有环。能得出什么结论？"
+      },
+      "options": [
+        {
+          "en": "There is definitely no deadlock in the DDBMS.",
+          "zh": "这个 DDBMS 里肯定没有死锁。",
+          "why": "本地的图没有环，不代表合起来没有环。课件的例子正是这样。"
+        },
+        {
+          "en": "A deadlock may still exist, so the graphs must be combined.",
+          "zh": "仍然可能有死锁，所以要把这些图合起来看。",
+          "why": "只看本地 WFG 不够，要建全局 WFG（所有本地 WFG 的并集）。"
+        },
+        {
+          "en": "Every transaction has already been rolled back.",
+          "zh": "每个事务都已经被回滚了。",
+          "why": "图里没有环和事务有没有被回滚无关。"
+        },
+        {
+          "en": "The lock managers at all three sites have failed.",
+          "zh": "三个站点的锁管理器都出故障了。",
+          "why": "题干没有任何故障的信息。"
+        }
+      ],
+      "answer": 1,
+      "explain": "课件的例子：S1、S2、S3 的本地 WFG 各只有一条边，都没有环；合起来却是 T1 → T2 → T3 → T1。所以在 DDBMS 里只查本地 WFG **不够**（not sufficient），还要建 **global WFG**。",
+      "trap": "definitely 这种绝对词要小心。本地没有环，只能说“本地没查出来”。",
+      "pages": "4–6",
+      "topic": "local WFG 和 global WFG"
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "In a wait-for graph there is an edge from T3 to T1. What does this edge mean?",
+        "zh": "等待图里有一条从 T3 指向 T1 的边。这条边是什么意思？"
+      },
+      "options": [
+        {
+          "en": "T3 is waiting for a lock that T1 holds.",
+          "zh": "T3 在等 T1 拿着的一把锁。",
+          "why": "箭头从等的一方指向被等的一方：T3 等 T1。"
+        },
+        {
+          "en": "T1 is waiting for a lock that T3 holds.",
+          "zh": "T1 在等 T3 拿着的一把锁。",
+          "why": "方向反了。"
+        },
+        {
+          "en": "T3 started earlier than T1 did.",
+          "zh": "T3 比 T1 开始得早。",
+          "why": "等待图不表示谁先开始，只表示谁在等谁。"
+        },
+        {
+          "en": "T3 has created an agent for T1.",
+          "zh": "T3 为 T1 建了一个代理。",
+          "why": "agent 是事务自己在别的站点上的部分，不是这条边的意思。"
+        }
+      ],
+      "answer": 0,
+      "explain": "wait-for graph 的边读作“在等”：**T3 → T1** 就是 T3 在等 T1 放锁。课件例子里，S1 上 T1 先拿了 x1 的读锁，T3 后来要写 x1，所以 T3 → T1。",
+      "trap": "别按“谁先拿到锁”来画箭头。箭头从**等的一方**出发。",
+      "pages": "4",
+      "topic": "WFG 的边"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "The local WFGs are: S1 has T3 → T1, S2 has T1 → T2, and S3 has T2 → T3. What does the global WFG show?",
+        "zh": "三个本地等待图是：S1 有 T3 → T1，S2 有 T1 → T2，S3 有 T2 → T3。全局等待图显示什么？"
+      },
+      "options": [
+        {
+          "en": "No cycle, so no deadlock exists",
+          "zh": "没有环，所以不存在死锁",
+          "why": "三条边合起来正好首尾相接成环。"
+        },
+        {
+          "en": "A cycle T1 → T2 → T3 → T1, so deadlock exists",
+          "zh": "有环 T1 → T2 → T3 → T1，所以存在死锁",
+          "why": "T1 等 T2，T2 等 T3，T3 等 T1：成环，死锁。"
+        },
+        {
+          "en": "A cycle that includes only T1 and T2",
+          "zh": "一个只包含 T1 和 T2 的环",
+          "why": "T2 并不等 T1，T1 和 T2 之间只有一条边。"
+        },
+        {
+          "en": "Three separate cycles, one at each site",
+          "zh": "三个各自独立的环，每个站点一个",
+          "why": "每个站点只有一条边，单独都不成环。"
+        }
+      ],
+      "answer": 1,
+      "explain": "把三条边接起来：T1 → T2（S2）、T2 → T3（S3）、T3 → T1（S1），回到 T1，成**环**。全局 WFG 有环，死锁存在。",
+      "pages": "5",
+      "topic": "global WFG"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "How is the global WFG defined?",
+        "zh": "全局等待图是怎么定义的？"
+      },
+      "options": [
+        {
+          "en": "As the local WFG of the busiest site",
+          "zh": "最忙的那个站点的本地等待图",
+          "why": "一个站点的图只是全局图的一部分。"
+        },
+        {
+          "en": "As the union of all the local WFGs",
+          "zh": "所有本地等待图的并集",
+          "why": "课件：global WFG 是所有 local WFG 的并集（union）。"
+        },
+        {
+          "en": "As the edges that appear in every local WFG",
+          "zh": "在每一个本地等待图里都出现的那些边",
+          "why": "这是交集。全局图是并集：把所有的边都放进来。"
+        },
+        {
+          "en": "As a list of the transactions that were rolled back",
+          "zh": "被回滚的事务的名单",
+          "why": "等待图画的是谁在等谁，不是回滚名单。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**global WFG** = 所有 local WFG 的 **union**（并集）：把每个站点的边都合到一张图里。",
+      "trap": "union（并集）和 intersection（交集）别混：第三个选项说的是交集。",
+      "pages": "6",
+      "topic": "global WFG"
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "In which deadlock detection scheme is a single site appointed to construct and maintain the global WFG?",
+        "zh": "在哪一种死锁检测方案里，指定一个站点来建立并维护全局等待图？"
+      },
+      "options": [
+        {
+          "en": "Centralized deadlock detection",
+          "zh": "集中式死锁检测",
+          "why": "一个站点被指定为 DDC，负责建立和维护全局 WFG。"
+        },
+        {
+          "en": "Hierarchical deadlock detection",
+          "zh": "层次式死锁检测",
+          "why": "层次式是把站点排成层次，本地图交给上一层的检测站点。"
+        },
+        {
+          "en": "Distributed deadlock detection",
+          "zh": "分布式死锁检测",
+          "why": "分布式是在本地图里加外部节点，各站点之间传图合并。"
+        },
+        {
+          "en": "Majority deadlock detection",
+          "zh": "多数死锁检测",
+          "why": "课件没有这种方案。majority 是一种加锁协议的名字。"
+        }
+      ],
+      "answer": 0,
+      "explain": "集中式：**一个站点**当 **DDC**（Deadlock Detection Coordinator），全局 WFG 归它建、归它维护。",
+      "pages": "7",
+      "topic": "三种死锁检测方案",
+      "variants": [
+        {
+          "stem": {
+            "en": "In which deadlock detection scheme does every site pass its own WFG up to a detection site on the level above?",
+            "zh": "在哪一种死锁检测方案里，每个站点把本地等待图发给它上一层的死锁检测站点？"
+          },
+          "answer": 1,
+          "explain": "**上一层**（above it in the hierarchy）是层次式的标志。"
+        },
+        {
+          "stem": {
+            "en": "Which deadlock detection scheme adds an external node to each local WFG to stand for an agent at a remote site?",
+            "zh": "哪一种死锁检测方案在每个本地等待图里加一个外部节点，来代表远程站点上的代理？"
+          },
+          "answer": 2,
+          "explain": "**external node**（外部节点 T_ext）是分布式方案（Obermarck）的标志。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Under centralized deadlock detection, how does a lock manager keep the amount of data it sends to the DDC small?",
+        "zh": "在集中式死锁检测下，锁管理器怎样让发给 DDC 的数据量保持得小？"
+      },
+      "options": [
+        {
+          "en": "It sends its local WFG only when a deadlock has been found.",
+          "zh": "只在发现死锁以后才发本地等待图。",
+          "why": "本地图是定期发的。等发现死锁才发，DDC 就没法查全局死锁了。"
+        },
+        {
+          "en": "It sends only the changes made since the last transmission.",
+          "zh": "只发上次发过以后的变化。",
+          "why": "课件：只需要发本地 WFG 自上次以来的变化。"
+        },
+        {
+          "en": "It sends the graph to the site above it instead.",
+          "zh": "改成把图发给它上面的站点。",
+          "why": "这是层次式的做法。"
+        },
+        {
+          "en": "It removes the external node before sending.",
+          "zh": "发之前先去掉外部节点。",
+          "why": "外部节点是分布式方案才有的。"
+        }
+      ],
+      "answer": 1,
+      "explain": "每个锁管理器**定期**（periodically）把本地 WFG 发给 DDC。为了少传数据，只发**变化的部分**。",
+      "pages": "7–8",
+      "topic": "centralized deadlock detection"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "The DDC finds two cycles in the global WFG. What must it do?",
+        "zh": "DDC 在全局等待图里发现两个环。它必须怎么做？"
+      },
+      "options": [
+        {
+          "en": "Break each cycle by choosing transactions to roll back and restart",
+          "zh": "选出要回滚并重启的事务，把每个环都打破",
+          "why": "课件：DDC 必须打破每一个环，选事务回滚重启，并通知涉及的站点。"
+        },
+        {
+          "en": "Break only the larger cycle and leave the other one",
+          "zh": "只打破大的那个环，另一个不管",
+          "why": "每个环都是一个死锁，都要打破。"
+        },
+        {
+          "en": "Send the global WFG back to every lock manager",
+          "zh": "把全局等待图发回给每个锁管理器",
+          "why": "课件没有这一步。"
+        },
+        {
+          "en": "Wait until the transactions time out by themselves",
+          "zh": "等到事务自己超时",
+          "why": "课件说的是 DDC 主动选事务回滚。"
+        }
+      ],
+      "answer": 0,
+      "explain": "有一个或多个环，DDC 就要**打破每一个环**（break each cycle）：选出事务**回滚并重启**，并通知这个事务涉及的所有站点。",
+      "pages": "8",
+      "topic": "centralized deadlock detection"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "Which pair correctly gives the advantage and the disadvantage of centralized deadlock detection?",
+        "zh": "下面哪一组正确地说出了集中式死锁检测的优点和缺点？"
+      },
+      "options": [
+        {
+          "en": "Easier implementation; the system is less reliable",
+          "zh": "更容易实现；系统没那么可靠",
+          "why": "课件：优点 easier implementation，缺点 less reliable。"
+        },
+        {
+          "en": "Lower communication cost; more complex under failures",
+          "zh": "通信成本更低；出故障时更复杂",
+          "why": "这是层次式的优缺点。"
+        },
+        {
+          "en": "Easier implementation; the system is more reliable",
+          "zh": "更容易实现；系统更可靠",
+          "why": "后一半方向反了：集中式的缺点是可靠性低。"
+        },
+        {
+          "en": "No external node needed; higher storage cost",
+          "zh": "不需要外部节点；存储成本更高",
+          "why": "课件没有这样说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "集中式：**easier implementation**（容易实现），但全靠一个 DDC，所以 **less reliable**（没那么可靠）。",
+      "trap": "第三个选项只把 less 换成了 more。",
+      "pages": "8",
+      "topic": "centralized deadlock detection 的优缺点"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "In the hierarchical scheme with eight sites, a deadlock involves only the adjacent sites S3 and S4. Which node detects it?",
+        "zh": "在有八个站点的层次式方案里，一个死锁只涉及相邻的站点 S3 和 S4。哪个节点查出它？"
+      },
+      "options": [
+        {
+          "en": "The level 2 node DD34",
+          "zh": "第 2 层的节点 DD34",
+          "why": "第 2 层的 DDij 查相邻两个站点 i 和 j 之间的死锁。"
+        },
+        {
+          "en": "The level 2 node DD12",
+          "zh": "第 2 层的节点 DD12",
+          "why": "DD12 管的是 S1 和 S2。"
+        },
+        {
+          "en": "Site S3 on its own",
+          "zh": "站点 S3 自己",
+          "why": "第 1 层的站点只做本地死锁检测，查不出跨两个站点的死锁。"
+        },
+        {
+          "en": "Only the root of the tree",
+          "zh": "只有树根",
+          "why": "树根查的是跨得更远的死锁，比如 S1 和 S8 之间的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "层次：第 1 层是站点自己（本地检测）；第 2 层 **DDij** 查相邻两个站点；第 3 层查相邻四个站点；**树根**是全局死锁检测器。S3 和 S4 之间的死锁归 **DD34**。",
+      "pages": "10–11",
+      "topic": "hierarchical deadlock detection",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the hierarchical scheme with eight sites, which node would detect a deadlock between sites S1 and S8?",
+            "zh": "在有八个站点的层次式方案里，站点 S1 和 S8 之间的死锁由哪个节点查出？"
+          },
+          "options": [
+            {
+              "en": "The level 2 node DD12, which covers S1 and S2",
+              "zh": "第 2 层的节点 DD12，它管 S1 和 S2",
+              "why": "DD12 只管 S1 和 S2，看不到 S8。"
+            },
+            {
+              "en": "The level 3 node that covers S1 to S4",
+              "zh": "管 S1 到 S4 的那个第 3 层节点",
+              "why": "它看不到 S8。"
+            },
+            {
+              "en": "The root, which is the global deadlock detector",
+              "zh": "树根，也就是全局死锁检测器",
+              "why": "课件的例子：树根能查出 S1 和 S8 之间的死锁。"
+            },
+            {
+              "en": "Site S1, using only its own local WFG",
+              "zh": "站点 S1，只用它自己的本地等待图",
+              "why": "站点自己只做本地检测。"
+            }
+          ],
+          "answer": 2,
+          "explain": "S1 和 S8 分在树的两半，只有**树根**（global deadlock detector）同时看得到它们。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which of the following is NOT an advantage of hierarchical deadlock detection?",
+        "zh": "下面哪一项不是层次式死锁检测的优点？"
+      },
+      "options": [
+        {
+          "en": "It reduces dependence on a centralized detection site.",
+          "zh": "它减少了对一个集中的检测站点的依赖。",
+          "why": "是优点。"
+        },
+        {
+          "en": "It reduces the communication cost.",
+          "zh": "它降低了通信成本。",
+          "why": "是优点。"
+        },
+        {
+          "en": "It is simpler to implement when sites fail.",
+          "zh": "站点出故障时它更容易实现。",
+          "why": "正相反：出现站点或通信故障时它更复杂，这是它的缺点。"
+        },
+        {
+          "en": "It can detect deadlock between adjacent sites at a low level.",
+          "zh": "它能在较低的层次查出相邻站点之间的死锁。",
+          "why": "这是层次结构本来的做法：第 2 层的节点查相邻两个站点。"
+        }
+      ],
+      "answer": 2,
+      "explain": "层次式的优点：**少依赖**集中的检测站点、**通信成本更低**。缺点：**更复杂**，特别是有站点或通信故障的时候。",
+      "trap": "容易实现（easier implementation）是集中式的优点，被借到这里当干扰项。",
+      "pages": "12",
+      "topic": "hierarchical deadlock detection 的优缺点"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "In Obermarck's method, what does the external node in a local WFG stand for?",
+        "zh": "在 Obermarck 的方法里，本地等待图里的外部节点代表什么？"
+      },
+      "options": [
+        {
+          "en": "The oldest transaction in the system",
+          "zh": "系统里最老的事务",
+          "why": "它不是一个真的事务。"
+        },
+        {
+          "en": "The Deadlock Detection Coordinator",
+          "zh": "死锁检测协调者",
+          "why": "DDC 是集中式方案里的站点。"
+        },
+        {
+          "en": "An agent at a remote site",
+          "zh": "远程站点上的一个代理",
+          "why": "课件：外部节点用来表示远程站点上的 agent。"
+        },
+        {
+          "en": "A data item that is locked",
+          "zh": "一个被锁住的数据项",
+          "why": "等待图的节点是事务，不是数据项。"
+        }
+      ],
+      "answer": 2,
+      "explain": "外部节点（T 下标 ext）是一个**记号**：表示“这里连着**远程站点上的 agent**”。它不是第四个事务。",
+      "pages": "13",
+      "topic": "external node"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Transaction T1 at site S1 creates an agent at site S2. What is added to the local WFG at S1?",
+        "zh": "站点 S1 上的事务 T1 在站点 S2 建了一个代理。S1 的本地等待图里要加什么？"
+      },
+      "options": [
+        {
+          "en": "An edge from the external node to T1",
+          "zh": "一条从外部节点指向 T1 的边",
+          "why": "方向反了：是出去建 agent 的事务指向外部节点。"
+        },
+        {
+          "en": "An edge from T1 to the external node",
+          "zh": "一条从 T1 指向外部节点的边",
+          "why": "课件：从 T1 到外部节点加一条边。"
+        },
+        {
+          "en": "A new node for the site S2",
+          "zh": "一个代表站点 S2 的新节点",
+          "why": "不为站点加节点；所有远程站点都用同一个外部节点表示，边上标出是哪个站点。"
+        },
+        {
+          "en": "A cycle between T1 and S2",
+          "zh": "T1 和 S2 之间的一个环",
+          "why": "加的只是一条边，不是环。"
+        }
+      ],
+      "answer": 1,
+      "explain": "T1 到别的站点建了 agent，就在 S1 的本地 WFG 里加一条 **T1 → 外部节点** 的边，并在边上标出对方站点（S2）。",
+      "trap": "方向词：from T1 to the external node，两头别对调。",
+      "pages": "13–14",
+      "topic": "external node"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "One site's WFG has a cycle in which the external node does not appear. What does this mean?",
+        "zh": "一个本地等待图里有一个不经过外部节点的环。这说明什么？"
+      },
+      "options": [
+        {
+          "en": "A global deadlock may exist, so the graphs must be merged.",
+          "zh": "可能存在全局死锁，所以要把图合并。",
+          "why": "这是环经过外部节点时的结论。"
+        },
+        {
+          "en": "The site and the DDBMS are in deadlock.",
+          "zh": "这个站点和 DDBMS 处于死锁。",
+          "why": "环不经过外部节点：确定是死锁。"
+        },
+        {
+          "en": "There is no deadlock anywhere in the system.",
+          "zh": "系统里哪儿都没有死锁。",
+          "why": "有环就有死锁。"
+        },
+        {
+          "en": "The local WFG must be sent to the DDC.",
+          "zh": "必须把本地等待图发给 DDC。",
+          "why": "DDC 是集中式方案的；这里是分布式方案。"
+        }
+      ],
+      "answer": 1,
+      "explain": "两条规则：\n环**不经过**外部节点 → 站点和 DDBMS **处于死锁**（确定）。\n环**经过**外部节点 → **可能**有全局死锁，要把图**合并**才能确定。",
+      "pages": "15",
+      "topic": "有没有外部节点的环",
+      "variants": [
+        {
+          "stem": {
+            "en": "One site's WFG has a cycle that passes through the external node. What does this mean?",
+            "zh": "一个本地等待图里有一个经过外部节点的环。这说明什么？"
+          },
+          "answer": 0,
+          "explain": "环**经过**外部节点：只是**可能**（may exist）有全局死锁。要把图传给别的站点**合并**，才能确定。",
+          "trap": "may exist 是“可能有”。选“确定死锁”就把两条规则对调了。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "At S1 the local WFG has a cycle through the external node, and in it T1 is waiting for an agent at site S2. Where is this local WFG transmitted?",
+        "zh": "S1 的本地等待图里有一个经过外部节点的环，其中 T1 在等站点 S2 上的代理。这张本地等待图要传到哪里？"
+      },
+      "options": [
+        {
+          "en": "To every other site in the network",
+          "zh": "传给网络里其他所有站点",
+          "why": "不是广播，只传给一个站点。"
+        },
+        {
+          "en": "To the root of the hierarchy",
+          "zh": "传给层次结构的树根",
+          "why": "树根是层次式方案里的。"
+        },
+        {
+          "en": "To the Deadlock Detection Coordinator",
+          "zh": "传给死锁检测协调者",
+          "why": "DDC 是集中式方案里的。"
+        },
+        {
+          "en": "To site S2, the site that T1 is waiting for",
+          "zh": "传给站点 S2，也就是 T1 正在等的站点",
+          "why": "课件：传给 T1 正在等的那个站点，S2。"
+        }
+      ],
+      "answer": 3,
+      "explain": "分布式方案里，图只传给**那个事务正在等的站点**。S2 把收到的图和自己的合并；如果还有经过外部节点的环，就再往下传。",
+      "pages": "16",
+      "topic": "传图和合并"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "After merging at S3, the graph contains the chain T3 → T1 → T2 → T3 between two external nodes. What is the conclusion?",
+        "zh": "在 S3 合并以后，图里两个外部节点之间有一条链 T3 → T1 → T2 → T3。结论是什么？"
+      },
+      "options": [
+        {
+          "en": "Deadlock exists, because the cycle does not involve the external node.",
+          "zh": "死锁存在，因为这个环不经过外部节点。",
+          "why": "T3 → T1 → T2 → T3 是一个不含外部节点的环。"
+        },
+        {
+          "en": "Deadlock may exist, so the graph must be sent to another site.",
+          "zh": "可能有死锁，所以要把图再传给另一个站点。",
+          "why": "已经出现不含外部节点的环，不用再传了。"
+        },
+        {
+          "en": "No deadlock exists, because T3 appears twice.",
+          "zh": "没有死锁，因为 T3 出现了两次。",
+          "why": "T3 出现两次恰恰说明绕回来了，成环。"
+        },
+        {
+          "en": "No conclusion is possible without a DDC.",
+          "zh": "没有 DDC 就得不出结论。",
+          "why": "分布式方案不需要 DDC。"
+        }
+      ],
+      "answer": 0,
+      "explain": "T3 → T1 → T2 → T3：从 T3 出发又回到 T3，是一个**不经过外部节点**的环，所以**死锁存在**。",
+      "pages": "17",
+      "topic": "传图和合并"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "What is the objective of distributed timestamping?",
+        "zh": "分布式时间戳的目标是什么？"
+      },
+      "options": [
+        {
+          "en": "To order transactions globally so that older ones get priority in a conflict",
+          "zh": "给事务排一个全局的顺序，冲突时让较老的事务优先",
+          "why": "课件：较老的事务（时间戳较小）在冲突时优先。"
+        },
+        {
+          "en": "To order transactions globally so that newer ones get priority in a conflict",
+          "zh": "给事务排一个全局的顺序，冲突时让较新的事务优先",
+          "why": "方向反了：优先的是老事务。"
+        },
+        {
+          "en": "To give every site the same timestamp for all of its transactions",
+          "zh": "让每个站点的所有事务都用同一个时间戳",
+          "why": "时间戳要唯一，不能都一样。"
+        },
+        {
+          "en": "To let the busiest site decide the order of all transactions",
+          "zh": "让最忙的站点决定所有事务的顺序",
+          "why": "课件恰恰要防止忙的站点时间戳跑得太快。"
+        }
+      ],
+      "answer": 0,
+      "explain": "目标：全局排序，**older transactions（smaller timestamps）** 在冲突时**优先**。",
+      "trap": "前两个选项只差 older 和 newer。older = 时间戳更小。",
+      "pages": "18",
+      "topic": "distributed timestamping"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Why is the site identifier placed in the least significant position of a timestamp?",
+        "zh": "为什么把站点标识放在时间戳的最低有效位？"
+      },
+      "options": [
+        {
+          "en": "So that events are ordered by when they occurred, not by where",
+          "zh": "这样事件按发生的先后排序，而不是按发生在哪里排序",
+          "why": "课件：按 occurrence（发生的先后）而不是 location（地点）排序。"
+        },
+        {
+          "en": "So that events at one site always come before events at another",
+          "zh": "这样一个站点的事件总是排在另一个站点的事件前面",
+          "why": "这是把站点标识放在最高位才会有的结果，正是要避免的。"
+        },
+        {
+          "en": "So that two sites can produce exactly the same timestamp",
+          "zh": "这样两个站点可以生成完全相同的时间戳",
+          "why": "加站点标识正是为了让时间戳全局唯一。"
+        },
+        {
+          "en": "So that the timestamp takes up less storage space",
+          "zh": "这样时间戳占的存储空间更少",
+          "why": "课件没有提存储空间。"
+        }
+      ],
+      "answer": 0,
+      "explain": "站点标识放在**最低位**：比大小时先比时间那一部分，所以按 **occurrence**（先后）排；时间相同才由站点标识分出先后。同时它保证了时间戳**全局唯一**。",
+      "pages": "18",
+      "topic": "site identifier"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "A site whose timestamp is 40 receives a message that carries the timestamp 55. What does the site do?",
+        "zh": "一个站点自己的时间戳是 40，它收到一条带着时间戳 55 的消息。这个站点怎么做？"
+      },
+      "options": [
+        {
+          "en": "It keeps 40, because its own timestamp is the correct one.",
+          "zh": "保持 40，因为它自己的时间戳才是对的。",
+          "why": "自己的更小时要调大，否则就落后了。"
+        },
+        {
+          "en": "It asks the sender to lower its timestamp to 40.",
+          "zh": "让发消息的一方把时间戳降到 40。",
+          "why": "调的是收消息、而且更小的一方；不让别人往回调。"
+        },
+        {
+          "en": "It sets its timestamp to some value greater than 55.",
+          "zh": "把自己的时间戳调成某个比 55 大的值。",
+          "why": "课件：自己的更小，就调成比消息里的时间戳更大的某个值。"
+        },
+        {
+          "en": "It sets its timestamp to exactly 40 plus 55.",
+          "zh": "把自己的时间戳调成 40 加 55。",
+          "why": "课件只说调成“更大的某个值”，没有相加这回事。"
+        }
+      ],
+      "answer": 2,
+      "explain": "每个站点在消息里带上自己的时间戳。收到消息的站点比一比：**自己的更小**，就把自己的调成**比消息里的大**的某个值。这样慢的站点不会落后于忙的站点。",
+      "pages": "19",
+      "topic": "同步时间戳"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "Which of the following is NOT one of the four types of failure that are particular to distributed systems?",
+        "zh": "下面哪一项不属于分布式系统特有的四种故障？"
+      },
+      "options": [
+        {
+          "en": "Loss of a message",
+          "zh": "丢失一条消息",
+          "why": "是四种之一。"
+        },
+        {
+          "en": "Network partitioning",
+          "zh": "网络分割",
+          "why": "是四种之一。"
+        },
+        {
+          "en": "Failure of a communication link",
+          "zh": "通信线路故障",
+          "why": "是四种之一。"
+        },
+        {
+          "en": "Failure of the query optimizer",
+          "zh": "查询优化器故障",
+          "why": "四种里没有它。第四种是 failure of a site（站点故障）。"
+        }
+      ],
+      "answer": 3,
+      "explain": "四种：丢消息（**loss of a message**）、站点故障（**failure of a site**）、通信线路故障（**failure of a communication link**）、网络分割（**network partitioning**）。",
+      "trap": "NOT 题用排除法：先把认得的三种划掉。",
+      "pages": "20",
+      "topic": "4 种故障"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "Which type of failure is assumed to be handled transparently by the Data Communication components?",
+        "zh": "哪一种故障被假定由数据通信部件透明地处理？"
+      },
+      "options": [
+        {
+          "en": "Loss of a message",
+          "zh": "丢失一条消息",
+          "why": "课件：假定第一种故障（丢消息）由数据通信部件透明地处理。"
+        },
+        {
+          "en": "Failure of a communication link",
+          "zh": "通信线路故障",
+          "why": "名字里也有 communication，但课件说的是第一种：丢消息。"
+        },
+        {
+          "en": "Failure of a site",
+          "zh": "站点故障",
+          "why": "不是这一种。"
+        },
+        {
+          "en": "Network partitioning",
+          "zh": "网络分割",
+          "why": "不是这一种。"
+        }
+      ],
+      "answer": 0,
+      "explain": "只有**第一种**（loss of a message）被交给数据通信部件**透明地**处理，不在这门课讨论的范围里。",
+      "trap": "按字面联想：看到 Data Communication 就选 failure of a communication link。",
+      "pages": "20",
+      "topic": "4 种故障"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "Communication failures leave the sites in two groups. Sites inside a group can reach each other, but no site can reach a site in the other group. What is this called?",
+        "zh": "通信故障把站点分成了两组。同一组里的站点互相连得上，但任何站点都连不上另一组的站点。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "Data fragmentation",
+          "zh": "数据分片",
+          "why": "分片是把关系切成片段，是设计时做的事，不是故障。"
+        },
+        {
+          "en": "Network partitioning",
+          "zh": "网络分割",
+          "why": "通信故障使网络分裂成两个或更多个分区。"
+        },
+        {
+          "en": "Loss of a message",
+          "zh": "丢失一条消息",
+          "why": "丢消息只是一条消息没到，不是整个网络断成几块。"
+        },
+        {
+          "en": "Global deadlock",
+          "zh": "全局死锁",
+          "why": "死锁是事务互相等锁，和网络断开无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**network partitioning**：通信故障把网络**分裂成两个或更多个分区**。麻烦还在于：可能很难分清是线路坏了还是站点坏了。",
+      "pages": "21",
+      "topic": "network partitioning"
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "Which sequence gives the four layers of distributed query optimization in the correct order?",
+        "zh": "下面哪一个顺序正确地排出了分布式查询优化的四层？"
+      },
+      "options": [
+        {
+          "en": "Data localisation, query decomposition, local optimisation, global optimisation",
+          "zh": "数据本地化、查询分解、本地优化、全局优化",
+          "why": "前两层和后两层的顺序都反了。"
+        },
+        {
+          "en": "Query decomposition, data localisation, global optimisation, local optimisation",
+          "zh": "查询分解、数据本地化、全局优化、本地优化",
+          "why": "课件的顺序。"
+        },
+        {
+          "en": "Query decomposition, global optimisation, data localisation, local optimisation",
+          "zh": "查询分解、全局优化、数据本地化、本地优化",
+          "why": "数据本地化在全局优化之前。"
+        },
+        {
+          "en": "Global optimisation, local optimisation, query decomposition, data localisation",
+          "zh": "全局优化、本地优化、查询分解、数据本地化",
+          "why": "分解和本地化在前，优化在后。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**分解 → 数据本地化 → 全局优化 → 本地优化**。先把查询变成树，再按数据的分布换掉叶子，再找执行计划，最后各站点自己优化。",
+      "pages": "22–23",
+      "topic": "查询优化的 4 层"
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "Which layer uses statistical information to find a near-optimal execution plan?",
+        "zh": "哪一层用统计信息来找一个接近最优的执行计划？"
+      },
+      "options": [
+        {
+          "en": "Query decomposition layer",
+          "zh": "查询分解层",
+          "why": "它做部分优化，输出基于全局关系的关系代数树。"
+        },
+        {
+          "en": "Data localisation layer",
+          "zh": "数据本地化层",
+          "why": "它把树叶上的全局关系换成重构算法。"
+        },
+        {
+          "en": "Global optimisation layer",
+          "zh": "全局优化层",
+          "why": "它用统计信息找接近最优的执行计划，输出基于片段的执行策略。"
+        },
+        {
+          "en": "Local optimisation layer",
+          "zh": "本地优化层",
+          "why": "它在每个本地站点运行，各本地 DBMS 做自己的优化。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**statistical information** 和 **near-optimal** 是**全局优化层**的标志词。",
+      "pages": "22–23",
+      "topic": "查询优化的 4 层",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which layer replaces the global relations at the leaves of the relational algebra tree with their reconstruction algorithms?",
+            "zh": "哪一层把关系代数树叶子上的全局关系，换成它们的重构算法？"
+          },
+          "answer": 1,
+          "explain": "考虑数据**怎么分布**、把全局关系换成**重构算法**的，是**数据本地化层**。"
+        },
+        {
+          "stem": {
+            "en": "Which layer takes a query on global relations and outputs a relational algebra tree that is still based on global relations?",
+            "zh": "哪一层拿到一个写在全局关系上的查询，输出一棵仍然基于全局关系的关系代数树？"
+          },
+          "answer": 0,
+          "explain": "第 1 层**查询分解**：做部分优化，输出基于**全局关系**的 RAT。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "Which layer of distributed query optimization is NOT run at the control site?",
+        "zh": "分布式查询优化的哪一层不在控制站点运行？"
+      },
+      "options": [
+        {
+          "en": "Query decomposition",
+          "zh": "查询分解",
+          "why": "前三层都在控制站点运行。"
+        },
+        {
+          "en": "Data localisation",
+          "zh": "数据本地化",
+          "why": "名字里有 local，但它在控制站点运行。"
+        },
+        {
+          "en": "Global optimisation",
+          "zh": "全局优化",
+          "why": "前三层都在控制站点运行。"
+        },
+        {
+          "en": "Local optimisation",
+          "zh": "本地优化",
+          "why": "只有这一层在每个本地站点运行。"
+        }
+      ],
+      "answer": 3,
+      "explain": "前三层在 **control site**（控制站点）运行；最后一层 **local optimisation** 在**每个本地站点**运行，由各本地 DBMS 自己做。",
+      "trap": "Data localisation 名字里有 local，但它不在本地站点运行。",
+      "pages": "23",
+      "topic": "查询优化的 4 层"
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "In the lock tables used with wait-for graphs, what does write_lock(T2, y2) denote?",
+        "zh": "在配合等待图使用的加锁表里，write_lock(T2, y2) 表示什么？"
+      },
+      "options": [
+        {
+          "en": "A shared lock held by transaction T2 on data item y2",
+          "zh": "事务 T2 在数据项 y2 上持有的共享锁",
+          "why": "共享锁写成 read_lock。"
+        },
+        {
+          "en": "An exclusive lock held by transaction T2 on data item y2",
+          "zh": "事务 T2 在数据项 y2 上持有的排他锁",
+          "why": "write_lock(Ti, xj)：事务 Ti 在数据项 xj 上的排他锁。"
+        },
+        {
+          "en": "An exclusive lock held by transaction y2 on data item T2",
+          "zh": "事务 y2 在数据项 T2 上持有的排他锁",
+          "why": "括号里先写事务、后写数据项：T2 是事务，y2 是数据项。"
+        },
+        {
+          "en": "A request by site S2 to roll back transaction T2",
+          "zh": "站点 S2 要求回滚事务 T2",
+          "why": "这个记号只表示加锁，和回滚无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**read_lock(Ti, xj)**：事务 Ti 在数据项 xj 上的**共享锁**。\n**write_lock(Ti, xj)**：事务 Ti 在数据项 xj 上的**排他锁**。\n括号里前一个是事务，后一个是数据项。",
+      "trap": "write 对应 exclusive（排他），read 对应 shared（共享）。括号里的两项也别看反。",
+      "pages": "3",
+      "topic": "read_lock 和 write_lock"
+    }
+  ]
+}

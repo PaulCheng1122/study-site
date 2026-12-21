@@ -1,0 +1,1999 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "本地 DBMS 的 4 个模块",
+      "en": "modules in a local DBMS",
+      "pages": "1–3",
+      "gist": "每个站点的本地 DBMS 有 4 个模块：管事务、管并发、管恢复、管缓冲区。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Transaction manager",
+              "name": "事务管理器",
+              "zh": "替应用程序**协调事务**，并和调度器打交道。",
+              "en": "It **coordinates transactions** for the application programs and talks to the **scheduler**."
+            },
+            {
+              "term": "Scheduler",
+              "name": "调度器",
+              "zh": "负责落实某一种**并发控制**策略：让并发尽量多，但不让同时执行的事务互相干扰、破坏数据库的一致性。",
+              "en": "The module that carries out a particular **concurrency control** strategy. It **maximizes concurrency** but stops concurrent transactions from interfering with each other, so **consistency** is kept."
+            },
+            {
+              "term": "Recovery manager",
+              "name": "恢复管理器",
+              "zh": "保证数据库能**恢复**到事务开始之前的状态。",
+              "en": "It makes sure the database can be **restored** to the state it had **before the transaction started**."
+            },
+            {
+              "term": "Buffer manager",
+              "name": "缓冲区管理器",
+              "zh": "负责在**磁盘**和**主存**之间高效地传数据。",
+              "en": "It moves data efficiently between **disk storage** and **main memory**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**并发控制**是 scheduler 的事，不是 transaction manager 的事。transaction manager 只是协调事务，并把活交给 scheduler。\n看到 disk 和 main memory，选 buffer manager。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "全局事务管理器（事务协调器）",
+      "en": "global transaction manager · transaction coordinator",
+      "pages": "4",
+      "gist": "DDBMS 在每个站点多一个**事务协调器**。各站点的事务管理器**不直接对话**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "除了那 4 个模块，DDBMS 在**每个站点**还有一个**全局事务管理器**，也叫**事务协调器**。",
+              "en": "Besides the four modules, a DDBMS has a **global transaction manager**, also called the **transaction coordinator**, **at each site**."
+            },
+            {
+              "zh": "它协调在本站点发起的**全局事务和本地事务**的执行。",
+              "en": "It coordinates both the **global and the local transactions** that start at its site."
+            },
+            {
+              "zh": "不同站点的事务管理器**不直接互相通信**。",
+              "en": "Transaction managers at different sites **do not talk to each other directly**."
+            },
+            {
+              "zh": "站点之间的通信，仍然走**数据通信部件**。",
+              "en": "Communication between sites still goes through the **data communications component**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "选项写“各站点的 transaction manager 直接互相发消息”是错的：课件写的是 **do not communicate directly**，中间隔着 data communications component。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "一个全局事务怎么执行",
+      "en": "executing a global transaction",
+      "pages": "5–6",
+      "gist": "在 S1 发起：TC1 **拆**成子事务，数据通信部件**送**出去，各站点的协调器**管**，结果送回 TC1。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "TC1 divides",
+              "zh": "S1 的协调器把事务拆成子事务"
+            },
+            {
+              "en": "DC sends",
+              "zh": "S1 的数据通信部件把子事务送到 S2、S3"
+            },
+            {
+              "en": "TC2, TC3 manage",
+              "zh": "S2、S3 的协调器管理子事务"
+            },
+            {
+              "en": "results back to TC1",
+              "zh": "结果经数据通信部件送回 TC1"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "S1 的事务协调器 TC1 用**全局系统目录**里的信息，把事务拆成若干个**子事务**。",
+              "en": "Using the **global system catalog**, the coordinator TC1 at S1 splits the transaction into several **sub-transactions**."
+            },
+            {
+              "zh": "S1 的**数据通信部件**把子事务送到该去的站点，比如 S2 和 S3。",
+              "en": "The **data communications component** at S1 sends each sub-transaction to the right site, for example S2 and S3."
+            },
+            {
+              "zh": "S2、S3 的事务协调器管理这些子事务；子事务的结果通过数据通信部件送回 TC1。",
+              "en": "The coordinators at S2 and S3 manage those sub-transactions, and the results travel **back to TC1** through the data communications components."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件第 6 页的图：三个站点 S2、S1、S3 并排，每个站点里从上到下三层：Data communications、Coordinator、Local TM。站点之间只有最上面的 Data communications 一层互相连着。"
+        },
+        {
+          "type": "trap",
+          "text": "**拆**事务的是协调器（TC1），靠的是 global system catalog；**送**子事务的是 data communications component。两件事别安到同一个部件上。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "好的分布式并发控制机制：5 条",
+      "en": "a good concurrency control mechanism",
+      "pages": "7",
+      "gist": "并发控制要保住数据一致，并让每个原子动作在有限时间内做完。好的机制有 5 条。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "站点或通信出故障时**扛得住**。",
+              "en": "It is **resilient** to site failure and communication failure."
+            },
+            {
+              "zh": "**允许并行**，以满足性能要求。",
+              "en": "It **permits parallelism**, so performance requirements can be met."
+            },
+            {
+              "zh": "计算和存储上的**额外开销不大**。",
+              "en": "Its computational and storage **overhead is modest**."
+            },
+            {
+              "zh": "在通信**延迟很大**的网络里也表现得过得去。",
+              "en": "It still performs satisfactorily on a network with **significant communication delay**."
+            },
+            {
+              "zh": "对原子动作的结构**限制很少**。",
+              "en": "It puts **few constraints** on how atomic actions are structured."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向词：是 **modest** overhead（开销不大）、**few** constraints（限制少）。选项写成 high overhead 或 many constraints 就错了。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "并发问题：3 个老问题加 1 个新问题",
+      "en": "concurrency problems",
+      "pages": "8",
+      "gist": "集中式就有 3 个并发问题。数据一分布、一复制，多出**多副本一致性问题**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "zh": "集中式 DBMS 就有的",
+              "items": [
+                {
+                  "term": "Lost update",
+                  "name": "丢失更新"
+                },
+                {
+                  "term": "Uncommitted dependency",
+                  "name": "未提交依赖"
+                },
+                {
+                  "term": "Inconsistent analysis",
+                  "name": "不一致分析"
+                }
+              ]
+            },
+            {
+              "zh": "DDBMS 多出来的",
+              "items": [
+                {
+                  "term": "Multiple-copy consistency problem",
+                  "name": "多副本一致性问题",
+                  "zh": "一个数据项在不同地点有**副本**时出现：有一个副本没更新，数据库就不一致了。",
+                  "en": "It happens when a data item is **replicated in different locations**. When one of the **copies misses an update**, the database is left **inconsistent**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目问“哪个问题是因为数据分布才多出来的”，答案只有 **multiple-copy consistency problem**。另外 3 个在集中式 DBMS 里就有，DDBMS 里照样有。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "分布式可串行化",
+      "en": "distributed serializability",
+      "pages": "9",
+      "gist": "每个站点的调度都可串行化还不够，各站点的**串行化顺序还得一样**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**全局调度**是所有本地调度的并集。",
+              "en": "The **global schedule** is the **union of all the local schedules**."
+            },
+            {
+              "zh": "如果每个站点的调度都可串行化，**而且**各站点的本地串行化顺序**完全相同**，全局调度就是可串行化的。",
+              "en": "If every site's schedule is serializable **and** the **local serialization orders are identical**, then the global schedule is serializable too."
+            },
+            {
+              "zh": "也就是：在等价的串行调度里，所有子事务在**每个站点**出现的先后顺序都一样。",
+              "en": "In other words, at **every site** the equivalent serial schedule must list the sub-transactions **in the same order**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "记 Ti 在站点 S1 的子事务为 Ti1。如果在 S1 是 Ti1 排在 Tj1 前面，那么在 Ti、Tj 都有子事务的每一个站点 Sx，都必须是 Tix 排在 Tjx 前面。"
+        },
+        {
+          "type": "trap",
+          "text": "题目有**两个条件**：每个本地调度可串行化，**并且**顺序一致。只满足第一个（S1 是 T1 先、S2 是 T2 先），全局调度**不**可串行化。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "两条路：加锁和时间戳",
+      "en": "locking vs. timestamping",
+      "pages": "10",
+      "gist": "分布式并发控制靠两类办法。加锁等价于**某个**串行顺序，时间戳等价于**特定的**那个。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "办法",
+            "保证并发执行等价于",
+            "关键词"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Locking",
+                "zh": "加锁"
+              },
+              "这些事务的**某一个**串行执行，事先不知道是哪个",
+              "some (unpredictable)"
+            ],
+            [
+              {
+                "en": "Timestamping",
+                "zh": "时间戳"
+              },
+              "一个**特定的**串行执行：按时间戳的先后顺序",
+              "specific"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**unpredictable**（事先说不准）是 locking；**specific**（特定的、按时间戳顺序）是 timestamping。两个形容词对调就是干扰项。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "Centralized 2PL：怎么运作",
+      "en": "centralized two-phase locking",
+      "pages": "11–13",
+      "gist": "**只有一个站点**存着全部的锁信息，全系统只有**一个锁管理器**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "一个站点维护**所有**加锁信息；整个 DDBMS 只有一个调度器（锁管理器），只有它能发锁、放锁。",
+              "en": "A **single site** keeps **all the locking information**. The whole DDBMS has just **one scheduler (lock manager)**, and only it grants and releases locks."
+            },
+            {
+              "zh": "在 S1 发起的全局事务：S1 的协调器用全局系统目录把事务拆成子事务，并负责保持一致性。",
+              "en": "For a global transaction started at S1, the coordinator at S1 splits it into sub-transactions (using the GSC) and is responsible for keeping **consistency**."
+            },
+            {
+              "zh": "更新有副本的数据：协调器先申请**所有副本**的排他锁，再逐个更新、放锁。读：可以用**任何一个**副本，一般用本站点的那个。",
+              "en": "For an update, the coordinator asks for **exclusive locks on all copies** before it updates them and releases the locks. For a read, it may use **any copy**, usually the one at its own site."
+            },
+            {
+              "zh": "参与的本地事务管理器向**集中的锁管理器**申请锁、释放锁。",
+              "en": "The local transaction managers that take part ask the **centralized lock manager** for locks and hand them back to it."
+            },
+            {
+              "zh": "锁管理器检查新申请和现有的锁**是否相容**：相容就回消息确认已发锁；不相容就把申请放进**队列**里等。",
+              "en": "The lock manager checks whether a request is **compatible** with existing locks. If so, it sends back a message saying the lock is **granted**; if not, the request waits in a **queue**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n08b",
+      "title": "Centralized 2PL：优缺点",
+      "en": "centralized 2PL",
+      "pages": "14",
+      "gist": "好处是**简单**、死锁好查。坏处是那个中心站点：**瓶颈**，可靠性低。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Variation",
+              "name": "一种变体",
+              "zh": "由事务协调器**代替**各个本地事务管理器去提所有的加锁申请。",
+              "en": "The transaction coordinator makes **all the locking requests on behalf of** the local transaction managers."
+            },
+            {
+              "term": "Advantage",
+              "name": "优点",
+              "zh": "实现起来比较**直接**。死锁检测不比集中式 DBMS 难，因为只有**一个**锁管理器。",
+              "en": "The implementation is relatively **straightforward**, and **deadlock detection** is no harder than in a centralized DBMS, because there is **only one lock manager**."
+            },
+            {
+              "term": "Disadvantages",
+              "name": "缺点",
+              "zh": "DDBMS 里搞集中，就成了**瓶颈**，**可靠性**也更低。",
+              "en": "Centralization inside a DDBMS is a **bottleneck** and gives **lower reliability**."
+            },
+            {
+              "term": "Communication cost",
+              "name": "通信成本",
+              "zh": "相对**低**。",
+              "en": "**Relatively low**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "死锁检测**不难**是 centralized 2PL 的优点，原因是 only one lock manager。另外三种协议都有多个锁管理器，死锁处理更复杂。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "Primary copy 2PL",
+      "en": "primary copy two-phase locking",
+      "pages": "15–16",
+      "gist": "每个有副本的数据项选一个**主副本**。加锁申请要送到**管这个主副本的**锁管理器。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "有多个锁管理器，每个负责**一组数据项**的锁。",
+              "en": "There are several lock managers; each one manages the locks for **a set of data items**."
+            },
+            {
+              "zh": "每个有副本的数据项，选一个副本当**主副本**，其余的叫**从副本**。",
+              "en": "Every replicated item has one copy picked as its **primary copy**; all other copies are **slave copies**."
+            },
+            {
+              "zh": "选哪个站点当主站点是灵活的。管某个主副本的锁的站点，**不一定**存着这个主副本。",
+              "en": "The choice of primary site is **flexible**, and the site that manages the locks for a primary copy **need not hold** that copy."
+            },
+            {
+              "zh": "要更新一个数据项时，协调器得先弄清**主副本在哪**，才能把加锁申请送给对的锁管理器。这是它和 centralized 2PL 的**主要区别**。",
+              "en": "To update an item, the coordinator must first **find out where the primary copy is**, so that the lock request goes to the right lock manager. This is the **main difference** from centralized 2PL."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Advantage",
+              "name": "优点",
+              "zh": "性能比 centralized 2PL **好**。",
+              "en": "**Better performance** than centralized 2PL."
+            },
+            {
+              "term": "Disadvantages",
+              "name": "缺点",
+              "zh": "有多个锁管理器，死锁处理**更复杂**；仍然有**一定程度的集中**。",
+              "en": "With several lock managers, **deadlock handling is more complex**; and some **centralization still remains**."
+            },
+            {
+              "term": "Communication cost",
+              "name": "通信成本",
+              "zh": "比 centralized 2PL **低**。",
+              "en": "**Lower than centralized** 2PL."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“管主副本的锁的站点一定存着主副本”是错的：课件写的是 **need not hold**（不一定存着）。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "Distributed 2PL 和 ROWA",
+      "en": "distributed two-phase locking",
+      "pages": "17–18",
+      "gist": "**每个站点**都有锁管理器，各管本站点的数据。有副本时：**读一个，写全部**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "为了克服 centralized 2PL 的缺点，把锁管理器分到**每一个站点**；每个锁管理器管**本站点数据**的锁。",
+              "en": "To get over the drawbacks of centralized 2PL, lock managers are placed **at every site**, and each one manages the locks for the **data at its own site**."
+            },
+            {
+              "zh": "数据**没有副本**时，这个协议等同于 primary copy 2PL。",
+              "en": "If the data is **not replicated**, the protocol is **equivalent to primary copy 2PL**."
+            },
+            {
+              "zh": "数据**有副本**时，它实现的是 **ROWA**（读一个、写全部）副本控制协议。",
+              "en": "If the data is replicated, it implements the **read-one-write-all (ROWA)** replica control protocol."
+            },
+            {
+              "zh": "ROWA：**读**可以用任何一个副本；**更新**之前，必须给**所有**副本都加上排他锁。",
+              "en": "ROWA means: **any copy** may be used for a read, but **every copy** must be **exclusively locked** before the item is updated."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Advantage",
+              "name": "优点",
+              "zh": "用**分散**的方式管锁，避开了集中控制的缺点。",
+              "en": "Locks are handled in a **decentralized** way, so the drawbacks of **centralized control** are avoided."
+            },
+            {
+              "term": "Disadvantages",
+              "name": "缺点",
+              "zh": "有多个锁管理器，死锁处理**更复杂**。",
+              "en": "**Deadlock handling is more complex** (multiple lock managers)."
+            },
+            {
+              "term": "Communication cost",
+              "name": "通信成本",
+              "zh": "比 primary copy 2PL **高**。",
+              "en": "**Higher than primary copy** 2PL."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "ROWA 的两半别记反：read-**one**（读只要一个副本），write-**all**（写要锁住全部副本）。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "Majority locking",
+      "en": "majority locking",
+      "pages": "19–20",
+      "gist": "不用锁住全部副本：向**超过一半**的站点要到锁就行。读和写都一样要过半。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它是 distributed 2PL 的**扩展**，目的是更新前**不必**锁住一个数据项的全部副本。",
+              "en": "It is an **extension of distributed 2PL**: an update no longer needs a lock on **every copy** of the item."
+            },
+            {
+              "zh": "数据项在 n 个站点有副本：事务要**读或写**它，必须向这 n 个站点里**超过一半**的站点发加锁申请。",
+              "en": "To **read or write** an item replicated at n sites, a transaction must send a lock request to **more than half** of those n sites."
+            },
+            {
+              "zh": "在规定时间内**没拿到多数**：取消申请，并把取消通知**所有**站点。",
+              "en": "If it does not get a **majority** within a certain **timeout**, it **cancels** the request and tells all sites about the cancellation."
+            },
+            {
+              "zh": "**拿到多数**：通知所有站点它已经持有这把锁。",
+              "en": "Once a majority is reached, **all sites are told** that the transaction holds the lock."
+            },
+            {
+              "zh": "**共享锁**：任意多个事务可以同时在多数副本上持有。**排他锁**：同一时间只有一个事务能在多数副本上持有。",
+              "en": "A **shared lock** on a majority can be held by **any number** of transactions at once; an **exclusive lock** on a majority can be held by **only one**."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Advantage",
+              "name": "优点",
+              "zh": "用**分散**的方式管锁，避开了集中控制的缺点。",
+              "en": "Locks are handled in a **decentralized** way, avoiding the drawbacks of centralized control."
+            },
+            {
+              "term": "Disadvantages",
+              "name": "缺点",
+              "zh": "协议**更复杂**，死锁检测也更复杂。",
+              "en": "The protocol is **more complicated**, and **deadlock detection is more complex**."
+            },
+            {
+              "term": "Communication cost",
+              "name": "通信成本",
+              "zh": "比 distributed 2PL **低**。",
+              "en": "**Lower than distributed** 2PL."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**more than half** 是“超过一半”，不是“一半”：5 个站点要 3 个，6 个站点要 4 个。\n在 majority locking 里，**读也要过半**；只读一个副本的是 distributed 2PL 的 ROWA。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "4 种加锁协议放在一张表里",
+      "en": "comparing the four locking protocols",
+      "pages": "11–21",
+      "gist": "先看**锁管理器在哪**，再看读写各要锁几个副本。通信成本只记课件给的相对关系。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "协议",
+            "锁管理器",
+            "优点",
+            "缺点",
+            "通信成本"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Centralized 2PL",
+                "zh": "集中式"
+              },
+              "全系统只有 1 个",
+              "实现直接；死锁检测不难",
+              "瓶颈；可靠性低",
+              "相对低"
+            ],
+            [
+              {
+                "en": "Primary copy 2PL",
+                "zh": "主副本"
+              },
+              "多个，各管一组数据项",
+              "性能比集中式好",
+              "死锁处理更复杂；仍有一定集中",
+              "比集中式低"
+            ],
+            [
+              {
+                "en": "Distributed 2PL",
+                "zh": "分布式"
+              },
+              "每个站点 1 个，管本站数据",
+              "分散管锁",
+              "死锁处理更复杂",
+              "比主副本高"
+            ],
+            [
+              {
+                "en": "Majority locking",
+                "zh": "多数锁"
+              },
+              "每个站点 1 个，要过半同意",
+              "分散管锁",
+              "协议更复杂；死锁检测更复杂",
+              "比分布式低"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "有副本时",
+            "读",
+            "更新"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Centralized 2PL",
+                "zh": ""
+              },
+              "用任何一个副本",
+              "所有副本加排他锁"
+            ],
+            [
+              {
+                "en": "Distributed 2PL",
+                "zh": "ROWA"
+              },
+              "用任何一个副本",
+              "所有副本加排他锁"
+            ],
+            [
+              {
+                "en": "Majority locking",
+                "zh": ""
+              },
+              "超过一半的副本",
+              "超过一半的副本"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "通信成本课件只给了三句相对关系：primary copy 比 centralized **低**；distributed 比 primary copy **高**；majority 比 distributed **低**。题目问的是哪两个在比，看清再选。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "transaction manager",
+      "zh": "事务管理器",
+      "note": "替应用程序协调事务，和调度器打交道"
+    },
+    {
+      "id": "t02",
+      "en": "scheduler",
+      "zh": "调度器",
+      "note": "落实并发控制策略的模块"
+    },
+    {
+      "id": "t03",
+      "en": "recovery manager",
+      "zh": "恢复管理器",
+      "note": "把数据库恢复到事务开始前的状态"
+    },
+    {
+      "id": "t04",
+      "en": "buffer manager",
+      "zh": "缓冲区管理器",
+      "note": "在磁盘和主存之间传数据"
+    },
+    {
+      "id": "t05",
+      "en": "global transaction manager",
+      "zh": "全局事务管理器",
+      "note": "也叫 transaction coordinator，每个站点一个"
+    },
+    {
+      "id": "t06",
+      "en": "transaction coordinator",
+      "abbr": "TC",
+      "forms": [
+        "TC",
+        "coordinator"
+      ],
+      "zh": "事务协调器",
+      "note": "协调在本站点发起的全局事务和本地事务"
+    },
+    {
+      "id": "t07",
+      "en": "global transaction",
+      "zh": "全局事务",
+      "note": "要用到多个站点数据的事务"
+    },
+    {
+      "id": "t08",
+      "en": "sub-transaction",
+      "forms": [
+        "subtransaction",
+        "sub transaction"
+      ],
+      "zh": "子事务",
+      "note": "全局事务拆出来的、在一个站点上执行的那一部分"
+    },
+    {
+      "id": "t09",
+      "en": "data communications component",
+      "forms": [
+        "data communication component"
+      ],
+      "zh": "数据通信部件",
+      "note": "站点之间通信都走它"
+    },
+    {
+      "id": "t10",
+      "en": "global system catalog",
+      "abbr": "GSC",
+      "forms": [
+        "GSC"
+      ],
+      "zh": "全局系统目录",
+      "note": "记着数据怎么分片、放在哪"
+    },
+    {
+      "id": "t11",
+      "en": "concurrency control",
+      "zh": "并发控制",
+      "note": "让同时执行的事务不互相干扰"
+    },
+    {
+      "id": "t12",
+      "en": "atomic action",
+      "zh": "原子动作",
+      "note": "要么全做、要么不做的一个动作"
+    },
+    {
+      "id": "t13",
+      "en": "lost update",
+      "zh": "丢失更新",
+      "note": "一个事务的更新被另一个盖掉"
+    },
+    {
+      "id": "t14",
+      "en": "uncommitted dependency",
+      "zh": "未提交依赖",
+      "note": "读到了别的事务还没提交的数据"
+    },
+    {
+      "id": "t15",
+      "en": "inconsistent analysis",
+      "zh": "不一致分析",
+      "note": "统计的时候数据正在被别的事务改"
+    },
+    {
+      "id": "t16",
+      "en": "multiple-copy consistency problem",
+      "zh": "多副本一致性问题",
+      "note": "有的副本更新了、有的没更新"
+    },
+    {
+      "id": "t17",
+      "en": "serializable",
+      "forms": [
+        "serializability",
+        "serialization"
+      ],
+      "zh": "可串行化的",
+      "note": "并发执行的结果等于某个一个接一个执行的结果"
+    },
+    {
+      "id": "t18",
+      "en": "global schedule",
+      "zh": "全局调度",
+      "note": "所有本地调度的并集"
+    },
+    {
+      "id": "t19",
+      "en": "local schedule",
+      "zh": "本地调度",
+      "note": "一个站点上事务操作的执行顺序"
+    },
+    {
+      "id": "t20",
+      "en": "serial schedule",
+      "zh": "串行调度",
+      "note": "事务一个接一个执行"
+    },
+    {
+      "id": "t21",
+      "en": "locking",
+      "zh": "加锁",
+      "note": "等价于某个事先说不准的串行执行"
+    },
+    {
+      "id": "t22",
+      "en": "timestamping",
+      "forms": [
+        "timestamp"
+      ],
+      "zh": "时间戳方法",
+      "note": "等价于按时间戳顺序的那个串行执行"
+    },
+    {
+      "id": "t23",
+      "en": "two-phase locking",
+      "abbr": "2PL",
+      "forms": [
+        "2PL"
+      ],
+      "zh": "两段锁协议",
+      "note": "先只加锁、后只放锁"
+    },
+    {
+      "id": "t24",
+      "en": "centralized 2PL",
+      "zh": "集中式两段锁",
+      "note": "全系统只有一个锁管理器"
+    },
+    {
+      "id": "t25",
+      "en": "primary copy 2PL",
+      "zh": "主副本两段锁",
+      "note": "加锁申请送到管主副本的锁管理器"
+    },
+    {
+      "id": "t26",
+      "en": "distributed 2PL",
+      "zh": "分布式两段锁",
+      "note": "每个站点一个锁管理器；有副本时是 ROWA"
+    },
+    {
+      "id": "t27",
+      "en": "majority locking",
+      "zh": "多数锁",
+      "note": "向超过一半的站点要到锁才算拿到"
+    },
+    {
+      "id": "t28",
+      "en": "lock manager",
+      "zh": "锁管理器",
+      "note": "发锁、放锁的模块"
+    },
+    {
+      "id": "t29",
+      "en": "primary copy",
+      "zh": "主副本",
+      "note": "有副本的数据项里被选出来的那一个"
+    },
+    {
+      "id": "t30",
+      "en": "slave copy",
+      "forms": [
+        "slave copies"
+      ],
+      "zh": "从副本",
+      "note": "主副本以外的其他副本"
+    },
+    {
+      "id": "t31",
+      "en": "read-one-write-all",
+      "abbr": "ROWA",
+      "forms": [
+        "ROWA"
+      ],
+      "zh": "读一个、写全部",
+      "note": "读任意一个副本；更新前锁住所有副本"
+    },
+    {
+      "id": "t32",
+      "en": "exclusive lock",
+      "forms": [
+        "exclusively locked"
+      ],
+      "zh": "排他锁",
+      "note": "写锁：别的事务不能读也不能写"
+    },
+    {
+      "id": "t33",
+      "en": "shared lock",
+      "zh": "共享锁",
+      "note": "读锁：可以多个事务同时持有"
+    },
+    {
+      "id": "t34",
+      "en": "deadlock",
+      "zh": "死锁",
+      "note": "几个事务互相等对方放锁，谁也走不了"
+    },
+    {
+      "id": "t35",
+      "en": "deadlock detection",
+      "zh": "死锁检测"
+    },
+    {
+      "id": "t36",
+      "en": "replica control protocol",
+      "zh": "副本控制协议",
+      "note": "规定读写副本的规则"
+    },
+    {
+      "id": "t37",
+      "en": "majority",
+      "zh": "多数、超过一半"
+    },
+    {
+      "id": "t38",
+      "en": "timeout",
+      "zh": "超时",
+      "note": "等到规定的时间还没结果"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "resilient",
+      "zh": "扛得住的、出了问题还能继续的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "parallelism",
+      "zh": "并行（几件事同时做）"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "overhead",
+      "zh": "额外开销"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "modest",
+      "zh": "不大的、适度的"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "constraint",
+      "zh": "限制、约束"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "interfere",
+      "forms": [
+        "interfering"
+      ],
+      "zh": "干扰"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "restore",
+      "forms": [
+        "restored"
+      ],
+      "zh": "恢复原样"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "on behalf of",
+      "zh": "代替、替某人"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "coordinate",
+      "forms": [
+        "coordinates",
+        "coordinating"
+      ],
+      "zh": "协调"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "initiate",
+      "forms": [
+        "initiated",
+        "initiates"
+      ],
+      "zh": "发起"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "equivalent",
+      "zh": "等价的、效果一样的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "unpredictable",
+      "zh": "事先说不准的"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "guarantee",
+      "zh": "保证"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "grant",
+      "forms": [
+        "granted"
+      ],
+      "zh": "批准、发给"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "release",
+      "forms": [
+        "released",
+        "releasing"
+      ],
+      "zh": "释放、放开"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "compatible",
+      "zh": "相容的、不冲突的"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "queue",
+      "zh": "队列、排队"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "variation",
+      "zh": "变体、另一种做法"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "straightforward",
+      "zh": "直接的、不绕弯的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "simultaneously",
+      "zh": "同时"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "cancellation",
+      "forms": [
+        "cancel",
+        "cancels",
+        "cancelled"
+      ],
+      "zh": "取消"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "extension",
+      "zh": "扩展、在原来的基础上加东西"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "flexible",
+      "zh": "灵活的"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "identical",
+      "zh": "完全相同的"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "delay",
+      "zh": "延迟"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "consistency",
+      "zh": "一致性",
+      "note": "数据前后不矛盾"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "inconsistent",
+      "zh": "不一致的、前后矛盾的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "module",
+      "zh": "模块"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "responsible",
+      "zh": "负责的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "union",
+      "zh": "并集、合在一起"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "satisfactorily",
+      "zh": "令人满意地、过得去地"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "minimum",
+      "zh": "最少的、最小的"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "retailer",
+      "zh": "零售商"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "stock",
+      "zh": "库存"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "decentralized manner",
+      "zh": "分散的方式"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Which module of a local DBMS implements a particular strategy for concurrency control?",
+        "zh": "本地 DBMS 的哪个模块负责落实某一种并发控制策略？"
+      },
+      "options": [
+        {
+          "en": "Transaction manager",
+          "zh": "事务管理器",
+          "why": "它替应用程序协调事务，并和调度器打交道；并发控制策略不是它落实的。"
+        },
+        {
+          "en": "Scheduler",
+          "zh": "调度器",
+          "why": "scheduler 负责落实并发控制策略：并发尽量多，又不让事务互相干扰。"
+        },
+        {
+          "en": "Recovery manager",
+          "zh": "恢复管理器",
+          "why": "它负责把数据库恢复到事务开始之前的状态。"
+        },
+        {
+          "en": "Buffer manager",
+          "zh": "缓冲区管理器",
+          "why": "它负责在磁盘和主存之间传数据。"
+        }
+      ],
+      "answer": 1,
+      "explain": "4 个模块各管一件事：transaction manager 协调事务；**scheduler** 管并发控制；recovery manager 管恢复；buffer manager 管磁盘和主存之间的数据传输。",
+      "trap": "按字面想“管事务的当然是 transaction manager”。并发控制是 scheduler 的事。",
+      "pages": "3",
+      "topic": "本地 DBMS 的 4 个模块",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which module of a local DBMS is responsible for moving data efficiently between disk storage and main memory?",
+            "zh": "本地 DBMS 的哪个模块负责在磁盘和主存之间高效地传数据？"
+          },
+          "answer": 3,
+          "explain": "看到 disk storage 和 main memory，选 **buffer manager**（缓冲区管理器）。"
+        },
+        {
+          "stem": {
+            "en": "Which module of a local DBMS makes sure the database can be put back into the state it had before a transaction started?",
+            "zh": "本地 DBMS 的哪个模块保证数据库能回到某个事务开始之前的状态？"
+          },
+          "answer": 2,
+          "explain": "把数据库恢复（restore）到事务开始之前的状态，是 **recovery manager**（恢复管理器）。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "In a DDBMS, how do the transaction managers at different sites communicate with each other?",
+        "zh": "在 DDBMS 里，不同站点的事务管理器之间是怎么通信的？"
+      },
+      "options": [
+        {
+          "en": "Directly, by sending messages to one another",
+          "zh": "直接互相发消息",
+          "why": "课件写的是不直接通信（do not communicate directly）。"
+        },
+        {
+          "en": "Through the buffer manager at each site",
+          "zh": "通过每个站点的缓冲区管理器",
+          "why": "buffer manager 管的是磁盘和主存之间的数据，不管站点之间的通信。"
+        },
+        {
+          "en": "Through the data communications component",
+          "zh": "通过数据通信部件",
+          "why": "站点之间的通信仍然走 data communications component。"
+        },
+        {
+          "en": "Through one centralized lock manager",
+          "zh": "通过一个集中的锁管理器",
+          "why": "锁管理器管的是发锁和放锁，不是站点之间传消息的通道。"
+        }
+      ],
+      "answer": 2,
+      "explain": "不同站点的 transaction manager **不直接通信**。站点之间的通信走 **data communications component**（数据通信部件）。",
+      "pages": "4",
+      "topic": "站点之间怎么通信"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "A global transaction is started at site S1 and needs data held at S2 and S3. Which component divides it into sub-transactions?",
+        "zh": "一个全局事务在站点 S1 发起，要用到 S2 和 S3 上的数据。哪个部件把它拆成子事务？"
+      },
+      "options": [
+        {
+          "en": "The transaction coordinator at S1",
+          "zh": "S1 的事务协调器",
+          "why": "发起站点的协调器（TC1）用全局系统目录的信息来拆事务。"
+        },
+        {
+          "en": "The data communications component at S1",
+          "zh": "S1 的数据通信部件",
+          "why": "它负责把拆好的子事务送到 S2、S3，不负责拆。"
+        },
+        {
+          "en": "The transaction coordinators at S2 and S3",
+          "zh": "S2 和 S3 的事务协调器",
+          "why": "它们管理送过来的子事务，不负责拆。"
+        },
+        {
+          "en": "The buffer manager at S1",
+          "zh": "S1 的缓冲区管理器",
+          "why": "它只管磁盘和主存之间的数据传输。"
+        }
+      ],
+      "answer": 0,
+      "explain": "三步：**TC1 拆**（靠 global system catalog）→ S1 的**数据通信部件送** → S2、S3 的**协调器管**，结果再送回 TC1。",
+      "trap": "拆和送是两个部件做的事。题目问的是“拆”。",
+      "pages": "5",
+      "topic": "全局事务的执行过程",
+      "variants": [
+        {
+          "stem": {
+            "en": "A global transaction is started at site S1 and has been divided into sub-transactions. Which component sends them to the sites S2 and S3?",
+            "zh": "一个全局事务在站点 S1 发起，已经被拆成了子事务。哪个部件把它们送到站点 S2 和 S3？"
+          },
+          "answer": 1,
+          "explain": "送子事务的是 S1 的 **data communications component**（数据通信部件）。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "What information does the transaction coordinator use when it splits a global transaction into sub-transactions?",
+        "zh": "事务协调器把一个全局事务拆成子事务时，用的是什么信息？"
+      },
+      "options": [
+        {
+          "en": "The timestamps of all active transactions",
+          "zh": "所有活跃事务的时间戳",
+          "why": "时间戳是并发控制用的，不是用来拆事务的。"
+        },
+        {
+          "en": "The information held in the global system catalog",
+          "zh": "全局系统目录里的信息",
+          "why": "课件说拆事务靠的是 global system catalog 里的信息。目录里记着数据分在哪些站点。"
+        },
+        {
+          "en": "The queue of the centralized lock manager",
+          "zh": "集中式锁管理器的等待队列",
+          "why": "队列里放的是等锁的申请，和拆事务无关。"
+        },
+        {
+          "en": "The contents of the local buffer",
+          "zh": "本地缓冲区里的内容",
+          "why": "缓冲区里是从磁盘读进来的数据，和拆事务无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "要知道一个事务该去哪些站点，就得知道数据分在哪。这些信息在 **global system catalog**（全局系统目录）里。",
+      "pages": "5",
+      "topic": "全局事务的执行过程"
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Which of the following is NOT a property of a good concurrency control mechanism for a DDBMS?",
+        "zh": "下面哪一项不是 DDBMS 的好的并发控制机制应有的性质？"
+      },
+      "options": [
+        {
+          "en": "It is resilient to site and communication failure.",
+          "zh": "站点和通信出故障时它扛得住。",
+          "why": "是：resilient to site and communication failure。"
+        },
+        {
+          "en": "It permits parallelism to meet performance needs.",
+          "zh": "它允许并行，以满足性能需要。",
+          "why": "是：permit parallelism。"
+        },
+        {
+          "en": "It places many constraints on atomic actions.",
+          "zh": "它对原子动作加了很多限制。",
+          "why": "方向反了：应该是限制很少（few constraints）。"
+        },
+        {
+          "en": "It has modest computational and storage overhead.",
+          "zh": "它在计算和存储上的额外开销不大。",
+          "why": "是：modest overhead。"
+        }
+      ],
+      "answer": 2,
+      "explain": "5 条：扛得住故障、允许并行、开销不大（modest）、在延迟大的网络里也过得去、对原子动作的结构**限制很少**（few constraints）。",
+      "trap": "NOT 题里的干扰项只改了一个方向词：few 被换成了 many。",
+      "pages": "7",
+      "topic": "好的并发控制机制"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "A product price is stored at three sites. An update changes the price at two of them, but the third copy still shows the old price. Which concurrency problem is this?",
+        "zh": "一个商品的价格存在三个站点上。一次更新改了其中两个站点的价格，第三个副本还是旧价格。这是哪一个并发问题？"
+      },
+      "options": [
+        {
+          "en": "Lost update",
+          "zh": "丢失更新",
+          "why": "丢失更新是一个事务的更新被另一个事务盖掉。这里没有第二个事务，是副本之间不一致。"
+        },
+        {
+          "en": "Uncommitted dependency",
+          "zh": "未提交依赖",
+          "why": "这是读到了别的事务还没提交的数据。"
+        },
+        {
+          "en": "Inconsistent analysis",
+          "zh": "不一致分析",
+          "why": "这是统计的过程中数据被别的事务改了。"
+        },
+        {
+          "en": "Multiple-copy consistency problem",
+          "zh": "多副本一致性问题",
+          "why": "数据项在不同地点有副本，有一个副本没更新，数据库就不一致。"
+        }
+      ],
+      "answer": 3,
+      "explain": "数据有**副本**、有的副本没更新：**multiple-copy consistency problem**。这是数据分布以后才多出来的问题。",
+      "pages": "8",
+      "topic": "multiple-copy consistency problem",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which concurrency problem arises in a DDBMS as a result of data distribution, in addition to the problems of a centralized DBMS?",
+            "zh": "在集中式 DBMS 的那些问题之外，哪一个并发问题是 DDBMS 因为数据分布才多出来的？"
+          },
+          "answer": 3,
+          "explain": "lost update、uncommitted dependency、inconsistent analysis 在集中式 DBMS 里就有。因为数据分布（有副本）才多出来的是 **multiple-copy consistency problem**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "At site S1 the local schedule is serializable with T1 before T2. At site S2 the local schedule is serializable with T2 before T1. Is the global schedule serializable?",
+        "zh": "在站点 S1，本地调度可串行化，顺序是 T1 在 T2 前。在站点 S2，本地调度也可串行化，顺序是 T2 在 T1 前。全局调度可串行化吗？"
+      },
+      "options": [
+        {
+          "en": "Yes, because every local schedule is serializable.",
+          "zh": "可以，因为每个本地调度都可串行化。",
+          "why": "只满足了一个条件。还要求各站点的串行化顺序相同。"
+        },
+        {
+          "en": "Yes, because it is the union of the local schedules.",
+          "zh": "可以，因为它是各个本地调度的并集。",
+          "why": "全局调度确实是并集，但这不能保证它可串行化。"
+        },
+        {
+          "en": "No, because the local serialization orders differ.",
+          "zh": "不可以，因为各站点的本地串行化顺序不一样。",
+          "why": "条件是 local serialization orders are identical。这里 S1 和 S2 的顺序相反。"
+        },
+        {
+          "en": "No, because a global schedule is never serializable.",
+          "zh": "不可以，因为全局调度永远不可串行化。",
+          "why": "never 说得太满。顺序一致时全局调度就是可串行化的。"
+        }
+      ],
+      "answer": 2,
+      "explain": "两个条件都要满足：每个站点的调度可串行化，**并且**各站点的串行化顺序**相同**（identical）。这里 S1 是 T1 先，S2 是 T2 先，顺序不同。",
+      "trap": "两个条件只看一个：看到 every local schedule is serializable 就选 Yes。",
+      "pages": "9",
+      "topic": "distributed serializability"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "Which approach guarantees that concurrent execution is equivalent to one specific serial execution of the transactions?",
+        "zh": "哪一种办法保证并发执行等价于这些事务的一个特定的串行执行？"
+      },
+      "options": [
+        {
+          "en": "Locking",
+          "zh": "加锁",
+          "why": "加锁保证等价于某个串行执行，但事先说不准是哪个（unpredictable）。"
+        },
+        {
+          "en": "Timestamping",
+          "zh": "时间戳",
+          "why": "时间戳保证等价于一个特定的串行执行：按时间戳的先后。"
+        },
+        {
+          "en": "Replication",
+          "zh": "复制",
+          "why": "复制是给数据存多份，不是并发控制的办法。"
+        },
+        {
+          "en": "Fragmentation",
+          "zh": "分片",
+          "why": "分片是把关系切开，不是并发控制的办法。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Locking**：等价于**某个**（unpredictable）串行执行。\n**Timestamping**：等价于**特定的**（specific）串行执行，顺序就是时间戳的顺序。",
+      "pages": "10",
+      "topic": "locking 和 timestamping",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which approach guarantees only that concurrent execution is equivalent to some serial execution that cannot be predicted in advance?",
+            "zh": "哪一种办法只保证并发执行等价于某个事先无法预知的串行执行？"
+          },
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "A retailer's DDBMS has sites in four cities. Every request for a lock, from any site, is sent to a single lock manager at head office. Which protocol is in use?",
+        "zh": "一家零售商的 DDBMS 在四个城市有站点。任何站点的每一个加锁申请，都送到总部的同一个锁管理器。用的是哪种协议？"
+      },
+      "options": [
+        {
+          "en": "Centralized 2PL",
+          "zh": "集中式两段锁",
+          "why": "全系统只有一个锁管理器，一个站点存着所有加锁信息。"
+        },
+        {
+          "en": "Primary copy 2PL",
+          "zh": "主副本两段锁",
+          "why": "它有多个锁管理器，各管一组数据项。"
+        },
+        {
+          "en": "Distributed 2PL",
+          "zh": "分布式两段锁",
+          "why": "它在每个站点都有锁管理器。"
+        },
+        {
+          "en": "Majority locking",
+          "zh": "多数锁",
+          "why": "它要向超过一半存有副本的站点申请锁。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**a single lock manager**（只有一个锁管理器）是 centralized 2PL 的标志。",
+      "pages": "11",
+      "topic": "centralized 2PL",
+      "variants": [
+        {
+          "stem": {
+            "en": "A retailer's DDBMS has sites in four cities. Each site has its own lock manager, which manages the locks for the data stored at that site. To update a replicated item, every copy must be exclusively locked. Which protocol is in use?",
+            "zh": "一家零售商的 DDBMS 在四个城市有站点。每个站点有自己的锁管理器，管本站点数据的锁。要更新一个有副本的数据项，每个副本都要加排他锁。用的是哪种协议？"
+          },
+          "answer": 2,
+          "explain": "**每个站点**一个锁管理器、管本站数据；更新要锁住**所有**副本（write-all）：distributed 2PL。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Why is deadlock detection under centralized 2PL no more difficult than in a centralized DBMS?",
+        "zh": "为什么在集中式两段锁下，死锁检测并不比集中式 DBMS 难？"
+      },
+      "options": [
+        {
+          "en": "Because deadlock cannot occur when data is replicated",
+          "zh": "因为数据有副本时不会发生死锁",
+          "why": "课件没有这么说，有副本照样会死锁。"
+        },
+        {
+          "en": "Because there is only one lock manager",
+          "zh": "因为只有一个锁管理器",
+          "why": "所有加锁信息都在一个锁管理器手里，查死锁和集中式一样。"
+        },
+        {
+          "en": "Because every site keeps its own lock manager",
+          "zh": "因为每个站点都有自己的锁管理器",
+          "why": "这是 distributed 2PL；多个锁管理器恰恰让死锁处理更复杂。"
+        },
+        {
+          "en": "Because transactions are ordered by timestamps",
+          "zh": "因为事务按时间戳排了序",
+          "why": "这是时间戳方法，不是两段锁。"
+        }
+      ],
+      "answer": 1,
+      "explain": "centralized 2PL 的优点：实现直接；**only one lock manager**，所以死锁检测不比集中式 DBMS 难。",
+      "pages": "14",
+      "topic": "centralized 2PL 的优点"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Which of the following is a disadvantage of centralized 2PL?",
+        "zh": "下面哪一项是集中式两段锁的缺点？"
+      },
+      "options": [
+        {
+          "en": "Multiple lock managers make deadlock handling complex.",
+          "zh": "多个锁管理器让死锁处理变复杂。",
+          "why": "这是 primary copy 2PL 和 distributed 2PL 的缺点。集中式只有一个锁管理器。"
+        },
+        {
+          "en": "The central site is a bottleneck and reduces reliability.",
+          "zh": "中心站点是瓶颈，并且降低可靠性。",
+          "why": "课件：centralization 是 bottleneck，可靠性更低。"
+        },
+        {
+          "en": "A majority of the sites must agree to every lock.",
+          "zh": "每把锁都要多数站点同意。",
+          "why": "这是 majority locking 的做法。"
+        },
+        {
+          "en": "Its communication cost is higher than distributed 2PL.",
+          "zh": "它的通信成本比分布式两段锁高。",
+          "why": "课件只说它的通信成本相对低（relatively low）。"
+        }
+      ],
+      "answer": 1,
+      "explain": "centralized 2PL 的缺点都来自“集中”：所有加锁申请都挤到一个站点（**bottleneck**），这个站点一坏全系统受影响（**lower reliability**）。",
+      "pages": "14",
+      "topic": "centralized 2PL 的缺点"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "What is the main difference between primary copy 2PL and centralized 2PL?",
+        "zh": "主副本两段锁和集中式两段锁的主要区别是什么？"
+      },
+      "options": [
+        {
+          "en": "The coordinator must find where the primary copy is before sending lock requests.",
+          "zh": "协调器发加锁申请之前，必须先弄清主副本在哪。",
+          "why": "课件点明这是主要区别：要把申请送给管这个主副本的锁管理器。"
+        },
+        {
+          "en": "Primary copy 2PL needs a lock on more than half of the copies for a read.",
+          "zh": "主副本两段锁读数据时要锁住超过一半的副本。",
+          "why": "这是 majority locking。"
+        },
+        {
+          "en": "Primary copy 2PL keeps all locking information at a single site.",
+          "zh": "主副本两段锁把所有加锁信息放在一个站点。",
+          "why": "这是 centralized 2PL 自己的特点。"
+        },
+        {
+          "en": "Primary copy 2PL uses timestamps in place of locks for every update.",
+          "zh": "主副本两段锁每次更新都用时间戳代替锁。",
+          "why": "它仍然是加锁协议。"
+        }
+      ],
+      "answer": 0,
+      "explain": "centralized 2PL：所有申请都送同一个锁管理器。primary copy 2PL：锁管理器有多个，更新时协调器要先确定**主副本在哪**，再把申请送给对应的锁管理器。",
+      "pages": "15",
+      "topic": "primary copy 2PL"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Which statement about primary copy 2PL is correct?",
+        "zh": "关于主副本两段锁，下面哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "The site managing the locks for a primary copy must also store that copy.",
+          "zh": "管某个主副本的锁的站点，必须也存着这个副本。",
+          "why": "课件写的是 need not hold：不一定存着。"
+        },
+        {
+          "en": "Every copy of a replicated item is treated as a primary copy.",
+          "zh": "一个有副本的数据项，每个副本都算主副本。",
+          "why": "只选一个当主副本，其余是 slave copies。"
+        },
+        {
+          "en": "For each replicated item, one copy is primary and the rest are slave copies.",
+          "zh": "每个有副本的数据项，一个副本是主副本，其余是从副本。",
+          "why": "课件：选一个副本当 primary copy，其余的叫 slave copies。"
+        },
+        {
+          "en": "It removes every trace of centralization from the system.",
+          "zh": "它把系统里的集中成分去得一点不剩。",
+          "why": "它的缺点之一就是仍有一定程度的集中（still a degree of centralization）。"
+        }
+      ],
+      "answer": 2,
+      "explain": "primary copy 2PL：每个有副本的数据项选**一个主副本**，其余是**从副本**（slave copies）。选哪个站点灵活；管锁的站点不一定存着主副本。",
+      "trap": "两个干扰项带绝对词：must、every。",
+      "pages": "15–16",
+      "topic": "primary copy 2PL"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "Under distributed 2PL, a data item is replicated at five sites. How many copies must be exclusively locked before the item can be updated?",
+        "zh": "在分布式两段锁下，一个数据项在五个站点有副本。更新它之前，必须给几个副本加上排他锁？"
+      },
+      "options": [
+        {
+          "en": "One",
+          "zh": "一个",
+          "why": "只要一个副本的是读（read-one）。"
+        },
+        {
+          "en": "Three",
+          "zh": "三个",
+          "why": "超过一半就行，是 majority locking 的规则。"
+        },
+        {
+          "en": "Five",
+          "zh": "五个",
+          "why": "ROWA 的 write-all：更新前所有副本都要加排他锁。"
+        },
+        {
+          "en": "None",
+          "zh": "一个都不用",
+          "why": "更新一定要加排他锁。"
+        }
+      ],
+      "answer": 2,
+      "explain": "distributed 2PL 在数据有副本时实现 **ROWA**：read-**one**（读任意一个副本），write-**all**（更新前锁住**全部**副本）。",
+      "trap": "题干有两个条件：哪种协议、读还是写。majority locking 才是“过半”。",
+      "pages": "17",
+      "topic": "ROWA",
+      "variants": [
+        {
+          "stem": {
+            "en": "Under majority locking, a data item is replicated at five sites. What is the minimum number of sites that must grant the lock before a transaction can update the item?",
+            "zh": "在多数锁下，一个数据项在五个站点有副本。事务要更新它，最少要有几个站点同意给锁？"
+          },
+          "answer": 1,
+          "options": [
+            {
+              "en": "One",
+              "zh": "一个",
+              "why": "多数锁不管读写都要过半。"
+            },
+            {
+              "en": "Three",
+              "zh": "三个",
+              "why": "超过 5 的一半，最少是 3。"
+            },
+            {
+              "en": "Five",
+              "zh": "五个",
+              "why": "全部锁住是 distributed 2PL 的 write-all。多数锁正是为了不用锁全部。"
+            },
+            {
+              "en": "Two",
+              "zh": "两个",
+              "why": "2 没有超过 5 的一半。"
+            }
+          ],
+          "explain": "majority locking：要拿到**超过一半**（more than half）站点的锁。5 个站点最少 3 个。"
+        },
+        {
+          "stem": {
+            "en": "Under distributed 2PL, a data item is replicated at five sites. How many copies does a transaction need in order to read the item?",
+            "zh": "在分布式两段锁下，一个数据项在五个站点有副本。事务要读它，需要用几个副本？"
+          },
+          "answer": 0,
+          "options": [
+            {
+              "en": "Any one copy",
+              "zh": "任意一个副本",
+              "why": "ROWA 的 read-one：任何一个副本都可以用来读。"
+            },
+            {
+              "en": "Any three copies",
+              "zh": "任意三个副本",
+              "why": "过半是 majority locking 的规则。"
+            },
+            {
+              "en": "All five copies",
+              "zh": "全部五个副本",
+              "why": "全部锁住是更新时的要求（write-all）。"
+            },
+            {
+              "en": "Only the primary copy",
+              "zh": "只能用主副本",
+              "why": "主副本是 primary copy 2PL 的概念。"
+            }
+          ],
+          "explain": "ROWA 的前一半：read-**one**，任何一个副本都可以用来读。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "When the data is not replicated, distributed 2PL is equivalent to which protocol?",
+        "zh": "数据没有副本时，分布式两段锁等同于哪种协议？"
+      },
+      "options": [
+        {
+          "en": "Centralized 2PL",
+          "zh": "集中式两段锁",
+          "why": "集中式只有一个锁管理器；distributed 2PL 每个站点一个，不等同。"
+        },
+        {
+          "en": "Primary copy 2PL",
+          "zh": "主副本两段锁",
+          "why": "课件：数据没有副本（not replicated）时，这个协议等同于 primary copy 2PL。"
+        },
+        {
+          "en": "Majority locking",
+          "zh": "多数锁",
+          "why": "多数锁是 distributed 2PL 的扩展，针对的是有副本的情况。"
+        },
+        {
+          "en": "Timestamping",
+          "zh": "时间戳方法",
+          "why": "它不是加锁协议。"
+        }
+      ],
+      "answer": 1,
+      "explain": "没有副本时，每个数据项只有一份，这一份就相当于主副本，由它所在站点的锁管理器管：和 **primary copy 2PL** 一样。",
+      "pages": "17",
+      "topic": "distributed 2PL"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "A data item is replicated at seven sites. Under majority locking, a transaction asks for a lock but gets it from only three sites before the timeout. What must it do?",
+        "zh": "一个数据项在七个站点有副本。在多数锁下，一个事务申请锁，到超时为止只有三个站点同意。它必须怎么做？"
+      },
+      "options": [
+        {
+          "en": "Go ahead, because three sites have agreed",
+          "zh": "继续做，因为已经有三个站点同意了",
+          "why": "7 个站点要超过一半，至少 4 个。3 个不够。"
+        },
+        {
+          "en": "Cancel its request and tell all sites that it has cancelled",
+          "zh": "取消申请，并把取消通知所有站点",
+          "why": "没在规定时间内拿到多数：取消申请，并通知所有站点。"
+        },
+        {
+          "en": "Wait for as long as it takes, without telling any site",
+          "zh": "一直等下去，不通知任何站点",
+          "why": "课件说的是超时就取消，并且要通知所有站点。"
+        },
+        {
+          "en": "Take exclusive locks on the three copies and update only those",
+          "zh": "给这三个副本加排他锁，只更新它们",
+          "why": "没拿到多数就没有拿到锁，不能更新。"
+        }
+      ],
+      "answer": 1,
+      "explain": "7 个站点的多数是 **4 个以上**。只拿到 3 个，又到了 timeout：**取消申请**，并把取消**通知所有站点**。拿到多数时，也要通知所有站点它拿到锁了。",
+      "pages": "19",
+      "topic": "majority locking"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Under majority locking, which statement about locks on a majority of the copies is correct?",
+        "zh": "在多数锁下，关于“在多数副本上持有的锁”，下面哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "Only one transaction at a time can hold a shared lock.",
+          "zh": "同一时间只有一个事务能持有共享锁。",
+          "why": "共享锁可以有任意多个事务同时持有。"
+        },
+        {
+          "en": "Any number of transactions can hold an exclusive lock.",
+          "zh": "任意多个事务可以持有排他锁。",
+          "why": "排他锁同一时间只能有一个事务持有。"
+        },
+        {
+          "en": "Many transactions can share a shared lock, but only one can hold an exclusive lock.",
+          "zh": "很多事务可以同时持有共享锁，但只有一个能持有排他锁。",
+          "why": "课件：任意多个事务可以同时在多数副本上持有共享锁；排他锁只能一个。"
+        },
+        {
+          "en": "No lock of either kind can be held by two transactions.",
+          "zh": "两种锁都不能被两个事务同时持有。",
+          "why": "共享锁可以多个事务同时持有。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**shared lock**（共享锁，读）：任意多个事务可以同时在多数副本上持有。**exclusive lock**（排他锁，写）：只有一个事务能持有。",
+      "trap": "前两个干扰项把 shared 和 exclusive 的规则对调了。",
+      "pages": "19",
+      "topic": "majority locking"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "Why was majority locking introduced as an extension of distributed 2PL?",
+        "zh": "为什么要提出多数锁，作为分布式两段锁的扩展？"
+      },
+      "options": [
+        {
+          "en": "So that an update need not lock every copy of the item",
+          "zh": "为了更新前不必锁住有副本的数据项的全部副本",
+          "why": "课件：避免更新前要锁住所有副本。"
+        },
+        {
+          "en": "To bring all lock managers back to one single site",
+          "zh": "为了把所有锁管理器收回到一个站点",
+          "why": "那是集中式的做法。多数锁仍然是分散管锁。"
+        },
+        {
+          "en": "To make the protocol simpler than distributed 2PL",
+          "zh": "为了让协议比分布式两段锁更简单",
+          "why": "正相反：它的缺点就是协议更复杂。"
+        },
+        {
+          "en": "To let a read use any single copy without a lock",
+          "zh": "为了让读可以不加锁地用任意一个副本",
+          "why": "多数锁里读也要向超过一半的站点申请锁。"
+        }
+      ],
+      "answer": 0,
+      "explain": "distributed 2PL 更新前要锁住**全部**副本（write-all）。majority locking 改成只要**超过一半**，代价是协议更复杂、死锁检测更复杂。",
+      "pages": "19–20",
+      "topic": "majority locking"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "Which comparison of communication cost is correct?",
+        "zh": "下面哪一句对通信成本的比较是正确的？"
+      },
+      "options": [
+        {
+          "en": "Distributed 2PL costs less than primary copy 2PL.",
+          "zh": "分布式两段锁比主副本两段锁成本低。",
+          "why": "方向反了：distributed 比 primary copy 高。"
+        },
+        {
+          "en": "Majority locking costs more than distributed 2PL.",
+          "zh": "多数锁比分布式两段锁成本高。",
+          "why": "方向反了：majority 比 distributed 低。"
+        },
+        {
+          "en": "Centralized 2PL has a relatively high cost.",
+          "zh": "集中式两段锁的成本相对高。",
+          "why": "课件写的是相对低（relatively low）。"
+        },
+        {
+          "en": "Primary copy 2PL costs less than centralized 2PL.",
+          "zh": "主副本两段锁比集中式两段锁成本低。",
+          "why": "课件：primary copy 的通信成本 lower than centralized。"
+        }
+      ],
+      "answer": 3,
+      "explain": "课件给的三句相对关系：primary copy 比 centralized **低**；distributed 比 primary copy **高**；majority 比 distributed **低**。centralized 自己是“相对低”。",
+      "trap": "四个选项只差方向词。先在草稿上写下三句关系，再逐个对。",
+      "pages": "14–20",
+      "topic": "4 种协议的通信成本"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "Which of the four locking protocols does NOT use more than one lock manager?",
+        "zh": "四种加锁协议里，哪一种不使用多于一个的锁管理器？"
+      },
+      "options": [
+        {
+          "en": "Majority locking",
+          "zh": "多数锁",
+          "why": "它是 distributed 2PL 的扩展，锁管理器分在各个站点。"
+        },
+        {
+          "en": "Distributed 2PL",
+          "zh": "分布式两段锁",
+          "why": "它在每个站点都有锁管理器。"
+        },
+        {
+          "en": "Primary copy 2PL",
+          "zh": "主副本两段锁",
+          "why": "它有多个锁管理器，各管一组数据项。"
+        },
+        {
+          "en": "Centralized 2PL",
+          "zh": "集中式两段锁",
+          "why": "全系统只有一个锁管理器。"
+        }
+      ],
+      "answer": 3,
+      "explain": "只有 **centralized 2PL** 是一个锁管理器。所以它的死锁检测不难，但也因此成了瓶颈、可靠性低。",
+      "pages": "11–20",
+      "topic": "4 种协议的锁管理器"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "Distributed 2PL and majority locking share the same advantage. What is it?",
+        "zh": "分布式两段锁和多数锁有一个相同的优点。是什么？"
+      },
+      "options": [
+        {
+          "en": "Deadlock detection is as easy as in a centralized DBMS.",
+          "zh": "死锁检测和集中式 DBMS 一样容易。",
+          "why": "这是 centralized 2PL 的优点。这两种协议的死锁处理都更复杂。"
+        },
+        {
+          "en": "Locks are handled in a decentralized manner.",
+          "zh": "用分散的方式管锁。",
+          "why": "两页写的是同一句：分散管锁，避开集中控制的缺点。"
+        },
+        {
+          "en": "Only the primary copy ever needs to be locked.",
+          "zh": "永远只需要给主副本加锁。",
+          "why": "主副本是 primary copy 2PL 的概念。"
+        },
+        {
+          "en": "The protocol is simple and easy to implement.",
+          "zh": "协议简单、容易实现。",
+          "why": "实现直接是 centralized 2PL 的优点；majority locking 的缺点正是协议更复杂。"
+        }
+      ],
+      "answer": 1,
+      "explain": "两种协议都把锁管理器分到各个站点，所以优点相同：**decentralized**（分散）管锁，避开了集中控制的缺点（瓶颈、可靠性低）。",
+      "pages": "18–20",
+      "topic": "distributed 2PL 和 majority locking 的优点"
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "Under centralized 2PL, the lock manager receives a lock request that is not compatible with the locks that already exist. What does it do?",
+        "zh": "在集中式两段锁下，锁管理器收到一个加锁申请，它和已有的锁不相容。锁管理器怎么做？"
+      },
+      "options": [
+        {
+          "en": "It makes the request wait in a queue until it can be granted.",
+          "zh": "把申请放进队列，等到可以发锁为止。",
+          "why": "不相容：放进队列里等。"
+        },
+        {
+          "en": "It grants the lock and rolls back the other transaction.",
+          "zh": "发锁，并回滚另一个事务。",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "It forwards the request to the lock manager at another site.",
+          "zh": "把申请转给另一个站点的锁管理器。",
+          "why": "集中式只有一个锁管理器，没有别的可转。"
+        },
+        {
+          "en": "It tells every site that the request has been cancelled.",
+          "zh": "通知所有站点这个申请已被取消。",
+          "why": "取消并通知所有站点，是 majority locking 里没拿到多数时的做法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "相容：回一条消息给发起的站点，确认**已发锁**（granted）。不相容：把申请放进**队列**（queue），等到能发锁为止。",
+      "pages": "13",
+      "topic": "centralized 2PL 怎么运作"
+    }
+  ]
+}
