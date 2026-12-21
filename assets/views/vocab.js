@@ -5,6 +5,7 @@ import { h, shuffle, crumbs, empty, seg, put } from '../dom.js';
 import { course as loadCourse, chapterLabel } from '../content.js';
 import * as store from '../store.js';
 import { sayButton } from '../gloss.js';
+import { diff } from '../qtypes.js';
 
 const BATCH = 20;
 const KIND = { term: '课程术语', word: '英语词' };
@@ -215,19 +216,4 @@ function detail(v) {
     h('div', null, h('strong', { class: 'en' }, v.en), '　', v.zh),
     v.note ? h('div', { class: 'small zh' }, v.note) : null,
     v.eg ? h('div', { class: 'small', style: 'margin-top:.4rem' }, h('span', { class: 'en' }, v.eg.en), v.eg.zh ? h('div', { class: 'zh' }, v.eg.zh) : null) : null);
-}
-
-// 逐字母比对（最长公共子序列）：same 两边都有；miss 正确写法里有、你没写；extra 你多写的
-function diff(typed, target) {
-  const a = typed.toLowerCase(), b = target.toLowerCase();
-  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const out = [];
-  let i = 0, j = 0;
-  while (i < a.length || j < b.length) {
-    if (i < a.length && j < b.length && a[i] === b[j]) { out.push(['same', target[j]]); i++; j++; }
-    else if (j < b.length && (i >= a.length || dp[i][j + 1] >= dp[i + 1][j])) { out.push(['miss', target[j]]); j++; }
-    else { out.push(['extra', typed[i]]); i++; }
-  }
-  return out;
 }

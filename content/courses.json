@@ -16,6 +16,29 @@
         }
       ]
     },
+    {
+      "id": "ielts",
+      "code": "IELTS",
+      "zh": "雅思",
+      "en": "Academic",
+      "exam": "学术类：听力、阅读、写作、口语",
+      "chapters": [
+        {
+          "id": "reading-01",
+          "label": "阅读 1",
+          "en": "Why We Forget",
+          "zh": "遗忘曲线：判断题、填空题、选择题、选标题",
+          "source": "自己写的文章，约 400 词"
+        },
+        {
+          "id": "listening-01",
+          "label": "听力 1",
+          "en": "Joining an evening course",
+          "zh": "电话报名：听写姓名、号码、日期、价钱",
+          "source": "录音由浏览器朗读"
+        }
+      ]
+    },
     { "id": "cse241w", "code": "CSE241W", "zh": "软件工程", "chapters": [] },
     { "id": "cse342w", "code": "CSE342W", "zh": "可靠性与容错", "chapters": [] },
     { "id": "cmt321w", "code": "CMT321W", "zh": "数据库", "chapters": [] }

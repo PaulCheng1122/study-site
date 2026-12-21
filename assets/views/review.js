@@ -4,6 +4,7 @@ import { h, crumbs, empty } from '../dom.js';
 import { course as loadCourse } from '../content.js';
 import * as store from '../store.js';
 import { rich } from '../gloss.js';
+import { rightText, pickText } from '../qtypes.js';
 
 const LAST = { wrong: ['上次答错', 'bad'], guess: ['上次猜对', 'gold'], ok: ['上次答对', 'ok'] };
 
@@ -25,7 +26,7 @@ export default async function review(root, [cid]) {
     h('p', { class: 'small muted' }, '想先自己再做一遍就直接点重测。下面每题点开能看答案和讲解。'),
     h('div', { class: 'stack' }, list.map(q => {
       const r = store.qrec(q.key);
-      const right = q.options[q.answer];
+      const right = rightText(q);
       const lastPick = [...r.hist].reverse().find(x => x.r === 'wrong' && x.pick != null);
       return h('details', { class: 'card' },
         h('summary', { style: 'cursor:pointer' },
@@ -35,7 +36,7 @@ export default async function review(root, [cid]) {
         h('div', { class: 'stack', style: 'margin-top:.8rem' },
           q.stem.zh ? h('p', { class: 'zh' }, q.stem.zh) : null,
           h('p', null, h('strong', null, '正确答案：'), h('span', { class: 'en' }, rich(right.en, opt)), right.zh ? `（${right.zh}）` : ''),
-          lastPick && q.options[lastPick.pick] && !q.variants ? h('p', { class: 'zh' }, `我上次选的：${q.options[lastPick.pick].en}`) : null,
+          lastPick && !q.variants && pickText(q, lastPick.pick) ? h('p', { class: 'zh' }, `我上次答的：${pickText(q, lastPick.pick)}`) : null,
           h('div', { class: 'rich' }, rich(q.explain, opt)),
           q.trap ? h('div', { class: 'trap rich' }, rich(q.trap, opt)) : null,
           q.pages ? h('p', { class: 'small muted' }, `课件第 ${q.pages} 页`) : null));

@@ -52,11 +52,66 @@ def unique_ids(where, items):
         seen.add(i)
 
 
-def check_form(where, f, base=None):
-    """一道题（或它的一种问法）。问法里没写的字段沿用原题的。"""
+def check_stimulus(where, get, data):
+    """题目带的文章或录音：指向的材料要存在，at 要真能在那一段（句）里找到。"""
+    for key, pool, unit, idx in (("passage", "passages", "paras", "para"), ("audio", "audios", "lines", "line")):
+        ref = get(key)
+        if ref is None:
+            continue
+        item = next((x for x in data.get(pool, []) if x.get("id") == ref), None)
+        if item is None:
+            err(where, f"{key} 写的是 {ref!r}，但这一章的 {pool} 里没有它")
+            return
+        at = get("at")
+        if not at:
+            warn(where, "没写 at：答完以后没法标出答案在材料的哪一句")
+            return
+        seq = item.get(unit, [])
+        i = at.get(idx)
+        if not isinstance(i, int) or not 0 <= i < len(seq):
+            err(where, f"at.{idx} 要是 0 到 {len(seq) - 1} 的整数，现在是 {i!r}")
+            return
+        text = seq[i] if key == "passage" else seq[i].get("text", "")
+        if at.get("text") and at["text"] not in text:
+            err(where, f"at.text 在第 {i} 段（句）里找不到，要和原文一字不差：{at['text'][:40]!r}")
+
+
+def check_form(where, f, base=None, data=None):
+    """一道题（或它的一种问法）。问法里没写的字段沿用原题的。
+    返回：选择题的正确答案是不是唯一最长的选项；别的题型返回 None。"""
     get = lambda k: f.get(k, (base or {}).get(k))
+    kind = get("type") or "mcq"
     stem = get("stem") or {}
     need_text(where, stem, "en", "zh")
+    if not isinstance(get("explain"), str) or not get("explain").strip():
+        err(where, "缺 explain")
+    if re.search(r"第\s*\d+\s*章|chapter\s*\d+", stem.get("en", "") + stem.get("zh", ""), re.I):
+        warn(where, "题干里写了章节号，等于提示答案在哪一章")
+    check_stimulus(where, get, data or {})
+
+    if kind == "tfng":
+        if get("answer") not in ("T", "F", "NG"):
+            err(where, f"判断题的 answer 只能是 \"T\"、\"F\"、\"NG\"，现在是 {get('answer')!r}")
+        return None
+    if kind == "gap":
+        answers = get("answers")
+        good = isinstance(answers, list) and answers and all(isinstance(a, str) and a.strip() for a in answers)
+        if not good:
+            err(where, "填空题要有 answers：所有算对的写法")
+        if "____" not in stem.get("en", ""):
+            err(where, "填空题的英文题干里要用 ______ 表示空")
+        mx = get("max")
+        if mx is not None and (not isinstance(mx, int) or not 1 <= mx <= 5):
+            err(where, f"max 是最多几个词，写 1–5 的整数，现在是 {mx!r}")
+        elif good and isinstance(mx, int) and not get("num"):
+            for a in answers:
+                if len(a.split()) > mx:
+                    err(where, f"答案 {a!r} 自己就超过了 max={mx}")
+        return None
+    if kind != "mcq":
+        err(where, f"不认识的题型：{kind!r}")
+        return None
+
     opts = get("options") or []
     if not 3 <= len(opts) <= 6:
         err(where, f"选项要 3–6 个，现在 {len(opts)} 个")
@@ -66,15 +121,11 @@ def check_form(where, f, base=None):
     if not isinstance(ans, int) or not 0 <= ans < len(opts):
         err(where, f"answer 要是选项的序号（从 0 开始），现在是 {ans!r}")
         return None
-    if not isinstance(get("explain"), str) or not get("explain").strip():
-        err(where, "缺 explain")
     ens = [o.get("en", "") for o in opts]
     if len(set(e.strip().lower() for e in ens)) < len(ens):
         err(where, "有两个选项的英文一样")
     if re.search(r"\b(all|none) of the above\b|\bboth [a-d] and [a-d]\b", " ".join(ens), re.I) and get("shuffle") is not False:
         err(where, "选项会被打乱，不能写 all of the above / both A and B；一定要这样写就加 \"shuffle\": false")
-    if re.search(r"第\s*\d+\s*章|chapter\s*\d+", stem.get("en", "") + stem.get("zh", ""), re.I):
-        warn(where, "题干里写了章节号，等于提示答案在哪一章")
     lens = [len(e) for e in ens]
     return lens[ans] == max(lens) and lens.count(max(lens)) == 1
 
@@ -85,8 +136,17 @@ def check_chapter(cid, ch):
     if data is None:
         return 0, 0, 0, []
     notes, vocab, questions = data.get("notes", []), data.get("vocab", []), data.get("questions", [])
-    for name, items in (("notes", notes), ("vocab", vocab), ("questions", questions)):
+    passages, audios = data.get("passages", []), data.get("audios", [])
+    for name, items in (("notes", notes), ("vocab", vocab), ("questions", questions), ("passages", passages), ("audios", audios)):
         unique_ids(f"{where} {name}", items)
+    for x in passages:
+        need_text(f"{where} 文章 {x.get('id')}", x, "title")
+        if not x.get("paras") or any(not isinstance(t, str) or not t.strip() for t in x["paras"]):
+            err(f"{where} 文章 {x.get('id')}", "paras 要是一段一段的文字")
+    for x in audios:
+        need_text(f"{where} 录音 {x.get('id')}", x, "title")
+        if not x.get("lines") or any(not isinstance(l.get("text"), str) or not l["text"].strip() for l in x["lines"]):
+            err(f"{where} 录音 {x.get('id')}", "lines 的每一句都要有 text")
 
     for n in notes:
         w = f"{where} 讲解 {n.get('id')}"
@@ -157,11 +217,11 @@ def check_chapter(cid, ch):
     longest = []
     for q in questions:
         w = f"{where} 题 {q.get('id')}"
-        r = check_form(w, q)
+        r = check_form(w, q, None, data)
         if r is not None:
             longest.append(r)
         for k, var in enumerate(q.get("variants", []), 1):
-            r = check_form(f"{w} 问法{k}", var, q)
+            r = check_form(f"{w} 问法{k}", var, q, data)
             if r is not None:
                 longest.append(r)
     return len(notes), len(vocab), len(questions), longest

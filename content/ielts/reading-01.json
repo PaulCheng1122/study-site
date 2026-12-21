@@ -1,0 +1,203 @@
+{
+  "notes": [
+    {
+      "id": "n01", "title": "判断题：三种答案怎么分", "en": "TRUE / FALSE / NOT GIVEN",
+      "gist": "先在原文里找到对应的那一句，再看它和题目是**一个意思**、**相反**，还是**根本没说**。",
+      "blocks": [
+        { "type": "terms", "items": [
+          { "term": "TRUE", "name": "对", "zh": "原文说了同样的意思，只是换了说法", "en": "The passage says the same thing, usually in **different words**." },
+          { "term": "FALSE", "name": "错", "zh": "原文说的和题目相反，你能指出相反的那一句", "en": "The passage says the **opposite**. You can point to the sentence." },
+          { "term": "NOT GIVEN", "name": "没提到", "zh": "原文没有这个信息，说不出对还是错", "en": "The passage gives **no information** about it." }
+        ] },
+        { "type": "trap", "text": "FALSE 和 NOT GIVEN 最容易混。问自己：原文里有没有一句话和题目**对着干**？有，是 FALSE；找不到，是 NOT GIVEN。不要用自己的常识去补。" }
+      ]
+    },
+    {
+      "id": "n02", "title": "填空题：四条规矩", "en": "sentence completion",
+      "gist": "填空题的答案就在原文里，照抄原词。丢分多半丢在**字数**和**拼写**上。",
+      "blocks": [
+        { "type": "list", "items": [
+          { "zh": "答案必须是原文里的原词，不要自己换说法。", "en": "Use words **from the passage**. Do not change them." },
+          { "zh": "看清字数限制。超过了，即使词是对的也算错。", "en": "**ONE WORD ONLY** means one word. **NO MORE THAN TWO WORDS** means one or two." },
+          { "zh": "拼写错了算错。大小写不扣分。", "en": "**Spelling** must be correct. Capital letters do not matter." },
+          { "zh": "题目一般跟着原文的顺序走：下一题的答案在上一题的后面。", "en": "Questions usually follow the **order of the passage**." }
+        ] }
+      ]
+    },
+    {
+      "id": "n03", "title": "题目会换一种说法", "en": "paraphrase",
+      "gist": "题目很少照搬原文。认得出**同义替换**，才找得到答案在哪一句。",
+      "blocks": [
+        { "type": "table", "head": ["原文可能这样说", "题目会这样说"], "rows": [
+          ["a lack of effort", "not trying hard enough"],
+          ["rose sharply", "increased quickly"],
+          ["the majority of students", "most students"],
+          ["was first published", "originally appeared"]
+        ] },
+        { "type": "trap", "text": "看到选项里的词和原文一模一样，先别急着选。干扰项最爱照搬原文的词，再把主语或者方向换掉。" }
+      ]
+    }
+  ],
+
+  "passages": [
+    {
+      "id": "p1",
+      "title": "Why We Forget",
+      "letters": true,
+      "paras": [
+        "Anyone who has prepared for an examination knows the frustration of learning something thoroughly one evening and finding much of it gone a few days later. For a long time, this was regarded simply as a weakness of character or a lack of effort. It was not until the late nineteenth century that forgetting was measured with any precision.",
+        "The first person to do so was the German psychologist Hermann Ebbinghaus. Working alone, and using himself as the only subject, he memorised long lists of 'nonsense syllables': three-letter combinations such as DAX or BOK, which he had invented precisely because they meant nothing. Ordinary words, he reasoned, are linked to things a person already knows, and this makes some of them much easier to remember than others. Meaningless syllables removed that problem.",
+        "After learning a list until he could repeat it without error, Ebbinghaus waited for a fixed period, which ranged from twenty minutes to a month. He then measured how much time he needed to learn the same list again. The less time he needed, the more he must have retained. He published his results in 1885, and the pattern they revealed has become known as the 'forgetting curve'.",
+        "The curve is steep at first and then becomes almost flat. Within an hour, Ebbinghaus had lost more than half of what he had learned, and after a day roughly two thirds had gone. From then on, however, the decline slowed dramatically: about a fifth of the material was still available a month later. Forgetting, in other words, is not a steady leak but a sudden early loss followed by a long, slow fade.",
+        "Ebbinghaus also noticed something that students still tend to ignore. A list studied several times with gaps in between was remembered better than a list studied the same number of times in a single sitting. Later researchers have confirmed this 'spacing effect' repeatedly, with schoolchildren as well as adults, and with meaningful material as well as nonsense.",
+        "More recent work has added a second finding. Trying to recall information, for example by answering questions about it, strengthens memory more than reading the same information again. In experiments, students who reread a text usually feel more confident than those who are tested on it, yet a week later it is the tested group that remembers more. The feeling of knowing, it seems, is a poor guide to what will actually be remembered."
+      ]
+    }
+  ],
+
+  "vocab": [
+    { "id": "w01", "kind": "word", "en": "frustration", "zh": "沮丧、挫败感", "spell": true },
+    { "id": "w02", "kind": "word", "en": "thoroughly", "zh": "彻底地、非常仔细地", "spell": true },
+    { "id": "w03", "kind": "word", "en": "regard", "forms": ["regarded"], "zh": "把……看作", "note": "be regarded as：被看作" },
+    { "id": "w04", "kind": "word", "en": "precision", "zh": "精确", "spell": true },
+    { "id": "w05", "kind": "word", "en": "psychologist", "zh": "心理学家", "spell": true },
+    { "id": "w06", "kind": "word", "en": "subject", "zh": "实验对象（被测试的人）", "note": "这里不是“科目”" },
+    { "id": "w07", "kind": "word", "en": "memorise", "forms": ["memorised", "memorize", "memorized"], "zh": "背下来、记住", "spell": true },
+    { "id": "w08", "kind": "word", "en": "syllable", "zh": "音节", "spell": true },
+    { "id": "w09", "kind": "word", "en": "nonsense", "zh": "没有意义的东西" },
+    { "id": "w10", "kind": "word", "en": "invent", "forms": ["invented"], "zh": "发明、编出来" },
+    { "id": "w11", "kind": "word", "en": "precisely", "zh": "恰恰、正是" },
+    { "id": "w12", "kind": "word", "en": "ordinary", "zh": "普通的" },
+    { "id": "w13", "kind": "word", "en": "retain", "forms": ["retained"], "zh": "记住、保留" },
+    { "id": "w14", "kind": "word", "en": "reveal", "forms": ["revealed"], "zh": "揭示、显示出" },
+    { "id": "w15", "kind": "word", "en": "pattern", "zh": "规律、模式" },
+    { "id": "w16", "kind": "word", "en": "steep", "zh": "陡的" },
+    { "id": "w17", "kind": "word", "en": "roughly", "zh": "大约" },
+    { "id": "w18", "kind": "word", "en": "decline", "zh": "下降" },
+    { "id": "w19", "kind": "word", "en": "dramatically", "zh": "大幅度地", "spell": true },
+    { "id": "w20", "kind": "word", "en": "steady", "zh": "稳定的、匀速的" },
+    { "id": "w21", "kind": "word", "en": "leak", "zh": "漏" },
+    { "id": "w22", "kind": "word", "en": "fade", "zh": "逐渐消失" },
+    { "id": "w23", "kind": "word", "en": "ignore", "zh": "忽视、不理会" },
+    { "id": "w24", "kind": "word", "en": "sitting", "zh": "一次坐下来学习的时间", "note": "in a single sitting：一口气" },
+    { "id": "w25", "kind": "word", "en": "confirm", "forms": ["confirmed"], "zh": "证实" },
+    { "id": "w26", "kind": "word", "en": "repeatedly", "zh": "一次又一次地", "spell": true },
+    { "id": "w27", "kind": "word", "en": "recall", "zh": "回忆、想起来" },
+    { "id": "w28", "kind": "word", "en": "strengthen", "zh": "加强", "spell": true },
+    { "id": "w29", "kind": "word", "en": "confident", "zh": "有信心的、有把握的", "spell": true },
+    { "id": "w30", "kind": "word", "en": "guide", "zh": "依据、指引", "note": "a poor guide to：靠它来判断并不准" },
+    { "id": "w31", "kind": "word", "en": "volunteer", "zh": "志愿者" },
+    { "id": "w32", "kind": "word", "en": "criticise", "forms": ["criticised", "criticize", "criticized"], "zh": "批评" },
+    { "id": "w33", "kind": "word", "en": "fault", "zh": "毛病、过错" },
+    { "id": "w34", "kind": "word", "en": "benefit", "zh": "好处" },
+    { "id": "w35", "kind": "word", "en": "heading", "zh": "标题" },
+    { "id": "w36", "kind": "word", "en": "meaningless", "zh": "没有意义的" },
+    { "id": "w37", "kind": "word", "en": "finding", "zh": "研究发现" },
+    { "id": "w38", "kind": "word", "en": "available", "zh": "还在的、可以用的" }
+  ],
+
+  "questions": [
+    {
+      "id": "q01", "type": "tfng", "passage": "p1",
+      "stem": { "en": "Before Ebbinghaus's work, people usually explained forgetting as a fault in a person's character or effort.", "zh": "在 Ebbinghaus 的研究之前，人们通常把遗忘解释成一个人性格或努力上的毛病。" },
+      "answer": "T",
+      "at": { "para": 0, "text": "this was regarded simply as a weakness of character or a lack of effort" },
+      "explain": "A 段说，很长一段时间里，遗忘只被看作 a weakness of character or a lack of effort（性格上的弱点，或者不够努力）。\n题目把 weakness 换成了 fault，把 regarded as 换成了 explained as，意思一样，所以是 TRUE。",
+      "topic": "判断题 · 同义替换"
+    },
+    {
+      "id": "q02", "type": "tfng", "passage": "p1",
+      "stem": { "en": "Ebbinghaus tested the memory of a large group of volunteers.", "zh": "Ebbinghaus 测试了一大群志愿者的记忆。" },
+      "answer": "F",
+      "at": { "para": 1, "text": "Working alone, and using himself as the only subject" },
+      "explain": "B 段说他 working alone，而且 using himself as the only subject（只拿自己当实验对象）。\n题目说的是一大群志愿者，和原文正好相反，所以是 FALSE。",
+      "trap": "FALSE 要能在原文里指出**说法相反**的那一句。这里 the only subject 和 a large group 直接对着干。",
+      "topic": "判断题 · FALSE"
+    },
+    {
+      "id": "q03", "type": "tfng", "passage": "p1",
+      "stem": { "en": "Other psychologists criticised Ebbinghaus's results when they first appeared.", "zh": "Ebbinghaus 的结果刚发表时，其他心理学家提出了批评。" },
+      "answer": "NG",
+      "at": { "para": 2, "text": "He published his results in 1885" },
+      "explain": "C 段只说他 1885 年发表了结果，这个规律后来叫 forgetting curve。\n别人当时怎么评价，文章一个字都没提：没说批评，也没说没批评。所以是 NOT GIVEN。",
+      "trap": "NOT GIVEN 不等于 FALSE。原文要是写了“大家都很赞同”，这句才是 FALSE；什么都没写，就是 NOT GIVEN。",
+      "topic": "判断题 · NOT GIVEN"
+    },
+    {
+      "id": "q04", "type": "tfng", "passage": "p1",
+      "stem": { "en": "According to the forgetting curve, memory is lost at the same speed throughout the first month.", "zh": "按遗忘曲线，第一个月里记忆流失的速度一直是一样的。" },
+      "answer": "F",
+      "at": { "para": 3, "text": "is not a steady leak but a sudden early loss followed by a long, slow fade" },
+      "explain": "D 段：曲线 steep at first（开始很陡），然后 almost flat（几乎变平）；遗忘 is not a steady leak（不是匀速地漏）。\n题目说速度一直一样，和原文相反，所以是 FALSE。",
+      "topic": "判断题 · FALSE"
+    },
+    {
+      "id": "q05", "type": "gap", "passage": "p1", "max": 1,
+      "stem": { "en": "Ebbinghaus measured memory by recording how much ______ he needed to learn a list for the second time.", "zh": "Ebbinghaus 衡量记忆的办法，是记录第二次学会同一张表需要多少 ______。" },
+      "answers": ["time"],
+      "at": { "para": 2, "text": "He then measured how much time he needed to learn the same list again." },
+      "explain": "C 段：He then measured how much **time** he needed to learn the same list again。\n题目把 learn the same list again 换成了 learn a list for the second time。需要的时间越少，说明记住的越多。",
+      "topic": "填空题 · 一个词"
+    },
+    {
+      "id": "q06", "type": "gap", "passage": "p1", "max": 2,
+      "stem": { "en": "The pattern in his results is now known as the ______.", "zh": "他的结果呈现的规律，现在被称为 ______。" },
+      "answers": ["forgetting curve"],
+      "at": { "para": 2, "text": "the pattern they revealed has become known as the 'forgetting curve'" },
+      "explain": "C 段最后一句：the pattern they revealed has become known as the **forgetting curve**（遗忘曲线）。\n填空题的答案是原文里的原词，照抄，不要自己换说法。",
+      "topic": "填空题 · 两个词"
+    },
+    {
+      "id": "q07", "type": "gap", "passage": "p1", "max": 2,
+      "stem": { "en": "The benefit of leaving gaps between study sessions is called the ______.", "zh": "在几次学习之间留出间隔带来的好处，叫作 ______。" },
+      "answers": ["spacing effect"],
+      "at": { "para": 4, "text": "Later researchers have confirmed this 'spacing effect' repeatedly" },
+      "explain": "E 段：分几次、中间留间隔地学，比一口气学同样多遍记得更牢。后来的研究者把它叫 **spacing effect**（间隔效应）。",
+      "topic": "填空题 · 两个词"
+    },
+    {
+      "id": "q08", "passage": "p1",
+      "stem": { "en": "Why did Ebbinghaus choose to memorise nonsense syllables?", "zh": "Ebbinghaus 为什么选择背无意义音节？" },
+      "options": [
+        { "en": "They could not be connected to anything he already knew.", "zh": "它们没法和他已经知道的任何东西联系起来。", "why": "B 段：普通的词 are linked to things a person already knows，所以有的好记、有的难记；无意义音节 removed that problem。" },
+        { "en": "They were quicker to write down than ordinary words.", "zh": "它们比普通的词写起来更快。", "why": "文章没有提写得快不快。" },
+        { "en": "They had been used by earlier researchers.", "zh": "以前的研究者用过它们。", "why": "文章说这些音节是他自己编的（he had invented），而且他是第一个精确测量遗忘的人。" },
+        { "en": "They were more difficult to pronounce than real words.", "zh": "它们比真的词更难发音。", "why": "文章没有提发音。" }
+      ],
+      "answer": 0,
+      "at": { "para": 1, "text": "Ordinary words, he reasoned, are linked to things a person already knows" },
+      "explain": "原因在 B 段：他要排除“已经知道的东西”带来的帮助。\n正确选项把 linked to things a person already knows 反过来说成 could not be connected to anything he already knew，这就是同义替换。",
+      "topic": "选择题 · 原因"
+    },
+    {
+      "id": "q09", "passage": "p1",
+      "stem": { "en": "What does the writer say about students who reread a text?", "zh": "关于把课文重读一遍的学生，作者说了什么？" },
+      "options": [
+        { "en": "They remember more of it a week later.", "zh": "一周后他们记得更多。", "why": "正好相反：一周后记得更多的是被测试的那一组（the tested group）。" },
+        { "en": "They feel surer of what they know than tested students do.", "zh": "和被测试的学生比，他们对自己掌握的东西更有把握。", "why": "F 段：students who reread a text usually feel more confident than those who are tested on it。feel more confident 换成了 feel surer。" },
+        { "en": "They need less time for studying than the tested students do.", "zh": "和被测试的学生比，他们需要的学习时间更少。", "why": "文章没有比较两组花的时间。" },
+        { "en": "They would rather be tested than read again.", "zh": "比起再读一遍，他们更愿意被测试。", "why": "文章没有提学生喜欢哪一种。" }
+      ],
+      "answer": 1,
+      "at": { "para": 5, "text": "students who reread a text usually feel more confident than those who are tested on it" },
+      "explain": "F 段有一个转折 yet：重读的学生**感觉**更有把握，但一周后**记得**更多的是被测试的那组。\n题目问的是重读的学生，所以答案在 yet 前面那半句。",
+      "trap": "第一个选项用了原文的词（a week later、remember more），但主语换了。按字面找词会选错，要看这句话说的是哪一组。",
+      "topic": "选择题 · 细节"
+    },
+    {
+      "id": "q10", "passage": "p1",
+      "stem": { "en": "Which heading best fits paragraph D?", "zh": "哪个标题最适合 D 段？" },
+      "options": [
+        { "en": "A method for measuring memory", "zh": "一种测量记忆的方法", "why": "这是 C 段的内容：隔一段时间再学一遍，看要花多少时间。" },
+        { "en": "A fast loss followed by a slow one", "zh": "先快后慢的流失", "why": "D 段：steep at first，然后 almost flat；a sudden early loss followed by a long, slow fade。" },
+        { "en": "The advantage of spreading study out", "zh": "把学习分散开的好处", "why": "这是 E 段的内容（spacing effect）。" },
+        { "en": "Why meaningless material was chosen", "zh": "为什么选了无意义的材料", "why": "这是 B 段的内容。" },
+        { "en": "An early explanation for poor memory", "zh": "对记性差的一种早期解释", "why": "这是 A 段的内容：以前把遗忘看成性格或努力的问题。" }
+      ],
+      "answer": 1,
+      "at": { "para": 3, "text": "The curve is steep at first and then becomes almost flat." },
+      "explain": "选标题看整段在讲什么，不看某一个词。\nD 段从头到尾都在讲遗忘的速度：先很快，后很慢。段落的第一句和最后一句通常就是主旨。",
+      "topic": "选标题"
+    }
+  ]
+}

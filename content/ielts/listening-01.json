@@ -1,0 +1,157 @@
+{
+  "notes": [
+    {
+      "id": "n01", "title": "听之前：先看题，猜要填什么", "en": "before you listen",
+      "gist": "考试里录音只放一遍。放之前把题目看完，猜每个空要填**哪一类**东西，听的时候才知道等什么。",
+      "blocks": [
+        { "type": "terms", "items": [
+          { "term": "Surname", "name": "姓", "zh": "多半会一个字母一个字母地拼出来" },
+          { "term": "Contact number", "name": "联系电话", "zh": "一长串数字，一组一组地记" },
+          { "term": "Date", "name": "日期", "zh": "用序数词说：first、second、fourteenth" },
+          { "term": "Cost", "name": "价钱", "zh": "一个数字；留意有没有说两个价钱" }
+        ] }
+      ]
+    },
+    {
+      "id": "n02", "title": "字母和数字的读法", "en": "letters and numbers",
+      "gist": "听写丢分，多半不是不会拼，而是没听懂 **double**、**oh** 这些读法。",
+      "blocks": [
+        { "type": "list", "items": [
+          { "zh": "两个一样的字母或数字连着，读成 double。", "en": "**double L** = LL, **double four** = 44" },
+          { "zh": "号码里的 0 常常读成 oh。", "en": "**oh** seven five four = 0754" },
+          { "zh": "-teen 和 -ty 要分清，重音的位置不一样。", "en": "four**teen** = 14, **for**ty = 40" },
+          { "zh": "日期用序数词，写的时候写数字就行。", "en": "the **fourteenth** of March = 14 March" }
+        ] }
+      ]
+    },
+    {
+      "id": "n03", "title": "干扰：先说一个，再改掉", "en": "distractors",
+      "gist": "听力最常见的陷阱：先给一个答案，再用一句话把它换掉。",
+      "blocks": [
+        { "type": "list", "items": [
+          { "zh": "听到两个数字时，等说话的人把话说完再决定。", "en": "Wait until the speaker **finishes** before you choose." },
+          { "zh": "留意这些表示转折、改口的词。", "en": "**but**, **actually**, **I'm afraid**, **no, sorry**" }
+        ] },
+        { "type": "trap", "text": "写下第一个听到的数字就不管了，是最常见的丢分方式。" }
+      ]
+    }
+  ],
+
+  "audios": [
+    {
+      "id": "a1",
+      "title": "电话报名",
+      "intro": "有人打电话给社区中心，报名参加一门晚间课程。先看题，再播放。",
+      "lines": [
+        { "who": "接待员", "text": "Good morning, Riverside Community Centre. How can I help you?" },
+        { "who": "来电者", "text": "Hello. I'd like to join the evening photography course, please." },
+        { "who": "接待员", "text": "Of course. I just need a few details. Can I take your surname?" },
+        { "who": "来电者", "text": "Yes, it's Hartwell. That's H, A, R, T, W, E, double L." },
+        { "who": "接待员", "text": "Thank you. And a contact number?" },
+        { "who": "来电者", "text": "It's oh seven five four, four three nine, two one six." },
+        { "who": "接待员", "text": "Lovely. The course starts on the fourteenth of March." },
+        { "who": "来电者", "text": "And which day of the week is it?" },
+        { "who": "接待员", "text": "Every Thursday evening, from seven until nine." },
+        { "who": "来电者", "text": "How much does it cost?" },
+        { "who": "接待员", "text": "It's sixty-five pounds for the eight weeks. Students pay fifty. Are you a student?" },
+        { "who": "来电者", "text": "No, I work full time." },
+        { "who": "接待员", "text": "Then it's the full price, I'm afraid. You'll need to bring your own camera, but we provide a tripod." },
+        { "who": "来电者", "text": "That's fine. Which room is it in?" },
+        { "who": "接待员", "text": "Room twelve, on the second floor." },
+        { "who": "来电者", "text": "Great. And where exactly is the centre?" },
+        { "who": "接待员", "text": "We're at twenty-seven Marlow Street. That's M, A, R, L, O, W. Just opposite the library." },
+        { "who": "来电者", "text": "Perfect. Thank you very much." }
+      ]
+    }
+  ],
+
+  "vocab": [
+    { "id": "w01", "kind": "word", "en": "surname", "zh": "姓", "spell": true },
+    { "id": "w02", "kind": "word", "en": "details", "zh": "详细信息（姓名、电话这些）" },
+    { "id": "w03", "kind": "word", "en": "photography", "zh": "摄影", "spell": true },
+    { "id": "w04", "kind": "word", "en": "community centre", "zh": "社区中心" },
+    { "id": "w05", "kind": "word", "en": "full time", "zh": "全职" },
+    { "id": "w06", "kind": "word", "en": "full price", "zh": "全价（没有打折）" },
+    { "id": "w07", "kind": "word", "en": "provide", "zh": "提供" },
+    { "id": "w08", "kind": "word", "en": "tripod", "zh": "三脚架" },
+    { "id": "w09", "kind": "word", "en": "opposite", "zh": "在……对面", "spell": true },
+    { "id": "w10", "kind": "word", "en": "library", "zh": "图书馆", "spell": true },
+    { "id": "w11", "kind": "word", "en": "Tuesday", "zh": "星期二", "spell": true },
+    { "id": "w12", "kind": "word", "en": "Wednesday", "zh": "星期三", "spell": true },
+    { "id": "w13", "kind": "word", "en": "Thursday", "zh": "星期四", "spell": true },
+    { "id": "w14", "kind": "word", "en": "February", "zh": "二月", "spell": true },
+    { "id": "w15", "kind": "word", "en": "fourteenth", "zh": "第十四", "spell": true },
+    { "id": "w16", "kind": "word", "en": "fortieth", "zh": "第四十", "spell": true },
+    { "id": "w17", "kind": "word", "en": "twelfth", "zh": "第十二", "spell": true },
+    { "id": "w18", "kind": "word", "en": "I'm afraid", "zh": "很抱歉、恐怕（客气地说坏消息）" }
+  ],
+
+  "questions": [
+    {
+      "id": "q01", "type": "gap", "audio": "a1", "max": 1,
+      "stem": { "en": "Surname: ______", "zh": "姓：______" },
+      "answers": ["Hartwell"],
+      "at": { "line": 3, "text": "H, A, R, T, W, E, double L" },
+      "explain": "名字会一个字母一个字母地拼出来。**double L** 是两个 L。\n听拼写时边听边写，别等对方拼完再回忆。",
+      "topic": "听写 · 拼写姓名"
+    },
+    {
+      "id": "q02", "type": "gap", "audio": "a1", "num": true,
+      "stem": { "en": "Contact number: ______", "zh": "联系电话：______" },
+      "answers": ["0754 439 216"],
+      "at": { "line": 5, "text": "oh seven five four, four three nine, two one six" },
+      "explain": "号码里的 0 读成 **oh**。号码是分组读的：0754 / 439 / 216，一组一组记。\n中间打不打空格都算对。",
+      "topic": "听写 · 电话号码"
+    },
+    {
+      "id": "q03", "type": "gap", "audio": "a1", "max": 1, "num": true,
+      "stem": { "en": "Course starts on: ______ March", "zh": "开课日期：3 月 ______ 日" },
+      "answers": ["14", "14th", "fourteenth"],
+      "at": { "line": 6, "text": "the fourteenth of March" },
+      "explain": "日期用序数词：the **fourteenth** of March。写 14 或 14th 都算对。\nfourteenth（14）和 fortieth（40）、fourth（4）听起来像，要分清。",
+      "topic": "听写 · 日期"
+    },
+    {
+      "id": "q04", "type": "gap", "audio": "a1", "max": 1,
+      "stem": { "en": "Day: every ______ evening", "zh": "星期几：每个星期 ______ 的晚上" },
+      "answers": ["Thursday"],
+      "at": { "line": 8, "text": "Every Thursday evening" },
+      "explain": "**Thursday** 和 Tuesday 开头像，要听中间的音。\n星期几的拼写要会：Tuesday、Wednesday、Thursday 最容易写错。",
+      "topic": "听写 · 星期"
+    },
+    {
+      "id": "q05", "type": "gap", "audio": "a1", "max": 2, "num": true,
+      "stem": { "en": "Cost for this caller: £ ______", "zh": "这位来电者要付：______ 英镑" },
+      "answers": ["65", "sixty-five"],
+      "at": { "line": 10, "text": "It's sixty-five pounds for the eight weeks." },
+      "explain": "录音里出现了两个价钱：全价 **65**，学生价 50。\n来电者说自己 work full time，不是学生，所以付全价。",
+      "trap": "听到第一个数字别马上定，听到第二个也别马上改。这里要等到来电者回答 “No, I work full time” 才能确定。",
+      "topic": "听写 · 两个数字的干扰"
+    },
+    {
+      "id": "q06", "type": "gap", "audio": "a1", "max": 1,
+      "stem": { "en": "Must bring: a ______", "zh": "要自己带：一台 ______" },
+      "answers": ["camera"],
+      "at": { "line": 12, "text": "You'll need to bring your own camera, but we provide a tripod." },
+      "explain": "bring your own **camera**（自己带相机）。tripod（三脚架）是中心提供的（we provide）。\n题目问的是来电者要带什么。",
+      "trap": "一句话里用 but 隔开两样东西：前一半是来电者带的，后一半是中心给的。看清题目问哪一半。",
+      "topic": "听写 · 一句话里两样东西"
+    },
+    {
+      "id": "q07", "type": "gap", "audio": "a1", "max": 1, "num": true,
+      "stem": { "en": "Room number: ______", "zh": "教室号：______" },
+      "answers": ["12", "twelve"],
+      "at": { "line": 14, "text": "Room twelve, on the second floor." },
+      "explain": "Room **twelve**。后面的 second floor 是楼层，不是教室号。",
+      "topic": "听写 · 数字"
+    },
+    {
+      "id": "q08", "type": "gap", "audio": "a1", "max": 1,
+      "stem": { "en": "Address: 27 ______ Street", "zh": "地址：______ 街 27 号" },
+      "answers": ["Marlow"],
+      "at": { "line": 16, "text": "That's M, A, R, L, O, W." },
+      "explain": "街名也会拼出来：M-A-R-L-O-W。\n专有名词最好首字母大写，不大写也不扣分。",
+      "topic": "听写 · 拼写地名"
+    }
+  ]
+}
