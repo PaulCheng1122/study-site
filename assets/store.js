@@ -3,9 +3,10 @@
 // q[题的 key]  = { n 做过几次, need 还要连续"有把握地答对"几次才离开错题本, last 上次结果, t 时间, hist 最近几次 }
 // w[词的 key]  = { box 熟练度 0–5, due 哪天该再复习（日序号）, n, miss }；默写单独记在 key + '#s'
 // days[日序号] = { q 当天做了几题, w 当天练了几个词 }
+// places[课程/章] = 讲解看到哪一张卡的 id
 
 const KEY = 'study-site/v1';
-const fresh = () => ({ v: 1, settings: { scale: 'm', mode: 'learn' }, q: {}, w: {}, days: {} });
+const fresh = () => ({ v: 1, settings: { scale: 'm', mode: 'learn' }, q: {}, w: {}, days: {}, places: {} });
 let state = read();
 
 function read() {
@@ -76,6 +77,14 @@ export function weaken(key) {
 export const wrec = key => state.w[key];
 export const wordDue = key => { const r = state.w[key]; return !!r && r.due <= today(); };
 export const wordNew = key => !state.w[key];
+
+// ---- 讲解看到哪一张 ----
+export const place = key => state.places[key];
+export function setPlace(key, id) {
+  if (state.places[key] === id) return;
+  state.places[key] = id;
+  write();
+}
 
 // ---- 今天、连续几天 ----
 export function dayStats() {

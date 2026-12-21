@@ -11,7 +11,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "content"
-BLOCKS = {"p", "def", "list", "flow", "groups", "table", "trap", "eg"}
+BLOCKS = {"p", "def", "list", "terms", "groups", "flow", "table", "trap", "eg", "note"}
+# 一张讲解卡最多放多少东西。超了就提醒拆卡：卡一挤，人就读不进去。
+MAX_BLOCKS, MAX_ROWS, MAX_NAME_ROWS, MAX_LIST, MAX_GIST = 4, 6, 10, 5, 60
 errors, warns = [], []
 
 
@@ -89,20 +91,50 @@ def check_chapter(cid, ch):
     for n in notes:
         w = f"{where} 讲解 {n.get('id')}"
         need_text(w, n, "title")
-        for b in n.get("blocks", []):
+        gist = n.get("gist", "")
+        if not gist.strip():
+            warn(w, "缺 gist：每张卡开头要有一句话，说清这张卡讲什么")
+        elif len(gist.replace("*", "")) > MAX_GIST:
+            warn(w, f"gist 有 {len(gist.replace('*', ''))} 个字，超过 {MAX_GIST}。它应该是一句话")
+        blocks = n.get("blocks", [])
+        if len(blocks) > MAX_BLOCKS:
+            warn(w, f"这张卡有 {len(blocks)} 块，超过 {MAX_BLOCKS}。拆成两张")
+        rows_total = 0
+        for b in blocks:
             t = b.get("type")
             if t not in BLOCKS:
                 err(w, f"不认识的块类型：{t!r}")
-            elif t in ("p", "trap", "eg"):
+            elif t in ("p", "trap", "eg", "note"):
                 need_text(w, b, "text")
             elif t == "def":
                 need_text(w, b, "term", "en", "zh")
-            elif t == "list" and not b.get("items"):
-                err(w, "list 没有 items")
+            elif t == "list":
+                items = b.get("items", [])
+                if not items:
+                    err(w, "list 没有 items")
+                if len(items) > MAX_LIST:
+                    warn(w, f"list 有 {len(items)} 条，超过 {MAX_LIST}。拆开，或者只留要考的")
+                for it in items:
+                    need_text(w, it, "zh")
+            elif t in ("terms", "groups"):
+                groups = b.get("groups", []) if t == "groups" else [b]
+                if not groups or any(not g.get("items") for g in groups):
+                    err(w, f"{t} 里没有 items")
+                for g in groups:
+                    if t == "groups" and not (g.get("en") or g.get("zh")):
+                        err(w, "groups 的每一组要有 en 或 zh 当组名")
+                    for it in g.get("items", []):
+                        need_text(f"{w} {it.get('term')}", it, "term", "name")
+                        if it.get("en") and not it.get("zh"):
+                            err(f"{w} {it.get('term')}", "有英文说明就要有一句中文 zh")
+                    full = [it for it in g.get("items", []) if it.get("zh") or it.get("en")]
+                    rows_total += len(full)
+                    if len(g.get("items", [])) > MAX_NAME_ROWS:
+                        warn(w, f"一组有 {len(g.get('items', []))} 行，超过 {MAX_NAME_ROWS}。拆卡")
+                if rows_total > MAX_ROWS and t == "terms":
+                    warn(w, f"带说明的术语有 {rows_total} 行，超过 {MAX_ROWS}。分组（groups）或者拆成两张卡")
             elif t == "flow" and len(b.get("steps", [])) < 2:
                 err(w, "flow 至少要两步")
-            elif t == "groups" and not b.get("groups"):
-                err(w, "groups 是空的")
             elif t == "table":
                 cols = len(b.get("head", []))
                 if not cols or any(len(r) != cols for r in b.get("rows", [])):

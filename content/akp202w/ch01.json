@@ -5,56 +5,67 @@
       "title": "人际技能为什么重要",
       "en": "interpersonal skills",
       "pages": "3",
+      "gist": "人际技能好，对组织和员工都有好处。考的是方向：离职**更少**，应聘的人质量**更高**。",
       "blocks": [
         {
           "type": "list",
           "items": [
             {
-              "en": "Organizations that are good places to work also have **better financial performance**.",
-              "zh": "好的工作场所，财务表现也更好。"
+              "zh": "好的工作场所，财务表现也更好。",
+              "en": "Organizations that are good places to work also have **better financial performance**."
             },
             {
-              "en": "Managers with better interpersonal skills keep their good employees (**lower turnover**) and attract **higher quality** job applicants.",
-              "zh": "人际技能更好的经理留得住优秀员工（离职率**更低**），来应聘的人质量也**更高**。"
+              "zh": "人际技能更好的经理留得住优秀员工，来应聘的人质量也更高。",
+              "en": "Managers with better interpersonal skills keep their good employees (**lower turnover**) and attract **higher quality** job applicants."
             },
             {
-              "en": "The quality of relationships at work is strongly linked to **job satisfaction**, **stress**, and **turnover**.",
-              "zh": "职场关系的质量，和工作满意度、压力、离职有很强的关联。"
+              "zh": "职场关系的质量，和工作满意度、压力、离职有很强的关联。",
+              "en": "The quality of relationships at work is strongly linked to **job satisfaction**, **stress**, and **turnover**."
             },
             {
-              "en": "Good interpersonal skills also **foster** awareness of social responsibility.",
-              "zh": "好的人际技能还能培养社会责任意识。"
+              "zh": "好的人际技能还能培养社会责任意识。",
+              "en": "Good interpersonal skills also **foster** awareness of social responsibility."
             }
           ]
         },
         {
           "type": "trap",
-          "text": "方向别看反：好的人际技能带来的是 **lower** turnover（离职更少）、**higher** quality applications（应聘者质量更高）。选项把 lower 和 higher 对调就是错的。"
+          "text": "方向别看反：是 **lower** turnover（离职更少）、**higher** quality applications（应聘者质量更高）。选项把 lower 和 higher 对调就是错的。"
         }
       ]
     },
     {
       "id": "n02",
-      "title": "经理、组织、4 项管理职能",
-      "en": "manager · organization · functions",
+      "title": "经理和组织",
+      "en": "manager · organization",
       "pages": "4",
+      "gist": "经理靠**别人**把事情做成。组织是两个以上的人，为了共同的目标一起做事。",
       "blocks": [
         {
           "type": "def",
           "term": "manager",
-          "en": "A person in an organization who gets things done **through other people**.",
-          "zh": "在组织里**通过别人**把事情做成的人。"
+          "zh": "在组织里**通过别人**把事情做成的人。",
+          "en": "A person in an organization who gets things done **through other people**."
         },
         {
           "type": "def",
           "term": "organization",
-          "en": "A social unit of **two or more people**. It is **consciously coordinated**, it keeps running on a **relatively continuous basis**, and its members work toward a **common goal**.",
-          "zh": "一个社会单位：由**两个或以上的人**组成，是**有意识地协调**起来的，**相对持续地**运作，成员为了**共同的目标**一起工作。"
+          "zh": "一个社会单位：**两个或以上的人**，**有意识地协调**起来，**相对持续地**运作，为了**共同的目标**。",
+          "en": "A social unit of **two or more people**. It is **consciously coordinated**, it keeps running on a **relatively continuous basis**, and its members work toward a **common goal**."
         },
         {
-          "type": "p",
-          "text": "4 项管理职能，课件只列了名字。记首字母 **P-O-L-C**："
-        },
+          "type": "trap",
+          "text": "经理的关键词是 **through other people**：不看谁技术最好、谁是老板、谁干得最久。"
+        }
+      ]
+    },
+    {
+      "id": "n02b",
+      "title": "4 项管理职能",
+      "en": "management functions",
+      "pages": "4",
+      "gist": "经理做 4 件事，记首字母 **P-O-L-C**。课件只列了这 4 个名字。",
+      "blocks": [
         {
           "type": "flow",
           "steps": [
@@ -78,7 +89,7 @@
         },
         {
           "type": "trap",
-          "text": "经理的关键词是 **through other people**：不看谁技术最好、谁是老板、谁干得最久。4 项职能里没有 staffing（人员配置）、budgeting（做预算）这些词。"
+          "text": "4 项职能里没有 staffing（人员配置）、budgeting（做预算）这些词。干扰项常常留一个对的词，其余换成人事、财务的活。"
         }
       ]
     },
@@ -87,69 +98,86 @@
       "title": "Mintzberg 的 10 个管理角色",
       "en": "managerial roles",
       "pages": "5–6",
+      "gist": "10 个角色分 3 类，数量是 **3-3-4**：人际 3 个、信息 3 个、决策 4 个。",
       "blocks": [
-        {
-          "type": "p",
-          "text": "Mintzberg 的结论：经理要扮演 10 个互相关联的角色（roles），分成 3 类。"
-        },
         {
           "type": "groups",
           "groups": [
             {
               "en": "Interpersonal",
-              "zh": "人际类，3 个",
+              "zh": "人际类",
               "items": [
                 {
-                  "en": "**Figurehead**: the symbolic head; carries out routine legal and social duties",
-                  "zh": "名义首脑：象征性的头；做法律或社交性质的例行事务，比如剪彩、签文件。"
+                  "term": "Figurehead",
+                  "name": "名义首脑",
+                  "zh": "象征性的头，做剪彩、签文件这类例行事务",
+                  "en": "The **symbolic head**; carries out **routine** legal and social duties."
                 },
                 {
-                  "en": "**Leader**: motivates and directs employees",
-                  "zh": "领导者：负责激励和指挥员工。"
+                  "term": "Leader",
+                  "name": "领导者",
+                  "zh": "激励和指挥员工",
+                  "en": "**Motivates and directs** employees."
                 },
                 {
-                  "en": "**Liaison**: builds and keeps outside contacts who can offer favors and information",
-                  "zh": "联络人：维持一个外部联系人的网络，这些人提供帮助和信息。"
+                  "term": "Liaison",
+                  "name": "联络人",
+                  "zh": "维持外面的联系人，他们提供帮助和信息",
+                  "en": "Builds and keeps **outside contacts** who can offer favors and information."
                 }
               ]
             },
             {
               "en": "Informational",
-              "zh": "信息类，3 个",
+              "zh": "信息类",
               "items": [
                 {
-                  "en": "**Monitor**: receives many kinds of information; the nerve center for information from inside and outside",
-                  "zh": "监听者：接收各种各样的信息，是组织内外信息的神经中枢。"
+                  "term": "Monitor",
+                  "name": "监听者",
+                  "zh": "接收各种信息，是组织内外信息的神经中枢",
+                  "en": "**Receives** many kinds of information; the **nerve center** for information from inside and outside."
                 },
                 {
-                  "en": "**Disseminator**: transmits information to people inside the organization",
-                  "zh": "传播者：把信息传给组织**里面**的人。"
+                  "term": "Disseminator",
+                  "name": "传播者",
+                  "zh": "把信息传给组织**里面**的人",
+                  "en": "Transmits information to people **inside the organization**."
                 },
                 {
-                  "en": "**Spokesperson**: transmits information to outsiders about plans, policies, and results",
-                  "zh": "发言人：把组织的计划、政策、结果告诉**外面**的人。"
+                  "term": "Spokesperson",
+                  "name": "发言人",
+                  "zh": "把计划、政策、结果告诉**外面**的人",
+                  "en": "Transmits information to **outsiders** about plans, policies, and results."
                 }
               ]
             },
             {
               "en": "Decisional",
-              "zh": "决策类，4 个",
+              "zh": "决策类",
               "items": [
                 {
-                  "en": "**Entrepreneur**: looks for opportunities and initiates projects that bring change",
-                  "zh": "企业家：在组织和环境里找机会，发起项目带来变革。"
+                  "term": "Entrepreneur",
+                  "name": "企业家",
+                  "zh": "主动找机会，发起项目带来变革",
+                  "en": "Looks for **opportunities** and **initiates projects** that bring change."
                 },
                 {
-                  "en": "**Disturbance handler**: takes corrective action when something serious and unexpected goes wrong",
-                  "zh": "混乱处理者：组织遇到重大的、意外的混乱时，负责采取纠正行动。"
+                  "term": "Disturbance handler",
+                  "name": "混乱处理者",
+                  "zh": "出了重大的意外，负责采取纠正行动",
+                  "en": "Takes **corrective action** when something serious and **unexpected** goes wrong."
                 },
                 {
-                  "en": "**Resource allocator**: makes or approves the organization's significant decisions",
-                  "zh": "资源分配者：做出或批准组织的重大决定。"
+                  "term": "Resource allocator",
+                  "name": "资源分配者",
+                  "zh": "做出或批准组织的重大决定",
+                  "en": "Makes or approves the organization's **significant decisions**."
                 },
                 {
-                  "en": "**Negotiator**: speaks for the organization in major negotiations",
-                  "zh": "谈判者：在重大谈判里代表组织。"
+                  "term": "Negotiator",
+                  "name": "谈判者",
+                  "zh": "在重大谈判里代表组织",
+                  "en": "Speaks for the organization in **major negotiations**."
                 }
               ]
             }
@@ -157,10 +185,10 @@
         },
         {
           "type": "trap",
-          "text": "**Monitor** 听着像“监督”，其实是**收信息**的角色，属于 informational，不是 decisional。\n**Disseminator** 把信息传给组织里面的人，**Spokesperson** 传给外面的人。"
+          "text": "**Monitor** 听着像“监督”，其实是**收信息**的角色，属于信息类，不是决策类。\n**Disseminator** 传给里面的人，**Spokesperson** 传给外面的人。"
         },
         {
-          "type": "p",
+          "type": "note",
           "text": "课件第 6 页的表格排错了一行：漏了 Disturbance handler 这个名字，后面几行的说明往上错了一格。这里按教材原表 Exhibit 1-1 的内容写。"
         }
       ]
@@ -170,21 +198,28 @@
       "title": "3 种管理技能",
       "en": "management skills",
       "pages": "7",
+      "gist": "3 种技能：**技术**（专业知识）、**人际**（和人打交道）、**概念**（分析复杂情况）。",
       "blocks": [
         {
-          "type": "list",
+          "type": "terms",
           "items": [
             {
-              "en": "**Technical skills**: you can apply **specialized knowledge or expertise**.",
-              "zh": "技术技能：运用专门知识或专长的能力。"
+              "term": "Technical skills",
+              "name": "技术技能",
+              "zh": "运用专门知识或专长的能力",
+              "en": "You can apply **specialized knowledge or expertise**."
             },
             {
-              "en": "**Human skills**: you can **work with, understand, and motivate** people.",
-              "zh": "人际技能：和别人共事、理解别人、激励别人的能力。"
+              "term": "Human skills",
+              "name": "人际技能",
+              "zh": "和别人共事、理解别人、激励别人的能力",
+              "en": "You can **work with, understand, and motivate** people."
             },
             {
-              "en": "**Conceptual skills**: your mind can **analyze and diagnose** a complex situation.",
-              "zh": "概念技能：分析和诊断复杂情况的脑力。"
+              "term": "Conceptual skills",
+              "name": "概念技能",
+              "zh": "分析和诊断复杂情况的脑力",
+              "en": "Your mind can **analyze and diagnose** a complex situation."
             }
           ]
         },
@@ -199,10 +234,28 @@
       "title": "Luthans：经理的时间花在哪",
       "en": "effective vs. successful managers",
       "pages": "8–9",
+      "gist": "所有经理都做 4 类活动。升职快的把时间花在**人脉**上，干得好的花在**沟通**上。",
       "blocks": [
         {
-          "type": "p",
-          "text": "Luthans 和同事发现，所有经理都做 4 类活动：traditional management（传统管理）、communication（沟通）、human resource management（人力资源管理）、networking（建立人脉）。不同的经理，时间分配不一样。"
+          "type": "terms",
+          "items": [
+            {
+              "term": "Traditional management",
+              "name": "传统管理"
+            },
+            {
+              "term": "Communication",
+              "name": "沟通"
+            },
+            {
+              "term": "Human resource management",
+              "name": "人力资源管理"
+            },
+            {
+              "term": "Networking",
+              "name": "建立人脉"
+            }
+          ]
         },
         {
           "type": "table",
@@ -236,7 +289,7 @@
         },
         {
           "type": "trap",
-          "text": "**successful** 说的是升职快，**effective** 说的是工作做得好，不是一回事。升职快靠 networking，干得好靠 communication。题目问的是哪一种经理，要先看清。"
+          "text": "**successful** 说的是升职快，**effective** 说的是工作做得好，不是一回事。题目问的是哪一种经理，要先看清。"
         }
       ]
     },
@@ -245,16 +298,13 @@
       "title": "OB 的定义",
       "en": "organizational behavior",
       "pages": "10",
+      "gist": "定义考两点：研究**哪三样**，**目的**是什么。",
       "blocks": [
         {
           "type": "def",
           "term": "organizational behavior",
-          "en": "A field of study. It looks at how **individuals, groups, and structure** affect behavior inside organizations, and it uses that knowledge to **improve an organization's effectiveness**.",
-          "zh": "一个研究领域：研究**个人、群体、结构**怎样影响组织内的行为，并用这些知识**提高组织的效能**。"
-        },
-        {
-          "type": "p",
-          "text": "两个考点：研究哪三样（individuals, groups, structure）；目的是什么（improving an organization's effectiveness）。"
+          "zh": "一个研究领域：研究**个人、群体、结构**怎样影响组织里的行为，并用这些知识**提高组织的效能**。",
+          "en": "A field of study. It looks at how **individuals, groups, and structure** affect behavior inside organizations, and it uses that knowledge to **improve an organization's effectiveness**."
         }
       ]
     },
@@ -263,25 +313,26 @@
       "title": "系统研究、循证管理、直觉",
       "en": "systematic study · EBM · intuition",
       "pages": "11–12",
+      "gist": "行为大体上可以预测。做决定不能只凭直觉，要加上证据。",
       "blocks": [
         {
           "type": "list",
           "items": [
             {
-              "en": "Behavior is generally **predictable** once we know two things about a person: how he or she **perceived the situation**, and what matters to him or her (**what is important**).",
-              "zh": "只要知道这个人**怎么看待当时的情况**、**什么对他重要**，行为大体上是可以预测的。"
+              "zh": "只要知道这个人**怎么看待当时的情况**、**什么对他重要**，行为大体上是可以预测的。",
+              "en": "Behavior is generally **predictable** once we know two things about a person: how he or she **perceived the situation**, and what matters to him or her (**what is important**)."
             },
             {
-              "en": "**Evidence-based management (EBM)** asks managers to base their decisions on **evidence**. It **complements** systematic study.",
-              "zh": "循证管理主张经理**根据证据**做决定。它是对系统研究的补充。"
+              "zh": "循证管理主张经理**根据证据**做决定。它是对系统研究的补充。",
+              "en": "**Evidence-based management (EBM)** asks managers to base their decisions on **evidence**. It **complements** systematic study."
             },
             {
-              "en": "A manager who decides everything by **intuition** or gut instinct is probably working with **incomplete information**.",
-              "zh": "什么决定都凭直觉的经理，用的很可能是**不完整的信息**。"
+              "zh": "什么决定都凭直觉的经理，用的很可能是**不完整的信息**。",
+              "en": "A manager who decides everything by **intuition** or gut instinct is probably working with **incomplete information**."
             },
             {
-              "en": "The Big Data slide ends with this advice: let evidence **inform** your intuition and experience as often as you can.",
-              "zh": "Big Data 那一页最后的建议：尽量用证据来补充你的直觉和经验。"
+              "zh": "Big Data 那一页最后的建议：尽量用证据来补充你的直觉和经验。",
+              "en": "Let evidence **inform** your intuition and experience as often as you can."
             }
           ]
         },
@@ -296,64 +347,44 @@
       "title": "对 OB 有贡献的 4 门学科",
       "en": "behavioral science disciplines",
       "pages": "13–16",
+      "gist": "4 门学科里，只有**心理学**主要对应个人层。",
       "blocks": [
         {
-          "type": "table",
-          "head": [
-            "学科",
-            "它研究什么",
-            "主要对应哪一层"
-          ],
-          "rows": [
-            [
-              {
-                "en": "Psychology",
-                "zh": "心理学"
-              },
-              {
-                "en": "tries to **measure, explain, and sometimes change** behavior",
-                "zh": "测量、解释、有时改变人和其他动物的行为"
-              },
-              "个人 individual"
-            ],
-            [
-              {
-                "en": "Social psychology",
-                "zh": "社会心理学"
-              },
-              {
-                "en": "**blends** ideas from psychology and sociology",
-                "zh": "把心理学和社会学的概念结合起来"
-              },
-              "群体 group"
-            ],
-            [
-              {
-                "en": "Sociology",
-                "zh": "社会学"
-              },
-              {
-                "en": "studies how people fit into their **social environment or culture**",
-                "zh": "研究人和他们的社会环境或文化的关系"
-              },
-              "群体 + 组织系统"
-            ],
-            [
-              {
-                "en": "Anthropology",
-                "zh": "人类学"
-              },
-              {
-                "en": "studies **societies** to understand **human beings and their activities**",
-                "zh": "研究各种社会，来了解人类和人类的活动"
-              },
-              "群体 + 组织系统"
-            ]
+          "type": "terms",
+          "items": [
+            {
+              "term": "Psychology",
+              "name": "心理学",
+              "tag": "个人层",
+              "zh": "测量、解释、有时改变人和其他动物的行为",
+              "en": "Tries to **measure, explain, and sometimes change** behavior."
+            },
+            {
+              "term": "Social psychology",
+              "name": "社会心理学",
+              "tag": "群体层",
+              "zh": "把心理学和社会学的概念结合起来",
+              "en": "**Blends** ideas from psychology and sociology."
+            },
+            {
+              "term": "Sociology",
+              "name": "社会学",
+              "tag": "群体层 + 组织系统",
+              "zh": "研究人和他们的社会环境或文化的关系",
+              "en": "Studies how people fit into their **social environment or culture**."
+            },
+            {
+              "term": "Anthropology",
+              "name": "人类学",
+              "tag": "群体层 + 组织系统",
+              "zh": "研究各种社会，来了解人类和人类的活动",
+              "en": "Studies **societies** to understand **human beings and their activities**."
+            }
           ]
         },
         {
           "type": "trap",
-          "text": "只有 **psychology** 主要对应个人层。political science（政治学）、economics（经济学）不在这 4 门里。\nsociology 和 anthropology 长得像：sociology 的关键词是 social environment or culture；anthropology 的关键词是 societies、human beings and their activities。"
+          "text": "political science（政治学）、economics（经济学）不在这 4 门里。\nsociology 和 anthropology 长得像：sociology 的关键词是 social environment or culture；anthropology 的关键词是 societies、human beings and their activities。"
         }
       ]
     },
@@ -362,23 +393,24 @@
       "title": "为什么 OB 里很少有绝对规律",
       "en": "few absolutes · contingency variables",
       "pages": "17",
+      "gist": "OB 的结论大多是“**看情况**”，所以很少有绝对的规律。",
       "blocks": [
         {
           "type": "list",
           "items": [
             {
-              "en": "OB has **few, if any,** simple and **universal** principles.",
-              "zh": "能解释组织行为的简单、普遍适用的原则很少，甚至可以说没有。"
+              "zh": "能解释组织行为的简单、普遍适用的原则很少，甚至可以说没有。",
+              "en": "OB has **few, if any,** simple and **universal** principles."
             },
             {
-              "en": "**Contingency variables** are **situational factors**: they **moderate** the relationship between two other variables (the independent variable and the dependent variable).",
-              "zh": "权变变量，也就是情境因素：会**调节**自变量和因变量之间关系的变量。"
+              "zh": "权变变量，也就是情境因素：会**调节**两个变量之间关系的变量。",
+              "en": "**Contingency variables** are **situational factors**: they **moderate** the relationship between two other variables (the independent variable and the dependent variable)."
             }
           ]
         },
         {
           "type": "eg",
-          "text": "同一个做法，在这种情况下有用，换一种情况就没用，也就是“看情况”。这个“情况”就是 contingency variable。"
+          "text": "同一个做法，在这种情况下有用，换一种情况就没用。这个“情况”就是 contingency variable。"
         },
         {
           "type": "trap",
@@ -388,87 +420,94 @@
     },
     {
       "id": "n10",
-      "title": "挑战与机会",
+      "title": "挑战与机会：10 个标题",
       "en": "challenges and opportunities",
       "pages": "18–29",
+      "gist": "这一节页数多、内容少。认得这 10 个标题就够，要记的定义在下一张。",
       "blocks": [
         {
-          "type": "p",
-          "text": "这一节页数多，但每页只有一两句。认得 10 个标题，记住下面 3 个定义和最后 1 句就够。"
-        },
-        {
-          "type": "table",
-          "head": [
-            "课件标题",
-            "中文"
-          ],
-          "rows": [
-            [
-              "Responding to economic pressure",
-              "应对经济压力"
-            ],
-            [
-              "Responding to globalization",
-              "应对全球化"
-            ],
-            [
-              "Managing workforce diversity",
-              "管理劳动力多元化"
-            ],
-            [
-              "Improving customer service",
-              "改善客户服务"
-            ],
-            [
-              "Improving people skills",
-              "提高人际技能"
-            ],
-            [
-              "Working in networked organizations",
-              "在网络化组织里工作"
-            ],
-            [
-              "Using social media at work",
-              "在工作中使用社交媒体"
-            ],
-            [
-              "Enhancing employee well-being at work",
-              "提升员工的身心健康"
-            ],
-            [
-              "Creating a positive work environment",
-              "营造积极的工作环境"
-            ],
-            [
-              "Improving ethical behavior",
-              "改善道德行为"
-            ]
+          "type": "terms",
+          "items": [
+            {
+              "term": "Responding to economic pressure",
+              "name": "应对经济压力"
+            },
+            {
+              "term": "Responding to globalization",
+              "name": "应对全球化"
+            },
+            {
+              "term": "Managing workforce diversity",
+              "name": "管理劳动力多元化"
+            },
+            {
+              "term": "Improving customer service",
+              "name": "改善客户服务"
+            },
+            {
+              "term": "Improving people skills",
+              "name": "提高人际技能"
+            },
+            {
+              "term": "Working in networked organizations",
+              "name": "在网络化组织里工作"
+            },
+            {
+              "term": "Using social media at work",
+              "name": "在工作中使用社交媒体"
+            },
+            {
+              "term": "Enhancing employee well-being at work",
+              "name": "提升员工的身心健康"
+            },
+            {
+              "term": "Creating a positive work environment",
+              "name": "营造积极的工作环境"
+            },
+            {
+              "term": "Improving ethical behavior",
+              "name": "改善道德行为"
+            }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "n10b",
+      "title": "挑战与机会：3 个定义",
+      "en": "challenges and opportunities",
+      "pages": "22–29",
+      "gist": "这一节真正会考的是这 3 个定义，再加 1 句关于工作和生活的话。",
+      "blocks": [
         {
-          "type": "def",
-          "term": "workforce diversity",
-          "en": "Organizations are becoming more **heterogeneous**: their people differ more and more in gender, age, race, ethnicity, sexual orientation, and other ways.",
-          "zh": "组织越来越多样（heterogeneous）：里面的人在性别、年龄、种族、族裔、性取向等方面的差别越来越大。"
-        },
-        {
-          "type": "def",
-          "term": "positive organizational scholarship",
-          "en": "A research area about how organizations build on human **strengths**, **foster vitality and resilience**, and **unlock potential**. It looks at what employees do well, not at their limitations.",
-          "zh": "一个研究领域：关心组织怎样发展人的长处、培养活力和韧性、释放潜能。看的是员工的**长处**（strengths），不是局限（limitations）。"
-        },
-        {
-          "type": "def",
-          "term": "ethical dilemmas and ethical choices",
-          "en": "Situations where a person must decide what counts as **right and wrong conduct**.",
-          "zh": "需要一个人自己判断什么行为对、什么行为错的情境。"
+          "type": "terms",
+          "items": [
+            {
+              "term": "Workforce diversity",
+              "name": "劳动力多元化",
+              "zh": "组织里的人在性别、年龄、种族、族裔、性取向等方面差别越来越大",
+              "en": "Organizations are becoming more **heterogeneous**: their people differ more and more in gender, age, race, ethnicity, sexual orientation, and other ways."
+            },
+            {
+              "term": "Positive organizational scholarship",
+              "name": "积极组织学",
+              "zh": "研究组织怎样发挥人的长处；看的是长处，不是局限",
+              "en": "A research area about how organizations build on human **strengths**, **foster vitality and resilience**, and **unlock potential**. It looks at what employees do well, not at their limitations."
+            },
+            {
+              "term": "Ethical dilemmas and ethical choices",
+              "name": "道德困境和道德选择",
+              "zh": "要自己判断什么行为对、什么行为错的情境",
+              "en": "Situations where a person must decide what counts as **right and wrong conduct**."
+            }
+          ]
         },
         {
           "type": "list",
           "items": [
             {
-              "en": "For employees, balancing work and life is now a bigger priority than **job security**. The slide's word is **surpasses**.",
-              "zh": "对员工来说，平衡工作和生活现在比工作保障更重要。课件用的词是 surpasses（超过）。"
+              "zh": "对员工来说，平衡工作和生活现在比工作保障更重要。课件用的词是 surpasses（超过）。",
+              "en": "For employees, balancing work and life is now a bigger priority than **job security**. The slide's word is **surpasses**."
             }
           ]
         }
@@ -476,20 +515,21 @@
     },
     {
       "id": "n11",
-      "title": "OB 模型：三类变量 × 三个层面",
+      "title": "OB 模型：输入 → 过程 → 结果",
       "en": "a basic OB model",
       "pages": "30–33",
+      "gist": "模型有三类变量，前一类引出后一类。输入像**名词**，过程像**动词**。",
       "blocks": [
         {
           "type": "flow",
           "steps": [
             {
               "en": "Inputs",
-              "zh": "输入，像名词"
+              "zh": "输入"
             },
             {
               "en": "Processes",
-              "zh": "过程，像动词"
+              "zh": "过程"
             },
             {
               "en": "Outcomes",
@@ -498,101 +538,234 @@
           ]
         },
         {
-          "type": "list",
+          "type": "terms",
           "items": [
             {
-              "en": "**Inputs**: what is already there at the start, such as personality, group structure, and organizational culture. Inputs **lead to processes**.",
-              "zh": "输入：一开始就有的东西，比如人格、群体结构、组织文化。输入引出过程。"
+              "term": "Inputs",
+              "name": "输入",
+              "zh": "一开始就有的东西，比如人格、群体结构、组织文化",
+              "en": "What is already there at the start, such as personality, group structure, and organizational culture. Inputs **lead to processes**."
             },
             {
-              "en": "**Processes**: the **actions** that individuals, groups, and organizations take because of the inputs. Processes lead to outcomes.",
-              "zh": "过程：个人、群体、组织因为输入而做出的行动。过程带来结果。"
+              "term": "Processes",
+              "name": "过程",
+              "zh": "个人、群体、组织因为输入而做出的行动",
+              "en": "The **actions** that individuals, groups, and organizations take because of the inputs. Processes lead to outcomes."
             },
             {
-              "en": "**Outcomes**: the key variables you want to **explain or predict**. Other variables affect them.",
-              "zh": "结果：你想解释或预测的关键变量，它们受其他变量影响。"
+              "term": "Outcomes",
+              "name": "结果",
+              "zh": "你想解释或预测的关键变量",
+              "en": "The key variables you want to **explain or predict**. Other variables affect them."
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "n11b",
+      "title": "OB 模型的表：三类 × 三层",
+      "en": "three levels of analysis",
+      "pages": "30",
+      "gist": "每个变量有两个身份：属于哪一**类**（输入、过程、结果），在哪一**层**（个人、群体、组织）。",
+      "blocks": [
         {
           "type": "table",
           "head": [
-            "层面",
+            "层",
             "Inputs 输入",
             "Processes 过程",
             "Outcomes 结果"
           ],
           "rows": [
             [
-              "个人 individual",
-              "Diversity · Personality · Values",
-              "Emotions and moods · Motivation · Perception · Decision making",
-              "Attitudes and stress · Task performance · Citizenship behavior · Withdrawal behavior"
+              {
+                "en": "Individual",
+                "zh": "个人层"
+              },
+              [
+                {
+                  "en": "Diversity",
+                  "zh": "多元化"
+                },
+                {
+                  "en": "Personality",
+                  "zh": "人格"
+                },
+                {
+                  "en": "Values",
+                  "zh": "价值观"
+                }
+              ],
+              [
+                {
+                  "en": "Emotions and moods",
+                  "zh": "情绪和心情"
+                },
+                {
+                  "en": "Motivation",
+                  "zh": "激励"
+                },
+                {
+                  "en": "Perception",
+                  "zh": "知觉"
+                },
+                {
+                  "en": "Decision making",
+                  "zh": "决策"
+                }
+              ],
+              [
+                {
+                  "en": "Attitudes and stress",
+                  "zh": "态度和压力"
+                },
+                {
+                  "en": "Task performance",
+                  "zh": "任务绩效"
+                },
+                {
+                  "en": "Citizenship behavior",
+                  "zh": "公民行为"
+                },
+                {
+                  "en": "Withdrawal behavior",
+                  "zh": "退缩行为"
+                }
+              ]
             ],
             [
-              "群体 group",
-              "Group structure · Group roles · Team responsibilities",
-              "Communication · Leadership · Power and politics · Conflict and negotiation",
-              "Group cohesion · Group functioning"
+              {
+                "en": "Group",
+                "zh": "群体层"
+              },
+              [
+                {
+                  "en": "Group structure",
+                  "zh": "群体结构"
+                },
+                {
+                  "en": "Group roles",
+                  "zh": "群体角色"
+                },
+                {
+                  "en": "Team responsibilities",
+                  "zh": "团队职责"
+                }
+              ],
+              [
+                {
+                  "en": "Communication",
+                  "zh": "沟通"
+                },
+                {
+                  "en": "Leadership",
+                  "zh": "领导"
+                },
+                {
+                  "en": "Power and politics",
+                  "zh": "权力和政治"
+                },
+                {
+                  "en": "Conflict and negotiation",
+                  "zh": "冲突和谈判"
+                }
+              ],
+              [
+                {
+                  "en": "Group cohesion",
+                  "zh": "群体凝聚力"
+                },
+                {
+                  "en": "Group functioning",
+                  "zh": "群体运作"
+                }
+              ]
             ],
             [
-              "组织 organizational",
-              "Structure · Culture",
-              "Human resource management · Change practices",
-              "Productivity · Survival"
+              {
+                "en": "Organizational",
+                "zh": "组织层"
+              },
+              [
+                {
+                  "en": "Structure",
+                  "zh": "结构"
+                },
+                {
+                  "en": "Culture",
+                  "zh": "文化"
+                }
+              ],
+              [
+                {
+                  "en": "Human resource management",
+                  "zh": "人力资源管理"
+                },
+                {
+                  "en": "Change practices",
+                  "zh": "变革实践"
+                }
+              ],
+              [
+                {
+                  "en": "Productivity",
+                  "zh": "生产率"
+                },
+                {
+                  "en": "Survival",
+                  "zh": "生存"
+                }
+              ]
             ]
           ]
         },
         {
           "type": "trap",
-          "text": "这张表的题有**两个条件**：哪一层（individual / group / organizational）+ 哪一类（input / process / outcome），两个都要对上。\n比如 motivation 是个人层的 process，personality 是个人层的 input，group cohesion 是群体层的 outcome。"
+          "text": "这张表的题有**两个条件**：哪一层 + 哪一类，两个都要对上。\n比如 motivation 是个人层的 process，personality 是个人层的 input，group cohesion 是群体层的 outcome。"
         }
       ]
     },
     {
       "id": "n12",
-      "title": "8 个结果变量",
+      "title": "结果变量：个人层",
       "en": "outcome variables",
-      "pages": "34–39",
+      "pages": "34–37",
+      "gist": "结果变量一共 8 个。个人层有 4 个：态度和压力（算一个）、任务绩效、组织公民行为、退缩行为。",
       "blocks": [
         {
-          "type": "list",
+          "type": "terms",
           "items": [
             {
-              "en": "**Attitudes**: employees' **evaluations** of objects, people, or events. They run from positive to negative.",
-              "zh": "态度：员工对事物、人、事件做出的评价，从正面到负面都有。"
+              "term": "Attitudes",
+              "name": "态度",
+              "zh": "员工对事物、人、事件的评价，有正面也有负面",
+              "en": "Employees' **evaluations** of objects, people, or events. They run from positive to negative."
             },
             {
-              "en": "**Stress**: an **unpleasant psychological process** that appears when a person reacts to pressure from the environment.",
-              "zh": "压力：对环境压力做出反应时出现的、让人不舒服的心理过程。"
+              "term": "Stress",
+              "name": "压力",
+              "zh": "对环境压力做出反应时，让人不舒服的心理过程",
+              "en": "An **unpleasant psychological process** that appears when a person reacts to pressure from the environment."
             },
             {
-              "en": "**Task performance**: how effective and efficient you are at your **core job tasks**.",
-              "zh": "任务绩效：做**本职核心工作**的效能和效率。"
+              "term": "Task performance",
+              "name": "任务绩效",
+              "zh": "本职核心工作做得怎么样：效能加效率",
+              "en": "How effective and efficient you are at your **core job tasks**."
             },
             {
-              "en": "**Organizational citizenship behavior (OCB)**: **discretionary** (voluntary) behavior. It is **not part of formal job requirements**, but it improves the psychological and social environment at work.",
-              "zh": "组织公民行为：**自愿的**行为，**不在正式工作要求里**，但对工作场所的心理和社会环境有好处。"
+              "term": "Organizational citizenship behavior",
+              "abbr": "OCB",
+              "name": "组织公民行为",
+              "zh": "自愿多做的事：不在正式工作要求里，但让工作环境更好",
+              "en": "**Discretionary** (voluntary) behavior. It is **not part of formal job requirements**, but it improves the psychological and social environment at work."
             },
             {
-              "en": "**Withdrawal behavior**: things employees do to pull away, to **separate themselves** from the organization.",
-              "zh": "退缩行为：员工让自己和组织疏远的各种行动。"
-            },
-            {
-              "en": "**Group cohesion**: how strongly group members **support and validate** each other at work.",
-              "zh": "群体凝聚力：群体成员在工作中互相支持、互相认可的程度。"
-            },
-            {
-              "en": "**Group functioning**: how much work a group produces and how good it is (**quantity and quality**).",
-              "zh": "群体运作：一个群体工作产出的数量和质量。"
-            },
-            {
-              "en": "**Productivity**: reaching goals while turning inputs into outputs at the **lowest cost**. It needs both **effectiveness and efficiency**.",
-              "zh": "生产率：以最低成本把投入变成产出、达成目标。要同时有效能和效率。"
-            },
-            {
-              "en": "**Survival**: the final outcome. It shows that the organization can **exist and grow** over the long term.",
-              "zh": "生存：最后一个结果变量。组织能长期存在并成长。"
+              "term": "Withdrawal behavior",
+              "name": "退缩行为",
+              "zh": "让自己和组织疏远的各种行动",
+              "en": "Things employees do to pull away, to **separate themselves** from the organization."
             }
           ]
         },
@@ -603,29 +776,80 @@
       ]
     },
     {
+      "id": "n12b",
+      "title": "结果变量：群体层和组织层",
+      "en": "outcome variables",
+      "pages": "38–39",
+      "gist": "群体层 2 个：凝聚力、运作。组织层 2 个：生产率、生存。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Group level",
+              "zh": "群体层",
+              "items": [
+                {
+                  "term": "Group cohesion",
+                  "name": "群体凝聚力",
+                  "zh": "成员在工作中互相支持、互相认可的程度",
+                  "en": "How strongly group members **support and validate** each other at work."
+                },
+                {
+                  "term": "Group functioning",
+                  "name": "群体运作",
+                  "zh": "一个群体工作产出的数量和质量",
+                  "en": "How much work a group produces and how good it is (**quantity and quality**)."
+                }
+              ]
+            },
+            {
+              "en": "Organizational level",
+              "zh": "组织层",
+              "items": [
+                {
+                  "term": "Productivity",
+                  "name": "生产率",
+                  "zh": "以最低成本把投入变成产出、达成目标；要效能加效率",
+                  "en": "Reaching goals while turning inputs into outputs at the **lowest cost**. It needs both **effectiveness and efficiency**."
+                },
+                {
+                  "term": "Survival",
+                  "name": "生存",
+                  "zh": "组织能长期存在并成长；这是最后一个结果变量",
+                  "en": "The final outcome. It shows that the organization can **exist and grow** over the long term."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "n13",
       "title": "给经理的启示",
       "en": "implications for managers",
       "pages": "41–42",
+      "gist": "四条建议：少凭感觉，多看数据，练人际技能，跟上新趋势。",
       "blocks": [
         {
           "type": "list",
           "items": [
             {
-              "en": "Fight the **inclination** to rely on **generalizations**: a few are useful, but many are **erroneous**.",
-              "zh": "别太依赖笼统的结论：有一些有用，但很多是错的。"
+              "zh": "别太依赖笼统的结论：有一些有用，但很多是错的。",
+              "en": "Fight the **inclination** to rely on **generalizations**: a few are useful, but many are **erroneous**."
             },
             {
-              "en": "Explain cause and effect with **metrics** and situational variables, not with **hunches**.",
-              "zh": "解释因果关系时，用数据指标和情境变量，不要凭预感。"
+              "zh": "解释因果关系时，用数据指标和情境变量，不要凭预感。",
+              "en": "Explain cause and effect with **metrics** and situational variables, not with **hunches**."
             },
             {
-              "en": "Work on your **interpersonal skills** if you want to grow as a leader.",
-              "zh": "想提高领导潜力，就要练人际技能。"
+              "zh": "想提高领导潜力，就要练人际技能。",
+              "en": "Work on your **interpersonal skills** if you want to grow as a leader."
             },
             {
-              "en": "Use training to build your technical and conceptual skills, and keep up with OB trends such as big data.",
-              "zh": "通过培训提高技术技能和概念技能，并跟上大数据这类 OB 新趋势。"
+              "zh": "用培训提高技术技能和概念技能，并跟上大数据这类 OB 新趋势。",
+              "en": "Use training to build your technical and conceptual skills, and keep up with OB trends such as big data."
             }
           ]
         }
