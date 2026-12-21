@@ -1,0 +1,23 @@
+{
+  "courses": [
+    {
+      "id": "akp202w",
+      "code": "AKP202W",
+      "zh": "组织行为学",
+      "en": "Organizational Behavior",
+      "exam": "两次 Test 都是全选择题",
+      "chapters": [
+        {
+          "id": "ch01",
+          "no": 1,
+          "en": "What Is Organizational Behavior?",
+          "zh": "什么是组织行为学",
+          "source": "课件 42 页"
+        }
+      ]
+    },
+    { "id": "cse241w", "code": "CSE241W", "zh": "软件工程", "chapters": [] },
+    { "id": "cse342w", "code": "CSE342W", "zh": "可靠性与容错", "chapters": [] },
+    { "id": "cmt321w", "code": "CMT321W", "zh": "数据库", "chapters": [] }
+  ]
+}
