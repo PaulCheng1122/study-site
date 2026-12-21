@@ -41,6 +41,21 @@
     },
     { "id": "cse241w", "code": "CSE241W", "zh": "软件工程", "chapters": [] },
     { "id": "cse342w", "code": "CSE342W", "zh": "可靠性与容错", "chapters": [] },
-    { "id": "cmt321w", "code": "CMT321W", "zh": "数据库", "chapters": [] }
+    {
+      "id": "cmt321w",
+      "code": "CMT321W",
+      "zh": "数据库",
+      "en": "Management and Engineering of Databases",
+      "exam": "Test 2 全是选择题；期末是大题加选择题",
+      "chapters": [
+        {
+          "id": "w09-1",
+          "label": "第 9 周 ①",
+          "en": "Distributed DBMS: Concepts, Advantages and Disadvantages",
+          "zh": "分布式数据库：概念、并行数据库、优缺点",
+          "source": "Topic 1 Part 1，19 页"
+        }
+      ]
+    }
   ]
 }

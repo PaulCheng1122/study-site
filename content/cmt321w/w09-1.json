@@ -1,0 +1,2163 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "为什么会有分布式数据库",
+      "en": "from centralized to distributed",
+      "pages": "1–3",
+      "gist": "数据库把数据集中到一处，却成了**信息孤岛**。有了网络，数据可以分到各个地方去放。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "做数据库系统的初衷：把一个组织的**业务数据整合**在一起，并且**控制谁能访问**。",
+              "en": "Database systems were built to **integrate** an organization's **operational data** and to give **controlled access** to it."
+            },
+            {
+              "zh": "缺点：数据都**集中**在一处，各部门之间成了**信息孤岛**。",
+              "en": "The drawback is **centralization**, which creates **islands of information**."
+            },
+            {
+              "zh": "计算机网络推动了**分散**的做法。",
+              "en": "Computer networks encourage a **decentralized** way of working."
+            },
+            {
+              "zh": "数据在**逻辑上**按部门划分，在**物理上**放在各个办公室。",
+              "en": "Data can be divided **logically** by division while it is stored **physically** in different offices."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**logically**（逻辑上）说的是数据怎么归类、怎么看；**physically**（物理上）说的是数据真正存在哪台机器上。后面的定义全靠这两个词。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "两个定义：分布式数据库、DDBMS",
+      "en": "distributed database · distributed DBMS",
+      "pages": "4",
+      "gist": "**分布式数据库**是数据，**DDBMS** 是管这些数据的软件。两个定义别对调。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "distributed database",
+          "zh": "一批**逻辑上相互关联**的共享数据（连同对数据的描述），**物理上分布**在一个计算机网络上。",
+          "en": "Shared data that is **logically interrelated** (kept together with its description) but **physically distributed** across a computer network."
+        },
+        {
+          "type": "def",
+          "term": "distributed DBMS",
+          "zh": "管理分布式数据库的**软件系统**，并且让用户**感觉不到**数据是分布的。",
+          "en": "The **software system** that manages a distributed database and hides the distribution from users, so that it is **transparent** to them."
+        },
+        {
+          "type": "trap",
+          "text": "题目问 database，选说“数据”的那句（shared data）；问 DBMS，选说“软件”的那句（software system）。\n**transparent**（透明）在这里是“用户看不见、不用管”，不是“看得一清二楚”。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "DDBMS 怎么运作",
+      "en": "fragments · sites · applications",
+      "pages": "5",
+      "gist": "一个逻辑数据库切成**片段**放到各个**站点**。站点能自己处理请求，也能用别处的数据。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "一个逻辑上的数据库，被切成若干个**片段**。",
+              "en": "One **single logical database** is split into a number of **fragments**."
+            },
+            {
+              "zh": "每个片段存在一台或多台计算机上，每台各由一个**单独的 DBMS** 管。",
+              "en": "Each fragment is kept on one or more computers, and each of those computers runs a **separate DBMS**."
+            },
+            {
+              "zh": "每个站点能独立处理用户的请求，靠的是**本地应用**。这叫站点有一定的**本地自治**。",
+              "en": "Through **local applications**, each site can process user requests on its own, so it has some degree of **local autonomy**."
+            },
+            {
+              "zh": "每个站点也能处理存在别的计算机上的数据，靠的是**全局应用**。",
+              "en": "Through **global applications**, each site can also work with data held on other computers in the network."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**至少要有一个全局应用**（at least one global application）。如果每个站点只跑本地应用、互不往来，那只是几个各管各的数据库，不算 DDBMS。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "DDBMS 的 8 个特征（上）：数据",
+      "en": "characteristics of a DDBMS",
+      "pages": "6",
+      "gist": "前 4 个特征说**数据**：有关联、被切片、可以复制、分到各站点。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "数据是共享的，而且逻辑上相关。",
+              "en": "The data is shared and **logically related**."
+            },
+            {
+              "zh": "数据被切成若干个片段。",
+              "en": "The data is divided into **fragments**."
+            },
+            {
+              "zh": "片段**可以**被复制（不是一定要复制）。",
+              "en": "Fragments **may be replicated**."
+            },
+            {
+              "zh": "片段和它的副本被分配到各个站点。",
+              "en": "Fragments and their **replicas** are **allocated to sites**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "是 **may be** replicated：可以复制，也可以不复制。选项写成 must be replicated（必须复制）就错了。"
+        }
+      ]
+    },
+    {
+      "id": "n04b",
+      "title": "DDBMS 的 8 个特征（下）：站点",
+      "en": "characteristics of a DDBMS",
+      "pages": "6–7",
+      "gist": "后 4 个特征说**站点**：用网络连起来，各有 DBMS，能自己干活，也要参加全局应用。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "各站点由一个**通信网络**连起来。",
+              "en": "A **communications network** links the sites."
+            },
+            {
+              "zh": "每个站点的数据由一个 DBMS 管。",
+              "en": "At every site, a **DBMS** controls the data stored there."
+            },
+            {
+              "zh": "每个站点的 DBMS 能**自主**处理本地应用。",
+              "en": "Each site's DBMS can run **local applications** **autonomously**."
+            },
+            {
+              "zh": "每个 DBMS **至少**参加一个全局应用。",
+              "en": "Every DBMS joins **at least one global application**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件第 7 页的图：4 个站点连在一个网络上，3 个带数据库，1 个不带。图上有两句红字：用**又小又便宜的 PC** 代替昂贵的大型机（mainframe）；**不是每个站点都有自己的数据库**。"
+        },
+        {
+          "type": "trap",
+          "text": "“每个站点都必须有自己的数据库”是错的。课件写的是 **not all sites** necessarily have their own database。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "透明性：让分布式看起来像集中式",
+      "en": "transparency",
+      "pages": "8",
+      "gist": "数据被切片、被复制、放在哪，都对用户**藏起来**，让系统看起来像集中式的。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "transparency",
+          "zh": "把分布的细节对用户**藏起来**：数据被切成片段、存在不同的计算机上、可能还有副本，用户都不用知道。",
+          "en": "The system **hides** from the user that the database is split into **fragments**, kept on different computers, and perhaps **replicated**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "目标：让分布式系统**看起来像集中式系统**。课件把这一条叫“基本原则”。",
+              "en": "The goal: to its users, a distributed system should **look like a centralized system**. The slides call this the **fundamental principle**."
+            },
+            {
+              "zh": "这条原则给用户带来很多方便，但让 DDBMS **很难实现**。",
+              "en": "This principle gives end-users a lot of functionality, but it makes a DDBMS **difficult to implement**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "好处归**用户**，难处归**做系统的人**。题目问“透明性带来什么代价”，答案是系统更难实现，不是用户更难用。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "分布式处理不等于分布式数据库",
+      "en": "distributed processing",
+      "pages": "9",
+      "gist": "**分布式处理**：数据库还是**集中**的一个，只是通过网络去访问它。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "distributed processing",
+          "zh": "一个**集中式**的数据库，可以通过计算机网络来访问。",
+          "en": "A **centralized database** that users reach **over a computer network**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "数据存在哪",
+            "课件的图"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Distributed processing",
+                "zh": "分布式处理"
+              },
+              "只在一个站点",
+              "4 个站点里只有 1 个带数据库"
+            ],
+            [
+              {
+                "en": "Distributed DBMS",
+                "zh": "分布式数据库系统"
+              },
+              "分在多个站点",
+              "4 个站点里有 3 个带数据库"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 network（网络）不要马上选 distributed DBMS。关键看**数据有没有分开放**：数据只在一处，就只是 distributed processing。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "并行 DBMS",
+      "en": "parallel DBMS",
+      "pages": "10",
+      "gist": "**并行 DBMS**：一个 DBMS 跑在多个处理器和磁盘上，能同时做的就同时做，为了更快。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "parallel DBMS",
+          "zh": "一个 DBMS 运行在**多个处理器和磁盘**上，尽可能**并行**地执行操作，目的是**提高性能**。",
+          "en": "A DBMS that runs across **multiple processors and disks** and carries out operations **in parallel** whenever it can, so as to **improve performance**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "什么时候用：**单处理器**的系统已经满足不了越来越高的要求。",
+              "en": "It is used when a **single-processor** system can no longer keep up with growing requirements."
+            },
+            {
+              "zh": "要求有三方面：**划算的可扩展性**、**可靠性**、**性能**。",
+              "en": "The three needs are **cost-effective scalability**, **reliability**, and **performance**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "并行 DBMS 的目的是**性能**（多个处理器一起算）。它不要求数据分散在不同地点，和 DDBMS 不是一回事。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "并行 DBMS 的三种架构",
+      "en": "shared memory · shared disk · shared nothing",
+      "pages": "11–13",
+      "gist": "看名字就知道**共用什么**：共用内存、共用磁盘、什么都不共用。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Shared memory",
+              "abbr": "SMP",
+              "name": "共享内存",
+              "zh": "**紧耦合**。处理器不多时数据访问很快；处理器多到一定数量，互连网络就成了**瓶颈**。",
+              "en": "A **tightly coupled** architecture, also called symmetric multiprocessing. Data access is fast while the number of processors is small; past a certain number, the **interconnection network** turns into a **bottleneck**."
+            },
+            {
+              "term": "Shared disk",
+              "name": "共享磁盘（也叫集群 clusters）",
+              "zh": "**松耦合**。适合本质上是集中式、又要高可用和高性能的应用。不用把数据物理分开，就去掉了共享内存的瓶颈。",
+              "en": "A **loosely coupled** architecture, also called **clusters**. It suits applications that are **inherently centralized** and need **high availability** and performance. It removes the shared-memory bottleneck without physically partitioning the data."
+            },
+            {
+              "term": "Shared nothing",
+              "abbr": "MPP",
+              "name": "无共享",
+              "zh": "每个处理器有自己的内存和磁盘。比共享内存**更容易扩展**；但只有要的数据**就存在本地**时才最优。",
+              "en": "Also called massively parallel processing. Every processor has its own memory and disk. It is **more scalable** than shared memory, but it is optimal only when the requested data is **stored locally**."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "架构",
+            "处理器之间共用什么",
+            "耦合"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Shared memory",
+                "zh": "SMP"
+              },
+              "内存和磁盘",
+              "紧 tightly coupled"
+            ],
+            [
+              {
+                "en": "Shared disk",
+                "zh": "clusters"
+              },
+              "只共用磁盘，内存各有各的",
+              "松 loosely coupled"
+            ],
+            [
+              {
+                "en": "Shared nothing",
+                "zh": "MPP"
+              },
+              "都不共用",
+              "课件没写"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**tightly** coupled 是 shared memory，**loosely** coupled 是 shared disk，别对调。\n瓶颈（bottleneck）是 shared memory 的问题；shared disk 正是为了去掉它。"
+        }
+      ]
+    },
+    {
+      "id": "n08b",
+      "title": "Shared nothing 像 DDBMS，但不是",
+      "en": "shared nothing vs. DDBMS",
+      "pages": "13",
+      "gist": "无共享架构看起来像 DDBMS，但它的机器都在**同一个地点**。区别有 3 条。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**地理上不分散**：机器都在同一个站点里。",
+              "en": "It is **not geographically distributed**: all the machines are within the same site."
+            },
+            {
+              "zh": "各台机器**不是分开管理**的。",
+              "en": "Its nodes are **not separately administered**."
+            },
+            {
+              "zh": "互连网络**更快**。",
+              "en": "Its **interconnection network is faster**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "三个词：**geographically**（地理上）、**administered**（管理）、**faster**（更快）。DDBMS 才是地理上分散、各站点自己管。选项把 faster 写成 slower 就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "DDBMS 的优点（上）：5 个",
+      "en": "advantages of DDBMSs",
+      "pages": "14",
+      "gist": "前 5 个优点：贴合组织结构、共享又自治、可用性、可靠性、性能。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Reflects organizational structure",
+              "name": "贴合组织的结构",
+              "zh": "很多组织本来就分散在各地，比如马来西亚的连锁大卖场。",
+              "en": "Many organizations are already spread over several places, **such as chain hypermarkets** in Malaysia."
+            },
+            {
+              "term": "Improved shareability and local autonomy",
+              "name": "更好共享，又有本地自治",
+              "zh": "一个站点的用户能访问别的站点的数据；数据可以放在离用户近的站点，由本地控制、本地定规矩。",
+              "en": "People at one site can reach **data held at other sites**. Data can also live at the site **nearest its users**, who keep **local control** and enforce their own policies."
+            },
+            {
+              "term": "Improved availability",
+              "name": "可用性更高",
+              "zh": "一个站点坏了，或者一条通信线路断了，**整个系统不会瘫痪**。",
+              "en": "If one site or one communication link fails, the **entire system** does not become **inoperable**."
+            },
+            {
+              "term": "Improved reliability",
+              "name": "可靠性更高",
+              "zh": "数据有**副本**，所以一个节点或一条线路坏了，数据不一定就访问不到。",
+              "en": "Because data is **replicated**, the failure of a node or link does not necessarily make the **data inaccessible**."
+            },
+            {
+              "term": "Improved performance",
+              "name": "性能更好",
+              "zh": "数据就放在用它的站点附近，访问更快；抢 CPU 和 I/O 的情况也少了。",
+              "en": "Data sits **near the site** that uses it, so access is faster, and there is less **contention** for CPU and I/O services."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**availability** 说的是**系统**还能不能用（entire system）；**reliability** 说的是**数据**还拿不拿得到，靠的是**复制**。题干里出现 replicated、copy，选 reliability。"
+        }
+      ]
+    },
+    {
+      "id": "n09b",
+      "title": "DDBMS 的优点（下）：4 个",
+      "en": "advantages of DDBMSs",
+      "pages": "15",
+      "gist": "后 4 个优点：省钱、容易扩充、能整合不同厂商的软件、保持竞争力。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Economics",
+              "name": "经济（省钱）",
+              "zh": "用一批小计算机搭系统，花的钱更少；把应用拆开、在各站点本地处理，也省钱。",
+              "en": "Building a system from **smaller computers** costs less, and splitting up an application to **process locally** at each site saves money."
+            },
+            {
+              "term": "Modular growth",
+              "name": "模块式增长",
+              "zh": "扩充更容易：往网络里**加一个新站点**，其他站点照常运作。",
+              "en": "Growth is easy to handle: you can **add a new site**, and the existing sites keep running as before."
+            },
+            {
+              "term": "Integration",
+              "name": "整合",
+              "zh": "能把**不同厂商**的软件部件整合起来，满足特定的需求。",
+              "en": "Software components from **different vendors** can be combined to meet specific requirements."
+            },
+            {
+              "term": "Remaining competitive",
+              "name": "保持竞争力",
+              "zh": "用分布式数据库技术来保持竞争力，比如做电子商务。",
+              "en": "Organizations use distributed database technology to stay competitive, for example in **e-business**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Economics**（省钱）是优点；缺点里又有一个 **Cost**（成本高）。两个都跟钱有关，方向相反，看后面两张卡。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "DDBMS 的缺点：7 个",
+      "en": "disadvantages of DDBMSs",
+      "pages": "16–17",
+      "gist": "7 个缺点：复杂、成本高、设计更复杂；安全、完整性更难管；缺标准、缺经验。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "zh": "系统更难做",
+              "items": [
+                {
+                  "term": "Complexity",
+                  "name": "复杂",
+                  "zh": "既要把“分布”这件事对用户藏起来，又要保证性能、可靠性、可用性，所以比集中式系统复杂。",
+                  "en": "A DDBMS must **hide its distributed nature** and still perform well and stay reliable and available. That makes it **more complex** than a centralized DBMS."
+                },
+                {
+                  "term": "Cost",
+                  "name": "成本高",
+                  "zh": "因为复杂，**采购和维护**的费用比集中式高；通信网络还要另外花钱。",
+                  "en": "Because of the complexity, **procurement and maintenance** cost more than for a centralized system, and the **communication network** is an extra cost."
+                },
+                {
+                  "term": "Database design more complex",
+                  "name": "数据库设计更复杂",
+                  "zh": "设计时还要考虑：数据怎么**分片**、片段**分配**到哪个站点、要不要**复制**。",
+                  "en": "The designer must also decide on **fragmentation**, on the **allocation** of fragments to sites, and on **replication**."
+                }
+              ]
+            },
+            {
+              "zh": "数据更难管",
+              "items": [
+                {
+                  "term": "Security",
+                  "name": "安全",
+                  "zh": "副本放在多个地点，都要控制访问；**网络本身**也要保护。",
+                  "en": "Access must be controlled for **replicated data in multiple locations**, and the **network** has to be secured as well."
+                },
+                {
+                  "term": "Integrity control more difficult",
+                  "name": "完整性更难控制",
+                  "zh": "要落实一条完整性约束，得访问**大量数据**。",
+                  "en": "Enforcing an **integrity constraint** needs access to a **large amount of data**."
+                }
+              ]
+            },
+            {
+              "zh": "行业还不成熟",
+              "items": [
+                {
+                  "term": "Lack of standards",
+                  "name": "缺少标准",
+                  "zh": "通信协议、数据访问协议都**没有统一的标准**。",
+                  "en": "There are no standard **communication protocols** or **data access protocols**."
+                },
+                {
+                  "term": "Lack of experience",
+                  "name": "缺少经验",
+                  "zh": "业界用 DDBMS 的经验，不如用集中式 DBMS 那么多。",
+                  "en": "Industry has **less experience** with DDBMSs than with centralized DBMSs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Security**（安全）和 **Integrity control**（完整性控制）在 DDBMS 里是**缺点**：更难做。选项里出现 improved security 这种“优点”，课件里没有。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "优缺点放在一张表里",
+      "en": "advantages vs. disadvantages",
+      "pages": "18–19",
+      "gist": "优点 9 个，缺点 7 个。做 NOT 题，先分清每个词在哪一边。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "优点 Advantages（9 个）",
+            "缺点 Disadvantages（7 个）"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Reflects organizational structure",
+                "zh": "贴合组织结构"
+              },
+              {
+                "en": "Complexity",
+                "zh": "复杂"
+              }
+            ],
+            [
+              {
+                "en": "Improved shareability and local autonomy",
+                "zh": "共享和本地自治"
+              },
+              {
+                "en": "Cost",
+                "zh": "成本高"
+              }
+            ],
+            [
+              {
+                "en": "Improved availability",
+                "zh": "可用性"
+              },
+              {
+                "en": "Security",
+                "zh": "安全更难"
+              }
+            ],
+            [
+              {
+                "en": "Improved reliability",
+                "zh": "可靠性"
+              },
+              {
+                "en": "Integrity control more difficult",
+                "zh": "完整性更难控制"
+              }
+            ],
+            [
+              {
+                "en": "Improved performance",
+                "zh": "性能"
+              },
+              {
+                "en": "Lack of standards",
+                "zh": "缺标准"
+              }
+            ],
+            [
+              {
+                "en": "Economics",
+                "zh": "省钱"
+              },
+              {
+                "en": "Lack of experience",
+                "zh": "缺经验"
+              }
+            ],
+            [
+              {
+                "en": "Modular growth",
+                "zh": "模块式增长"
+              },
+              {
+                "en": "Database design more complex",
+                "zh": "设计更复杂"
+              }
+            ],
+            [
+              {
+                "en": "Integration",
+                "zh": "整合"
+              },
+              ""
+            ],
+            [
+              {
+                "en": "Remaining competitive",
+                "zh": "保持竞争力"
+              },
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Economics**（优点）：小计算机便宜、本地处理省钱。**Cost**（缺点）：系统复杂，采购、维护、通信网络都要花钱。题干里出现 procurement、maintenance、communication network，就是缺点那一个。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "distributed database",
+      "zh": "分布式数据库",
+      "note": "逻辑上相关、物理上分布在网络上的共享数据"
+    },
+    {
+      "id": "t02",
+      "en": "distributed DBMS",
+      "abbr": "DDBMS",
+      "forms": [
+        "DDBMS",
+        "distributed database management system"
+      ],
+      "zh": "分布式数据库管理系统",
+      "note": "管理分布式数据库的软件，让“分布”对用户透明"
+    },
+    {
+      "id": "t03",
+      "en": "fragment",
+      "zh": "片段",
+      "note": "一个关系（表）被切出来的一部分"
+    },
+    {
+      "id": "t04",
+      "en": "fragmentation",
+      "zh": "分片",
+      "note": "把关系切成片段这件事"
+    },
+    {
+      "id": "t05",
+      "en": "replication",
+      "forms": [
+        "replicated",
+        "replicate"
+      ],
+      "zh": "复制",
+      "note": "同一份数据在几个站点各存一份"
+    },
+    {
+      "id": "t06",
+      "en": "replica",
+      "zh": "副本",
+      "note": "被复制出来的那一份数据"
+    },
+    {
+      "id": "t07",
+      "en": "allocation",
+      "forms": [
+        "allocated",
+        "allocate"
+      ],
+      "zh": "分配",
+      "note": "决定片段放到哪个站点"
+    },
+    {
+      "id": "t08",
+      "en": "site",
+      "zh": "站点",
+      "note": "网络上的一个地点（一台计算机）"
+    },
+    {
+      "id": "t09",
+      "en": "local autonomy",
+      "zh": "本地自治",
+      "note": "站点能自己处理本地的请求"
+    },
+    {
+      "id": "t10",
+      "en": "local application",
+      "zh": "本地应用",
+      "note": "只用本站点数据的应用"
+    },
+    {
+      "id": "t11",
+      "en": "global application",
+      "zh": "全局应用",
+      "note": "要用到别的站点数据的应用；DDBMS 至少要有一个"
+    },
+    {
+      "id": "t12",
+      "en": "transparency",
+      "forms": [
+        "transparent"
+      ],
+      "zh": "透明性",
+      "note": "把分布的细节对用户藏起来，不是“看得见”"
+    },
+    {
+      "id": "t13",
+      "en": "distributed processing",
+      "zh": "分布式处理",
+      "note": "一个集中式数据库，通过网络访问"
+    },
+    {
+      "id": "t14",
+      "en": "parallel DBMS",
+      "zh": "并行数据库管理系统",
+      "note": "一个 DBMS 跑在多个处理器和磁盘上，为了性能"
+    },
+    {
+      "id": "t15",
+      "en": "shared memory",
+      "abbr": "SMP",
+      "forms": [
+        "symmetric multiprocessing",
+        "SMP"
+      ],
+      "zh": "共享内存架构",
+      "note": "紧耦合；处理器多了互连网络成瓶颈"
+    },
+    {
+      "id": "t16",
+      "en": "shared disk",
+      "zh": "共享磁盘架构",
+      "note": "松耦合；也叫 clusters"
+    },
+    {
+      "id": "t17",
+      "en": "shared nothing",
+      "abbr": "MPP",
+      "forms": [
+        "massively parallel processing",
+        "MPP"
+      ],
+      "zh": "无共享架构",
+      "note": "每个处理器有自己的内存和磁盘"
+    },
+    {
+      "id": "t18",
+      "en": "tightly coupled",
+      "zh": "紧耦合",
+      "note": "shared memory 的特点"
+    },
+    {
+      "id": "t19",
+      "en": "loosely coupled",
+      "zh": "松耦合",
+      "note": "shared disk 的特点"
+    },
+    {
+      "id": "t20",
+      "en": "interconnection network",
+      "zh": "互连网络",
+      "note": "把处理器连在一起的网络"
+    },
+    {
+      "id": "t21",
+      "en": "centralized",
+      "forms": [
+        "centralised",
+        "centralization",
+        "centralisation"
+      ],
+      "zh": "集中式的",
+      "note": "数据都放在一处"
+    },
+    {
+      "id": "t22",
+      "en": "availability",
+      "zh": "可用性",
+      "note": "一处出故障，整个系统还能用"
+    },
+    {
+      "id": "t23",
+      "en": "reliability",
+      "zh": "可靠性",
+      "note": "数据有副本，所以数据还拿得到"
+    },
+    {
+      "id": "t24",
+      "en": "shareability",
+      "zh": "可共享性",
+      "note": "一个站点的用户能用别的站点的数据"
+    },
+    {
+      "id": "t25",
+      "en": "modular growth",
+      "zh": "模块式增长",
+      "note": "加新站点不影响已有的站点"
+    },
+    {
+      "id": "t26",
+      "en": "integrity control",
+      "zh": "完整性控制",
+      "note": "保证数据符合规则；在 DDBMS 里更难"
+    },
+    {
+      "id": "t27",
+      "en": "integrity constraint",
+      "zh": "完整性约束",
+      "note": "数据必须满足的规则"
+    },
+    {
+      "id": "t28",
+      "en": "scalability",
+      "forms": [
+        "scalable"
+      ],
+      "zh": "可扩展性",
+      "note": "加处理器、加数据后还撑得住"
+    },
+    {
+      "id": "t29",
+      "en": "operational data",
+      "zh": "业务数据",
+      "note": "组织日常运作产生的数据"
+    },
+    {
+      "id": "t30",
+      "en": "communication link",
+      "forms": [
+        "communications link"
+      ],
+      "zh": "通信线路"
+    },
+    {
+      "id": "t31",
+      "en": "communications network",
+      "forms": [
+        "communication network"
+      ],
+      "zh": "通信网络"
+    },
+    {
+      "id": "t32",
+      "en": "island of information",
+      "forms": [
+        "islands of information"
+      ],
+      "zh": "信息孤岛",
+      "note": "数据各管各的，互相用不上"
+    },
+    {
+      "id": "t33",
+      "en": "fundamental principle",
+      "zh": "基本原则",
+      "note": "这里指：让分布式系统看起来像集中式系统"
+    },
+    {
+      "id": "t34",
+      "en": "economics",
+      "zh": "经济（省钱）",
+      "note": "DDBMS 的优点；和缺点 Cost 方向相反"
+    },
+    {
+      "id": "t35",
+      "en": "integration",
+      "zh": "整合",
+      "note": "DDBMS 的优点：整合不同厂商的软件"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "interrelated",
+      "zh": "相互关联的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "decentralized",
+      "forms": [
+        "decentralised"
+      ],
+      "zh": "分散的、不集中的"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "drawback",
+      "zh": "缺点、不足"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "autonomously",
+      "forms": [
+        "autonomous"
+      ],
+      "zh": "自主地、不靠别人"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "bottleneck",
+      "zh": "瓶颈",
+      "note": "卡住整体速度的那一处"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "inherently",
+      "zh": "本质上、天生地"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "partitioning",
+      "forms": [
+        "partition",
+        "partitioned"
+      ],
+      "zh": "分割、划分"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "geographically",
+      "zh": "在地理位置上"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "administered",
+      "forms": [
+        "administer"
+      ],
+      "zh": "被管理"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "inoperable",
+      "zh": "无法运转的"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "inaccessible",
+      "zh": "无法访问的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "contention",
+      "zh": "争抢（资源）"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "hypermarket",
+      "zh": "大卖场"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "procurement",
+      "zh": "采购"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "maintenance",
+      "zh": "维护"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "vendor",
+      "zh": "厂商、供应商"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "competitive",
+      "zh": "有竞争力的"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "enforce",
+      "forms": [
+        "enforcing",
+        "enforced"
+      ],
+      "zh": "落实、强制执行"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "protocol",
+      "zh": "协议",
+      "note": "通信双方约好的规则"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "cost-effective",
+      "zh": "划算的"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "component",
+      "zh": "部件、组成部分"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "requirement",
+      "zh": "要求、需求"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "policy",
+      "forms": [
+        "policies"
+      ],
+      "zh": "规定、政策"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "implement",
+      "zh": "实现、做出来"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "objective",
+      "zh": "目标"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "functionality",
+      "zh": "功能"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "optimal",
+      "zh": "最优的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "mainframe",
+      "zh": "大型机",
+      "note": "又大又贵的中央计算机"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "processor",
+      "zh": "处理器"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "architecture",
+      "zh": "架构、整体结构"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "characteristic",
+      "zh": "特征"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "branch",
+      "forms": [
+        "branches"
+      ],
+      "zh": "分店、分公司"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "head office",
+      "zh": "总部"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "query",
+      "forms": [
+        "queries"
+      ],
+      "zh": "查询"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "as opposed to",
+      "zh": "而不是"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "pairing",
+      "zh": "配对"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "node",
+      "zh": "节点",
+      "note": "网络里的一台机器"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "disadvantage",
+      "zh": "缺点"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "advantage",
+      "zh": "优点"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "supplied",
+      "forms": [
+        "supply"
+      ],
+      "zh": "提供、供应"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "organizational",
+      "zh": "组织的"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "e-business",
+      "zh": "电子商务"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "chain",
+      "zh": "连锁（店）"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "degree",
+      "zh": "程度"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "independently",
+      "zh": "独立地"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "complexity",
+      "zh": "复杂性"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "copy",
+      "forms": [
+        "copies"
+      ],
+      "zh": "一份拷贝"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "condition",
+      "zh": "条件"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "integrate",
+      "forms": [
+        "integrated"
+      ],
+      "zh": "把几样东西合到一起"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Which statement describes a distributed database, as opposed to a distributed DBMS?",
+        "zh": "下面哪一句说的是分布式数据库（distributed database），而不是分布式数据库管理系统（distributed DBMS）？"
+      },
+      "options": [
+        {
+          "en": "The software system that manages distributed data and hides its distribution from users",
+          "zh": "管理分布式数据、并把“分布”对用户藏起来的软件系统",
+          "why": "这是 distributed DBMS 的定义：关键词 software system、transparent。"
+        },
+        {
+          "en": "Logically interrelated shared data that is physically distributed over a network",
+          "zh": "逻辑上相互关联的共享数据，物理上分布在一个网络上",
+          "why": "这是 distributed database 的定义：logically interrelated、shared data、physically distributed。"
+        },
+        {
+          "en": "A centralized database that users reach over a computer network",
+          "zh": "一个集中式的数据库，用户通过计算机网络去访问",
+          "why": "这是 distributed processing（分布式处理）：数据只在一处。"
+        },
+        {
+          "en": "A DBMS that runs on several processors and disks to improve performance",
+          "zh": "一个运行在多个处理器和磁盘上、用来提高性能的 DBMS",
+          "why": "这是 parallel DBMS（并行 DBMS）。"
+        }
+      ],
+      "answer": 1,
+      "explain": "四个选项正好是这一份课件的四个定义。\n**distributed database** 是数据：logically interrelated（逻辑上相关）、physically distributed（物理上分布）。\n**distributed DBMS** 是软件：管理这些数据，并让“分布”对用户 transparent（透明）。",
+      "trap": "database 和 DBMS 只差几个字母。先看题目问的是数据还是软件。",
+      "pages": "4",
+      "topic": "distributed database 和 DDBMS 的定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement describes a distributed DBMS?",
+            "zh": "下面哪一句说的是分布式数据库管理系统（distributed DBMS）？"
+          },
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "A company keeps its only database on one server at head office. Staff in five branch offices query it over the company network. What is this an example of?",
+        "zh": "一家公司唯一的数据库放在总部的一台服务器上。五个分公司的员工通过公司网络去查询它。这是什么的例子？"
+      },
+      "options": [
+        {
+          "en": "A distributed DBMS",
+          "zh": "分布式数据库管理系统",
+          "why": "数据只存在总部一处，没有分到各个站点。有网络不等于数据是分布的。"
+        },
+        {
+          "en": "Distributed processing",
+          "zh": "分布式处理",
+          "why": "一个集中式的数据库，通过网络访问：a centralized database accessed over a network。"
+        },
+        {
+          "en": "A parallel DBMS",
+          "zh": "并行 DBMS",
+          "why": "并行 DBMS 说的是一个 DBMS 用多个处理器和磁盘来提高性能。题干没提处理器。"
+        },
+        {
+          "en": "A shared nothing architecture",
+          "zh": "无共享架构",
+          "why": "这是并行 DBMS 的一种架构，说的是处理器之间共用什么，和题干的情境无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "关键看**数据有没有分开放**。数据只在一处、大家通过网络来访问，是 **distributed processing**。数据被切成片段、放在多个站点，才是 distributed DBMS。",
+      "trap": "题干里有 network、branch offices，容易按字面联想到 distributed DBMS。",
+      "pages": "9",
+      "topic": "distributed processing",
+      "variants": [
+        {
+          "stem": {
+            "en": "A bank stores each region's account data at that region's office, and every office runs its own DBMS. Some monthly reports combine data from all the regions. What is this an example of?",
+            "zh": "一家银行把每个地区的账户数据存在该地区的办事处，每个办事处运行自己的 DBMS。有些月度报表要合并所有地区的数据。这是什么的例子？"
+          },
+          "options": [
+            {
+              "en": "A distributed DBMS",
+              "zh": "分布式数据库管理系统",
+              "why": "数据分放在多个站点，各站点有自己的 DBMS，还有用到所有站点数据的全局应用（月度报表）。"
+            },
+            {
+              "en": "Distributed processing",
+              "zh": "分布式处理",
+              "why": "分布式处理的数据只在一处。这里数据分放在各个地区。"
+            },
+            {
+              "en": "A parallel DBMS",
+              "zh": "并行 DBMS",
+              "why": "并行 DBMS 是一个 DBMS 用多个处理器；这里是多个 DBMS、多个地点。"
+            },
+            {
+              "en": "A shared disk architecture",
+              "zh": "共享磁盘架构",
+              "why": "这是并行 DBMS 的一种架构，机器都在同一个地点。"
+            }
+          ],
+          "answer": 0,
+          "explain": "数据**分放**在各地区、每处有**自己的 DBMS**、还有合并所有地区数据的**全局应用**：这是 distributed DBMS。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Three shops each run their own database and DBMS. No application in any shop ever uses data from another shop. Why is this NOT a distributed DBMS?",
+        "zh": "三家店各自运行自己的数据库和 DBMS。任何一家店的应用都从不使用别的店的数据。为什么这不算分布式数据库管理系统？"
+      },
+      "options": [
+        {
+          "en": "The data has not been replicated.",
+          "zh": "数据没有被复制。",
+          "why": "复制是可选的（fragments may be replicated），不复制也可以是 DDBMS。"
+        },
+        {
+          "en": "The shops have no local autonomy.",
+          "zh": "这些店没有本地自治。",
+          "why": "正相反：每家店自己处理自己的请求，本地自治是有的。"
+        },
+        {
+          "en": "There is no global application.",
+          "zh": "没有全局应用。",
+          "why": "DDBMS 要求 at least one global application：至少有一个应用要用到别的站点的数据。"
+        },
+        {
+          "en": "The shops do not use a mainframe.",
+          "zh": "这些店没有用大型机。",
+          "why": "DDBMS 恰恰是用又小又便宜的 PC 代替大型机，和有没有大型机无关。"
+        }
+      ],
+      "answer": 2,
+      "explain": "每个站点的 DBMS 都要参加**至少一个全局应用**（global application）。只跑本地应用、互不往来，就只是几个各管各的数据库。",
+      "pages": "5–6",
+      "topic": "global application"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "Which of the following is NOT a characteristic of a DDBMS?",
+        "zh": "下面哪一项不是 DDBMS 的特征？"
+      },
+      "options": [
+        {
+          "en": "A communications network connects the sites.",
+          "zh": "一个通信网络把各站点连起来。",
+          "why": "是特征：站点由通信网络连起来。"
+        },
+        {
+          "en": "Each site's DBMS can handle local applications on its own.",
+          "zh": "每个站点的 DBMS 能自己处理本地应用。",
+          "why": "是特征：每个站点的 DBMS 能自主（autonomously）处理本地应用。"
+        },
+        {
+          "en": "Every fragment must be replicated at all of the sites.",
+          "zh": "每个片段都必须在所有站点上复制。",
+          "why": "课件写的是 fragments **may be** replicated（可以复制）。must 和 all 说得太满。"
+        },
+        {
+          "en": "Each DBMS takes part in at least one global application.",
+          "zh": "每个 DBMS 至少参加一个全局应用。",
+          "why": "是特征：at least one global application。"
+        }
+      ],
+      "answer": 2,
+      "explain": "8 个特征里关于复制的那条是 **may be replicated**：可以复制，不是必须，更不是每个站点都要有一份。",
+      "trap": "NOT 题先找说得太满的词：**must**、**all**、every。",
+      "pages": "6",
+      "topic": "DDBMS 的特征"
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Which statement about the sites in a DDBMS is correct?",
+        "zh": "关于 DDBMS 里的站点，下面哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "Every site must hold a complete copy of the database.",
+          "zh": "每个站点都必须存一份完整的数据库副本。",
+          "why": "没有这个要求。数据是切成片段分到各站点的，复制也只是可选。"
+        },
+        {
+          "en": "Only one site is allowed to run a DBMS.",
+          "zh": "只允许一个站点运行 DBMS。",
+          "why": "每个存了数据的站点，数据都由一个 DBMS 管。只有一处有 DBMS 的是集中式。"
+        },
+        {
+          "en": "Each site has to be a costly mainframe computer.",
+          "zh": "每个站点都得是一台昂贵的大型机。",
+          "why": "正相反：用又小又便宜的 PC 代替昂贵的大型机。"
+        },
+        {
+          "en": "Not every site needs to have its own database.",
+          "zh": "不是每个站点都需要有自己的数据库。",
+          "why": "课件图上的红字：not all sites necessarily have their own database。"
+        }
+      ],
+      "answer": 3,
+      "explain": "课件第 7 页的图里，4 个站点有 1 个不带数据库。图上两句话：用**更小更便宜的 PC** 代替昂贵的大型机；**不是每个站点都有自己的数据库**。",
+      "trap": "三个错的选项都带绝对词：every … must、only one、has to。",
+      "pages": "7",
+      "topic": "DDBMS 的站点"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "What is the objective of transparency in a DDBMS?",
+        "zh": "DDBMS 里透明性（transparency）的目标是什么？"
+      },
+      "options": [
+        {
+          "en": "To let users see exactly where each fragment and its copies are stored",
+          "zh": "让用户清楚地看到每个片段和它的副本存在哪里",
+          "why": "按字面想 transparent 是“看得见”，这里正相反：是把这些细节藏起来。"
+        },
+        {
+          "en": "To make a distributed system look like a centralized system",
+          "zh": "让分布式系统看起来像集中式系统",
+          "why": "课件把这叫基本原则（fundamental principle）：让分布式系统看起来像集中式系统。"
+        },
+        {
+          "en": "To make the DDBMS simpler for developers to build",
+          "zh": "让 DDBMS 对开发者来说更容易做出来",
+          "why": "正相反：透明性让 DDBMS 更难实现。"
+        },
+        {
+          "en": "To keep a full copy of the data at every site",
+          "zh": "在每个站点都存一份完整的数据",
+          "why": "这是完全复制（一种存放数据的办法），不是透明性的目标。"
+        }
+      ],
+      "answer": 1,
+      "explain": "transparency = 把“数据被切片、被复制、放在哪”这些细节对用户**藏起来**，让分布式系统**看起来像集中式系统**。",
+      "trap": "别按字面把 transparent 理解成“看得一清二楚”。在数据库里它的意思是“用户感觉不到”。",
+      "pages": "8",
+      "topic": "transparency 的目标",
+      "variants": [
+        {
+          "stem": {
+            "en": "Transparency gives end-users significant functionality. What price is paid for it?",
+            "zh": "透明性给终端用户带来很多功能。为此要付出什么代价？"
+          },
+          "options": [
+            {
+              "en": "Users must write longer and more complex queries.",
+              "zh": "用户必须写更长、更复杂的查询。",
+              "why": "正相反：透明性让用户像用集中式系统一样简单。"
+            },
+            {
+              "en": "Every site has to keep a copy of all the data.",
+              "zh": "每个站点都得存一份全部数据。",
+              "why": "透明性不要求复制。"
+            },
+            {
+              "en": "The DDBMS becomes more difficult to implement.",
+              "zh": "DDBMS 变得更难实现。",
+              "why": "课件：这条基本原则给用户带来功能，但给实现 DDBMS 带来困难。"
+            },
+            {
+              "en": "Each site loses control over its own local data.",
+              "zh": "每个站点失去对自己本地数据的控制。",
+              "why": "课件没有这么说；本地自治是 DDBMS 的优点。"
+            }
+          ],
+          "answer": 2,
+          "explain": "好处归用户，难处归做系统的人：透明性让 DDBMS **更难实现**（difficult to implement）。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "Why would an organization replace a single-processor DBMS with a parallel DBMS?",
+        "zh": "一个组织为什么会把单处理器的 DBMS 换成并行 DBMS？"
+      },
+      "options": [
+        {
+          "en": "To place data close to users in different cities",
+          "zh": "把数据放在离不同城市的用户近的地方",
+          "why": "把数据放在离用户近的站点，是 DDBMS 的事。并行 DBMS 不要求数据分散在各地。"
+        },
+        {
+          "en": "To hide the fragmentation of data from end-users",
+          "zh": "把数据被分片这件事对终端用户藏起来",
+          "why": "这是透明性（transparency）。"
+        },
+        {
+          "en": "To improve performance by running operations in parallel",
+          "zh": "通过并行执行操作来提高性能",
+          "why": "并行 DBMS 的目的：尽可能并行执行操作，提高性能（improve performance）。"
+        },
+        {
+          "en": "To let each branch office keep control over its own local data",
+          "zh": "让每个分公司保持对自己本地数据的控制",
+          "why": "这是本地自治（local autonomy），DDBMS 的优点。"
+        }
+      ],
+      "answer": 2,
+      "explain": "单处理器系统满足不了要求时用并行 DBMS。要求有三方面：**cost-effective scalability**（划算的可扩展性）、**reliability**（可靠性）、**performance**（性能）。",
+      "pages": "10",
+      "topic": "parallel DBMS"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "In which parallel architecture does the interconnection network become a bottleneck once the number of processors passes a certain point?",
+        "zh": "在哪一种并行架构里，处理器的数量超过某个点以后，互连网络会成为瓶颈？"
+      },
+      "options": [
+        {
+          "en": "Shared memory",
+          "zh": "共享内存",
+          "why": "shared memory（SMP）：处理器数量有限时访问很快，多到一定数量，互连网络成为瓶颈。"
+        },
+        {
+          "en": "Shared disk",
+          "zh": "共享磁盘",
+          "why": "shared disk 正是为了消除共享内存的这个瓶颈。"
+        },
+        {
+          "en": "Shared nothing",
+          "zh": "无共享",
+          "why": "shared nothing 比 shared memory 更容易扩展（more scalable）。"
+        },
+        {
+          "en": "Distributed processing",
+          "zh": "分布式处理",
+          "why": "这不是并行架构，是“集中式数据库 + 网络访问”。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Shared memory（SMP）**：所有处理器共用内存。处理器少的时候很快；处理器一多，大家都挤在互连网络上，它就成了**瓶颈**（bottleneck）。",
+      "pages": "11",
+      "topic": "shared memory"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "Which pairing of architecture and description is correct?",
+        "zh": "下面哪一组“架构—描述”的配对是正确的？"
+      },
+      "options": [
+        {
+          "en": "Shared disk — tightly coupled",
+          "zh": "共享磁盘—紧耦合",
+          "why": "shared disk 是 loosely coupled（松耦合）。"
+        },
+        {
+          "en": "Shared memory — loosely coupled",
+          "zh": "共享内存—松耦合",
+          "why": "shared memory 是 tightly coupled（紧耦合）。"
+        },
+        {
+          "en": "Shared memory — tightly coupled",
+          "zh": "共享内存—紧耦合",
+          "why": "课件：shared memory（SMP）是 tightly coupled architecture。"
+        },
+        {
+          "en": "Shared nothing — symmetric multiprocessing",
+          "zh": "无共享—对称多处理",
+          "why": "symmetric multiprocessing（SMP）是 shared memory 的别名；shared nothing 的别名是 MPP。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Shared memory** = SMP = **tightly** coupled（紧耦合）。\n**Shared disk** = clusters = **loosely** coupled（松耦合）。\n**Shared nothing** = MPP。",
+      "trap": "tightly 和 loosely 只对调一个词，选项长得几乎一样。先想清楚 shared memory 是哪个，再看选项。",
+      "pages": "11–13",
+      "topic": "三种并行架构"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Massively parallel processing (MPP) is another name for which architecture?",
+        "zh": "大规模并行处理（MPP）是哪一种架构的另一个名字？"
+      },
+      "options": [
+        {
+          "en": "Shared memory",
+          "zh": "共享内存",
+          "why": "shared memory 的别名是 symmetric multiprocessing（SMP）。"
+        },
+        {
+          "en": "Shared disk",
+          "zh": "共享磁盘",
+          "why": "shared disk 的别名是 clusters（集群）。"
+        },
+        {
+          "en": "Shared nothing",
+          "zh": "无共享",
+          "why": "shared nothing 的别名是 massively parallel processing（MPP）。"
+        },
+        {
+          "en": "Distributed processing",
+          "zh": "分布式处理",
+          "why": "它不是并行架构，没有这三个别名里的任何一个。"
+        }
+      ],
+      "answer": 2,
+      "explain": "三个别名：shared memory = **SMP**（symmetric multiprocessing）；shared disk = **clusters**；shared nothing = **MPP**（massively parallel processing）。",
+      "pages": "11–13",
+      "topic": "并行架构的别名",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which parallel architecture is also known as clusters?",
+            "zh": "哪一种并行架构也叫集群（clusters）？"
+          },
+          "answer": 1
+        },
+        {
+          "stem": {
+            "en": "Symmetric multiprocessing (SMP) is another name for which architecture?",
+            "zh": "对称多处理（SMP）是哪一种架构的另一个名字？"
+          },
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "An application is inherently centralized and needs high availability and performance. Its designers want to remove the shared-memory bottleneck without physically partitioning the data. Which architecture fits best?",
+        "zh": "一个应用本质上是集中式的，又需要高可用性和高性能。设计者想去掉共享内存的瓶颈，但不想把数据在物理上分开。哪一种架构最合适？"
+      },
+      "options": [
+        {
+          "en": "Shared memory",
+          "zh": "共享内存",
+          "why": "瓶颈正是 shared memory 的问题，题目要去掉它。"
+        },
+        {
+          "en": "Shared nothing",
+          "zh": "无共享",
+          "why": "shared nothing 的每个处理器有自己的磁盘，数据要分开放；题目说不想物理分开。"
+        },
+        {
+          "en": "Shared disk",
+          "zh": "共享磁盘",
+          "why": "shared disk（clusters）：适合本质上集中、要高可用和高性能的应用；不用物理分割数据就消除了共享内存的瓶颈。"
+        },
+        {
+          "en": "Distributed processing",
+          "zh": "分布式处理",
+          "why": "它不是并行架构。"
+        }
+      ],
+      "answer": 2,
+      "explain": "题干三个线索都指向 **shared disk**：inherently centralized（本质上集中）、high availability（高可用）、without physically partitioning the data（不用物理分割数据）。",
+      "trap": "题干里出现了 shared-memory 这个词，但它是要被去掉的那个，别按字面选它。",
+      "pages": "12",
+      "topic": "shared disk"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "A shared nothing parallel DBMS looks like a DDBMS. Which statement describes a real difference between the two?",
+        "zh": "无共享（shared nothing）的并行 DBMS 看起来像 DDBMS。下面哪一句说出了两者真正的区别？"
+      },
+      "options": [
+        {
+          "en": "Its nodes are at one site and are not separately administered.",
+          "zh": "它的节点在同一个站点，而且不是分开管理的。",
+          "why": "课件列的区别：not geographically distributed、not separately administered。"
+        },
+        {
+          "en": "Its interconnection network is slower than the one used by a DDBMS.",
+          "zh": "它的互连网络比 DDBMS 用的慢。",
+          "why": "方向反了：shared nothing 的互连网络**更快**（faster）。"
+        },
+        {
+          "en": "Its processors share one memory but keep separate disks.",
+          "zh": "它的处理器共用一块内存，但磁盘各有各的。",
+          "why": "shared nothing 什么都不共用：每个处理器有自己的内存和磁盘。"
+        },
+        {
+          "en": "Its data is spread over sites located in several different cities.",
+          "zh": "它的数据分散在位于好几个城市的站点上。",
+          "why": "这说的是 DDBMS。shared nothing 的机器都在同一个站点。"
+        }
+      ],
+      "answer": 0,
+      "explain": "shared nothing 和 DDBMS 的 3 条区别：**not geographically distributed**（地理上不分散，都在同一个站点）、**not separately administered**（不是分开管理）、**faster interconnection network**（互连网络更快）。",
+      "trap": "方向词：faster 被换成了 slower。",
+      "pages": "13",
+      "topic": "shared nothing 和 DDBMS 的区别"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Under what condition is a shared nothing architecture optimal?",
+        "zh": "无共享（shared nothing）架构在什么条件下才是最优的？"
+      },
+      "options": [
+        {
+          "en": "Only when the requested data is stored locally",
+          "zh": "只有当要的数据存在本地时",
+          "why": "课件：只有请求的数据存在本地（stored locally）时才最优。"
+        },
+        {
+          "en": "Only when all the processors share one memory",
+          "zh": "只有当所有处理器共用一块内存时",
+          "why": "共用内存的是 shared memory；shared nothing 不共用。"
+        },
+        {
+          "en": "Whenever the number of processors is kept small",
+          "zh": "只要处理器的数量保持得少",
+          "why": "处理器少时访问快，是 shared memory 的特点。"
+        },
+        {
+          "en": "Whenever the data has never been partitioned",
+          "zh": "只要数据从来没有被分割过",
+          "why": "shared nothing 的数据本来就分在各个处理器自己的磁盘上。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Shared nothing（MPP）**：比 shared memory 更容易扩展；但只有要的数据**就存在本地**（stored locally）时才最优，否则要到别的节点去取。",
+      "pages": "13",
+      "topic": "shared nothing"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "The communication link to one site fails, but users at all the other sites keep working as usual. Which advantage of a DDBMS does this show?",
+        "zh": "通往某一个站点的通信线路断了，但其他所有站点的用户照常工作。这体现了 DDBMS 的哪一个优点？"
+      },
+      "options": [
+        {
+          "en": "Improved reliability",
+          "zh": "可靠性更高",
+          "why": "reliability 说的是数据：因为有副本，数据还拿得到。题干没提副本，说的是系统还在运转。"
+        },
+        {
+          "en": "Improved availability",
+          "zh": "可用性更高",
+          "why": "availability：一个站点或一条线路出故障，不会让整个系统瘫痪。"
+        },
+        {
+          "en": "Modular growth",
+          "zh": "模块式增长",
+          "why": "这是加新站点不影响旧站点，和故障无关。"
+        },
+        {
+          "en": "Improved performance",
+          "zh": "性能更好",
+          "why": "性能说的是访问更快，和故障无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**availability**（可用性）：一处出故障，**整个系统**不会瘫痪。\n**reliability**（可靠性）：数据有**副本**，所以数据不一定访问不到。\n题干说的是“其他站点照常工作”，是系统层面的事。",
+      "trap": "availability 和 reliability 长得像。看题干有没有 replicated、copy：有就是 reliability。",
+      "pages": "14",
+      "topic": "availability 和 reliability",
+      "variants": [
+        {
+          "stem": {
+            "en": "A node fails, yet its data can still be read because a copy is kept at another site. Which advantage of a DDBMS does this show?",
+            "zh": "一个节点坏了，但它的数据还能读到，因为另一个站点存着一份副本。这体现了 DDBMS 的哪一个优点？"
+          },
+          "options": [
+            {
+              "en": "Improved reliability",
+              "zh": "可靠性更高",
+              "why": "reliability：数据被复制（replicated），节点坏了数据不一定访问不到。"
+            },
+            {
+              "en": "Improved availability",
+              "zh": "可用性更高",
+              "why": "availability 说的是整个系统不会瘫痪。题干强调的是“有副本，所以数据还读得到”。"
+            },
+            {
+              "en": "Modular growth",
+              "zh": "模块式增长",
+              "why": "这是加新站点不影响旧站点。"
+            },
+            {
+              "en": "Improved performance",
+              "zh": "性能更好",
+              "why": "性能说的是访问更快。"
+            }
+          ],
+          "answer": 0,
+          "explain": "题干里有 **a copy**（副本）：数据因为被复制而仍然拿得到，是 **reliability**。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "A supermarket chain opens a new branch and adds it to the network as a new site. The existing sites keep running without any change. Which advantage is this?",
+        "zh": "一家连锁超市开了一家新分店，把它作为新站点加进网络。原有的站点照常运行，不用做任何改动。这是哪一个优点？"
+      },
+      "options": [
+        {
+          "en": "Economics",
+          "zh": "经济（省钱）",
+          "why": "economics 说的是省钱：小计算机便宜、本地处理省钱。"
+        },
+        {
+          "en": "Integration",
+          "zh": "整合",
+          "why": "integration 说的是整合不同厂商的软件部件。"
+        },
+        {
+          "en": "Reflects organizational structure",
+          "zh": "贴合组织的结构",
+          "why": "这条说的是系统的布局贴合组织本来的分布。题干强调的是“加新站点不影响旧站点”。"
+        },
+        {
+          "en": "Modular growth",
+          "zh": "模块式增长",
+          "why": "modular growth：新站点加进网络，不影响其他站点的运作。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Modular growth**（模块式增长）：扩充更容易，**加新站点不影响已有的站点**。",
+      "trap": "题干有 supermarket chain（连锁超市），和 Reflects organizational structure 的例子很像。看清题目问的是“加新站点”这件事。",
+      "pages": "15",
+      "topic": "modular growth"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "A company builds its distributed system from software components supplied by several different vendors, chosen to fit its own needs. Which advantage of DDBMSs makes this possible?",
+        "zh": "一家公司用好几家不同厂商提供的软件部件来搭它的分布式系统，这些部件是按它自己的需要挑的。DDBMS 的哪一个优点让这件事成为可能？"
+      },
+      "options": [
+        {
+          "en": "Integration",
+          "zh": "整合",
+          "why": "integration：能整合不同厂商（different vendors）的软件部件。"
+        },
+        {
+          "en": "Modular growth",
+          "zh": "模块式增长",
+          "why": "这是加新站点不影响旧站点。"
+        },
+        {
+          "en": "Improved shareability",
+          "zh": "更好的共享",
+          "why": "shareability 说的是一个站点的用户能访问别的站点的数据。"
+        },
+        {
+          "en": "Remaining competitive",
+          "zh": "保持竞争力",
+          "why": "这条说的是用分布式技术保持竞争力，比如电子商务。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看到 **different vendors**（不同厂商），选 **Integration**（整合）。",
+      "pages": "15",
+      "topic": "integration"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Which of the following is NOT listed as an advantage of DDBMSs?",
+        "zh": "下面哪一项没有被列为 DDBMS 的优点？"
+      },
+      "options": [
+        {
+          "en": "Economics",
+          "zh": "经济（省钱）",
+          "why": "是优点：用小计算机搭系统更省钱。"
+        },
+        {
+          "en": "Security",
+          "zh": "安全",
+          "why": "security 在缺点那一栏：多个地点的副本和网络都要保护，更难做。"
+        },
+        {
+          "en": "Modular growth",
+          "zh": "模块式增长",
+          "why": "是优点：加新站点不影响旧站点。"
+        },
+        {
+          "en": "Improved reliability",
+          "zh": "可靠性更高",
+          "why": "是优点：数据有副本。"
+        }
+      ],
+      "answer": 1,
+      "explain": "优点 9 个，缺点 7 个。**Security**（安全）和 **Integrity control**（完整性控制）都在**缺点**一边：在分布式环境里它们更难做。",
+      "trap": "NOT 题用排除法：三项在优点栏里，一项是从缺点栏借来的。",
+      "pages": "18",
+      "topic": "优缺点总表",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of the following is NOT listed as a disadvantage of DDBMSs?",
+            "zh": "下面哪一项没有被列为 DDBMS 的缺点？"
+          },
+          "options": [
+            {
+              "en": "Lack of standards",
+              "zh": "缺少标准",
+              "why": "是缺点：通信协议和数据访问协议没有统一标准。"
+            },
+            {
+              "en": "Complexity",
+              "zh": "复杂",
+              "why": "是缺点：比集中式系统复杂。"
+            },
+            {
+              "en": "Integration",
+              "zh": "整合",
+              "why": "integration（整合不同厂商的软件）在优点那一栏。"
+            },
+            {
+              "en": "Integrity control more difficult",
+              "zh": "完整性更难控制",
+              "why": "是缺点：落实完整性约束要访问大量数据。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**Integration**（整合）是优点；**Integrity** control（完整性控制）更难是缺点。",
+          "trap": "Integration 和 Integrity 开头都是 integr-：一个是优点，一个是缺点，别看混。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "Procurement and maintenance cost more than for a centralized system, and a communication network has to be paid for as well. Which item does this describe?",
+        "zh": "采购和维护的花费比集中式系统高，另外还要为通信网络花钱。这说的是哪一项？"
+      },
+      "options": [
+        {
+          "en": "Economics, an advantage",
+          "zh": "经济，一个优点",
+          "why": "economics 是省钱的那一面：小计算机便宜、本地处理省钱。题干说的是花钱更多。"
+        },
+        {
+          "en": "Cost, a disadvantage",
+          "zh": "成本，一个缺点",
+          "why": "cost：因为复杂，采购和维护的成本更高，通信网络还要额外花钱。"
+        },
+        {
+          "en": "Complexity, a disadvantage",
+          "zh": "复杂，一个缺点",
+          "why": "complexity 说的是系统本身更复杂。花钱多是它带来的后果，课件单独列成 Cost。"
+        },
+        {
+          "en": "Modular growth, an advantage",
+          "zh": "模块式增长，一个优点",
+          "why": "这是加新站点不影响旧站点。"
+        }
+      ],
+      "answer": 1,
+      "explain": "两个都跟钱有关：\n**Economics**（优点）：用小计算机、本地处理，更省钱。\n**Cost**（缺点）：系统复杂，采购、维护更贵，通信网络另外花钱。",
+      "pages": "15–16",
+      "topic": "Economics 和 Cost",
+      "variants": [
+        {
+          "stem": {
+            "en": "Building a system out of smaller computers costs less, and processing locally at each site saves money. Which item does this describe?",
+            "zh": "用小计算机搭系统花钱更少，在每个站点本地处理也省钱。这说的是哪一项？"
+          },
+          "options": [
+            {
+              "en": "Economics, an advantage",
+              "zh": "经济，一个优点",
+              "why": "economics：小计算机更便宜，本地处理省钱。"
+            },
+            {
+              "en": "Cost, a disadvantage",
+              "zh": "成本，一个缺点",
+              "why": "cost 是花钱更多的那一面：采购、维护、通信网络。"
+            },
+            {
+              "en": "Improved performance, an advantage",
+              "zh": "性能更好，一个优点",
+              "why": "性能说的是访问更快，不是花钱多少。"
+            },
+            {
+              "en": "Complexity, a disadvantage",
+              "zh": "复杂，一个缺点",
+              "why": "题干说的是省钱，不是复杂。"
+            }
+          ],
+          "answer": 0,
+          "explain": "省钱的那一面是 **Economics**（优点）；花钱多的那一面是 **Cost**（缺点）。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "A designer must decide how to fragment the data, where to allocate each fragment, and whether to replicate it. Which disadvantage of DDBMSs does this describe?",
+        "zh": "设计者必须决定数据怎么分片、每个片段分配到哪里、要不要复制。这说的是 DDBMS 的哪一个缺点？"
+      },
+      "options": [
+        {
+          "en": "Complexity",
+          "zh": "复杂",
+          "why": "complexity 说的是：要把分布藏起来，同时保证性能、可靠性、可用性。题干说的是设计时多出来的三个决定。"
+        },
+        {
+          "en": "Lack of standards",
+          "zh": "缺少标准",
+          "why": "这是通信协议和数据访问协议没有统一标准。"
+        },
+        {
+          "en": "Database design more complex",
+          "zh": "数据库设计更复杂",
+          "why": "设计时要多考虑 fragmentation、allocation、replication。"
+        },
+        {
+          "en": "Integrity control more difficult",
+          "zh": "完整性更难控制",
+          "why": "这是落实完整性约束要访问大量数据。"
+        }
+      ],
+      "answer": 2,
+      "explain": "看到 **fragmentation、allocation、replication** 三件事连在一起，就是 **Database design more complex**（数据库设计更复杂）。",
+      "trap": "Complexity 也是“复杂”，但它说的是系统运行起来更复杂，不是设计。",
+      "pages": "16–17",
+      "topic": "DDBMS 的缺点"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "Different DDBMS products cannot easily talk to each other because there are no agreed communication and data access protocols. Which disadvantage is this?",
+        "zh": "不同的 DDBMS 产品之间很难互通，因为没有公认的通信协议和数据访问协议。这是哪一个缺点？"
+      },
+      "options": [
+        {
+          "en": "Lack of experience",
+          "zh": "缺少经验",
+          "why": "这条说的是业界用 DDBMS 的经验比用集中式 DBMS 少。"
+        },
+        {
+          "en": "Lack of standards",
+          "zh": "缺少标准",
+          "why": "lack of standards：缺少标准的通信协议和数据访问协议。"
+        },
+        {
+          "en": "Security",
+          "zh": "安全",
+          "why": "security 说的是多个地点的副本和网络都要保护。"
+        },
+        {
+          "en": "Cost",
+          "zh": "成本",
+          "why": "cost 说的是采购、维护、通信网络更花钱。"
+        }
+      ],
+      "answer": 1,
+      "explain": "看到 **protocols**（协议）没有统一标准，选 **Lack of standards**。\n**Lack of experience** 说的是人：业界对 DDBMS 的经验不如对集中式 DBMS 多。",
+      "pages": "17",
+      "topic": "DDBMS 的缺点"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "Database systems integrate an organization's operational data and control access to it. What drawback of this approach pushed organizations toward distributed databases?",
+        "zh": "数据库系统把一个组织的业务数据整合起来，并控制对它的访问。这种做法的什么缺点，推动各组织走向分布式数据库？"
+      },
+      "options": [
+        {
+          "en": "Centralization, which creates islands of information",
+          "zh": "集中化，它造成了信息孤岛",
+          "why": "课件：缺点是 centralization 和 island of information。"
+        },
+        {
+          "en": "Uncontrolled access to the operational data",
+          "zh": "对业务数据的访问不受控制",
+          "why": "正相反：数据库系统的初衷之一就是 controlled access（受控的访问）。"
+        },
+        {
+          "en": "Computer networks that are far too slow to be used in practice",
+          "zh": "计算机网络太慢，实际上没法用",
+          "why": "课件说网络推动了分散的做法，没有说网络太慢。"
+        },
+        {
+          "en": "Too many fragments stored at each of the sites",
+          "zh": "每个站点存的片段太多",
+          "why": "片段是分布式数据库才有的概念，不是集中式的缺点。"
+        }
+      ],
+      "answer": 0,
+      "explain": "数据库系统把数据**集中**到一处（centralization），结果各部门的数据成了**信息孤岛**（islands of information）。计算机网络让**分散**（decentralized）成为可能。",
+      "pages": "3",
+      "topic": "为什么要分布式"
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "What gives each site in a DDBMS some degree of local autonomy?",
+        "zh": "是什么让 DDBMS 里的每个站点有一定程度的本地自治？"
+      },
+      "options": [
+        {
+          "en": "It can process user requests on its own with local applications.",
+          "zh": "它能用本地应用自己处理用户的请求。",
+          "why": "课件：每个站点能通过本地应用独立处理用户请求，这就是 local autonomy。"
+        },
+        {
+          "en": "It is free to refuse to take part in any of the global applications.",
+          "zh": "它可以拒绝参加任何全局应用。",
+          "why": "每个 DBMS 至少要参加一个全局应用，不能都不参加。"
+        },
+        {
+          "en": "It stores a complete copy of the data held at every other site.",
+          "zh": "它存着其他每个站点的数据的完整副本。",
+          "why": "没有这个要求，自治也不靠这个。"
+        },
+        {
+          "en": "It is not connected to the other sites by any network.",
+          "zh": "它和其他站点之间没有任何网络连接。",
+          "why": "站点之间是由通信网络连起来的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**local autonomy**（本地自治）：站点通过**本地应用**（local applications）自己处理用户请求。同时它还要参加全局应用，所以自治只是“一定程度的”。",
+      "pages": "5",
+      "topic": "local autonomy"
+    }
+  ]
+}
