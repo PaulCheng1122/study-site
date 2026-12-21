@@ -1,0 +1,2533 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "先认三个词：relation、attribute、tuple",
+      "en": "terminologies",
+      "pages": "1–3",
+      "gist": "**关系**是一张表，**属性**是一列，**元组**是一行。后面讲分片全靠这三个词。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Relation",
+              "name": "关系",
+              "zh": "整张表。"
+            },
+            {
+              "term": "Attribute",
+              "name": "属性",
+              "zh": "表里的一**列**。"
+            },
+            {
+              "term": "Tuple",
+              "name": "元组",
+              "zh": "表里的一**行**（一条记录）。"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件第 3 页的图：一张表，竖着涂色的一列标着 Attribute，横着涂色的一行标着 Tuple，整张表下面的大括号标着 Relation。"
+        },
+        {
+          "type": "trap",
+          "text": "**水平**分片横着切，切的是**行**（tuples）；**垂直**分片竖着切，切的是**列**（attributes）。行和列一看反，后面的题全错。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "分片、分配、复制",
+      "en": "fragmentation · allocation · replication",
+      "pages": "4–6",
+      "gist": "设计分布式数据库要定三件事：表**怎么切**、片段**放哪**、要不要**多存几份**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Fragmentation",
+              "name": "分片",
+              "zh": "一个关系被分成若干个子关系，叫**片段**，再把片段分布出去。主要两种：**水平**（一部分行）、**垂直**（一部分列）。",
+              "en": "A relation is split into smaller pieces, the **fragments** (sub-relations), and these are distributed. The two main types are **horizontal** (a subset of the **tuples**) and **vertical** (a subset of the **attributes**)."
+            },
+            {
+              "term": "Allocation",
+              "name": "分配",
+              "zh": "决定每个片段放到哪个站点。依据是数据库**会被怎么用**，也就是分析事务。",
+              "en": "Deciding where each fragment is stored. It must be based on **how the database will be used**, which means **analyzing transactions**."
+            },
+            {
+              "term": "Replication",
+              "name": "复制",
+              "zh": "DDBMS 可以在**好几个站点**各保留一个片段的**副本**。",
+              "en": "The DDBMS may keep a **copy of a fragment** at **several different sites**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "一般没办法把所有事务都分析一遍，所以只盯**最重要的**那些。",
+              "en": "It is usually not possible to analyze every transaction, so the designer concentrates on the **most important ones**."
+            },
+            {
+              "zh": "**80/20 规则**：最活跃的 **20%** 的用户查询，占了全部数据访问的 **80%**。",
+              "en": "The **80/20 rule**: about **80% of all data access** comes from the **20% of user queries** that are most active."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "80/20 别记反：是 **20% 的查询**占 **80% 的访问**。\nfragmentation 管**怎么切**，allocation 管**放哪里**，replication 管**存几份**。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "设计要用的两类信息",
+      "en": "quantitative and qualitative information",
+      "pages": "7",
+      "gist": "设计既要**定量**信息（数字），也要**定性**信息（事务访问什么、怎么访问）。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Quantitative",
+              "zh": "定量信息：用在分配（allocation）上",
+              "items": [
+                {
+                  "term": "Frequency",
+                  "name": "频率",
+                  "zh": "一个事务多久运行一次。"
+                },
+                {
+                  "term": "Site",
+                  "name": "站点",
+                  "zh": "事务是从哪个站点运行的。"
+                },
+                {
+                  "term": "Performance criteria",
+                  "name": "性能标准",
+                  "zh": "对事务的性能要求。"
+                }
+              ]
+            },
+            {
+              "en": "Qualitative",
+              "zh": "定性信息：关于被执行的事务",
+              "items": [
+                {
+                  "term": "Relations, attributes, tuples accessed",
+                  "name": "访问了什么",
+                  "zh": "事务访问哪些关系、属性、元组。"
+                },
+                {
+                  "term": "Type of access",
+                  "name": "访问类型",
+                  "zh": "是**读**还是**写**。"
+                },
+                {
+                  "term": "Predicates of read operations",
+                  "name": "读操作的谓词",
+                  "zh": "读的时候用的条件。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "带数字味道的（多频繁、从哪个站点、性能标准）是 **quantitative**；说“访问什么、读还是写、用什么条件”的是 **qualitative**。\n课件写明：quantitative 信息用在 **allocation**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "为什么要分片和分配：5 个目标",
+      "en": "reasons for fragmentation and allocation",
+      "pages": "8–9",
+      "gist": "5 个目标：数据离用的地方近、更可靠、性能过得去、存储成本平衡、通信成本最小。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Locality of reference",
+              "name": "访问的局部性",
+              "zh": "数据应该存在**用得最多**的地方附近。一个片段在几个站点都要用，可以在这些站点都放副本。",
+              "en": "Keep data **near the place that uses it most**. If several sites use a fragment, it can pay to keep **copies** at those sites."
+            },
+            {
+              "term": "Improved reliability and availability",
+              "name": "更可靠、更可用",
+              "zh": "靠**复制**：一个站点坏了，别的站点还有这个片段的副本。",
+              "en": "These are improved by **replication**: if one site fails, **another copy** of the fragment is available elsewhere."
+            },
+            {
+              "term": "Acceptable performance",
+              "name": "性能过得去",
+              "zh": "分配得不好会造成**瓶颈**（用得太满），也可能**用不满**；两种情况性能都会下降。",
+              "en": "Poor allocation can cause **bottlenecks** through overutilization, or leave resources underused. Either way **performance degrades**."
+            },
+            {
+              "term": "Balanced storage capacities and costs",
+              "name": "存储容量和成本要平衡",
+              "zh": "要考虑每个站点存储的可用量和价钱，尽量用便宜的大容量存储；这要和访问的局部性**权衡**。",
+              "en": "Look at how much storage each site has and what it costs, so that **cheap mass storage** is used where possible. This has to be **weighed against locality of reference**."
+            },
+            {
+              "term": "Minimal communication costs",
+              "name": "通信成本最小",
+              "zh": "要考虑远程请求的成本。每个站点都有副本时取数据最便宜；但保持各副本一致，又会**增加**通信成本。",
+              "en": "The cost of **remote requests** matters. Retrieval is cheapest when every site has its own copy, but keeping replicated data **consistent increases** communication costs."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "复制是把双刃剑：**读**更便宜（本地就有），**更新**更贵（每个副本都要改）。题目说 replication 只有好处就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "4 种分配策略（上）：集中式、分片式",
+      "en": "centralized · fragmented",
+      "pages": "10–11",
+      "gist": "**集中式**：全放一处。**分片式**：切成互不重叠的片段，每个片段只放一个站点。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Centralized",
+              "name": "集中式",
+              "zh": "一个数据库、一个 DBMS，放在**一个站点**；用户分布在网络各处。其实就是分布式处理。",
+              "en": "There is just **one database and one DBMS**, kept at **a single site**; the users are spread across the network. This is the same as **distributed processing**."
+            },
+            {
+              "term": "Fragmented",
+              "abbr": "partitioned",
+              "name": "分片式（也叫分割式）",
+              "zh": "数据库切成**互不重叠**的片段，**每个片段只分给一个站点**。没有副本。",
+              "en": "The database is cut into **disjoint fragments**, and **each fragment is assigned to one site**. Nothing is replicated."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "集中式 Centralized",
+            "分片式 Fragmented"
+          ],
+          "rows": [
+            [
+              "访问的局部性",
+              "最低",
+              "高（分配得当时）"
+            ],
+            [
+              "通信成本",
+              "最高",
+              "低（分配得当时）"
+            ],
+            [
+              "可靠性和可用性",
+              "最低",
+              "对单个数据项低，对整个系统高"
+            ],
+            [
+              "存储成本",
+              "最低（对照表里写的）",
+              "最低，因为没有复制"
+            ],
+            [
+              "性能（指速度）",
+              "不令人满意",
+              "比集中式好"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "分片式的“高、低”都带一个条件：**if properly allocated**（分配得当才成立）。\n分片式里每个数据项只有一份，所以对**单个数据项**可靠性低；但一个站点坏了别的站点照常，所以对**整个系统**高。"
+        }
+      ]
+    },
+    {
+      "id": "n05b",
+      "title": "4 种分配策略（下）：完全复制、选择性复制",
+      "en": "complete replication · selective replication",
+      "pages": "12–13",
+      "gist": "**完全复制**：每个站点一份完整的。**选择性复制**：常用的才复制，是**最常用**的策略。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Complete replication",
+              "name": "完全复制",
+              "zh": "**每个站点**都保存一份**完整**的数据库副本。",
+              "en": "A **complete copy** of the database is kept **at each site**."
+            },
+            {
+              "term": "Selective replication",
+              "name": "选择性复制",
+              "zh": "分片、复制、集中三种做法**混着用**：只有常用的数据才复制。因为**灵活**，它是**最常用**的策略。",
+              "en": "A **combination** of fragmentation, replication and centralization: only frequently used data is replicated. Being **flexible**, it is the strategy that is **most commonly used**."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "完全复制 Complete",
+            "选择性复制 Selective"
+          ],
+          "rows": [
+            [
+              "访问的局部性",
+              "最高",
+              "高（有些数据项是分片的）"
+            ],
+            [
+              "通信成本",
+              "更新高，读低",
+              "低"
+            ],
+            [
+              "可靠性和可用性",
+              "最高",
+              "对单个数据项低，对整个系统高"
+            ],
+            [
+              "存储成本",
+              "最高",
+              "划算：只复制常用的数据（对照表里写 average）"
+            ],
+            [
+              "性能",
+              "读的速度最快",
+              "划算（对照表里写 satisfactory）"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "完全复制不是样样最好：**存储成本最高**，**更新**的通信成本也高。它好在读：局部性最高、读最快、最可靠。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "4 种策略的对照表",
+      "en": "comparison of allocation strategies",
+      "pages": "14",
+      "gist": "考对照表的题最多。先记两头：**集中式**全是最差，**完全复制**读最好、存储最贵。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "策略",
+            "访问的局部性",
+            "可靠性和可用性",
+            "性能",
+            "存储成本",
+            "通信成本"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Centralized",
+                "zh": "集中式"
+              },
+              "Lowest",
+              "Lowest",
+              "Unsatisfactory",
+              "Lowest",
+              "Highest"
+            ],
+            [
+              {
+                "en": "Fragmented",
+                "zh": "分片式"
+              },
+              "High*",
+              "Low for item; high for system",
+              "Satisfactory*",
+              "Lowest",
+              "Low*"
+            ],
+            [
+              {
+                "en": "Complete replication",
+                "zh": "完全复制"
+              },
+              "Highest",
+              "Highest",
+              "Best for read",
+              "Highest",
+              "High for update; low for read"
+            ],
+            [
+              {
+                "en": "Selective replication",
+                "zh": "选择性复制"
+              },
+              "High*",
+              "Low for item; high for system",
+              "Satisfactory*",
+              "Average",
+              "Low*"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "带 * 的格子，课件的脚注写着：要设计得好才成立（subject to good design）。"
+        },
+        {
+          "type": "trap",
+          "text": "分片式和选择性复制有四栏一模一样，只差**存储成本**：分片式 **Lowest**，选择性复制 **Average**。\n存储成本 Lowest 的有两个：集中式和分片式（都没有副本）。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "分片的优点和缺点",
+      "en": "advantages and disadvantages of fragmentation",
+      "pages": "15–16",
+      "gist": "优点 4 个：贴合用法、效率、并行、安全。缺点 2 个：全局应用可能变慢、完整性更难管。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Advantages",
+              "zh": "优点",
+              "items": [
+                {
+                  "term": "Usage",
+                  "name": "贴合用法",
+                  "zh": "应用用的是视图，不是整个关系；所以拿关系的**一部分**当分布的单位更合适。",
+                  "en": "Applications work with **views**, not whole relations, so **subsets of relations** are a natural unit of distribution."
+                },
+                {
+                  "term": "Efficiency",
+                  "name": "效率",
+                  "zh": "数据存在最常用它的地方附近；本地应用用不到的数据就不存。",
+                  "en": "Data sits **near the place where it is used most often**, and data that local applications do not need is **not stored**."
+                },
+                {
+                  "term": "Parallelism",
+                  "name": "并行",
+                  "zh": "一个事务可以拆成几个**子查询**，分别在片段上做，并发度更高。",
+                  "en": "A transaction can be split into several **subqueries** that work on fragments, which raises the **degree of concurrency**."
+                },
+                {
+                  "term": "Security",
+                  "name": "安全",
+                  "zh": "本地应用用不到的数据不存在这里，所以**没有权限的人**也拿不到。",
+                  "en": "Data not needed locally is not stored there, so it is **not available to unauthorized users**."
+                }
+              ]
+            },
+            {
+              "en": "Disadvantages",
+              "zh": "缺点",
+              "items": [
+                {
+                  "term": "Performance",
+                  "name": "性能",
+                  "zh": "**全局应用**要从不同站点的好几个片段取数据，可能**更慢**。",
+                  "en": "**Global applications** that need data from several fragments at different sites **may be slower**."
+                },
+                {
+                  "term": "Integrity",
+                  "name": "完整性",
+                  "zh": "数据和函数依赖被切开、分在不同站点时，完整性控制可能更难。",
+                  "en": "**Integrity control** may be harder when data and **functional dependencies** are fragmented and placed at different sites."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Security** 在这里是分片的**优点**（不存就拿不到）；上一份课件里 Security 是 DDBMS 的**缺点**（副本和网络都要保护）。看清题目问的是分片还是 DDBMS。\nPerformance 在分片这里是**缺点**，说的是全局应用。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "分片对不对：3 条规则",
+      "en": "correctness of fragmentation",
+      "pages": "17",
+      "gist": "3 条：**不丢**（completeness）、**拼得回**（reconstruction）、**不重复**（disjointness）。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Completeness",
+              "name": "完备性",
+              "zh": "关系 R 被分成 R1…Rn 以后，R 里的每个数据项都至少出现在**一个**片段里。保证分片时**不丢数据**。",
+              "en": "After R is decomposed into R1 … Rn, each data item of R has to show up in **at least one fragment**. This guarantees **no loss of data**."
+            },
+            {
+              "term": "Reconstruction",
+              "name": "可重构性",
+              "zh": "必须能定义一个**关系运算**，用这些片段把 R **拼回来**。保证**函数依赖**被保留。",
+              "en": "There must be a **relational operation** that rebuilds R from the fragments. This guarantees that **functional dependencies are preserved**."
+            },
+            {
+              "term": "Disjointness",
+              "name": "不相交性",
+              "zh": "一个数据项出现在某个片段里，就不该再出现在别的片段里。",
+              "en": "A data item that appears in one fragment should **not appear in any other** fragment."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不相交性有一个**例外**：**垂直分片**。每个垂直片段都要带上**主键**，不然拼不回去。\n规则和它保证的东西要配对：completeness ↔ 不丢数据；reconstruction ↔ 函数依赖被保留。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "分片有哪几种",
+      "en": "types of fragmentation",
+      "pages": "18–19",
+      "gist": "4 种：**水平**、**垂直**、**混合**、**派生**。派生是水平分片的一种。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Horizontal",
+              "name": "水平分片",
+              "zh": "横着切：每个片段是一部分**行**。"
+            },
+            {
+              "term": "Vertical",
+              "name": "垂直分片",
+              "zh": "竖着切：每个片段是一部分**列**。"
+            },
+            {
+              "term": "Mixed",
+              "name": "混合分片",
+              "zh": "两种都用：先竖着切再横着切，或者先横着切再竖着切。"
+            },
+            {
+              "term": "Derived",
+              "name": "派生分片",
+              "zh": "**水平分片的一种**：一个关系跟着另一个关系的水平分片来切。"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件第 19 页的图：DEPT 按 REGION 切成两个片段，DEPT_F1（region = 'North'，存在站点 A）和 DEPT_F2（region = 'South'，存在站点 B）。EMP 再用外键跟着切：EMP_F1 是 dept_id 属于 {10, 20} 的员工，EMP_F2 是 dept_id 属于 {30, 40} 的员工。EMP 的这种切法就是派生分片。"
+        },
+        {
+          "type": "trap",
+          "text": "题目问 derived fragmentation 属于哪一类：它是 **horizontal** 的一种（切的还是行），不是第三种独立的切法，也不是 vertical。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "水平分片：用 Selection 定义",
+      "en": "horizontal fragmentation",
+      "pages": "20",
+      "gist": "把重要事务**一起用到的行**归成一组。用**选择**运算 σ 加一个条件来定义。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它把一个关系里被重要事务**一起使用的元组**归在一起。",
+              "en": "It groups together the **tuples** of a relation that the important transactions use **collectively**."
+            },
+            {
+              "zh": "做法：给出一个**谓词**（条件），对元组做限制。",
+              "en": "It is produced by giving a **predicate** that restricts the tuples."
+            },
+            {
+              "zh": "用关系代数的**选择**运算来定义。选择运算把有某个共同性质的元组归在一起。",
+              "en": "It is defined with the **Selection** operation of relational algebra, which collects tuples that share some **common property**."
+            },
+            {
+              "zh": "写法：**σp(R)**。R 是关系，p 是基于一个或多个属性的谓词。",
+              "en": "Written as **σp(R)**: R is the relation and p is a predicate that uses one or several of its attributes."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "水平 ↔ **Selection（σ）** ↔ 选**行**。垂直 ↔ Projection（π）↔ 选**列**。\nSelection 这个名字容易让人想到“选几列”，其实它选的是**行**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "水平分片的例子：按房产类型切",
+      "en": "horizontal fragmentation example",
+      "pages": "21–23",
+      "gist": "PropertyForRent 按 type 切成 P1（House）和 P2（Flat）。用**并**运算拼回去。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "片段",
+            "定义",
+            "里面的行"
+          ],
+          "rows": [
+            [
+              "P1",
+              "σ type = 'House' (PropertyForRent)",
+              "2 行：PA14、PG21"
+            ],
+            [
+              "P2",
+              "σ type = 'Flat' (PropertyForRent)",
+              "4 行：PL94、PG4、PG36、PG16"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**完备性**：关系里的每一行，不是在 P1 里就是在 P2 里。",
+              "en": "**Completeness**: every tuple of the relation is in either P1 or P2."
+            },
+            {
+              "zh": "**可重构性**：用**并**运算就能拼回原来的关系：P1 ∪ P2 = PropertyForRent。",
+              "en": "**Reconstruction**: the **Union** operation rebuilds the relation: P1 ∪ P2 = PropertyForRent."
+            },
+            {
+              "zh": "**不相交性**：没有哪个房产既是 House 又是 Flat，所以两个片段不重叠。",
+              "en": "**Disjointness**: no property can be both a House and a Flat, so the fragments do not overlap."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "例子的前提：假设房产类型只有 Flat 和 House 两种。要是还有第三种类型，这两个片段就不满足完备性了。"
+        },
+        {
+          "type": "trap",
+          "text": "水平片段用 **Union（∪）** 拼回去，不是 join。每个水平片段的**列和原表一样多**，只是行少了。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "水平分片怎么选条件：最小谓词集",
+      "en": "minimal predicates: complete and relevant",
+      "pages": "24–26",
+      "gist": "要找一组**最小**的谓词：既**完备**（同一片段里的行被访问的概率相同），又**相关**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Minimal",
+              "name": "最小的",
+              "zh": "分片策略要找一组最小的谓词，意思是这组谓词**完备而且相关**。",
+              "en": "The strategy looks for a set of **minimal** predicates, meaning predicates that are both **complete and relevant**."
+            },
+            {
+              "term": "Complete",
+              "name": "完备",
+              "zh": "同一个片段里的**任意两行**，被任何一个事务访问的**概率都相同**。",
+              "en": "Complete means: take **any two tuples of one fragment**, and every transaction refers to them with the **same probability**."
+            },
+            {
+              "term": "Relevant",
+              "name": "相关",
+              "zh": "**至少有一个事务**，对切出来的这些片段的访问方式不一样。",
+              "en": "A predicate is relevant if **at least one transaction** accesses the resulting fragments **differently**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "表 customer(customer_id, name, city, balance)。T1 查槟城的客户，T2 查吉隆坡的客户，T3 查余额大于 5000 的客户。\n按 **city** 切（city = 'Penang'、city = 'KL'）：T1、T2 总是按城市访问，槟城的客户总是被 T1 一起访问，吉隆坡的总是被 T2 一起访问。好。\n按 **balance > 5000** 切：这个片段里既有槟城的也有吉隆坡的客户，T1、T2 访问它们的概率**不一样**。对 T1、T2 来说不完备。"
+        },
+        {
+          "type": "trap",
+          "text": "这里的 **complete**（谓词集完备）和正确性规则里的 **completeness**（不丢数据）是两回事。题干说“访问概率相同”，是在问谓词；说“每个数据项至少出现在一个片段里”，是在问正确性。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "垂直分片：用 Projection 定义",
+      "en": "vertical fragmentation",
+      "pages": "27",
+      "gist": "把重要事务**一起用到的列**归成一组。用**投影**运算 π 来定义。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它把一个关系里被重要事务**一起使用的属性**归在一起。",
+              "en": "It groups together the **attributes** of a relation that the important transactions use **jointly**."
+            },
+            {
+              "zh": "用关系代数的**投影**运算来定义。",
+              "en": "It is defined with the **Projection** operation of relational algebra."
+            },
+            {
+              "zh": "写法：**πa1, …, an(R)**。a1 到 an 是关系 R 的属性。",
+              "en": "Written as **πa1, …, an(R)**, where a1 to an are attributes of the relation R."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题干里 groups together 后面跟的是 **attributes** 就是垂直分片，跟的是 **tuples** 就是水平分片。一个词定答案。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "垂直分片的例子：工资部门和人事部门",
+      "en": "vertical fragmentation example",
+      "pages": "28–30",
+      "gist": "Staff 竖着切成 S1（工资用）和 S2（人事用），两边都带主键 staffNo。用**自然连接**拼回去。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "片段",
+            "给谁用",
+            "有哪些列"
+          ],
+          "rows": [
+            [
+              "S1",
+              "工资（payroll）应用",
+              "staffNo、position、sex、DOB、salary"
+            ],
+            [
+              "S2",
+              "人事（HR）部门",
+              "staffNo、fName、lName、branchNo"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "好处：片段可以存在**需要它的站点**；片段比原来的基本关系**小**，所以性能更好。",
+              "en": "Benefits: each fragment can be stored at the **site that needs it**, and performance improves because each fragment is **smaller** than the base relation it came from."
+            },
+            {
+              "zh": "**完备性**：Staff 的每个属性，不是在 S1 里就是在 S2 里。",
+              "en": "**Completeness**: every attribute of Staff is in either S1 or S2."
+            },
+            {
+              "zh": "**可重构性**：用**自然连接**拼回去：S1 ⋈ S2 = Staff。",
+              "en": "**Reconstruction**: the **Natural join** rebuilds the relation: S1 ⋈ S2 = Staff."
+            },
+            {
+              "zh": "**不相交性**：两个片段**除了主键**以外不重叠。主键必须重复，才拼得回去。",
+              "en": "**Disjointness**: apart from the **primary key**, which reconstruction needs, S1 and S2 share nothing."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "垂直片段用 **Natural join（⋈）** 拼回去，不是 Union。连接靠的就是两边都有的主键 staffNo。\nstaffNo 在 S1 和 S2 里都出现，**不算**违反不相交性。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "混合分片",
+      "en": "mixed fragmentation",
+      "pages": "31–34",
+      "gist": "切两次：水平片段再竖着切，或者垂直片段再横着切。**选择和投影**都要用。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "定义：一个水平片段接着被垂直分片，或者一个垂直片段接着被水平分片。",
+              "en": "Either a **horizontal fragment** is cut again **vertically**, or a **vertical fragment** is cut again **horizontally**."
+            },
+            {
+              "zh": "用**选择**和**投影**两种运算来定义：σp(πa1, …, an(R)) 或者 πa1, …, an(σp(R))。",
+              "en": "It is defined with both the **Selection and Projection** operations: σp(πa1, …, an(R)) or πa1, …, an(σp(R))."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "片段",
+            "怎么来的",
+            "里面的行"
+          ],
+          "rows": [
+            [
+              "S1",
+              "Staff 竖着切：工资用的那几列",
+              "全部 6 个员工"
+            ],
+            [
+              "S21",
+              "S2 里 branchNo = 'B003' 的行",
+              "SG37、SG14、SG5"
+            ],
+            [
+              "S22",
+              "S2 里 branchNo = 'B005' 的行",
+              "SL21、SL41"
+            ],
+            [
+              "S23",
+              "S2 里 branchNo = 'B007' 的行",
+              "SA9"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**完备性**：每个属性在 S1 或 S2 里；每个元组（的一部分）在 S1 里，并且在 S21、S22、S23 其中一个里。",
+              "en": "**Completeness**: each attribute is in S1 or S2; each (part) tuple is in S1 and in one of S21, S22, S23."
+            },
+            {
+              "zh": "**可重构性**：先**并**再**自然连接**：S1 ⋈ (S21 ∪ S22 ∪ S23) = Staff。",
+              "en": "**Reconstruction**: **Union** first, then **Natural join**: S1 ⋈ (S21 ∪ S22 ∪ S23) = Staff."
+            },
+            {
+              "zh": "**不相交性**：没有员工同时在两个分行工作；S1 和 S2 除了必须重复的主键以外不重叠。",
+              "en": "**Disjointness**: nobody works at two branches, and the only thing S1 and S2 share is the primary key."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "拼回去的顺序和切的顺序**相反**：最后切的是横着切（S21、S22、S23），所以先用 ∪ 把它们并成 S2，再用 ⋈ 和 S1 连接。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "派生水平分片：用 Semijoin 定义",
+      "en": "derived horizontal fragmentation",
+      "pages": "35–37",
+      "gist": "**子关系**跟着**父关系**的水平分片来切。用**半连接** ⋉ 来定义。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它是一种水平片段，依据的是**父关系**的水平分片。它涉及两个或更多关系的连接。",
+              "en": "The fragments of one relation follow the **horizontal fragmentation of its parent relation**. A **join** of the two (or more) relations is involved."
+            },
+            {
+              "zh": "**child**（子关系）：含有**外键**的那个关系。**parent**（父关系）：含有被外键指向的**主键**的那个关系。",
+              "en": "The **child** is the relation that holds the **foreign key**; the **parent** is the relation that holds the **primary key** it points to."
+            },
+            {
+              "zh": "用关系代数的**半连接**运算来定义：Ri = R ⋉f Si，1 ≤ i ≤ w。R 是子关系，S 是父关系，w 是父关系上定义的水平片段数，f 是连接属性。",
+              "en": "It is defined with the **Semijoin** operation: Ri = R ⋉f Si for i from 1 to w. R is the child and S the parent; S has w horizontal fragments; f is the **join attribute**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Staff（父）先按分行水平切成 S3（B003）、S4（B005）、S5（B007）。PropertyForRent（子，外键 staffNo）跟着切：Pi = PropertyForRent ⋉staffNo Si，i 从 3 到 5。\n结果：P3 有 4 行（PG4、PG36、PG21、PG16），P4 有 1 行（PL94），P5 有 1 行（PA14）。每套房产跟着管它的员工所在的分行走。"
+        },
+        {
+          "type": "note",
+          "text": "第 35 页的定义写的是 Semijoin（⋉）。第 36 页例子里的符号印成了连接（⋈）的样子，以第 35 页的文字定义为准。"
+        },
+        {
+          "type": "trap",
+          "text": "child 和 parent 别对调：有**外键**的是 child（被切的那个），有**主键**的是 parent（先切好的那个）。\n派生分片 ↔ **Semijoin**；不是 Selection，也不是 Natural join。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "4 种分片放在一张表里",
+      "en": "fragmentation types compared",
+      "pages": "20–37",
+      "gist": "每种分片记两样：用哪个运算**定义**，用哪个运算**拼回去**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "分片",
+            "切的是什么",
+            "用什么运算定义",
+            "用什么运算拼回去"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Horizontal",
+                "zh": "水平"
+              },
+              "行（tuples）",
+              "Selection σ",
+              "Union ∪"
+            ],
+            [
+              {
+                "en": "Vertical",
+                "zh": "垂直"
+              },
+              "列（attributes）",
+              "Projection π",
+              "Natural join ⋈"
+            ],
+            [
+              {
+                "en": "Mixed",
+                "zh": "混合"
+              },
+              "行和列都切",
+              "Selection 和 Projection",
+              "Union 和 Natural join"
+            ],
+            [
+              {
+                "en": "Derived",
+                "zh": "派生"
+              },
+              "子关系的行，跟着父关系切",
+              "Semijoin ⋉",
+              "课件没写"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "定义和重构是两套运算，题目常常问一个、拿另一个当干扰项：水平是 **σ 定义、∪ 重构**；垂直是 **π 定义、⋈ 重构**。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "relation",
+      "zh": "关系",
+      "note": "一张表"
+    },
+    {
+      "id": "t02",
+      "en": "attribute",
+      "zh": "属性",
+      "note": "表里的一列"
+    },
+    {
+      "id": "t03",
+      "en": "tuple",
+      "zh": "元组",
+      "note": "表里的一行"
+    },
+    {
+      "id": "t04",
+      "en": "sub-relation",
+      "zh": "子关系",
+      "note": "一个关系切出来的一部分"
+    },
+    {
+      "id": "t05",
+      "en": "horizontal fragmentation",
+      "forms": [
+        "horizontal fragment",
+        "horizontally fragmented"
+      ],
+      "zh": "水平分片",
+      "note": "横着切，每个片段是一部分行；用 Selection 定义"
+    },
+    {
+      "id": "t06",
+      "en": "vertical fragmentation",
+      "forms": [
+        "vertical fragment",
+        "vertically fragmented"
+      ],
+      "zh": "垂直分片",
+      "note": "竖着切，每个片段是一部分列；用 Projection 定义"
+    },
+    {
+      "id": "t07",
+      "en": "mixed fragmentation",
+      "forms": [
+        "mixed fragment"
+      ],
+      "zh": "混合分片",
+      "note": "横着竖着都切"
+    },
+    {
+      "id": "t08",
+      "en": "derived fragmentation",
+      "forms": [
+        "derived horizontal fragmentation",
+        "derived fragment"
+      ],
+      "zh": "派生分片",
+      "note": "子关系跟着父关系的水平分片来切；用 Semijoin 定义"
+    },
+    {
+      "id": "t09",
+      "en": "predicate",
+      "zh": "谓词",
+      "note": "一个条件，比如 type = 'House'"
+    },
+    {
+      "id": "t10",
+      "en": "Selection",
+      "zh": "选择运算",
+      "note": "σ：按条件选出一部分行"
+    },
+    {
+      "id": "t11",
+      "en": "Projection",
+      "zh": "投影运算",
+      "note": "π：选出一部分列"
+    },
+    {
+      "id": "t12",
+      "en": "Natural join",
+      "zh": "自然连接",
+      "note": "⋈：靠相同的属性把两张表拼起来"
+    },
+    {
+      "id": "t13",
+      "en": "Semijoin",
+      "zh": "半连接",
+      "note": "⋉：只留下在另一张表里配得上的行"
+    },
+    {
+      "id": "t14",
+      "en": "locality of reference",
+      "zh": "访问的局部性",
+      "note": "数据存在用得最多的地方附近"
+    },
+    {
+      "id": "t15",
+      "en": "complete replication",
+      "zh": "完全复制",
+      "note": "每个站点一份完整的数据库"
+    },
+    {
+      "id": "t16",
+      "en": "selective replication",
+      "zh": "选择性复制",
+      "note": "只复制常用的数据；最常用的策略"
+    },
+    {
+      "id": "t17",
+      "en": "fragmented",
+      "zh": "分片式（一种分配策略）",
+      "note": "片段互不重叠，每个片段只放一个站点；也叫 partitioned"
+    },
+    {
+      "id": "t18",
+      "en": "allocation strategy",
+      "forms": [
+        "allocation strategies"
+      ],
+      "zh": "分配策略",
+      "note": "数据怎么放：集中、分片、完全复制、选择性复制"
+    },
+    {
+      "id": "t19",
+      "en": "storage cost",
+      "zh": "存储成本"
+    },
+    {
+      "id": "t20",
+      "en": "communication cost",
+      "zh": "通信成本"
+    },
+    {
+      "id": "t21",
+      "en": "80-20 rule",
+      "forms": [
+        "80/20 rule"
+      ],
+      "zh": "80/20 规则",
+      "note": "20% 的查询占 80% 的数据访问"
+    },
+    {
+      "id": "t22",
+      "en": "quantitative",
+      "zh": "定量的",
+      "note": "用数字说的：频率、站点、性能标准"
+    },
+    {
+      "id": "t23",
+      "en": "qualitative",
+      "zh": "定性的",
+      "note": "不用数字说的：访问什么、读还是写、用什么条件"
+    },
+    {
+      "id": "t24",
+      "en": "completeness",
+      "zh": "完备性",
+      "note": "每个数据项至少在一个片段里：不丢数据"
+    },
+    {
+      "id": "t25",
+      "en": "reconstruction",
+      "zh": "可重构性",
+      "note": "能用一个关系运算把原关系拼回来"
+    },
+    {
+      "id": "t26",
+      "en": "disjointness",
+      "forms": [
+        "disjoint"
+      ],
+      "zh": "不相交性",
+      "note": "一个数据项只在一个片段里；垂直分片的主键是例外"
+    },
+    {
+      "id": "t27",
+      "en": "functional dependency",
+      "forms": [
+        "functional dependencies"
+      ],
+      "zh": "函数依赖",
+      "note": "一个属性的值决定另一个属性的值"
+    },
+    {
+      "id": "t28",
+      "en": "primary key",
+      "zh": "主键"
+    },
+    {
+      "id": "t29",
+      "en": "foreign key",
+      "zh": "外键",
+      "note": "指向另一张表主键的属性"
+    },
+    {
+      "id": "t30",
+      "en": "child",
+      "zh": "子关系（含外键的那个）"
+    },
+    {
+      "id": "t31",
+      "en": "parent",
+      "zh": "父关系（含被指向的主键的那个）"
+    },
+    {
+      "id": "t32",
+      "en": "base relation",
+      "zh": "基本关系",
+      "note": "没切之前的原表"
+    },
+    {
+      "id": "t33",
+      "en": "minimal",
+      "zh": "最小的（谓词集）",
+      "note": "完备而且相关"
+    },
+    {
+      "id": "t34",
+      "en": "relevant",
+      "zh": "相关的（谓词）",
+      "note": "至少有一个事务对切出来的片段访问方式不同"
+    },
+    {
+      "id": "t35",
+      "en": "subquery",
+      "forms": [
+        "subqueries"
+      ],
+      "zh": "子查询"
+    },
+    {
+      "id": "t36",
+      "en": "join attribute",
+      "zh": "连接属性",
+      "note": "两张表靠它连起来"
+    },
+    {
+      "id": "t37",
+      "en": "view",
+      "zh": "视图",
+      "note": "从表里取一部分出来给应用看"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "subset",
+      "zh": "子集、其中一部分"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "frequency",
+      "zh": "频率、多久一次"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "criteria",
+      "zh": "标准、要求"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "probability",
+      "zh": "概率、可能性"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "jointly",
+      "zh": "一起、共同地"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "collectively",
+      "zh": "合在一起地"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "decomposed",
+      "forms": [
+        "decompose"
+      ],
+      "zh": "被分解、被拆开"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "flexibility",
+      "zh": "灵活性"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "unauthorized",
+      "zh": "没有权限的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "properly",
+      "zh": "恰当地、得当地"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "overlap",
+      "zh": "重叠"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "retrieval",
+      "forms": [
+        "retrieve",
+        "retrieves"
+      ],
+      "zh": "取出（数据）"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "overutilization",
+      "zh": "用得太满"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "degrade",
+      "forms": [
+        "degrades",
+        "degradation"
+      ],
+      "zh": "变差、下降"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "preserved",
+      "forms": [
+        "preserve"
+      ],
+      "zh": "被保留下来"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "payroll",
+      "zh": "工资（发薪）"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "concentrate",
+      "forms": [
+        "concentrates"
+      ],
+      "zh": "集中精力、只盯着"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "account for",
+      "zh": "占（多少比例）"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "satisfactory",
+      "zh": "令人满意的、过得去的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "unsatisfactory",
+      "zh": "不令人满意的"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "average",
+      "zh": "中等的、平均的"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "exception",
+      "zh": "例外"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "rebuild",
+      "forms": [
+        "rebuilds",
+        "rebuilt"
+      ],
+      "zh": "重新拼起来"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "restrict",
+      "forms": [
+        "restricts",
+        "restriction"
+      ],
+      "zh": "限制"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "assigned",
+      "forms": [
+        "assign"
+      ],
+      "zh": "被分给"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "concurrency",
+      "zh": "并发（几个事务同时进行）"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "balance",
+      "zh": "余额"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "property",
+      "forms": [
+        "properties"
+      ],
+      "zh": "房产；性质",
+      "note": "DreamHome 的例子里指房产"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "referenced",
+      "forms": [
+        "reference"
+      ],
+      "zh": "被访问、被引用"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "A fragment keeps every column of the original relation but only some of its rows. What kind of fragment is it?",
+        "zh": "一个片段保留了原关系的每一列，但只有其中一部分行。它是哪种片段？"
+      },
+      "options": [
+        {
+          "en": "A horizontal fragment",
+          "zh": "水平片段",
+          "why": "水平片段是一部分行（tuples），列不变。"
+        },
+        {
+          "en": "A vertical fragment",
+          "zh": "垂直片段",
+          "why": "垂直片段是一部分列（attributes）。"
+        },
+        {
+          "en": "A replicated fragment",
+          "zh": "被复制的片段",
+          "why": "复制说的是存几份，不是怎么切。"
+        },
+        {
+          "en": "A complete fragment",
+          "zh": "完备的片段",
+          "why": "课件里没有这种片段。completeness 是检查分片对不对的一条规则。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**水平**分片横着切：每个片段是一部分**行**（a subset of tuples）。**垂直**分片竖着切：每个片段是一部分**列**（a subset of attributes）。",
+      "trap": "题干用的是 row 和 column，课件用的是 tuple 和 attribute：tuple = 行，attribute = 列。",
+      "pages": "3–4",
+      "topic": "水平和垂直片段",
+      "variants": [
+        {
+          "stem": {
+            "en": "A fragment keeps only some of the columns of the original relation, together with the primary key, for every row. What kind of fragment is it?",
+            "zh": "一个片段对每一行只保留原关系的一部分列，外加主键。它是哪种片段？"
+          },
+          "answer": 1,
+          "explain": "只留一部分**列**（加上主键）：垂直片段。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "What does the 80/20 rule say about allocating fragments?",
+        "zh": "关于片段的分配，80/20 规则说的是什么？"
+      },
+      "options": [
+        {
+          "en": "80% of the fragments should be stored at 20% of the sites.",
+          "zh": "80% 的片段应该存在 20% 的站点上。",
+          "why": "规则说的是查询和数据访问的比例，不是片段和站点。"
+        },
+        {
+          "en": "About 80% of all data access comes from the most active 20% of user queries.",
+          "zh": "最活跃的 20% 的用户查询，占了全部数据访问的 80%。",
+          "why": "课件的原意：20% 的查询占 80% 的访问。"
+        },
+        {
+          "en": "About 20% of all data access comes from the most active 80% of user queries.",
+          "zh": "最活跃的 80% 的用户查询，占了全部数据访问的 20%。",
+          "why": "两个数字对调了。"
+        },
+        {
+          "en": "A fragment must be replicated when 80% of the sites use it.",
+          "zh": "一个片段有 80% 的站点使用时，就必须复制。",
+          "why": "课件没有这样的规定。"
+        }
+      ],
+      "answer": 1,
+      "explain": "没办法分析所有事务，所以只盯最重要的：最活跃的 **20% 的查询**占了 **80% 的数据访问**。",
+      "trap": "第三个选项只是把 20 和 80 对调。",
+      "pages": "5",
+      "topic": "80/20 规则"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Which of the following is quantitative information used in distributed database design?",
+        "zh": "下面哪一项是分布式数据库设计用到的定量（quantitative）信息？"
+      },
+      "options": [
+        {
+          "en": "The type of access, read or write",
+          "zh": "访问类型：读还是写",
+          "why": "这是定性（qualitative）信息。"
+        },
+        {
+          "en": "The predicates of read operations",
+          "zh": "读操作的谓词",
+          "why": "这是定性信息。"
+        },
+        {
+          "en": "How often a transaction is run",
+          "zh": "一个事务运行的频率",
+          "why": "定量信息三样：运行的频率、从哪个站点运行、性能标准。"
+        },
+        {
+          "en": "The relations and attributes a transaction accesses",
+          "zh": "一个事务访问的关系和属性",
+          "why": "这是定性信息。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Quantitative**（定量，用在 allocation）：事务运行的**频率**、从哪个**站点**运行、**性能标准**。\n**Qualitative**（定性）：访问哪些关系、属性、元组；读还是写；读操作的谓词。",
+      "pages": "7",
+      "topic": "quantitative 和 qualitative 信息",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of the following is qualitative information used in distributed database design?",
+            "zh": "下面哪一项是分布式数据库设计用到的定性（qualitative）信息？"
+          },
+          "options": [
+            {
+              "en": "Which site a transaction is run from",
+              "zh": "一个事务从哪个站点运行",
+              "why": "这是定量信息。"
+            },
+            {
+              "en": "The type of access, read or write",
+              "zh": "访问类型：读还是写",
+              "why": "定性信息：访问什么、读还是写、读操作的谓词。"
+            },
+            {
+              "en": "How often a transaction is run",
+              "zh": "一个事务运行的频率",
+              "why": "这是定量信息。"
+            },
+            {
+              "en": "The performance criteria for transactions",
+              "zh": "事务的性能标准",
+              "why": "这是定量信息。"
+            }
+          ],
+          "answer": 1,
+          "explain": "读还是写（type of access）说的是事务**怎么**访问，属于 **qualitative**。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "A designer stores the Penang sales fragment at the Penang site because that is where it is used most. Which design objective is this?",
+        "zh": "设计者把槟城的销售片段存在槟城站点，因为那里用它用得最多。这是哪一个设计目标？"
+      },
+      "options": [
+        {
+          "en": "Locality of reference",
+          "zh": "访问的局部性",
+          "why": "数据应该存在用得最多的地方附近。"
+        },
+        {
+          "en": "Balanced storage capacities and costs",
+          "zh": "存储容量和成本的平衡",
+          "why": "这条说的是用便宜的大容量存储，而且要和局部性权衡。"
+        },
+        {
+          "en": "Disjointness",
+          "zh": "不相交性",
+          "why": "这是检查分片对不对的规则，不是设计目标。"
+        },
+        {
+          "en": "Modular growth",
+          "zh": "模块式增长",
+          "why": "这是 DDBMS 的优点（加新站点不影响旧站点），不在这 5 个目标里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Locality of reference**：数据存在**离使用它最多的地方近**的位置。",
+      "pages": "8",
+      "topic": "分片和分配的目标"
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Keeping a copy of a fragment at every site that uses it makes retrieval cheap. What is the drawback for communication costs?",
+        "zh": "在每个使用某片段的站点都放一份副本，取数据就便宜了。对通信成本来说，坏处是什么？"
+      },
+      "options": [
+        {
+          "en": "Keeping the replicated data consistent increases communication costs.",
+          "zh": "保持各副本一致会增加通信成本。",
+          "why": "课件：保持复制数据的一致性会增加通信成本。"
+        },
+        {
+          "en": "Remote requests become necessary for every read.",
+          "zh": "每次读都得发远程请求。",
+          "why": "正相反：本地有副本，读就不用远程请求。"
+        },
+        {
+          "en": "The fragments are no longer disjoint from each other.",
+          "zh": "片段之间不再互不相交。",
+          "why": "这和通信成本无关。"
+        },
+        {
+          "en": "Locality of reference falls to its lowest level.",
+          "zh": "访问的局部性降到最低。",
+          "why": "正相反：每个站点有副本，局部性最高。"
+        }
+      ],
+      "answer": 0,
+      "explain": "复制让**读**便宜（本地就有），但**更新**时每个副本都要改，保持一致会**增加**通信成本。",
+      "pages": "9",
+      "topic": "minimal communication costs"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "A company keeps a single database and DBMS at one site, and users all over the network access it. Which allocation strategy is this?",
+        "zh": "一家公司把唯一的数据库和 DBMS 放在一个站点，网络各处的用户都来访问它。这是哪种分配策略？"
+      },
+      "options": [
+        {
+          "en": "Centralized",
+          "zh": "集中式",
+          "why": "一个数据库、一个 DBMS 在一个站点，用户分布在网络上。"
+        },
+        {
+          "en": "Fragmented",
+          "zh": "分片式",
+          "why": "分片式要把数据库切成片段，分到各个站点。"
+        },
+        {
+          "en": "Complete replication",
+          "zh": "完全复制",
+          "why": "完全复制是每个站点都有一份完整副本。"
+        },
+        {
+          "en": "Selective replication",
+          "zh": "选择性复制",
+          "why": "选择性复制是分片、复制、集中混着用。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Centralized**：数据库和 DBMS 都在一个站点，用户通过网络来访问。课件说它就是 distributed processing。",
+      "pages": "10",
+      "topic": "4 种分配策略",
+      "variants": [
+        {
+          "stem": {
+            "en": "A database is cut into disjoint fragments, and each fragment is stored at exactly one site. Which allocation strategy is this?",
+            "zh": "数据库被切成互不重叠的片段，每个片段只存在一个站点。这是哪种分配策略？"
+          },
+          "answer": 1,
+          "explain": "片段**互不重叠**、每个只放**一个站点**、没有副本：**Fragmented**（也叫 partitioned）。"
+        },
+        {
+          "stem": {
+            "en": "Every site holds a full copy of the whole database. Which allocation strategy is this?",
+            "zh": "每个站点都有一份完整的数据库副本。这是哪种分配策略？"
+          },
+          "answer": 2,
+          "explain": "每个站点一份**完整**副本：**Complete replication**。"
+        },
+        {
+          "stem": {
+            "en": "Some data is fragmented, some frequently used data is replicated, and some is kept at a central site. Which allocation strategy is this?",
+            "zh": "有些数据分片存放，有些常用数据被复制，有些留在一个中心站点。这是哪种分配策略？"
+          },
+          "answer": 3,
+          "explain": "分片、复制、集中**混着用**：**Selective replication**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "Which allocation strategy has the highest storage cost?",
+        "zh": "哪种分配策略的存储成本最高？"
+      },
+      "options": [
+        {
+          "en": "Centralized",
+          "zh": "集中式",
+          "why": "只有一份数据，存储成本是最低的。"
+        },
+        {
+          "en": "Fragmented",
+          "zh": "分片式",
+          "why": "没有副本，存储成本也是最低的。"
+        },
+        {
+          "en": "Complete replication",
+          "zh": "完全复制",
+          "why": "每个站点都存一份完整的数据库，存储成本最高。"
+        },
+        {
+          "en": "Selective replication",
+          "zh": "选择性复制",
+          "why": "只复制常用的数据，存储成本是 average（中等）。"
+        }
+      ],
+      "answer": 2,
+      "explain": "存储成本：集中式 **Lowest**、分片式 **Lowest**、完全复制 **Highest**、选择性复制 **Average**。存得越多份越贵。",
+      "pages": "14",
+      "topic": "分配策略对照表",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which allocation strategy has the highest communication cost?",
+            "zh": "哪种分配策略的通信成本最高？"
+          },
+          "answer": 0,
+          "options": [
+            {
+              "en": "Centralized",
+              "zh": "集中式",
+              "why": "数据只在一处，别的站点每次访问都要走网络，通信成本最高。"
+            },
+            {
+              "en": "Fragmented",
+              "zh": "分片式",
+              "why": "分配得当时通信成本低。"
+            },
+            {
+              "en": "Complete replication",
+              "zh": "完全复制",
+              "why": "读的通信成本低，只有更新时高。"
+            },
+            {
+              "en": "Selective replication",
+              "zh": "选择性复制",
+              "why": "设计得好时通信成本低。"
+            }
+          ],
+          "explain": "通信成本：集中式 **Highest**；分片式和选择性复制 **Low**（设计得好时）；完全复制**更新高、读低**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "For the complete replication strategy, which statement about communication cost is correct?",
+        "zh": "对于完全复制策略，下面哪一句关于通信成本的说法是对的？"
+      },
+      "options": [
+        {
+          "en": "It is high for updates and low for reads.",
+          "zh": "更新时高，读时低。",
+          "why": "读本地副本就行；更新要改每个站点的副本。"
+        },
+        {
+          "en": "It is low for updates and high for reads.",
+          "zh": "更新时低，读时高。",
+          "why": "方向反了。"
+        },
+        {
+          "en": "It is the lowest of all four strategies.",
+          "zh": "它是四种策略里最低的。",
+          "why": "对照表里它不是 lowest：更新时是高的。"
+        },
+        {
+          "en": "It is high for both updates and reads.",
+          "zh": "更新和读都高。",
+          "why": "读是低的：每个站点自己就有完整的副本。"
+        }
+      ],
+      "answer": 0,
+      "explain": "完全复制：每个站点都有全部数据，所以**读**不用走网络（low）；但**更新**要传到每个副本（high）。",
+      "trap": "前两个选项只是把 update 和 read 对调。",
+      "pages": "12–14",
+      "topic": "complete replication"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "Which allocation strategy is the most commonly used, and why?",
+        "zh": "哪种分配策略最常用？为什么？"
+      },
+      "options": [
+        {
+          "en": "Complete replication, because it is the most reliable",
+          "zh": "完全复制，因为它最可靠",
+          "why": "它最可靠没错，但存储成本最高、更新成本高，不是最常用的。"
+        },
+        {
+          "en": "Selective replication, because of its flexibility",
+          "zh": "选择性复制，因为它灵活",
+          "why": "课件：最常用的策略，原因是 flexibility。"
+        },
+        {
+          "en": "Centralized, because it is the simplest",
+          "zh": "集中式，因为它最简单",
+          "why": "课件没有这么说；集中式各项指标都是最差的。"
+        },
+        {
+          "en": "Fragmented, because it needs the least storage",
+          "zh": "分片式，因为它需要的存储最少",
+          "why": "存储少是它的特点，但课件说最常用的是选择性复制。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Selective replication** 把分片、复制、集中混着用，只复制常用的数据。因为**灵活**（flexibility），它是最常用的策略。",
+      "pages": "13",
+      "topic": "selective replication"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "In the fragmented strategy, how are reliability and availability rated?",
+        "zh": "在分片式策略里，可靠性和可用性是怎么评的？"
+      },
+      "options": [
+        {
+          "en": "Low for an item, but high for the system",
+          "zh": "对单个数据项低，对整个系统高",
+          "why": "每个数据项只有一份（低）；一个站点坏了其他站点照常（高）。"
+        },
+        {
+          "en": "High for an item, but low for the system",
+          "zh": "对单个数据项高，对整个系统低",
+          "why": "方向反了。"
+        },
+        {
+          "en": "Highest for both items and the system",
+          "zh": "对数据项和系统都是最高",
+          "why": "最高的是完全复制。"
+        },
+        {
+          "en": "Lowest for both items and the system",
+          "zh": "对数据项和系统都是最低",
+          "why": "最低的是集中式。"
+        }
+      ],
+      "answer": 0,
+      "explain": "分片式没有副本：某个片段所在的站点坏了，这个片段就拿不到（**low for item**）；但别的站点和它们的数据不受影响（**high for system**）。选择性复制这一栏写的也是这一句。",
+      "trap": "item 和 system 两个词对调就是干扰项。",
+      "pages": "11, 14",
+      "topic": "fragmented 策略"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Which statement about the centralized allocation strategy is NOT true?",
+        "zh": "关于集中式分配策略，下面哪一句不对？"
+      },
+      "options": [
+        {
+          "en": "It has the lowest reliability and availability.",
+          "zh": "它的可靠性和可用性最低。",
+          "why": "是对的：Lowest。"
+        },
+        {
+          "en": "It has the highest communication cost.",
+          "zh": "它的通信成本最高。",
+          "why": "是对的：Highest。"
+        },
+        {
+          "en": "It has the highest locality of reference.",
+          "zh": "它的访问局部性最高。",
+          "why": "不对：集中式的局部性是最低的（Lowest）。最高的是完全复制。"
+        },
+        {
+          "en": "It is the same as distributed processing.",
+          "zh": "它和分布式处理是一回事。",
+          "why": "是对的：课件在括号里写了 distributed processing。"
+        }
+      ],
+      "answer": 2,
+      "explain": "集中式：局部性 **Lowest**、可靠性和可用性 **Lowest**、性能 **Unsatisfactory**、通信成本 **Highest**；只有存储成本是 Lowest（这是好事）。",
+      "trap": "NOT 题里只改了一个词：lowest 被换成了 highest。",
+      "pages": "10, 14",
+      "topic": "centralized 策略"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Which of the following is NOT an advantage of fragmentation?",
+        "zh": "下面哪一项不是分片的优点？"
+      },
+      "options": [
+        {
+          "en": "Usage",
+          "zh": "贴合用法",
+          "why": "是优点：应用用的是视图，关系的一部分当分布单位更合适。"
+        },
+        {
+          "en": "Parallelism",
+          "zh": "并行",
+          "why": "是优点：事务可以拆成几个子查询在片段上做。"
+        },
+        {
+          "en": "Integrity",
+          "zh": "完整性",
+          "why": "这是缺点：数据和函数依赖分在不同站点，完整性控制更难。"
+        },
+        {
+          "en": "Security",
+          "zh": "安全",
+          "why": "是优点：本地用不到的数据不存，没权限的人拿不到。"
+        }
+      ],
+      "answer": 2,
+      "explain": "分片的优点 4 个：**Usage、Efficiency、Parallelism、Security**。缺点 2 个：**Performance**（全局应用可能更慢）、**Integrity**（完整性控制更难）。",
+      "pages": "15–16",
+      "topic": "分片的优缺点"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "A site stores only the fragment its local applications need, so users there cannot reach data they have no right to see. Which advantage of fragmentation is this?",
+        "zh": "一个站点只存本地应用需要的片段，所以那里的用户接触不到他们无权看的数据。这是分片的哪个优点？"
+      },
+      "options": [
+        {
+          "en": "Usage",
+          "zh": "贴合用法",
+          "why": "usage 说的是应用用视图而不是整个关系。"
+        },
+        {
+          "en": "Efficiency",
+          "zh": "效率",
+          "why": "efficiency 说的是数据离常用它的地方近；题干强调的是无权的人拿不到。"
+        },
+        {
+          "en": "Parallelism",
+          "zh": "并行",
+          "why": "parallelism 说的是事务拆成子查询。"
+        },
+        {
+          "en": "Security",
+          "zh": "安全",
+          "why": "本地不需要的数据不存，没有权限的用户也就拿不到。"
+        }
+      ],
+      "answer": 3,
+      "explain": "题干的关键是 **no right to see**（无权看）：对应 **Security**，课件的说法是 not available to **unauthorized users**。",
+      "trap": "Efficiency 和 Security 的前半句一样（本地不需要的数据不存），后半句不同：一个说省事，一个说没权限的人拿不到。",
+      "pages": "15",
+      "topic": "分片的优点",
+      "variants": [
+        {
+          "stem": {
+            "en": "A transaction is split into several subqueries, each working on a different fragment at the same time. Which advantage of fragmentation is this?",
+            "zh": "一个事务被拆成几个子查询，各自同时在不同的片段上工作。这是分片的哪个优点？"
+          },
+          "answer": 2,
+          "explain": "拆成 **subqueries** 同时做，并发度提高：**Parallelism**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "A monthly report needs data from five fragments stored at five different sites, and it runs slowly. Which disadvantage of fragmentation does this show?",
+        "zh": "一份月度报表要用到存在五个不同站点的五个片段的数据，跑得很慢。这体现了分片的哪个缺点？"
+      },
+      "options": [
+        {
+          "en": "Integrity",
+          "zh": "完整性",
+          "why": "这说的是完整性控制更难，不是慢。"
+        },
+        {
+          "en": "Performance",
+          "zh": "性能",
+          "why": "全局应用要从不同站点的几个片段取数据，可能更慢。"
+        },
+        {
+          "en": "Disjointness",
+          "zh": "不相交性",
+          "why": "这是正确性规则，不是缺点。"
+        },
+        {
+          "en": "Usage",
+          "zh": "贴合用法",
+          "why": "这是优点。"
+        }
+      ],
+      "answer": 1,
+      "explain": "分片的缺点 **Performance**：**全局应用**（global applications）要跨站点取多个片段，可能更慢。",
+      "pages": "16",
+      "topic": "分片的缺点"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "Which correctness rule makes sure that no data is lost when a relation is fragmented?",
+        "zh": "哪一条正确性规则保证关系被分片时不丢数据？"
+      },
+      "options": [
+        {
+          "en": "Completeness",
+          "zh": "完备性",
+          "why": "每个数据项至少出现在一个片段里：不丢数据。"
+        },
+        {
+          "en": "Reconstruction",
+          "zh": "可重构性",
+          "why": "它保证的是能拼回原关系、函数依赖被保留。"
+        },
+        {
+          "en": "Disjointness",
+          "zh": "不相交性",
+          "why": "它说的是数据项不重复出现在多个片段里。"
+        },
+        {
+          "en": "Locality of reference",
+          "zh": "访问的局部性",
+          "why": "这是设计目标，不是正确性规则。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Completeness**：R 的每个数据项都至少在**一个**片段里，所以**不丢数据**（no loss of data）。",
+      "pages": "17",
+      "topic": "分片的正确性规则",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which correctness rule makes sure that functional dependencies are preserved?",
+            "zh": "哪一条正确性规则保证函数依赖被保留？"
+          },
+          "answer": 1,
+          "explain": "**Reconstruction**：能用一个关系运算把 R 拼回来，保证**函数依赖被保留**。"
+        },
+        {
+          "stem": {
+            "en": "Which correctness rule says that a data item found in one fragment should not be found in any other fragment?",
+            "zh": "哪一条正确性规则说：出现在一个片段里的数据项，不应该再出现在别的片段里？"
+          },
+          "answer": 2,
+          "explain": "**Disjointness**：一个数据项只在一个片段里。垂直分片的主键是例外。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Which kind of fragmentation is the exception to the disjointness rule, and why?",
+        "zh": "哪一种分片是不相交性规则的例外？为什么？"
+      },
+      "options": [
+        {
+          "en": "Horizontal, because rows must be repeated for union",
+          "zh": "水平分片，因为做并运算要重复一些行",
+          "why": "水平片段的行互不重复，并运算不需要重复的行。"
+        },
+        {
+          "en": "Vertical, because the primary key must be repeated",
+          "zh": "垂直分片，因为主键必须重复",
+          "why": "每个垂直片段都要带主键，才能用自然连接拼回去。"
+        },
+        {
+          "en": "Derived, because the parent relation is copied",
+          "zh": "派生分片，因为父关系被复制了",
+          "why": "派生分片不复制父关系。"
+        },
+        {
+          "en": "Mixed, because no reconstruction is possible",
+          "zh": "混合分片，因为没法重构",
+          "why": "混合分片可以重构：先并、再自然连接。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**垂直分片**是例外：**主键属性必须在每个片段里重复**，不然没法重构。",
+      "pages": "17",
+      "topic": "disjointness 的例外"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Which relational algebra operation is used to define a horizontal fragment?",
+        "zh": "用哪个关系代数运算来定义水平片段？"
+      },
+      "options": [
+        {
+          "en": "Selection",
+          "zh": "选择",
+          "why": "水平片段：σp(R)，按谓词选出一部分行。"
+        },
+        {
+          "en": "Projection",
+          "zh": "投影",
+          "why": "投影定义的是垂直片段。"
+        },
+        {
+          "en": "Semijoin",
+          "zh": "半连接",
+          "why": "半连接定义的是派生水平片段。"
+        },
+        {
+          "en": "Union",
+          "zh": "并",
+          "why": "并是用来把水平片段拼回去的，不是用来定义的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "定义：水平 ↔ **Selection σ**；垂直 ↔ **Projection π**；派生 ↔ **Semijoin ⋉**；混合 ↔ Selection 加 Projection。",
+      "trap": "Union 是水平分片的**重构**运算。题目问的是**定义**。",
+      "pages": "20",
+      "topic": "定义分片的运算",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which relational algebra operation is used to define a vertical fragment?",
+            "zh": "用哪个关系代数运算来定义垂直片段？"
+          },
+          "answer": 1,
+          "options": [
+            {
+              "en": "Selection",
+              "zh": "选择",
+              "why": "选择定义的是水平片段。"
+            },
+            {
+              "en": "Projection",
+              "zh": "投影",
+              "why": "垂直片段：πa1, …, an(R)，选出一部分列。"
+            },
+            {
+              "en": "Semijoin",
+              "zh": "半连接",
+              "why": "半连接定义的是派生水平片段。"
+            },
+            {
+              "en": "Natural join",
+              "zh": "自然连接",
+              "why": "自然连接是用来把垂直片段拼回去的，不是用来定义的。"
+            }
+          ],
+          "explain": "垂直片段用 **Projection π** 定义，用 Natural join 重构。"
+        },
+        {
+          "stem": {
+            "en": "Which relational algebra operation is used to define a derived horizontal fragment?",
+            "zh": "用哪个关系代数运算来定义派生水平片段？"
+          },
+          "answer": 2,
+          "explain": "派生水平片段用 **Semijoin ⋉** 定义：Ri = R ⋉f Si。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "A relation was split into horizontal fragments. Which operation rebuilds the original relation?",
+        "zh": "一个关系被切成了几个水平片段。用哪个运算把原关系拼回来？"
+      },
+      "options": [
+        {
+          "en": "Natural join",
+          "zh": "自然连接",
+          "why": "自然连接用来拼垂直片段。"
+        },
+        {
+          "en": "Union",
+          "zh": "并",
+          "why": "水平片段的列都一样，把行并到一起就行。"
+        },
+        {
+          "en": "Selection",
+          "zh": "选择",
+          "why": "选择是用来定义水平片段的。"
+        },
+        {
+          "en": "Projection",
+          "zh": "投影",
+          "why": "投影是用来定义垂直片段的。"
+        }
+      ],
+      "answer": 1,
+      "explain": "重构：水平片段用 **Union ∪**（P1 ∪ P2）；垂直片段用 **Natural join ⋈**（S1 ⋈ S2）。",
+      "pages": "23",
+      "topic": "重构分片的运算",
+      "variants": [
+        {
+          "stem": {
+            "en": "A relation was split into vertical fragments. Which operation rebuilds the original relation?",
+            "zh": "一个关系被切成了几个垂直片段。用哪个运算把原关系拼回来？"
+          },
+          "answer": 0,
+          "explain": "垂直片段靠共同的主键，用 **Natural join ⋈** 拼回去。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "Employee(empNo, name, dept, salary, taxCode) is split into E1(empNo, name, dept) and E2(empNo, salary, taxCode). Why does empNo appear in both fragments?",
+        "zh": "Employee(empNo, name, dept, salary, taxCode) 被切成 E1(empNo, name, dept) 和 E2(empNo, salary, taxCode)。为什么 empNo 在两个片段里都出现？"
+      },
+      "options": [
+        {
+          "en": "Because the designer made a mistake that breaks disjointness",
+          "zh": "因为设计者出了错，违反了不相交性",
+          "why": "不算错：垂直分片的主键是不相交性的例外。"
+        },
+        {
+          "en": "Because the primary key is needed to rebuild the relation",
+          "zh": "因为要靠主键把关系拼回来",
+          "why": "两个垂直片段靠共同的主键做自然连接。"
+        },
+        {
+          "en": "Because horizontal fragments must share one column",
+          "zh": "因为水平片段必须共用一列",
+          "why": "这是垂直分片，不是水平分片。"
+        },
+        {
+          "en": "Because completeness requires every column to be repeated",
+          "zh": "因为完备性要求每一列都重复",
+          "why": "完备性只要求每个属性至少出现在一个片段里。"
+        }
+      ],
+      "answer": 1,
+      "explain": "这是**垂直分片**（切的是列）。每个片段都带**主键** empNo，这样才能用 Natural join 拼回去：E1 ⋈ E2 = Employee。",
+      "pages": "28–30",
+      "topic": "垂直分片的例子"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "Customer is divided into Customer_PG = σ city = 'Penang' (Customer) and Customer_KL = σ city = 'KL' (Customer). What kind of fragmentation is this?",
+        "zh": "Customer 被分成 Customer_PG = σ city = 'Penang' (Customer) 和 Customer_KL = σ city = 'KL' (Customer)。这是哪种分片？"
+      },
+      "options": [
+        {
+          "en": "Vertical fragmentation",
+          "zh": "垂直分片",
+          "why": "垂直分片用投影 π 选列。这里用的是 σ。"
+        },
+        {
+          "en": "Horizontal fragmentation",
+          "zh": "水平分片",
+          "why": "用选择运算 σ 加谓词，把行分成几组。"
+        },
+        {
+          "en": "Mixed fragmentation",
+          "zh": "混合分片",
+          "why": "混合分片要 σ 和 π 都用。"
+        },
+        {
+          "en": "Derived fragmentation",
+          "zh": "派生分片",
+          "why": "派生分片用半连接，跟着另一个关系的分片来切。"
+        }
+      ],
+      "answer": 1,
+      "explain": "看到 **σ**（Selection）和一个条件（city = …），就是**水平分片**：每个片段是满足条件的那些行。",
+      "pages": "20–22",
+      "topic": "水平分片"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "Staff is first split by projection into S1 and S2, and then S2 is split by selection on branchNo into S21, S22 and S23. What kind of fragmentation is this?",
+        "zh": "Staff 先用投影切成 S1 和 S2，然后 S2 再按 branchNo 用选择切成 S21、S22、S23。这是哪种分片？"
+      },
+      "options": [
+        {
+          "en": "Derived fragmentation",
+          "zh": "派生分片",
+          "why": "派生分片要有父关系和子关系两张表，用半连接。这里只有 Staff 一张表。"
+        },
+        {
+          "en": "Vertical fragmentation",
+          "zh": "垂直分片",
+          "why": "第一步是垂直的，但后面又横着切了一次。"
+        },
+        {
+          "en": "Horizontal fragmentation",
+          "zh": "水平分片",
+          "why": "第二步是水平的，但前面先竖着切了一次。"
+        },
+        {
+          "en": "Mixed fragmentation",
+          "zh": "混合分片",
+          "why": "垂直片段再被水平分片：投影和选择都用了。"
+        }
+      ],
+      "answer": 3,
+      "explain": "切了两次，**投影和选择都用了**：混合分片。这正是课件的例子。",
+      "pages": "31–33",
+      "topic": "混合分片",
+      "variants": [
+        {
+          "stem": {
+            "en": "Staff is split into S1 by projection, and into S21, S22 and S23 by projection followed by selection on branchNo. Which expression rebuilds Staff?",
+            "zh": "Staff 用投影切出 S1，用投影再加按 branchNo 的选择切出 S21、S22、S23。哪个表达式能把 Staff 拼回来？"
+          },
+          "options": [
+            {
+              "en": "S1 ∪ S21 ∪ S22 ∪ S23",
+              "zh": "S1 ∪ S21 ∪ S22 ∪ S23",
+              "why": "S1 和 S2x 的列不一样，不能直接并。"
+            },
+            {
+              "en": "S1 ⋈ (S21 ∪ S22 ∪ S23)",
+              "zh": "S1 ⋈ (S21 ∪ S22 ∪ S23)",
+              "why": "先把三个水平片段并成 S2，再和 S1 做自然连接。"
+            },
+            {
+              "en": "(S1 ⋈ S21) ⋈ (S22 ⋈ S23)",
+              "zh": "(S1 ⋈ S21) ⋈ (S22 ⋈ S23)",
+              "why": "S22 和 S23 是不同分行的行，连接起来是空的。"
+            },
+            {
+              "en": "S1 ∪ (S21 ⋈ S22 ⋈ S23)",
+              "zh": "S1 ∪ (S21 ⋈ S22 ⋈ S23)",
+              "why": "并和连接的位置反了。"
+            }
+          ],
+          "answer": 1,
+          "explain": "拼回去的顺序和切的顺序相反：先 **∪** 把 S21、S22、S23 并成 S2，再 **⋈** 和 S1 连接。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "In derived horizontal fragmentation, which relation is called the child?",
+        "zh": "在派生水平分片里，哪个关系叫 child（子关系）？"
+      },
+      "options": [
+        {
+          "en": "The relation that contains the foreign key",
+          "zh": "含有外键的那个关系",
+          "why": "child 是含外键的关系；parent 是含被指向的主键的关系。"
+        },
+        {
+          "en": "The relation that contains the targeted primary key",
+          "zh": "含有被指向的主键的那个关系",
+          "why": "这是 parent（父关系）。"
+        },
+        {
+          "en": "The relation that has the fewest tuples",
+          "zh": "元组最少的那个关系",
+          "why": "和元组多少无关。"
+        },
+        {
+          "en": "The relation that is stored at the smallest site",
+          "zh": "存在最小的站点上的那个关系",
+          "why": "和存在哪里无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**child**：含**外键**的关系（被跟着切的那个）。**parent**：含被外键指向的**主键**的关系（先水平切好的那个）。",
+      "trap": "前两个选项正好是 child 和 parent 的定义，别对调。",
+      "pages": "35",
+      "topic": "派生分片：child 和 parent"
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "Staff has been horizontally fragmented by branch. The designer now wants each property record to be stored with the fragment of the staff member who manages it. Which technique fits?",
+        "zh": "Staff 已经按分行做了水平分片。设计者现在想让每条房产记录，和管理它的那位员工所在的片段存在一起。哪种技术合适？"
+      },
+      "options": [
+        {
+          "en": "Vertical fragmentation of the property relation",
+          "zh": "对房产关系做垂直分片",
+          "why": "垂直分片切的是列，不能让行跟着员工走。"
+        },
+        {
+          "en": "Complete replication of the property relation",
+          "zh": "对房产关系做完全复制",
+          "why": "这是把整张表每处都放一份，不是跟着员工的片段切。"
+        },
+        {
+          "en": "Derived horizontal fragmentation of the property relation",
+          "zh": "对房产关系做派生水平分片",
+          "why": "子关系（房产，含外键 staffNo）跟着父关系（Staff）的水平分片来切。"
+        },
+        {
+          "en": "Mixed fragmentation of the staff relation",
+          "zh": "对员工关系做混合分片",
+          "why": "要切的是房产关系，不是再切 Staff。"
+        }
+      ],
+      "answer": 2,
+      "explain": "一个关系**跟着另一个关系的水平分片**来切，靠外键和半连接：**derived horizontal fragmentation**。课件的例子：Pi = PropertyForRent ⋉staffNo Si。",
+      "pages": "35–37",
+      "topic": "派生分片"
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "In the horizontal fragmentation strategy, when is a set of predicates complete?",
+        "zh": "在水平分片策略里，一组谓词什么时候算是完备的（complete）？"
+      },
+      "options": [
+        {
+          "en": "When every tuple of the relation appears in at least one fragment",
+          "zh": "当关系的每个元组都至少出现在一个片段里",
+          "why": "这是正确性规则 completeness（不丢数据），不是谓词集的完备。"
+        },
+        {
+          "en": "When every transaction refers to any two tuples of one fragment with equal probability",
+          "zh": "当同一片段里的任意两个元组，被任何事务访问的概率都相同",
+          "why": "课件对谓词集 complete 的定义。"
+        },
+        {
+          "en": "When at least one transaction accesses the fragments differently",
+          "zh": "当至少有一个事务对这些片段的访问方式不同",
+          "why": "这是 relevant（相关）的定义。"
+        },
+        {
+          "en": "When the fragments can be joined back with a natural join",
+          "zh": "当这些片段可以用自然连接拼回去",
+          "why": "这说的是垂直片段的重构。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**complete**（谓词集）：同一片段里**任意两行**被访问的**概率相同**。\n**relevant**（谓词）：**至少一个事务**对切出来的片段访问方式不同。\n两个都满足，叫 **minimal**。",
+      "trap": "completeness（正确性规则）和 complete（谓词集）名字太像。题干说的是 predicates，所以选概率那一句。",
+      "pages": "24",
+      "topic": "minimal predicates"
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "Transactions T1 and T2 always retrieve customers by city. Why is balance > 5000 a poor predicate for fragmenting the customer table for them?",
+        "zh": "事务 T1 和 T2 总是按城市取客户。对它们来说，为什么 balance > 5000 不是一个切 customer 表的好谓词？"
+      },
+      "options": [
+        {
+          "en": "The fragment would mix Penang and KL customers, who are not accessed with the same probability.",
+          "zh": "这个片段会把槟城和吉隆坡的客户混在一起，而它们被访问的概率不一样。",
+          "why": "同一片段里的行被访问的概率不同：谓词集不完备。"
+        },
+        {
+          "en": "The fragment would lose every customer whose balance is below 5000.",
+          "zh": "这个片段会丢掉所有余额低于 5000 的客户。",
+          "why": "余额不到 5000 的客户会在另一个片段里，不会丢。"
+        },
+        {
+          "en": "A predicate may only be written on a primary key attribute.",
+          "zh": "谓词只能写在主键属性上。",
+          "why": "课件没有这种限制；city 也不是主键。"
+        },
+        {
+          "en": "Horizontal fragments cannot be defined with a comparison.",
+          "zh": "水平片段不能用比较条件来定义。",
+          "why": "谓词可以是任何条件。"
+        }
+      ],
+      "answer": 0,
+      "explain": "T1、T2 按 **city** 访问，不按 balance。按 balance > 5000 切出来的片段里既有槟城的也有吉隆坡的客户，T1 只要其中一部分，T2 只要另一部分：**访问概率不同**，不完备。",
+      "pages": "25–26",
+      "topic": "minimal predicates 的例子"
+    },
+    {
+      "id": "q26",
+      "stem": {
+        "en": "PropertyForRent is fragmented into P1 (type = 'House') and P2 (type = 'Flat'). A new property of type 'Shop' is then added to the relation. Which correctness rule is now broken?",
+        "zh": "PropertyForRent 被分成 P1（type = 'House'）和 P2（type = 'Flat'）。后来关系里加进了一套类型为 'Shop' 的房产。现在哪条正确性规则被违反了？"
+      },
+      "options": [
+        {
+          "en": "Disjointness",
+          "zh": "不相交性",
+          "why": "P1 和 P2 还是不重叠。"
+        },
+        {
+          "en": "Completeness",
+          "zh": "完备性",
+          "why": "Shop 这一行不在任何片段里：数据丢了。"
+        },
+        {
+          "en": "Locality of reference",
+          "zh": "访问的局部性",
+          "why": "这是设计目标，不是正确性规则。"
+        },
+        {
+          "en": "Modularity",
+          "zh": "模块性",
+          "why": "课件的正确性规则里没有这一条。"
+        }
+      ],
+      "answer": 1,
+      "explain": "课件的例子有个前提：类型**只有** Flat 和 House。多了 Shop，这一行既不在 P1 也不在 P2，违反 **completeness**（每个数据项至少在一个片段里）。",
+      "pages": "22–23",
+      "topic": "水平分片的正确性"
+    },
+    {
+      "id": "q27",
+      "stem": {
+        "en": "Derived fragmentation is a special case of which type of fragmentation?",
+        "zh": "派生分片是哪一种分片的特例？"
+      },
+      "options": [
+        {
+          "en": "Horizontal fragmentation",
+          "zh": "水平分片",
+          "why": "课件：derived 是 horizontal fragmentation 的一种，切的还是行。"
+        },
+        {
+          "en": "Vertical fragmentation",
+          "zh": "垂直分片",
+          "why": "派生分片切的是行，不是列。"
+        },
+        {
+          "en": "Mixed fragmentation",
+          "zh": "混合分片",
+          "why": "混合分片是横竖各切一次；派生分片只横着切，只是条件来自另一个关系。"
+        },
+        {
+          "en": "Complete replication",
+          "zh": "完全复制",
+          "why": "这是分配策略，不是分片类型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "分片类型：horizontal、vertical、mixed，再加 **derived**。derived 是 **horizontal** 的一种：子关系的**行**跟着父关系的水平分片来分组。",
+      "pages": "18–19",
+      "topic": "分片的类型"
+    },
+    {
+      "id": "q28",
+      "stem": {
+        "en": "Which kind of fragmentation groups together the attributes of a relation that the important transactions use jointly?",
+        "zh": "哪一种分片把一个关系里被重要事务一起使用的属性归在一起？"
+      },
+      "options": [
+        {
+          "en": "Horizontal fragmentation",
+          "zh": "水平分片",
+          "why": "水平分片归在一起的是元组（tuples）。"
+        },
+        {
+          "en": "Vertical fragmentation",
+          "zh": "垂直分片",
+          "why": "归在一起的是属性（attributes）：垂直分片。"
+        },
+        {
+          "en": "Derived fragmentation",
+          "zh": "派生分片",
+          "why": "派生分片是水平分片的一种，归的也是元组。"
+        },
+        {
+          "en": "Selective replication",
+          "zh": "选择性复制",
+          "why": "这是分配策略，不是分片类型。"
+        }
+      ],
+      "answer": 1,
+      "explain": "groups together 后面是 **attributes**（属性、列）→ **vertical**；是 **tuples**（元组、行）→ horizontal。",
+      "trap": "两句定义只差一个词：attributes 还是 tuples。",
+      "pages": "27",
+      "topic": "垂直分片"
+    }
+  ]
+}

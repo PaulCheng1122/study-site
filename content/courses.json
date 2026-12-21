@@ -56,6 +56,13 @@
           "source": "Topic 1 Part 1，19 页"
         },
         {
+          "id": "w09-3",
+          "label": "第 9 周 ③",
+          "en": "Distributed Database Design: Fragmentation, Allocation, Replication",
+          "zh": "分布式数据库设计：分片、分配、复制",
+          "source": "Topic 1 Part 3，第 1–37 页"
+        },
+        {
           "id": "w10-1",
           "label": "第 10 周 ①",
           "en": "Distributed Transaction Management and Concurrency Control",
