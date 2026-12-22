@@ -52,6 +52,13 @@
           "en": "Object-Oriented Design Using the UML",
           "zh": "设计和实现、面向对象设计的 5 件事、设计模型、接口",
           "source": "Lecture 7，第 1–28 页"
+        },
+        {
+          "id": "ch07-2",
+          "label": "第 7 章 ②",
+          "en": "Design Patterns, Reuse, Configuration Management and Open Source",
+          "zh": "设计模式、复用、配置管理、主机–目标开发、开源许可证",
+          "source": "Lecture 7，第 29–62 页"
         }
       ]
     },

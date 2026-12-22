@@ -1,0 +1,3126 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "设计模式是什么",
+      "en": "design pattern",
+      "pages": "29–31",
+      "gist": "把**问题和解法**的抽象知识记下来，让别人在别的地方**再用一次**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Design pattern",
+          "zh": "重复使用一种**抽象知识**的办法：一个问题，和它的解法。",
+          "en": "You **reuse abstract knowledge**: what the **problem** is and how its **solution** works."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "模式写的是问题，和解法的**精髓**。",
+              "en": "A pattern describes a problem, plus the **essence** of the solution."
+            },
+            {
+              "zh": "要够**抽象**，才能在不同的地方用。",
+              "en": "It must be **abstract** enough for **different settings**."
+            },
+            {
+              "zh": "也用来记录**最佳做法**、**好的设计**和**经验**，让别人能再用。",
+              "en": "Patterns also record **best practices, good designs** and **experience** for others to **reuse**."
+            },
+            {
+              "zh": "常用到面向对象的特点：**继承**和**多态**。",
+              "en": "They often use **inheritance** and **polymorphism**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "重复用的是**知识**，不是代码。选项说“复制一段现成的代码”，就不是设计模式。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "一个模式要写 4 样",
+      "en": "pattern elements",
+      "pages": "32",
+      "gist": "**名字、问题、解法、后果**，缺一不可。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Name",
+              "name": "名字",
+              "zh": "一个**有意义**的名字，一听就知道是哪个模式。",
+              "en": "A **meaningful** identifier for the pattern."
+            },
+            {
+              "term": "Problem description",
+              "name": "问题描述",
+              "zh": "什么情况下用它。",
+              "en": "It says **when** the pattern can be used."
+            },
+            {
+              "term": "Solution description",
+              "name": "解法描述",
+              "zh": "不是具体的设计，是一个**模板**，可以做成不同的样子。",
+              "en": "It is **not a concrete design** but a **template** that can be **instantiated** in different ways."
+            },
+            {
+              "term": "Consequences",
+              "name": "后果",
+              "zh": "用了以后的**结果**和**取舍**。",
+              "en": "The **results** and **trade-offs** of using the pattern."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**solution** 是**模板**，不是能直接抄的成品。**consequences** 好坏都写，不只写缺点。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "观察者模式：用在什么时候",
+      "en": "the Observer pattern",
+      "pages": "33–34",
+      "gist": "同一份**状态**要用**好几种样子**显示，状态一变，全部跟着变。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Description",
+              "name": "做什么",
+              "zh": "把对象的**状态**和它的**显示**分开。",
+              "en": "The **display of the state** is **separated** from the object that holds it."
+            },
+            {
+              "term": "Problem",
+              "name": "什么时候用",
+              "zh": "需要**好几种显示**，而且对象不用知道是哪几种。",
+              "en": "Use it when **multiple displays** of the state are needed."
+            },
+            {
+              "term": "Solution",
+              "name": "怎么做",
+              "zh": "状态一变，所有显示**自动收到通知**，然后更新。",
+              "en": "When the state changes, every display is **notified automatically** and **updated**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "同一组数字 A 40、B 25、C 15、D 20，一边画成饼图，一边画成柱状图。数字一改，两张图一起变。"
+        },
+        {
+          "type": "trap",
+          "text": "题干出现 **multiple displays**、“几种显示一起更新”，就是 **Observer**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "观察者模式的 4 个角色",
+      "en": "Subject and Observer",
+      "pages": "35, 37",
+      "gist": "两个**抽象**的（Subject、Observer），两个**具体**的，具体的**继承**抽象的。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Subject",
+              "name": "主题（抽象）",
+              "zh": "能**加上、去掉**观察者，能发**通知**。",
+              "en": "It can **attach** and **detach** observers, and **notify** them.",
+              "tag": "抽象"
+            },
+            {
+              "term": "Observer",
+              "name": "观察者（抽象）",
+              "zh": "规定要有 Update() 这个操作。",
+              "en": "It defines the **Update()** interface.",
+              "tag": "抽象"
+            },
+            {
+              "term": "ConcreteSubject",
+              "name": "具体主题",
+              "zh": "**状态**存在这里。",
+              "en": "The **state** to be displayed is kept here.",
+              "tag": "具体"
+            },
+            {
+              "term": "ConcreteObserver",
+              "name": "具体观察者",
+              "zh": "存一份状态的**副本**，负责显示，和主题保持一致。",
+              "en": "It keeps a **copy** of the state and **displays** it.",
+              "tag": "具体"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 35 页的文字把第 4 个写成 ConcreteObject，图上和下一句写的是 **ConcreteObserver**，以后者为准。"
+        },
+        {
+          "type": "trap",
+          "text": "状态的**原件**在 ConcreteSubject，**副本**在 ConcreteObserver。一个观察者对应**一种显示**。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "观察者模式的后果",
+      "en": "consequences of the Observer pattern",
+      "pages": "35–36",
+      "gist": "好处：两边**耦合很低**。代价：显示**难优化**，还可能**白白更新**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "好处：主题只认识**抽象的** Observer，不知道具体的类，所以**耦合最小**。",
+              "en": "The subject knows only the abstract Observer, so there is **minimal coupling**."
+            },
+            {
+              "zh": "代价 1：因为不知道细节，没法为了显示得更快去**优化**。",
+              "en": "**Optimizations** that would speed up the **display** are **impractical**."
+            },
+            {
+              "zh": "代价 2：主题一改，可能引起**一连串更新**，有些是没必要的。",
+              "en": "One change may cause a **set of linked updates**, and some are **not necessary**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“耦合低”和“难优化”是**同一个原因**：主题不知道观察者的细节。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "4 个设计问题，配 4 个模式",
+      "en": "design problems and patterns",
+      "pages": "38",
+      "gist": "看到问题，要能想到对应的模式。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Observer pattern",
+              "name": "观察者模式",
+              "zh": "告诉好几个对象：**某个对象的状态变了**。",
+              "en": "It **tells several objects** that another object's **state has changed**."
+            },
+            {
+              "term": "Façade pattern",
+              "name": "外观模式",
+              "zh": "把一组相关对象的**接口整理**得干净。",
+              "en": "It **tidies up the interfaces** of a group of **related objects**."
+            },
+            {
+              "term": "Iterator pattern",
+              "name": "迭代器模式",
+              "zh": "用**标准办法**逐个访问集合里的元素，不管集合怎么实现。",
+              "en": "It gives one **standard way** to **access the elements** of any **collection**."
+            },
+            {
+              "term": "Decorator pattern",
+              "name": "装饰器模式",
+              "zh": "**运行时**给已有的类**加功能**。",
+              "en": "It allows **extending the functionality** of a class **at run-time**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "关键词：state changed → **Observer**；tidy up interfaces → **Façade**；collection → **Iterator**；extend at run-time → **Decorator**。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "实现阶段要注意的 3 件事",
+      "en": "implementation issues",
+      "pages": "39–40",
+      "gist": "不讲怎么写代码，讲 3 件：**复用、配置管理、主机–目标开发**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Reuse",
+              "name": "复用",
+              "zh": "多用**已有的**部件或系统来搭。",
+              "en": "Build software by using **existing components or systems**."
+            },
+            {
+              "term": "Configuration management",
+              "name": "配置管理",
+              "zh": "记清每个部件的**很多个版本**。",
+              "en": "**Keep track** of the many **versions** of each component."
+            },
+            {
+              "term": "Host-target development",
+              "name": "主机–目标开发",
+              "zh": "在一台电脑上**开发**，在另一台上**运行**。",
+              "en": "**Develop** on one computer (the **host**) and **execute** on another (the **target**)."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目列出 **programming style**、**algorithms** 当选项时要小心：课件说这里的重点**不是编程**。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "为什么要复用",
+      "en": "reuse",
+      "pages": "41",
+      "gist": "以前几乎**从零写**；**成本**和**进度**的压力，让这条路越来越走不通。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "1960s–1990s",
+              "zh": "大多从零写，用高级语言"
+            },
+            {
+              "en": "Costs and schedule pressure",
+              "zh": "成本和进度的压力"
+            },
+            {
+              "en": "From scratch is unviable",
+              "zh": "从零写越来越行不通"
+            },
+            {
+              "en": "Reuse-based development",
+              "zh": "以复用为主的开发"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "那个年代，复用的只有编程语言**库**里的函数和对象。",
+              "en": "Back then, people mainly reused **functions and objects** from **language libraries**."
+            },
+            {
+              "zh": "现在，**商业**软件和**科学**软件一般都靠复用来做。",
+              "en": "Today, **business** and **scientific** software is generally built by **reuse**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "逼人改做法的是 **cost** 和 **schedule**，不是“程序员不够”，也不是“语言太旧”。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "复用的 4 个层次",
+      "en": "reuse levels",
+      "pages": "42–43",
+      "gist": "从小到大：**抽象层（只用知识）、对象层、部件层、系统层**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "The abstraction level",
+              "name": "抽象层",
+              "zh": "**不直接**用软件，用的是成功设计的**知识**。例：架构模式、设计模式。",
+              "en": "You reuse **knowledge of successful abstractions**, such as **architectural and design patterns**."
+            },
+            {
+              "term": "The object level",
+              "name": "对象层",
+              "zh": "直接用**库**里的对象，不自己写。例：编程语言库。",
+              "en": "You reuse **objects from a library**, such as **programming language libraries**."
+            },
+            {
+              "term": "The component level",
+              "name": "部件层",
+              "zh": "用**一组**对象和类。例：部件框架。",
+              "en": "You reuse **collections of objects and object classes**, such as **component frameworks**."
+            },
+            {
+              "term": "The system level",
+              "name": "系统层",
+              "zh": "用**整个**应用系统。例：COTS。",
+              "en": "You reuse **entire application systems (COTS)**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**设计模式**属于 **abstraction level**，不是 object level：用的是知识，没有直接用代码。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "复用也要花钱",
+      "en": "reuse costs",
+      "pages": "44",
+      "gist": "4 种成本：**找、买、改、合**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**找**：花时间找能用的软件，还要**评估**合不合适。",
+              "en": "The time spent **looking for** software and **assessing** it."
+            },
+            {
+              "zh": "**买**：大型现成系统可能**很贵**。",
+              "en": "The cost of **buying** it, which can be **very high** for large off-the-shelf systems."
+            },
+            {
+              "zh": "**改**：按自己的需求来**调整和配置**。",
+              "en": "The cost of **adapting and configuring** it to fit your requirements."
+            },
+            {
+              "zh": "**合**：和别的部件、和自己新写的代码**集成**到一起。",
+              "en": "The cost of **integrating** the parts with each other and with your **new code**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目给场景：“把 A 公司的部件和自己写的代码接起来” → **integrating**；“改设置来符合需求” → **adapting and configuring**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "配置管理是什么",
+      "en": "configuration management",
+      "pages": "45",
+      "gist": "管理一个**一直在变**的软件系统，让大家能一起做而不乱。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Configuration management",
+          "zh": "管理不断变化的软件系统的总过程。",
+          "en": "It is the overall process of **managing a software system that keeps changing**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "目的：支持**系统集成**。所有人都能**有控制地**拿到代码和文档。",
+              "en": "It supports **system integration**: everyone reaches the code and documents in a **controlled way**."
+            },
+            {
+              "zh": "能查出**改了什么**。",
+              "en": "Developers can **find out what changes** were made."
+            },
+            {
+              "zh": "能**编译、链接**各个部件，做出系统。",
+              "en": "They can **compile and link** the components into a system."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它管的是**变化**，不是“管理员工”，也不是“配置电脑硬件”。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "配置管理的 3 项活动",
+      "en": "configuration management activities",
+      "pages": "46",
+      "gist": "**版本管理、系统集成、问题跟踪**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Version management",
+              "name": "版本管理",
+              "zh": "记住部件的**不同版本**，还能**协调**好几个人一起开发。",
+              "en": "It **keeps track of the different versions** of components and **coordinates** several programmers."
+            },
+            {
+              "term": "System integration",
+              "name": "系统集成",
+              "zh": "说清每个系统版本用了**哪些部件的哪个版本**，再**自动**编译、链接。",
+              "en": "It defines **what versions of components** make up each **version of a system**, then builds it **automatically**."
+            },
+            {
+              "term": "Problem tracking",
+              "name": "问题跟踪",
+              "zh": "用户**报告 bug**；开发者能看到**谁在修、什么时候修好**。",
+              "en": "Users can **report bugs and other problems**, and developers see **who** is fixing them and **when**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "都提到 versions：管**一个部件**的各个版本 → **version management**；管一个**系统**由哪些版本拼成 → **system integration**。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "配置管理工具怎么配合",
+      "en": "configuration management tool interaction",
+      "pages": "47",
+      "gist": "图里 4 种**活动**（圆角框）把几种**东西**（方框）连起来。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "活动",
+            "连着什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Version management",
+                "zh": "版本管理"
+              },
+              {
+                "en": "component versions, system versions",
+                "zh": "部件版本、系统版本"
+              }
+            ],
+            [
+              {
+                "en": "System building",
+                "zh": "系统构建"
+              },
+              {
+                "en": "component versions, system versions",
+                "zh": "部件版本、系统版本"
+              }
+            ],
+            [
+              {
+                "en": "Change management",
+                "zh": "变更管理"
+              },
+              {
+                "en": "change proposals, system versions, system releases",
+                "zh": "变更提议、系统版本、发布版本"
+              }
+            ],
+            [
+              {
+                "en": "Release management",
+                "zh": "发布管理"
+              },
+              {
+                "en": "system versions, system releases",
+                "zh": "系统版本、发布版本"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Change proposals** 只连 **change management**。**system versions** 在正中间，4 种活动都连着它。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "主机–目标开发",
+      "en": "host-target development",
+      "pages": "48–49",
+      "gist": "在**主机（host）**上开发，下载到**目标机（target）**上运行。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "上面有什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Host: development platform",
+                "zh": "主机：开发平台"
+              },
+              {
+                "en": "IDE, compilers, testing tools",
+                "zh": "集成开发环境、编译器、测试工具"
+              }
+            ],
+            [
+              {
+                "en": "Target: execution platform",
+                "zh": "目标机：运行平台"
+              },
+              {
+                "en": "libraries, related systems, databases",
+                "zh": "库、相关系统、数据库"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**平台**不只是硬件，还有**操作系统**和其他支持软件。",
+              "en": "A **platform** is not **just hardware**: it includes the **operating system** and other **supporting software**."
+            },
+            {
+              "zh": "两个平台装的软件通常不同，**架构**也可能不同。",
+              "en": "The two platforms usually have **different installed software** and may have **different architectures**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**host = 开发**，**target = 运行**，最常被对调。选项说“平台就是硬件”也是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "开发平台上的 5 种工具",
+      "en": "development platform tools",
+      "pages": "50",
+      "gist": "**写和编译、调试、画图、测试、项目支持**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Integrated compiler and syntax-directed editing system",
+              "name": "编译加语法编辑",
+              "zh": "用来**创建、编辑、编译**代码。",
+              "en": "It lets you **create, edit and compile** code."
+            },
+            {
+              "term": "Language debugging system",
+              "name": "调试系统",
+              "zh": "找出程序里的错。",
+              "en": "It helps you **debug** a program."
+            },
+            {
+              "term": "Graphical editing tools",
+              "name": "图形编辑工具",
+              "zh": "比如编辑 **UML 模型**的工具。",
+              "en": "For example, tools to **edit UML models**."
+            },
+            {
+              "term": "Testing tools",
+              "name": "测试工具",
+              "zh": "比如 **JUnit**，自动跑一组测试。",
+              "en": "For example, **JUnit** runs a set of tests **automatically**."
+            },
+            {
+              "term": "Project support tools",
+              "name": "项目支持工具",
+              "zh": "帮你**整理**不同项目的代码。",
+              "en": "They help to **organize the code** of different projects."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**JUnit** 是**测试**工具，不是编译器；画 UML 的是 **graphical editing tools**。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "集成开发环境 IDE",
+      "en": "integrated development environment",
+      "pages": "51",
+      "gist": "把一组工具放进**同一个框架和界面**里，就是 IDE。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Integrated development environment (IDE)",
+          "zh": "一组软件工具，支持开发的不同方面，共用一个框架和界面。",
+          "en": "An IDE puts a **set of software tools** into a **common framework and user interface**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "通常为**某一种编程语言**而做，比如 Java。",
+              "en": "It is usually made for one **specific programming language**, for example **Java**."
+            },
+            {
+              "zh": "也可以拿**通用的** IDE，再装上这种语言的工具。",
+              "en": "It may also be a **general-purpose IDE** with **language-support tools** added."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "IDE 是**一组**工具，不是“一个编译器”。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "部件放在哪台机器上",
+      "en": "deployment factors",
+      "pages": "52",
+      "gist": "看 3 件事：**软硬件要求、可用性要求、通信量**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Hardware and software requirements",
+              "name": "软硬件要求",
+              "zh": "部件要靠某种硬件或某个软件，就得放在**有这些支持**的平台上。",
+              "en": "The platform must have the **hardware and software support** that the component **requires**."
+            },
+            {
+              "term": "Availability requirements",
+              "name": "可用性要求",
+              "zh": "要**一直能用**，部件就放在**不止一个平台**上，坏一个还有另一个。",
+              "en": "**High availability** systems deploy components on **more than one platform**."
+            },
+            {
+              "term": "Component communications",
+              "name": "部件之间的通信",
+              "zh": "来往很多，就放在**同一个**或**离得近**的平台上，减少**延迟**。",
+              "en": "With **heavy traffic**, use the **same platform** or ones **close together** to **reduce delay**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**高可用** → 分开放几份；**通信多** → 放在一起。方向相反，看清题目给的是哪个条件。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "开源开发",
+      "en": "open source development",
+      "pages": "53–55",
+      "gist": "**公开源代码**，请**志愿者**一起来开发。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Open source development",
+          "zh": "软件的源代码是公开的，志愿者可以来参与开发。",
+          "en": "The **source code is published** and **volunteers are invited** to take part in the **development process**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "来源：**Free Software Foundation**，主张源代码不该是**专有的**，用户应该能看、能改。",
+              "en": "It started with the **Free Software Foundation**, which says code should **not be proprietary**."
+            },
+            {
+              "zh": "开源后来靠**互联网**找来多得多的志愿者，很多人自己也是**用户**。",
+              "en": "It uses the **Internet** to find many more volunteers. Many are also **users** of the code."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "有名的开源产品：**Linux** 操作系统、**Java**、**Apache** 网页服务器、**mySQL** 数据库管理系统。"
+        },
+        {
+          "type": "trap",
+          "text": "**proprietary** 是“专有的、不公开的”，正好和 open source 相反。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "要不要开源，怎么赚钱",
+      "en": "open source issues and business",
+      "pages": "56–57",
+      "gist": "先问两个问题；开源公司赚的是**支持服务**的钱，不是卖软件的钱。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "问题 1：产品要不要**用**开源的部件？",
+              "en": "Should the product **make use of** open source **components**?"
+            },
+            {
+              "zh": "问题 2：自己的软件要不要用开源的**方式来开发**？",
+              "en": "Should the software itself be **developed** with an open source **approach**?"
+            },
+            {
+              "zh": "赚钱的办法：不靠卖产品，靠卖产品的**支持服务**。",
+              "en": "The business sells **support** for the product, **not the product** itself."
+            },
+            {
+              "zh": "公司相信，有社区参与，开发会**更便宜、更快**，还会有一批**用户**。",
+              "en": "They believe the **community** makes development **cheaper** and **quicker**, and brings **users**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目问开源公司靠什么赚钱：**selling support**，不是 selling licences。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "开源不等于随便用",
+      "en": "open source licensing",
+      "pages": "58",
+      "gist": "代码能拿到，但仍然**属于开发者**，他可以用**许可证**定条件。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**法律上**，代码还是归开发者（公司或个人）所有。",
+              "en": "**Legally**, the **developer still owns the code**."
+            },
+            {
+              "zh": "开发者可以在许可证里写上**有法律效力的条件**，限制怎么用。",
+              "en": "The licence can contain **legally binding conditions** that **restrict** its use."
+            },
+            {
+              "zh": "有的人主张：用了开源部件，新系统**也要开源**。",
+              "en": "Some believe a system that uses open source should **also be open source**."
+            },
+            {
+              "zh": "有的人不加这个限制，新系统可以**专有、闭源**出售。",
+              "en": "Others allow **proprietary, closed source** systems to use their code."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**freely available** 是“能自由拿到”，**不是**“想怎么用就怎么用”。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "三种许可证",
+      "en": "GPL, LGPL and BSD",
+      "pages": "59",
+      "gist": "**GPL** 最严，**LGPL** 放宽一点，**BSD** 最松。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "GNU General Public License",
+              "name": "通用公共许可证",
+              "zh": "“**互惠**”的：用了它，**你的软件也必须开源**。",
+              "en": "It is **reciprocal**: if you use it, **you must make that software open source**.",
+              "abbr": "GPL"
+            },
+            {
+              "term": "GNU Lesser General Public License",
+              "name": "较宽松的通用公共许可证",
+              "zh": "你的部件可以**链接**到开源代码，**不用公开**自己部件的源代码。",
+              "en": "Your components can **link** to open source code **without publishing** their own source.",
+              "abbr": "LGPL"
+            },
+            {
+              "term": "Berkeley Standard Distribution License",
+              "name": "伯克利许可证",
+              "zh": "**不互惠**：改了也**不用公开**，还能放进要卖的**专有系统**。",
+              "en": "It is **non-reciprocal**: the code **can go into proprietary systems that are sold**.",
+              "abbr": "BSD"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件把 Berkeley 拼成了 Berkley。考试写缩写 **BSD** 就行。"
+        },
+        {
+          "type": "trap",
+          "text": "**reciprocal** = GPL，**non-reciprocal** = BSD。想做闭源产品来卖，又不想公开代码：选 **BSD** 的部件，避开 GPL。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "管好用到的许可证",
+      "en": "license management",
+      "pages": "60",
+      "gist": "用了开源部件，公司要**记录、看懂、跟进、教育、审计、参与**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Maintain information",
+              "name": "记录",
+              "zh": "建一个系统，记下下载、用过哪些开源部件。",
+              "en": "Keep **information about open-source components** that are used."
+            },
+            {
+              "term": "Understand the licence",
+              "name": "看懂",
+              "zh": "**用之前**先弄清部件是什么许可证。",
+              "en": "Know how a component is **licensed before** you use it."
+            },
+            {
+              "term": "Evolution pathways",
+              "name": "跟进",
+              "zh": "了解部件以后会**怎么发展**。",
+              "en": "Be aware of how components will **evolve**."
+            },
+            {
+              "term": "Educate people",
+              "name": "教育",
+              "zh": "让大家懂开源。",
+              "en": "**Educate** people about open source."
+            },
+            {
+              "term": "Auditing systems",
+              "name": "审计",
+              "zh": "要有检查用的制度。",
+              "en": "Have **auditing systems** in place."
+            },
+            {
+              "term": "Participate",
+              "name": "参与",
+              "zh": "参加开源社区。",
+              "en": "**Take part** in the open source **community**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "许可证要在**用之前**看懂，不是出了问题才看。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "整章的要点",
+      "en": "key points",
+      "pages": "61–62",
+      "gist": "这一章串起来 5 句话，简答题常从这里出。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "设计写得多细，看**系统的类型**，也看用的是**计划驱动**还是**敏捷**方法。",
+              "en": "The level of detail depends on the **type of system** and on a **plan-driven** or **agile** approach."
+            },
+            {
+              "zh": "接口要定得**准确**，别的对象才能用。UML 用 interface **stereotype**。",
+              "en": "Interfaces must be **defined precisely**. UML has an **interface stereotype**."
+            },
+            {
+              "zh": "开发时总要先想：能不能**复用**部件、服务或整个系统？",
+              "en": "Always consider **reuse**: **components, services** or **complete systems**."
+            },
+            {
+              "zh": "一个**团队**合作时，配置管理**必不可少**。",
+              "en": "Configuration management is **essential** when a **team** works together."
+            },
+            {
+              "zh": "大多数开发是**主机–目标**开发；开源让很多人能提出修改。",
+              "en": "Most development is **host-target**; open source lets many people **propose changes**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "复用不只是“部件”：**components、services、complete systems** 三样都算。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "design pattern",
+      "forms": [
+        "pattern"
+      ],
+      "zh": "设计模式：把好解法记下来再用",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "abstract knowledge",
+      "zh": "抽象知识"
+    },
+    {
+      "id": "t03",
+      "en": "best practice",
+      "zh": "最佳做法"
+    },
+    {
+      "id": "t04",
+      "en": "inheritance",
+      "forms": [
+        "inherit"
+      ],
+      "zh": "继承"
+    },
+    {
+      "id": "t05",
+      "en": "polymorphism",
+      "zh": "多态"
+    },
+    {
+      "id": "t06",
+      "en": "template",
+      "zh": "模板"
+    },
+    {
+      "id": "t07",
+      "en": "instantiate",
+      "forms": [
+        "instantiated"
+      ],
+      "zh": "照模板做出一个具体的"
+    },
+    {
+      "id": "t08",
+      "en": "consequences",
+      "forms": [
+        "consequence"
+      ],
+      "zh": "后果：结果和取舍",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "trade-off",
+      "zh": "取舍：得一样就要放弃一样"
+    },
+    {
+      "id": "t10",
+      "en": "Observer pattern",
+      "forms": [
+        "Observer"
+      ],
+      "zh": "观察者模式：状态变了，通知所有显示",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "multiple displays",
+      "zh": "好几种显示"
+    },
+    {
+      "id": "t12",
+      "en": "Façade pattern",
+      "forms": [
+        "Façade",
+        "Facade"
+      ],
+      "zh": "外观模式：把接口整理干净"
+    },
+    {
+      "id": "t13",
+      "en": "Iterator pattern",
+      "forms": [
+        "Iterator"
+      ],
+      "zh": "迭代器模式：逐个访问集合"
+    },
+    {
+      "id": "t14",
+      "en": "Decorator pattern",
+      "forms": [
+        "Decorator"
+      ],
+      "zh": "装饰器模式：运行时加功能"
+    },
+    {
+      "id": "t15",
+      "en": "coupling",
+      "forms": [
+        "coupled"
+      ],
+      "zh": "耦合：互相依赖的程度"
+    },
+    {
+      "id": "t16",
+      "en": "optimization",
+      "forms": [
+        "optimize",
+        "optimisation"
+      ],
+      "zh": "优化"
+    },
+    {
+      "id": "t17",
+      "en": "reuse",
+      "forms": [
+        "reusing",
+        "reused"
+      ],
+      "zh": "复用：重复使用已有的东西",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "from scratch",
+      "zh": "从零开始"
+    },
+    {
+      "id": "t19",
+      "en": "abstraction level",
+      "forms": [
+        "abstraction"
+      ],
+      "zh": "抽象层：只用知识",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "object level",
+      "zh": "对象层：用库里的对象",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "component level",
+      "zh": "部件层：用一组类",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "system level",
+      "zh": "系统层：用整个系统",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "component framework",
+      "forms": [
+        "framework"
+      ],
+      "zh": "部件框架"
+    },
+    {
+      "id": "t24",
+      "en": "programming language library",
+      "forms": [
+        "library",
+        "libraries"
+      ],
+      "zh": "编程语言自带的库"
+    },
+    {
+      "id": "t25",
+      "en": "integrate",
+      "forms": [
+        "integrating",
+        "integrated"
+      ],
+      "zh": "集成：接到一起"
+    },
+    {
+      "id": "t26",
+      "en": "configuration management",
+      "zh": "配置管理：管理一直在变的系统",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "version management",
+      "zh": "版本管理：记部件的各个版本",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "system integration",
+      "zh": "系统集成：把部件拼成系统",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "problem tracking",
+      "zh": "问题跟踪：谁报告、谁在修",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "system building",
+      "zh": "系统构建"
+    },
+    {
+      "id": "t31",
+      "en": "change management",
+      "zh": "变更管理"
+    },
+    {
+      "id": "t32",
+      "en": "change proposal",
+      "zh": "变更提议"
+    },
+    {
+      "id": "t33",
+      "en": "release management",
+      "zh": "发布管理：管给客户的版本"
+    },
+    {
+      "id": "t34",
+      "en": "system release",
+      "zh": "发布给客户的版本"
+    },
+    {
+      "id": "t35",
+      "en": "host-target development",
+      "forms": [
+        "host-target"
+      ],
+      "zh": "主机–目标开发",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "host",
+      "zh": "主机：用来开发的电脑",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "target",
+      "zh": "目标机：用来运行的电脑",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "development platform",
+      "zh": "开发平台",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "execution platform",
+      "zh": "运行平台",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "platform",
+      "zh": "平台：硬件加操作系统加支持软件"
+    },
+    {
+      "id": "t41",
+      "en": "compiler",
+      "forms": [
+        "compile",
+        "compiling",
+        "compiled"
+      ],
+      "zh": "编译器"
+    },
+    {
+      "id": "t42",
+      "en": "debugging",
+      "forms": [
+        "debug"
+      ],
+      "zh": "调试：找出并改掉错误"
+    },
+    {
+      "id": "t43",
+      "en": "testing tool",
+      "zh": "测试工具"
+    },
+    {
+      "id": "t44",
+      "en": "project support tool",
+      "zh": "项目支持工具"
+    },
+    {
+      "id": "t45",
+      "en": "graphical editing tool",
+      "zh": "图形编辑工具"
+    },
+    {
+      "id": "t46",
+      "en": "integrated development environment",
+      "abbr": "IDE",
+      "forms": [
+        "IDE"
+      ],
+      "zh": "集成开发环境：一组开发工具",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "deployment",
+      "forms": [
+        "deploy",
+        "deployed"
+      ],
+      "zh": "部署：放到机器上运行"
+    },
+    {
+      "id": "t48",
+      "en": "high availability",
+      "forms": [
+        "availability"
+      ],
+      "zh": "高可用：几乎一直能用"
+    },
+    {
+      "id": "t49",
+      "en": "open source",
+      "forms": [
+        "open-source"
+      ],
+      "zh": "开源：源代码公开",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "source code",
+      "zh": "源代码"
+    },
+    {
+      "id": "t51",
+      "en": "volunteer",
+      "zh": "志愿者"
+    },
+    {
+      "id": "t52",
+      "en": "proprietary",
+      "zh": "专有的、不公开的",
+      "spell": true
+    },
+    {
+      "id": "t53",
+      "en": "closed source",
+      "zh": "闭源"
+    },
+    {
+      "id": "t54",
+      "en": "license",
+      "forms": [
+        "licence",
+        "licensed",
+        "licensing"
+      ],
+      "zh": "许可证"
+    },
+    {
+      "id": "t55",
+      "en": "legally binding",
+      "zh": "有法律效力的"
+    },
+    {
+      "id": "t56",
+      "en": "General Public License",
+      "abbr": "GPL",
+      "forms": [
+        "GPL"
+      ],
+      "zh": "通用公共许可证：用了就要开源",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "Lesser General Public License",
+      "abbr": "LGPL",
+      "forms": [
+        "LGPL"
+      ],
+      "zh": "较宽松的 GPL：可以只链接"
+    },
+    {
+      "id": "t58",
+      "en": "BSD License",
+      "forms": [
+        "BSD"
+      ],
+      "zh": "BSD 许可证：最松，可以闭源卖"
+    },
+    {
+      "id": "t59",
+      "en": "reciprocal",
+      "zh": "互惠的：你用我的，你的也要公开",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "non-reciprocal",
+      "zh": "不互惠的：不用公开"
+    },
+    {
+      "id": "t61",
+      "en": "license management",
+      "zh": "许可证管理"
+    },
+    {
+      "id": "t62",
+      "en": "auditing",
+      "zh": "审计：检查有没有照规矩做"
+    },
+    {
+      "id": "t63",
+      "en": "stereotype",
+      "zh": "构造型：UML 里 «» 里面的字"
+    },
+    {
+      "id": "t64",
+      "en": "plan-driven",
+      "zh": "计划驱动的"
+    },
+    {
+      "id": "t65",
+      "en": "agile",
+      "zh": "敏捷的"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "replace",
+      "forms": [
+        "replaced"
+      ],
+      "zh": "替换"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "access",
+      "forms": [
+        "accessing"
+      ],
+      "zh": "访问、拿到"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "functionality",
+      "zh": "功能"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "evolve",
+      "zh": "慢慢发展变化"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "educate",
+      "zh": "教育"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "interaction",
+      "zh": "交互、来往"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "provide",
+      "forms": [
+        "provides",
+        "provided"
+      ],
+      "zh": "提供"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "specific",
+      "zh": "特定的"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "abstract",
+      "zh": "抽象的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "essence",
+      "zh": "精髓"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "concrete",
+      "zh": "具体的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "meaningful",
+      "zh": "有意义的"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "identifier",
+      "zh": "名字、标识"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "notify",
+      "forms": [
+        "notified",
+        "notifies"
+      ],
+      "zh": "通知"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "attach",
+      "zh": "加上去"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "detach",
+      "zh": "去掉"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "impractical",
+      "zh": "不现实的"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "minimal",
+      "zh": "最小的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "drawback",
+      "zh": "坏处"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "tightly",
+      "zh": "紧紧地"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "tidy up",
+      "forms": [
+        "tidies up"
+      ],
+      "zh": "整理干净"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "messy",
+      "zh": "乱的"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "element",
+      "zh": "元素"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "collection",
+      "zh": "集合、一组"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "extend",
+      "forms": [
+        "extending"
+      ],
+      "zh": "扩展"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "unviable",
+      "zh": "行不通的"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "schedule",
+      "zh": "进度、时间表"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "pressure",
+      "zh": "压力"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "entire",
+      "zh": "整个的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "assess",
+      "forms": [
+        "assessing"
+      ],
+      "zh": "评估"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "coordinate",
+      "forms": [
+        "coordinates"
+      ],
+      "zh": "协调"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "keep track of",
+      "forms": [
+        "keeps track of",
+        "keeping track of"
+      ],
+      "zh": "记清楚、一直跟着"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "install",
+      "forms": [
+        "installed"
+      ],
+      "zh": "安装"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "delay",
+      "zh": "延迟"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "traffic",
+      "zh": "来往的量"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "invite",
+      "forms": [
+        "invited"
+      ],
+      "zh": "邀请"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "publish",
+      "forms": [
+        "published",
+        "publishing",
+        "unpublished"
+      ],
+      "zh": "公开、发布"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "restrict",
+      "zh": "限制"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "owner",
+      "zh": "主人"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "legally",
+      "zh": "在法律上"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "sue",
+      "forms": [
+        "sued"
+      ],
+      "zh": "告上法庭"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "complain",
+      "forms": [
+        "complained"
+      ],
+      "zh": "投诉、抱怨"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "vague",
+      "zh": "含糊的"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "precisely",
+      "zh": "准确地"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "essential",
+      "zh": "必不可少的"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "cooperate",
+      "zh": "合作"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "copy",
+      "forms": [
+        "copies",
+        "copied"
+      ],
+      "zh": "副本；抄"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "stock",
+      "zh": "股票"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "chart",
+      "zh": "图表"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "fee",
+      "zh": "费用"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "private",
+      "zh": "私下的、不公开的"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "retire",
+      "forms": [
+        "retired"
+      ],
+      "zh": "退役、停用"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "community",
+      "zh": "社区"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "propose",
+      "zh": "提出"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "refuse",
+      "forms": [
+        "refused"
+      ],
+      "zh": "拒绝"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "disappear",
+      "forms": [
+        "disappeared"
+      ],
+      "zh": "消失"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "scientific",
+      "zh": "科学的"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "syntax",
+      "zh": "语法"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "What is reused when a team applies a design pattern?",
+        "zh": "一个团队用设计模式时，重复使用的是什么？"
+      },
+      "options": [
+        {
+          "en": "Abstract knowledge about a problem and how to solve it",
+          "zh": "关于一个问题和它的解法的抽象知识",
+          "why": "对：reusing abstract knowledge。"
+        },
+        {
+          "en": "A complete application system that was bought",
+          "zh": "买来的一整个应用系统",
+          "why": "这是系统层的复用。"
+        },
+        {
+          "en": "A tested block of source code from another project",
+          "zh": "别的项目里测试过的一段源代码",
+          "why": "陷阱：模式不是代码。"
+        },
+        {
+          "en": "The test cases that were written for an older product",
+          "zh": "给旧产品写的测试用例",
+          "why": "和设计模式没有关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "设计模式复用的是**抽象知识**：问题 + 解法的精髓。",
+      "pages": "30–31",
+      "topic": "设计模式"
+    },
+    {
+      "id": "q02",
+      "type": "gap",
+      "stem": {
+        "en": "A design pattern describes a common problem and the essence of its ______.",
+        "zh": "设计模式描述一个常见的问题，和它的______的精髓。"
+      },
+      "answers": [
+        "solution"
+      ],
+      "max": 1,
+      "explain": "**problem and its solution** 总是一起出现。",
+      "pages": "30",
+      "topic": "设计模式"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Which of the following is NOT one of the four elements of a design pattern?",
+        "zh": "哪一项不是设计模式的 4 个要素之一？"
+      },
+      "options": [
+        {
+          "en": "Consequences",
+          "zh": "后果",
+          "why": "是，第 4 样。"
+        },
+        {
+          "en": "Problem description",
+          "zh": "问题描述",
+          "why": "是，第 2 样。"
+        },
+        {
+          "en": "Project schedule",
+          "zh": "项目进度表",
+          "why": "对，它不是：这是项目管理的东西。"
+        },
+        {
+          "en": "Name",
+          "zh": "名字",
+          "why": "是，第 1 样。"
+        }
+      ],
+      "answer": 2,
+      "explain": "4 个要素：**name、problem description、solution description、consequences**。",
+      "pages": "32",
+      "topic": "模式的 4 个要素",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a pattern description, which element explains the results and trade-offs of using the pattern?",
+            "zh": "模式的描述里，哪一样说明使用它的结果和取舍？"
+          },
+          "options": [
+            {
+              "en": "Name",
+              "zh": "名字",
+              "why": "只是一个有意义的叫法。"
+            },
+            {
+              "en": "Consequences",
+              "zh": "后果",
+              "why": "对：results and trade-offs。"
+            },
+            {
+              "en": "Solution description",
+              "zh": "解法描述",
+              "why": "它是设计的模板。"
+            },
+            {
+              "en": "Problem description",
+              "zh": "问题描述",
+              "why": "它说什么时候用。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**results and trade-offs** → **consequences**。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "The solution description of a pattern is best described as",
+        "zh": "模式里的“解法描述”，最准确的说法是"
+      },
+      "options": [
+        {
+          "en": "a concrete design that must be copied exactly",
+          "zh": "必须原样照抄的具体设计",
+          "why": "反了：它不是具体的设计。"
+        },
+        {
+          "en": "a program that is ready to be compiled",
+          "zh": "可以直接编译的程序",
+          "why": "模式不是代码。"
+        },
+        {
+          "en": "a list of the bugs found in earlier systems",
+          "zh": "以前的系统里找到的 bug 清单",
+          "why": "课件没有这样说。"
+        },
+        {
+          "en": "a template that can be used in different ways",
+          "zh": "可以用成不同样子的模板",
+          "why": "对：template，可以不同地 instantiate。"
+        }
+      ],
+      "answer": 3,
+      "explain": "解法是**模板（template）**，不是**具体设计（concrete design）**。",
+      "pages": "32",
+      "topic": "模式的 4 个要素"
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "stem": {
+        "en": "The four elements of a pattern are name, problem description, solution description and ______.",
+        "zh": "模式的 4 个要素：名字、问题描述、解法描述和______。"
+      },
+      "answers": [
+        "consequences",
+        "consequence"
+      ],
+      "max": 1,
+      "explain": "**consequences**：用了以后的**结果和取舍**。拼写注意 -quen-。",
+      "pages": "32",
+      "topic": "模式的 4 个要素"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "A stock app shows the same prices as a table, a line chart and a bar chart. When a price changes, all three must update. Which pattern fits?",
+        "zh": "一个股票应用用表格、折线图、柱状图显示同样的价格。价格一变，三个都要更新。用哪个模式？"
+      },
+      "options": [
+        {
+          "en": "Iterator pattern",
+          "zh": "迭代器模式",
+          "why": "它用来逐个访问集合里的元素。"
+        },
+        {
+          "en": "Observer pattern",
+          "zh": "观察者模式",
+          "why": "对：同一份状态，多种显示。"
+        },
+        {
+          "en": "Decorator pattern",
+          "zh": "装饰器模式",
+          "why": "它在运行时给类加功能。"
+        },
+        {
+          "en": "Façade pattern",
+          "zh": "外观模式",
+          "why": "它用来整理接口。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**multiple displays** + 状态变了自动更新 → **Observer**。",
+      "pages": "33–36, 38",
+      "topic": "观察者模式"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "In the Observer pattern, where is the state that has to be displayed kept?",
+        "zh": "观察者模式里，要显示的状态保存在哪里？"
+      },
+      "options": [
+        {
+          "en": "In the abstract Observer",
+          "zh": "抽象的 Observer 里",
+          "why": "它只规定 Update()。"
+        },
+        {
+          "en": "In the Façade object",
+          "zh": "Façade 对象里",
+          "why": "这是另一个模式。"
+        },
+        {
+          "en": "In ConcreteSubject",
+          "zh": "ConcreteSubject 里",
+          "why": "对：状态的原件在这里。"
+        },
+        {
+          "en": "In the Update() operation",
+          "zh": "Update() 操作里",
+          "why": "操作不保存状态。"
+        }
+      ],
+      "answer": 2,
+      "explain": "原件在 **ConcreteSubject**，**ConcreteObserver** 只存一份**副本**。",
+      "pages": "35, 37",
+      "topic": "观察者模式的角色",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which operation does a subject use to tell its observers about a change?",
+            "zh": "主题用哪个操作告诉观察者有变化？"
+          },
+          "options": [
+            {
+              "en": "Notify()",
+              "zh": "通知",
+              "why": "对：主题发通知，观察者再 Update()。"
+            },
+            {
+              "en": "Attach()",
+              "zh": "加上",
+              "why": "它用来加一个观察者。"
+            },
+            {
+              "en": "Detach()",
+              "zh": "去掉",
+              "why": "它用来去掉一个观察者。"
+            },
+            {
+              "en": "GetState()",
+              "zh": "取状态",
+              "why": "它把状态交出去，不发通知。"
+            }
+          ],
+          "answer": 0,
+          "explain": "主题的 3 个操作：**Attach、Detach、Notify**。观察者的操作是 **Update**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "Which is a drawback of the Observer pattern?",
+        "zh": "哪一项是观察者模式的坏处？"
+      },
+      "options": [
+        {
+          "en": "The subject and its observers are tightly coupled",
+          "zh": "主题和观察者紧紧耦合在一起",
+          "why": "反了：耦合最小，这是好处。"
+        },
+        {
+          "en": "Only one display of the state can be provided",
+          "zh": "只能提供一种显示",
+          "why": "反了：它就是为多种显示做的。"
+        },
+        {
+          "en": "The observers must be changed by hand each time",
+          "zh": "每次都要手动改观察者",
+          "why": "反了：会自动通知和更新。"
+        },
+        {
+          "en": "It is hard to optimize the display performance",
+          "zh": "很难优化显示的性能",
+          "why": "对：主题不知道观察者的细节。"
+        }
+      ],
+      "answer": 3,
+      "explain": "主题只认识**抽象的** Observer → 耦合低，但**没法优化显示**，还可能多出**没必要的更新**。",
+      "pages": "33, 35",
+      "topic": "观察者模式的后果"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "A team wants to give a messy group of related objects one clean and simple interface. Which pattern fits?",
+        "zh": "一个团队想给一堆杂乱的相关对象，做一个干净简单的接口。用哪个模式？"
+      },
+      "options": [
+        {
+          "en": "Façade pattern",
+          "zh": "外观模式",
+          "why": "对：tidy up the interfaces。"
+        },
+        {
+          "en": "Observer pattern",
+          "zh": "观察者模式",
+          "why": "它通知状态变了。"
+        },
+        {
+          "en": "Iterator pattern",
+          "zh": "迭代器模式",
+          "why": "它逐个访问集合。"
+        },
+        {
+          "en": "Decorator pattern",
+          "zh": "装饰器模式",
+          "why": "它在运行时加功能。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**tidy up interfaces** → **Façade**。façade 原意是房子的正面。",
+      "pages": "38",
+      "topic": "4 个模式",
+      "variants": [
+        {
+          "stem": {
+            "en": "A program must add new features to an existing class while the program is running. Which pattern fits?",
+            "zh": "程序要在运行时，给已有的类加新功能。用哪个模式？"
+          },
+          "options": [
+            {
+              "en": "Observer pattern",
+              "zh": "观察者模式",
+              "why": "它通知状态变了。"
+            },
+            {
+              "en": "Façade pattern",
+              "zh": "外观模式",
+              "why": "它整理接口。"
+            },
+            {
+              "en": "Decorator pattern",
+              "zh": "装饰器模式",
+              "why": "对：at run-time 扩展功能。"
+            },
+            {
+              "en": "Iterator pattern",
+              "zh": "迭代器模式",
+              "why": "它访问集合。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**extend at run-time** → **Decorator**。"
+        },
+        {
+          "stem": {
+            "en": "A programmer needs one standard way to go through the elements of a list, a tree or a table. Which pattern fits?",
+            "zh": "程序员要用同一种标准办法，逐个访问列表、树或表里的元素。用哪个模式？"
+          },
+          "options": [
+            {
+              "en": "Decorator pattern",
+              "zh": "装饰器模式",
+              "why": "它在运行时加功能。"
+            },
+            {
+              "en": "Iterator pattern",
+              "zh": "迭代器模式",
+              "why": "对：不管集合怎么实现，访问的办法一样。"
+            },
+            {
+              "en": "Façade pattern",
+              "zh": "外观模式",
+              "why": "它整理接口。"
+            },
+            {
+              "en": "Observer pattern",
+              "zh": "观察者模式",
+              "why": "它通知状态变了。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**elements in a collection** → **Iterator**。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which three implementation issues does the course focus on?",
+        "zh": "课上重点讲实现阶段的哪 3 件事？"
+      },
+      "options": [
+        {
+          "en": "Coding style, algorithms and data types",
+          "zh": "代码风格、算法、数据类型",
+          "why": "课件说重点不是编程。"
+        },
+        {
+          "en": "Hiring, training and paying programmers",
+          "zh": "招聘、培训、付工资",
+          "why": "这是管理人员。"
+        },
+        {
+          "en": "Reuse, configuration management and host-target development",
+          "zh": "复用、配置管理、主机–目标开发",
+          "why": "对，就这 3 件。"
+        },
+        {
+          "en": "Requirements, architecture and acceptance testing",
+          "zh": "需求、架构、验收测试",
+          "why": "这些是别的阶段。"
+        }
+      ],
+      "answer": 2,
+      "explain": "3 件：**reuse、configuration management、host-target development**。",
+      "pages": "40",
+      "topic": "实现的 3 件事",
+      "variants": [
+        {
+          "stem": {
+            "en": "Many versions of one component exist, and the team must know which is which. Which issue is this?",
+            "zh": "一个部件有很多版本，团队要分清哪个是哪个。这是哪件事？"
+          },
+          "options": [
+            {
+              "en": "Host-target development",
+              "zh": "主机–目标开发",
+              "why": "它讲在哪台机器上开发和运行。"
+            },
+            {
+              "en": "Software reuse",
+              "zh": "软件复用",
+              "why": "它讲用已有的软件。"
+            },
+            {
+              "en": "Open source licensing",
+              "zh": "开源许可",
+              "why": "它讲怎么允许别人用代码。"
+            },
+            {
+              "en": "Configuration management",
+              "zh": "配置管理",
+              "why": "对：记清每个部件的版本。"
+            }
+          ],
+          "answer": 3,
+          "explain": "**many versions** → **configuration management**。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Why did building most software from scratch become unviable?",
+        "zh": "为什么大多数软件都从零写，变得行不通了？"
+      },
+      "options": [
+        {
+          "en": "Because high-level languages disappeared",
+          "zh": "因为高级语言消失了",
+          "why": "高级语言一直在用。"
+        },
+        {
+          "en": "Because of costs and schedule pressure",
+          "zh": "因为成本和进度的压力",
+          "why": "对，尤其是商业系统和互联网系统。"
+        },
+        {
+          "en": "Because customers refused to pay for support",
+          "zh": "因为客户不肯付支持费",
+          "why": "课件没有这样说。"
+        },
+        {
+          "en": "Because libraries could no longer be reused",
+          "zh": "因为库不能再复用了",
+          "why": "库里的函数和对象一直可以复用。"
+        }
+      ],
+      "answer": 1,
+      "explain": "原因是 **costs and schedule pressure**，所以改成以**复用**为主。",
+      "pages": "41",
+      "topic": "复用"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "A team follows a well-known architectural pattern but writes all the code itself. At which level is it reusing?",
+        "zh": "一个团队照着有名的架构模式来做，但代码全部自己写。这是哪一层的复用？"
+      },
+      "options": [
+        {
+          "en": "The abstraction level",
+          "zh": "抽象层",
+          "why": "对：用的是知识，不是软件。"
+        },
+        {
+          "en": "The object level",
+          "zh": "对象层",
+          "why": "它要直接用库里的对象。"
+        },
+        {
+          "en": "The component level",
+          "zh": "部件层",
+          "why": "它要用一组对象和类。"
+        },
+        {
+          "en": "The system level",
+          "zh": "系统层",
+          "why": "它要用整个应用系统。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**模式** = 知识 → **abstraction level**。没有直接用到任何软件。",
+      "trap": "“自己写代码”是干扰。看复用了什么：复用的是**知识**。",
+      "pages": "42–43",
+      "topic": "复用的层次",
+      "variants": [
+        {
+          "stem": {
+            "en": "A developer calls ready-made date objects from a Java library instead of writing them. At which level is this reuse?",
+            "zh": "开发者直接调用 Java 库里现成的日期对象，没有自己写。这是哪一层的复用？"
+          },
+          "options": [
+            {
+              "en": "The system level",
+              "zh": "系统层",
+              "why": "没有用整个系统。"
+            },
+            {
+              "en": "The abstraction level",
+              "zh": "抽象层",
+              "why": "这里直接用了软件，不只是知识。"
+            },
+            {
+              "en": "The object level",
+              "zh": "对象层",
+              "why": "对：objects from a library。"
+            },
+            {
+              "en": "The component level",
+              "zh": "部件层",
+              "why": "部件是一组对象和类，比如框架。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**library** 里的**对象** → **object level**。"
+        },
+        {
+          "stem": {
+            "en": "A hospital buys and configures a complete records system. At which level is this reuse?",
+            "zh": "一家医院买了一整套病历系统来配置使用。这是哪一层的复用？"
+          },
+          "options": [
+            {
+              "en": "The object level",
+              "zh": "对象层",
+              "why": "不只是几个对象。"
+            },
+            {
+              "en": "The component level",
+              "zh": "部件层",
+              "why": "不只是一组类。"
+            },
+            {
+              "en": "The abstraction level",
+              "zh": "抽象层",
+              "why": "不只是知识。"
+            },
+            {
+              "en": "The system level",
+              "zh": "系统层",
+              "why": "对：entire application systems，也就是 COTS。"
+            }
+          ],
+          "answer": 3,
+          "explain": "**整个系统** → **system level**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "gap",
+      "stem": {
+        "en": "Reusing collections of objects and object classes, such as a framework, happens at the ______ level.",
+        "zh": "复用一组对象和对象类（比如一个框架），属于______层。"
+      },
+      "answers": [
+        "component"
+      ],
+      "max": 1,
+      "explain": "4 层：**abstraction、object、component、system**。",
+      "pages": "42",
+      "topic": "复用的层次"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "A team has bought a component from one company and must connect it to code it has just written. Which reuse cost is this?",
+        "zh": "一个团队买了某公司的部件，要接到自己刚写的代码上。这是哪种复用成本？"
+      },
+      "options": [
+        {
+          "en": "The cost of looking for software",
+          "zh": "找软件的成本",
+          "why": "已经找到了。"
+        },
+        {
+          "en": "The cost of integrating",
+          "zh": "集成的成本",
+          "why": "对：和新写的代码接到一起。"
+        },
+        {
+          "en": "The cost of buying the software",
+          "zh": "买软件的成本",
+          "why": "已经买好了。"
+        },
+        {
+          "en": "The cost of assessing the software",
+          "zh": "评估软件的成本",
+          "why": "这和“找”是同一项，在买之前。"
+        }
+      ],
+      "answer": 1,
+      "explain": "4 种成本：**找（和评估）、买、改（和配置）、合（集成）**。",
+      "pages": "44",
+      "topic": "复用的成本"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "What does configuration management deal with?",
+        "zh": "配置管理处理的是什么？"
+      },
+      "options": [
+        {
+          "en": "Setting up the hardware for a new office",
+          "zh": "给新办公室装硬件",
+          "why": "按字面联想 configuration，错。"
+        },
+        {
+          "en": "Choosing which staff will join the team",
+          "zh": "选谁进团队",
+          "why": "这是人员管理。"
+        },
+        {
+          "en": "Selling support for an open source product",
+          "zh": "卖开源产品的支持服务",
+          "why": "这是开源的商业模式。"
+        },
+        {
+          "en": "Managing a software system that keeps changing",
+          "zh": "管理一个不断变化的软件系统",
+          "why": "对：managing a changing software system。"
+        }
+      ],
+      "answer": 3,
+      "explain": "关键词是 **changing**：系统一直在变，要有人管。",
+      "pages": "45",
+      "topic": "配置管理"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Users report a bug, and everybody in the team can see who is fixing it. Which activity supports this?",
+        "zh": "用户报告了一个 bug，团队里每个人都看得到谁在修。这是哪项活动支持的？"
+      },
+      "options": [
+        {
+          "en": "Version management",
+          "zh": "版本管理",
+          "why": "它记部件的版本。"
+        },
+        {
+          "en": "System integration",
+          "zh": "系统集成",
+          "why": "它定义系统由哪些部件版本组成。"
+        },
+        {
+          "en": "Problem tracking",
+          "zh": "问题跟踪",
+          "why": "对：报告 bug，看谁在修。"
+        },
+        {
+          "en": "Release management",
+          "zh": "发布管理",
+          "why": "它管给客户的发布版本。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**report bugs** + **谁在修** → **problem tracking**。",
+      "pages": "46",
+      "topic": "配置管理的活动",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which activity defines which component versions are put together to make each version of a system?",
+            "zh": "哪项活动定义：每个系统版本用哪些部件版本来做？"
+          },
+          "options": [
+            {
+              "en": "System integration",
+              "zh": "系统集成",
+              "why": "对：再自动编译和链接。"
+            },
+            {
+              "en": "Version management",
+              "zh": "版本管理",
+              "why": "它只管每个部件自己的版本。"
+            },
+            {
+              "en": "Problem tracking",
+              "zh": "问题跟踪",
+              "why": "它管 bug。"
+            },
+            {
+              "en": "Host-target development",
+              "zh": "主机–目标开发",
+              "why": "它讲在哪开发、在哪运行。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**系统由哪些版本拼成** → **system integration**。"
+        },
+        {
+          "stem": {
+            "en": "Two programmers work on the same component, and the tool keeps every old copy. Which activity is this?",
+            "zh": "两个程序员改同一个部件，工具把每个旧的副本都留着。这是哪项活动？"
+          },
+          "options": [
+            {
+              "en": "Problem tracking",
+              "zh": "问题跟踪",
+              "why": "这里没有人报告问题。"
+            },
+            {
+              "en": "Version management",
+              "zh": "版本管理",
+              "why": "对：记不同版本，协调几个人。"
+            },
+            {
+              "en": "System integration",
+              "zh": "系统集成",
+              "why": "这里没有在拼系统。"
+            },
+            {
+              "en": "License management",
+              "zh": "许可证管理",
+              "why": "它管开源许可证。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**部件的不同版本** + **协调几个人** → **version management**。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "gap",
+      "stem": {
+        "en": "Recording the different versions of every software component is called ______ management.",
+        "zh": "记录软件部件的不同版本，叫______管理。"
+      },
+      "answers": [
+        "version"
+      ],
+      "max": 1,
+      "explain": "3 项活动：**version management、system integration、problem tracking**。",
+      "pages": "46",
+      "topic": "配置管理的活动"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "In the diagram of configuration management tools, which activity receives change proposals?",
+        "zh": "配置管理工具的图里，哪项活动接收变更提议？"
+      },
+      "options": [
+        {
+          "en": "Change management",
+          "zh": "变更管理",
+          "why": "对：change proposals 只连它。"
+        },
+        {
+          "en": "System building",
+          "zh": "系统构建",
+          "why": "它连部件版本和系统版本。"
+        },
+        {
+          "en": "Version management",
+          "zh": "版本管理",
+          "why": "它连部件版本和系统版本。"
+        },
+        {
+          "en": "Release management",
+          "zh": "发布管理",
+          "why": "它连系统版本和发布版本。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Change proposals → change management**，再影响系统版本和发布版本。",
+      "pages": "47",
+      "topic": "配置管理工具"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "In host-target development, which statement is correct?",
+        "zh": "关于主机–目标开发，哪句对？"
+      },
+      "options": [
+        {
+          "en": "The software is written on the target and runs on the host",
+          "zh": "在目标机上写，在主机上运行",
+          "why": "对调了。"
+        },
+        {
+          "en": "The host and the target always have the same architecture",
+          "zh": "主机和目标机的架构总是相同",
+          "why": "错：可能不同。"
+        },
+        {
+          "en": "A platform means only the hardware of a computer",
+          "zh": "平台只指电脑的硬件",
+          "why": "错：还有操作系统和其他支持软件。"
+        },
+        {
+          "en": "The software is written on the host and runs on the target",
+          "zh": "在主机上写，在目标机上运行",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**host = 开发平台**，**target = 运行平台**。平台**不只是硬件**。",
+      "trap": "always、only 这种绝对词，先怀疑。",
+      "pages": "48–49",
+      "topic": "主机–目标开发",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these normally belongs to the development platform rather than the execution platform?",
+            "zh": "哪一样通常属于开发平台，不属于运行平台？"
+          },
+          "options": [
+            {
+              "en": "The customers' live database",
+              "zh": "客户正在用的数据库",
+              "why": "图上，数据库在目标机。"
+            },
+            {
+              "en": "The compiler",
+              "zh": "编译器",
+              "why": "对：开发平台有 IDE、编译器、测试工具。"
+            },
+            {
+              "en": "Libraries needed at run-time",
+              "zh": "运行时要用的库",
+              "why": "图上，库在目标机。"
+            },
+            {
+              "en": "Related systems that are in use",
+              "zh": "在用的相关系统",
+              "why": "图上，相关系统在目标机。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**开发平台**：IDE、compilers、testing tools。**运行平台**：libraries、related systems、databases。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "gap",
+      "stem": {
+        "en": "The computer on which the finished software is executed is called the ______ system.",
+        "zh": "做好的软件在哪台电脑上运行，那台就叫______系统。"
+      },
+      "answers": [
+        "target"
+      ],
+      "max": 1,
+      "explain": "**host** 开发，**target** 运行。",
+      "pages": "40, 48",
+      "topic": "主机–目标开发"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "JUnit is an example of which kind of development platform tool?",
+        "zh": "JUnit 是哪一种开发平台工具？"
+      },
+      "options": [
+        {
+          "en": "A graphical editing tool",
+          "zh": "图形编辑工具",
+          "why": "那是画 UML 用的。"
+        },
+        {
+          "en": "A project support tool",
+          "zh": "项目支持工具",
+          "why": "那是整理代码用的。"
+        },
+        {
+          "en": "A testing tool",
+          "zh": "测试工具",
+          "why": "对：自动跑一组测试。"
+        },
+        {
+          "en": "A language debugging system",
+          "zh": "语言调试系统",
+          "why": "那是调试用的。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**JUnit** 在程序有新版本时，**自动**跑一组测试。",
+      "pages": "50",
+      "topic": "开发平台工具"
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "What is an integrated development environment (IDE)?",
+        "zh": "什么是集成开发环境（IDE）？"
+      },
+      "options": [
+        {
+          "en": "A set of tools within one framework and interface",
+          "zh": "一组工具，放在同一个框架和界面里",
+          "why": "对：set of software tools。"
+        },
+        {
+          "en": "A single compiler for many programming languages",
+          "zh": "一个编译器，支持很多编程语言",
+          "why": "IDE 是一组工具，不是一个。"
+        },
+        {
+          "en": "A server where customers run the final product",
+          "zh": "客户用来运行最终产品的服务器",
+          "why": "那是目标机。"
+        },
+        {
+          "en": "A licence that allows code to be shared freely",
+          "zh": "允许自由分享代码的许可证",
+          "why": "那是开源许可证。"
+        }
+      ],
+      "answer": 0,
+      "explain": "IDE = **一组工具** + **共同的框架和界面**，通常支持**一种特定的编程语言**。",
+      "pages": "51",
+      "topic": "IDE"
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "Two components send each other thousands of messages per second. Where should they be deployed?",
+        "zh": "两个部件每秒互相发几千条消息。应该放在哪里？"
+      },
+      "options": [
+        {
+          "en": "On platforms in two different countries",
+          "zh": "两个不同国家的平台",
+          "why": "离得远，延迟更大。"
+        },
+        {
+          "en": "On the same platform or on platforms close together",
+          "zh": "同一个平台，或离得近的平台",
+          "why": "对：减少延迟。"
+        },
+        {
+          "en": "On as many separate platforms as possible",
+          "zh": "越多分开的平台越好",
+          "why": "这是为了高可用，不是为了通信。"
+        },
+        {
+          "en": "On the development platform of the programmers",
+          "zh": "程序员的开发平台",
+          "why": "那是用来开发的。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**通信量大** → 放在一起，**减少延迟（delay）**。",
+      "pages": "52",
+      "topic": "部署的因素",
+      "variants": [
+        {
+          "stem": {
+            "en": "A payment component must keep working even if one machine fails. What should the team do?",
+            "zh": "付款部件要在一台机器坏掉时也能继续工作。团队应该怎么做？"
+          },
+          "options": [
+            {
+              "en": "Put it on the machine with the fastest network",
+              "zh": "放在网络最快的机器上",
+              "why": "那台坏了还是停。"
+            },
+            {
+              "en": "Put it next to the component it talks to most",
+              "zh": "放在和它来往最多的部件旁边",
+              "why": "这是为了减少延迟。"
+            },
+            {
+              "en": "Put it on the host system of the developers",
+              "zh": "放在开发者的主机上",
+              "why": "那是用来开发的。"
+            },
+            {
+              "en": "Put it on more than one platform",
+              "zh": "放在不止一个平台上",
+              "why": "对：坏一个，还有另一个。"
+            }
+          ],
+          "answer": 3,
+          "explain": "**high availability** → **不止一个平台**。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "Which feature defines open source development?",
+        "zh": "开源开发的特点是哪一个？"
+      },
+      "options": [
+        {
+          "en": "The software is always sold at a low price",
+          "zh": "软件总是低价卖",
+          "why": "开源说的是源代码公开，不是价钱。"
+        },
+        {
+          "en": "The source code is kept secret by one company",
+          "zh": "源代码由一家公司保密",
+          "why": "这是 proprietary（专有）。"
+        },
+        {
+          "en": "The source code is published and volunteers can join in",
+          "zh": "源代码公开，志愿者可以参加",
+          "why": "对。"
+        },
+        {
+          "en": "The software can be used only for teaching",
+          "zh": "软件只能用来教学",
+          "why": "没有这种限制。"
+        }
+      ],
+      "answer": 2,
+      "explain": "两个关键点：**source code is published** + **volunteers**。",
+      "pages": "54–55",
+      "topic": "开源开发",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is a well-known open source product?",
+            "zh": "哪一个是有名的开源产品？"
+          },
+          "options": [
+            {
+              "en": "The Linux operating system",
+              "zh": "Linux 操作系统",
+              "why": "对：最有名的开源产品。"
+            },
+            {
+              "en": "The Windows operating system",
+              "zh": "Windows 操作系统",
+              "why": "它是专有的。"
+            },
+            {
+              "en": "A bank's private payment system",
+              "zh": "银行自己的付款系统",
+              "why": "源代码不公开。"
+            },
+            {
+              "en": "The macOS desktop",
+              "zh": "macOS 桌面",
+              "why": "课件列的开源产品里没有它。"
+            }
+          ],
+          "answer": 0,
+          "explain": "课件列的：**Linux、Java、Apache、mySQL**。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "How do many open source companies earn money?",
+        "zh": "很多开源公司怎么赚钱？"
+      },
+      "options": [
+        {
+          "en": "By selling the source code to volunteers",
+          "zh": "把源代码卖给志愿者",
+          "why": "源代码是公开的。"
+        },
+        {
+          "en": "By selling support for the product",
+          "zh": "卖产品的支持服务",
+          "why": "对：not the product but support。"
+        },
+        {
+          "en": "By charging users for each bug report",
+          "zh": "每报告一个 bug 就收用户的钱",
+          "why": "没有这种做法。"
+        },
+        {
+          "en": "By keeping the best features secret",
+          "zh": "把最好的功能保密",
+          "why": "这和开源相反。"
+        }
+      ],
+      "answer": 1,
+      "explain": "商业模式靠卖**支持服务（support）**，不靠卖软件。",
+      "pages": "56–57",
+      "topic": "开源的商业模式"
+    },
+    {
+      "id": "q26",
+      "stem": {
+        "en": "Open source code is freely available. What does this mean legally?",
+        "zh": "开源代码可以自由拿到。这在法律上是什么意思？"
+      },
+      "options": [
+        {
+          "en": "Anyone can do anything they wish with the code",
+          "zh": "谁都可以随便用这些代码",
+          "why": "陷阱：课件专门说不是这样。"
+        },
+        {
+          "en": "The code belongs to whoever downloads it first",
+          "zh": "代码归第一个下载的人",
+          "why": "错。"
+        },
+        {
+          "en": "The code has no owner after it is published",
+          "zh": "公开以后代码就没有主人",
+          "why": "错：开发者还是主人。"
+        },
+        {
+          "en": "The developer still owns it and can set conditions",
+          "zh": "它还属于开发者，开发者可以定条件",
+          "why": "对：用许可证写有法律效力的条件。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**freely available ≠ 随便用**。代码还归**开发者**，许可证里可以写**有法律效力的条件**。",
+      "pages": "58",
+      "topic": "开源许可"
+    },
+    {
+      "id": "q27",
+      "stem": {
+        "en": "A company uses a component under the GPL in its new product. What must the company do?",
+        "zh": "一家公司在新产品里用了 GPL 许可的部件。它必须做什么？"
+      },
+      "options": [
+        {
+          "en": "Make the new product open source",
+          "zh": "把新产品开源",
+          "why": "对：GPL 是互惠的。"
+        },
+        {
+          "en": "Pay a fee for every copy that is sold",
+          "zh": "每卖一份就付一次费",
+          "why": "GPL 不是按份收费的。"
+        },
+        {
+          "en": "Keep all of its own changes secret",
+          "zh": "把自己的改动全部保密",
+          "why": "反了。"
+        },
+        {
+          "en": "Nothing, because the GPL has no conditions",
+          "zh": "什么都不用做，因为 GPL 没有条件",
+          "why": "错：GPL 的条件最严。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**GPL = reciprocal（互惠）**：用了它，自己的软件也要开源。",
+      "pages": "59",
+      "topic": "三种许可证",
+      "variants": [
+        {
+          "stem": {
+            "en": "A company wants to change some open source code, sell the result, and keep its changes private. Which licence allows this?",
+            "zh": "一家公司想改一段开源代码，拿来卖，又不公开自己的改动。哪种许可证允许这样做？"
+          },
+          "options": [
+            {
+              "en": "The GPL",
+              "zh": "GPL",
+              "why": "它要求你的软件也开源。"
+            },
+            {
+              "en": "The LGPL",
+              "zh": "LGPL",
+              "why": "它只允许你的部件链接到开源代码而不公开。"
+            },
+            {
+              "en": "The BSD License",
+              "zh": "BSD",
+              "why": "对：non-reciprocal，改了不用公开，可以卖。"
+            },
+            {
+              "en": "No open source licence allows this",
+              "zh": "没有开源许可证允许",
+              "why": "错：BSD 允许。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**BSD = non-reciprocal**：改动不用公开，能放进要卖的**专有系统**。"
+        },
+        {
+          "stem": {
+            "en": "Under which licence can your own component link to open source code while its source stays unpublished?",
+            "zh": "在哪种许可证下，你自己的部件可以链接到开源代码，但不用公开自己的源代码？"
+          },
+          "options": [
+            {
+              "en": "The GPL",
+              "zh": "GPL",
+              "why": "它要求全部开源。"
+            },
+            {
+              "en": "The LGPL",
+              "zh": "LGPL",
+              "why": "对：重点是 link（链接）。"
+            },
+            {
+              "en": "A proprietary licence",
+              "zh": "专有许可证",
+              "why": "它不是开源许可证。"
+            },
+            {
+              "en": "The UML licence",
+              "zh": "UML 许可证",
+              "why": "没有这种东西，UML 是画图用的语言。"
+            }
+          ],
+          "answer": 1,
+          "explain": "关键词 **link** → **LGPL**，是 GPL 放宽了一点的版本。"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "gap",
+      "stem": {
+        "en": "Because software that uses GPL code must also be open source, the GPL is called a ______ licence.",
+        "zh": "用了 GPL 代码的软件也必须开源，所以 GPL 叫做______的许可证。"
+      },
+      "answers": [
+        "reciprocal"
+      ],
+      "max": 1,
+      "explain": "**reciprocal** = 互惠的。BSD 正好相反：**non-reciprocal**。",
+      "pages": "59",
+      "topic": "三种许可证"
+    },
+    {
+      "id": "q29",
+      "stem": {
+        "en": "When should a company find out how an open source component is licensed?",
+        "zh": "公司应该什么时候弄清一个开源部件的许可证？"
+      },
+      "options": [
+        {
+          "en": "After customers have complained",
+          "zh": "客户投诉以后",
+          "why": "太晚了。"
+        },
+        {
+          "en": "When the product is retired",
+          "zh": "产品退役的时候",
+          "why": "太晚了。"
+        },
+        {
+          "en": "Before the component is used",
+          "zh": "用这个部件之前",
+          "why": "对。"
+        },
+        {
+          "en": "Only if the company is sued",
+          "zh": "只有被告的时候",
+          "why": "太晚了，only 也太绝对。"
+        }
+      ],
+      "answer": 2,
+      "explain": "许可证要在**用之前**弄清楚。另外还要记录、教育、审计、参与社区。",
+      "pages": "60",
+      "topic": "许可证管理"
+    },
+    {
+      "id": "q30",
+      "stem": {
+        "en": "Which statement matches the summary of this topic?",
+        "zh": "哪句话符合这个主题的总结？"
+      },
+      "options": [
+        {
+          "en": "Only whole systems are worth reusing",
+          "zh": "只有整个系统才值得复用",
+          "why": "错：部件、服务、整个系统都可以。"
+        },
+        {
+          "en": "Every design needs the same level of detail",
+          "zh": "每个设计都要一样细",
+          "why": "错：看系统类型和开发方法。"
+        },
+        {
+          "en": "Interfaces can stay vague until testing",
+          "zh": "接口可以先含糊，等到测试再说",
+          "why": "错：要定得准确。"
+        },
+        {
+          "en": "Teams need configuration management to cooperate",
+          "zh": "团队合作需要配置管理",
+          "why": "对：essential。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**一个团队**一起开发时，**配置管理必不可少**。",
+      "pages": "61–62",
+      "topic": "整章要点"
+    }
+  ]
+}
