@@ -911,6 +911,9 @@
       "id": "t01",
       "en": "data warehouse",
       "abbr": "DW",
+      "forms": [
+        "DW"
+      ],
       "zh": "数据仓库：专门支持决策的数据集合"
     },
     {
@@ -994,18 +997,27 @@
       "id": "t14",
       "en": "return on investment",
       "abbr": "ROI",
+      "forms": [
+        "ROI"
+      ],
       "zh": "投资回报率：赚回来的和投进去的比"
     },
     {
       "id": "t15",
       "en": "Online Transaction Processing",
       "abbr": "OLTP",
+      "forms": [
+        "OLTP"
+      ],
       "zh": "联机事务处理：处理每天的一笔笔业务"
     },
     {
       "id": "t16",
       "en": "Online Analytical Processing",
       "abbr": "OLAP",
+      "forms": [
+        "OLAP"
+      ],
       "zh": "联机分析处理：从多个角度分析数据"
     },
     {
@@ -1071,6 +1083,9 @@
       "id": "t27",
       "en": "extraction, transformation, and loading",
       "abbr": "ETL",
+      "forms": [
+        "ETL"
+      ],
       "zh": "抽取、转换、装载：把数据搬进仓库的三步"
     },
     {
@@ -1112,6 +1127,9 @@
       "id": "t34",
       "en": "real-time data warehouse",
       "abbr": "RT",
+      "forms": [
+        "RT"
+      ],
       "zh": "实时数据仓库"
     },
     {
@@ -1120,7 +1138,8 @@
       "abbr": "NRT",
       "forms": [
         "near real-time",
-        "near-real time"
+        "near-real time",
+        "NRT"
       ],
       "zh": "接近实时的"
     },
@@ -1138,7 +1157,11 @@
       "id": "t38",
       "en": "operational data source",
       "abbr": "ODS",
-      "zh": "业务数据源：数据的来源"
+      "forms": [
+        "ODS"
+      ],
+      "zh": "业务数据源：数据的来源",
+      "note": "课件里 operational data store（操作数据存储）也缩写成 ODS，看前后文"
     },
     {
       "id": "t39",
@@ -1150,6 +1173,9 @@
       "id": "t40",
       "en": "Enterprise Resource Planning",
       "abbr": "ERP",
+      "forms": [
+        "ERP"
+      ],
       "zh": "企业资源计划：管全公司业务的软件"
     },
     {
@@ -1186,6 +1212,9 @@
       "id": "t47",
       "en": "Enterprise Data Warehouse",
       "abbr": "EDW",
+      "forms": [
+        "EDW"
+      ],
       "zh": "企业级数据仓库：给整个公司用的"
     },
     {
@@ -1292,6 +1321,9 @@
       "id": "t68",
       "en": "relational OLAP",
       "abbr": "ROLAP",
+      "forms": [
+        "ROLAP"
+      ],
       "zh": "关系型 OLAP：建在关系数据库上的 OLAP"
     },
     {

@@ -1158,6 +1158,9 @@
       "id": "t14",
       "en": "Corporate Information Factory",
       "abbr": "CIF",
+      "forms": [
+        "CIF"
+      ],
       "zh": "企业信息工厂：Inmon 的方法"
     },
     {
@@ -1177,6 +1180,9 @@
       "id": "t17",
       "en": "business intelligence",
       "abbr": "BI",
+      "forms": [
+        "BI"
+      ],
       "zh": "商业智能：用数据帮公司做决定"
     },
     {

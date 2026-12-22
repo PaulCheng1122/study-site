@@ -1,0 +1,1878 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "Codd 的 12 条规则（一）：1–3",
+      "en": "Codd's rules for OLAP tools, 1 to 3",
+      "pages": "31",
+      "gist": "**看得懂**（多维概念视图）、**看不见**（透明）、**拿得到**（可访问）。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "1. Multidimensional conceptual view",
+              "name": "多维概念视图",
+              "zh": "给用户一个多维模型，和他们**对公司的看法**对得上，直观、好用。",
+              "en": "Users get a **multidimensional model** that fits **how they see the enterprise** and is easy to use."
+            },
+            {
+              "term": "2. Transparency",
+              "name": "透明",
+              "zh": "OLAP 技术、底层数据库、架构、数据源的不同，用户都**不用知道**。",
+              "en": "Users do not need to notice the OLAP technology, the database, the architecture, or how **different** the data sources are."
+            },
+            {
+              "term": "3. Accessibility",
+              "name": "可访问",
+              "zh": "能从公司**各种不同的数据源**拿到分析要用的数据：关系的、非关系的、旧系统的。",
+              "en": "The tool can reach data in **all kinds of sources**: relational, nonrelational and **legacy** systems."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "都提到“不同的数据源”：**transparency** 是让用户**感觉不到**不同，**accessibility** 是工具**拿得到**数据。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "Codd 的 12 条规则（二）：4–6",
+      "en": "Codd's rules, 4 to 6",
+      "pages": "32",
+      "gist": "**越大也不变慢**、**客户端–服务器架构**、**每个维度都一样**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "4. Consistent reporting performance",
+              "name": "报表性能稳定",
+              "zh": "维度、汇总层次、数据库都变大了，用户也**感觉不到明显变慢**。",
+              "en": "As the database and the number of dimensions grow, users should notice **no significant slowdown**."
+            },
+            {
+              "term": "5. Client–server architecture",
+              "name": "客户端–服务器架构",
+              "zh": "能在这种环境里高效运行，性能、灵活性、可扩展性、互操作性都要好。",
+              "en": "The system works well in a **client–server environment**, with good performance, **flexibility, scalability** and **interoperability**."
+            },
+            {
+              "term": "6. Generic dimensionality",
+              "name": "通用维度",
+              "zh": "每个维度的**结构**和**能做的操作**都一样。",
+              "en": "Every dimension is **equal** in **structure** and in the **operations** it allows."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**generic dimensionality** 是“维度一律平等”，不是“维度数量不限”。数量不限是第 12 条。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "Codd 的 12 条规则（三）：7–9",
+      "en": "Codd's rules, 7 to 9",
+      "pages": "33",
+      "gist": "**处理好空格子**、**多人同时用**、**跨维度自动计算**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "7. Dynamic sparse matrix handling",
+              "name": "动态处理稀疏矩阵",
+              "zh": "按分析模型调整物理模式。比如空值要存得省，又不影响**准确和速度**。",
+              "en": "The physical schema adapts to the model. For example, **nulls** are stored efficiently and do not hurt **accuracy or speed**."
+            },
+            {
+              "term": "8. Multi-user support",
+              "name": "支持多用户",
+              "zh": "一组人能**同时**用同一个或不同的模型。",
+              "en": "A group of users can work **concurrently** on the same model or on different ones."
+            },
+            {
+              "term": "9. Unrestricted cross-dimensional operations",
+              "name": "跨维度操作不受限",
+              "zh": "能认出维度层次，**自动**做一个维度内、几个维度之间的上卷计算。",
+              "en": "It knows the **dimensional hierarchies** and does **roll-up** calculations **automatically**, within and across dimensions."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **sparse** 或 **nulls** → 第 7 条；看到**自动上卷、跨维度** → 第 9 条。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "Codd 的 12 条规则（四）：10–12",
+      "en": "Codd's rules, 10 to 12",
+      "pages": "34",
+      "gist": "**点一点、拖一拖**就能操作，**报表随意排**，**维度和层次不设上限**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "10. Intuitive data manipulation",
+              "name": "直观的数据操作",
+              "zh": "切片、下钻、上卷，都直接在立方体的格子上**点选、拖放**。",
+              "en": "Slicing, drill-down and roll-up are done by **point-and-click** and **drag-and-drop** on the cells."
+            },
+            {
+              "term": "11. Flexible reporting",
+              "name": "灵活的报表",
+              "zh": "行、列、格子可以**随意安排**，让分析报表一看就懂。",
+              "en": "Users can **arrange rows, columns and cells** so that a report is easy to read."
+            },
+            {
+              "term": "12. Unlimited dimensions and aggregation levels",
+              "name": "维度和汇总层次不限",
+              "zh": "系统不能**人为限制**维度的数量、汇总层次的数量。",
+              "en": "There can be any number of **dimensions** and **aggregation levels**; the system sets **no artificial limit**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 34 页把 slicing and dicing 和 **pivoting** 写在一起，把 roll-up 也叫 **consolidation**。第 28–30 页是分开讲的，做题按分开的定义来。"
+        },
+        {
+          "type": "trap",
+          "text": "**10** 讲怎么**操作**数据，**11** 讲怎么**摆放**报表。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "其他人补充的 4 条",
+      "en": "other proposals for OLAP tools",
+      "pages": "35",
+      "gist": "对商业 OLAP 工具，别人又提了 4 条要求，**不在** Codd 的 12 条里。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要有**全面的数据库管理工具**。",
+              "en": "**Comprehensive** tools for managing the database."
+            },
+            {
+              "zh": "能一直**下钻到明细**，看到来源记录。",
+              "en": "**Drill down to detail**, as far as the **source record**."
+            },
+            {
+              "zh": "数据库能**增量刷新**，只更新变了的部分。",
+              "en": "**Incremental** database **refresh**."
+            },
+            {
+              "zh": "有 **SQL 接口**，能接上公司现有的环境。",
+              "en": "An **SQL interface** to the systems the enterprise already has."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目问“哪条是 **Codd** 的规则”，这 4 条常被拿来当干扰项。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "OLAP 服务器的难题：全算好放不下",
+      "en": "OLAP server implementation issues",
+      "pages": "36",
+      "gist": "想答得快，就要**提前算好** cuboid；可是**全部算好**，占的空间太大。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Huge multidimensional data",
+              "zh": "多维数据非常大"
+            },
+            {
+              "en": "Use precomputed cuboids",
+              "zh": "用提前算好的 cuboid，答得快"
+            },
+            {
+              "en": "Too much storage for all of them",
+              "zh": "全算好太占空间"
+            },
+            {
+              "en": "Compute only a subset",
+              "zh": "只算一部分"
+            }
+          ]
+        },
+        {
+          "type": "def",
+          "term": "Cube materialization",
+          "zh": "只提前算好**一部分** cuboid，优先照顾大多数查询，或者最耗资源的查询。",
+          "en": "The server creates only **a subset of the possible cuboids**: those that help **most queries**, or the queries that need the **most resources**."
+        },
+        {
+          "type": "trap",
+          "text": "**维度越多**，可能的 cuboid 越多，占的空间越大。所以不能全都提前算。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "另外两个办法：压缩、分开存",
+      "en": "compression, dense and sparse data",
+      "pages": "37",
+      "gist": "把算好的数据**压缩**；把**密集**的数据和**稀疏**的数据**分开存**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Dense data",
+              "name": "密集数据",
+              "zh": "立方体里**大部分格子**都有值。",
+              "en": "A **high percentage** of the cube cells have a value."
+            },
+            {
+              "term": "Sparse data",
+              "name": "稀疏数据",
+              "zh": "立方体里**很大一部分格子是空的**。",
+              "en": "A **significant percentage** of the cube cells are **empty**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "稀疏的例子一：有的分公司只卖某几种房产，其他类型的格子就是空的。\n例子二：很多格子装着**重复的数据**。比如一个大城市有很多分公司，城市的值就重复很多遍。"
+        },
+        {
+          "type": "trap",
+          "text": "课件把**重复很多**的数据也算作一种稀疏数据，不只是空格子。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "OLAP 服务器分 4 类",
+      "en": "categories of OLAP servers",
+      "pages": "38",
+      "gist": "按**用什么架构存、处理多维数据**来分：**MOLAP、ROLAP、HOLAP、DOLAP**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "类型",
+            "数据主要在哪",
+            "一句话记住"
+          ],
+          "rows": [
+            [
+              "**MOLAP** Multidimensional",
+              {
+                "en": "a multidimensional DBMS",
+                "zh": "多维数据库"
+              },
+              "提前汇总好，查得快"
+            ],
+            [
+              "**ROLAP** Relational",
+              {
+                "en": "a relational DBMS",
+                "zh": "关系数据库"
+              },
+              "靠元数据层，能处理很多数据"
+            ],
+            [
+              "**HOLAP** Hybrid",
+              {
+                "en": "RDBMS or MOLAP server",
+                "zh": "关系数据库，或 MOLAP 服务器"
+              },
+              "两边都能取，送到桌面"
+            ],
+            [
+              "**DOLAP** Desktop",
+              {
+                "en": "files on the client",
+                "zh": "客户端的文件"
+              },
+              "一小份数据放在自己的电脑"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "分类的依据是**架构**，不是数据多少、用户多少。WOLAP 和 Mobile OLAP 在后面讲，不在这 4 类里。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "MOLAP：多维 OLAP",
+      "en": "MOLAP",
+      "pages": "39–40",
+      "gist": "用**专门的数据结构**和多维数据库；数据按**预计的用法**先汇总好，所以查得快。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Multidimensional OLAP (MOLAP)",
+          "zh": "用专门的数据结构和多维 DBMS（MDDBMS）来组织、浏览、分析数据。",
+          "en": "It uses **specialised data structures** and **multidimensional DBMSs (MDDBMSs)**. Data is **aggregated** in advance for the **predicted usage**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**问题 1**：难以同时支持多个主题，也难看到详细数据。",
+              "en": "It is weak at supporting **several subject areas** and at giving **detailed data**."
+            },
+            {
+              "zh": "**问题 2**：分析受限，因为数据按**事先定好的需求**设计。",
+              "en": "Analysis is **limited**, because the design follows requirements that were fixed **earlier**."
+            },
+            {
+              "zh": "**问题 3**：要另一套**技能和工具**，成本和复杂度更高。",
+              "en": "It needs **different skills and tools**, so support is more **costly** and complex."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "优点和缺点是同一个原因：**事先**按预计的用法准备好。预料到的查询很快，没预料到的就难。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "ROLAP：关系 OLAP",
+      "en": "ROLAP",
+      "pages": "41–42",
+      "gist": "长得**最快**的一类：数据留在**关系数据库**里，用**元数据层**做出多维视图。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Relational OLAP (ROLAP)",
+          "zh": "在 RDBMS 上加一个元数据层，不用另建固定的多维结构。",
+          "en": "It works with an **RDBMS** through a **metadata layer**, so there is no need for a **static multidimensional structure**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "为什么长得快：要分析的数据越来越多，MOLAP 数据库**放不下**全部。",
+              "en": "It grows fast because data keeps increasing and **MOLAP cannot store it all**."
+            },
+            {
+              "zh": "同一个二维关系，可以做出**好几种**多维视图。",
+              "en": "One two-dimensional relation can give **many multidimensional views**."
+            },
+            {
+              "zh": "要快：有的产品用 **SQL 引擎**，有的要求用**反规范化**的设计，比如**星型模式**。",
+              "en": "For speed, some products use **SQL engines**; others want a **denormalized** design such as the **star schema**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看图：ROLAP 服务器用 **SQL** 去关系数据库取数。MOLAP 是先把数据 **load** 进多维立方体。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "ROLAP 的问题",
+      "en": "ROLAP development issues",
+      "pages": "43",
+      "gist": "复杂查询要把关系数据**扫好几遍**，所以慢；还要**中间件**帮忙。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "复杂查询要对关系数据**多次读取**，性能差。",
+              "en": "Complex queries need **multiple passes** through the relational data, so **performance** suffers."
+            },
+            {
+              "zh": "需要**中间件**，把二维的关系转成多维结构。",
+              "en": "It needs **middleware** to turn a **two-dimensional relation** into a **multidimensional structure**."
+            },
+            {
+              "zh": "还要能建**持久的**多维结构，并有工具来管理它们。",
+              "en": "It also needs an option to create **persistent** multidimensional structures, with tools to manage them."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**multiple passes** 是 ROLAP 的问题。看到 **middleware**，也想 ROLAP。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "HOLAP：混合 OLAP",
+      "en": "HOLAP",
+      "pages": "44–45",
+      "gist": "两条路都能走：**直接查 RDBMS**，或者经过**中间的 MOLAP 服务器**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "提供**有限的**分析能力，数据来自 RDBMS 或中间的 MOLAP 服务器。",
+              "en": "It gives **limited analysis**, directly on the **RDBMS** or through an **intermediate MOLAP server**."
+            },
+            {
+              "zh": "把选好的数据做成**数据立方体**，送到**桌面**或本地服务器，在那里存、分析、维护。",
+              "en": "Selected data goes to the **desktop** or a local server as a **data cube**, where it is kept and analysed **locally**."
+            },
+            {
+              "zh": "宣传的卖点：**好装、好管**，成本和维护都少。",
+              "en": "Vendors say it is **simple to install and administer**, with **lower cost** and maintenance."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "hybrid 是**混合**：既有关系数据库那条路，又有 MOLAP 那条路。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "HOLAP 的问题",
+      "en": "HOLAP development issues",
+      "pages": "46",
+      "gist": "数据送到每个人那里，就会**重复**、**对不上**，而且**放不了太多**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "这种架构造成大量**数据冗余**；用户多时，**网络**可能出问题。",
+              "en": "The architecture creates a lot of **data redundancy** and may cause **network problems** when there are many users."
+            },
+            {
+              "zh": "每个用户都能自己做立方体，用户之间的数据可能**不一致**。",
+              "en": "Each user can build a **custom data cube**, so users may have **inconsistent data**."
+            },
+            {
+              "zh": "只有**有限的**数据量能高效维护。",
+              "en": "It can maintain only a **limited amount** of data efficiently."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题干说“**每个人自己建立方体**，数字对不上” → **HOLAP**。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "DOLAP：桌面 OLAP",
+      "en": "DOLAP",
+      "pages": "47–48",
+      "gist": "数据放在**客户端的文件**里，用客户端的**多维引擎**来算。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "客户端只放**较小的一份**数据，可以提前发下去，也可以要用时再做（可能经过 Web）。",
+              "en": "Client machines hold **small extracts**. They are sent **in advance** or made **on demand**, perhaps through the **Web**."
+            },
+            {
+              "zh": "数据放在**磁盘或内存**里，靠 **PC** 来做多维计算。",
+              "en": "The data sits on **disk or in RAM**, and the **PC** does the calculations."
+            },
+            {
+              "zh": "由**中央服务器**或处理程序统一管理，给每个用户准备好他的那份。",
+              "en": "A **central server** or a processing routine **prepares** the data for each user."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "数据在客户端，但是**管理**通常在**中央服务器**。两样别混。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "DOLAP 的问题",
+      "en": "DOLAP development issues",
+      "pages": "49",
+      "gist": "数据散在很多电脑上：**安全**难管，**安装和维护**费力。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要有合适的**安全控制**，保护整个 DOLAP 环境。",
+              "en": "It needs proper **security controls** for every part of the environment."
+            },
+            {
+              "zh": "要减少**安装和维护**工具的工夫。",
+              "en": "The work of **deploying and maintaining** the tools has to be reduced."
+            },
+            {
+              "zh": "现在的趋势是**瘦客户端**。",
+              "en": "The trend is towards **thin client** machines."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**thin client**（瘦客户端）自己做的事很少；DOLAP 却要客户端存数据、做计算，方向正好相反。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "WOLAP 和移动 OLAP",
+      "en": "WOLAP and mobile OLAP",
+      "pages": "50–52",
+      "gist": "**WOLAP** 用浏览器就能访问；**移动 OLAP** 在无线、移动设备上用。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Web-based OLAP (WOLAP)",
+              "name": "基于 Web 的 OLAP",
+              "zh": "只用**浏览器**，本地**不用安装**。客户端投入少，更容易连上数据。",
+              "en": "It needs only a **browser**, with **no local install**. The **client side** costs less and access is easier."
+            },
+            {
+              "term": "Mobile OLAP",
+              "name": "移动 OLAP",
+              "zh": "在**无线或移动设备**上，**远程**使用 OLAP 的数据和应用。",
+              "en": "People use OLAP **remotely** on a **wireless or mobile device**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "多数产品**既有 Web，也保留别的客户端**，因为别的客户端**功能更强**（数据建模等）。所以“Web 客户端功能最全”是错的。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "multidimensional conceptual view",
+      "zh": "多维概念视图"
+    },
+    {
+      "id": "t02",
+      "en": "accessibility",
+      "zh": "可访问性：各种来源的数据都拿得到"
+    },
+    {
+      "id": "t03",
+      "en": "consistent reporting performance",
+      "zh": "报表性能稳定"
+    },
+    {
+      "id": "t04",
+      "en": "generic dimensionality",
+      "zh": "通用维度：每个维度都一样对待"
+    },
+    {
+      "id": "t05",
+      "en": "sparse matrix",
+      "forms": [
+        "sparse matrix handling"
+      ],
+      "zh": "稀疏矩阵：有很多空格子"
+    },
+    {
+      "id": "t06",
+      "en": "multi-user support",
+      "zh": "支持很多人同时用"
+    },
+    {
+      "id": "t07",
+      "en": "cross-dimensional operation",
+      "zh": "跨维度操作"
+    },
+    {
+      "id": "t08",
+      "en": "intuitive data manipulation",
+      "zh": "直观的数据操作"
+    },
+    {
+      "id": "t09",
+      "en": "point-and-click",
+      "zh": "点选"
+    },
+    {
+      "id": "t10",
+      "en": "drag-and-drop",
+      "zh": "拖放"
+    },
+    {
+      "id": "t11",
+      "en": "flexible reporting",
+      "zh": "灵活的报表：行列可以随意摆"
+    },
+    {
+      "id": "t12",
+      "en": "incremental refresh",
+      "forms": [
+        "incremental database refresh"
+      ],
+      "zh": "增量刷新：只更新变了的部分"
+    },
+    {
+      "id": "t13",
+      "en": "SQL interface",
+      "zh": "SQL 接口"
+    },
+    {
+      "id": "t14",
+      "en": "precomputed",
+      "forms": [
+        "precompute"
+      ],
+      "zh": "提前算好的"
+    },
+    {
+      "id": "t15",
+      "en": "cube materialization",
+      "zh": "只提前算好一部分 cuboid"
+    },
+    {
+      "id": "t16",
+      "en": "compressed",
+      "forms": [
+        "compression"
+      ],
+      "zh": "压缩过的"
+    },
+    {
+      "id": "t17",
+      "en": "dense data",
+      "forms": [
+        "dense"
+      ],
+      "zh": "密集数据：大部分格子有值"
+    },
+    {
+      "id": "t18",
+      "en": "sparse data",
+      "forms": [
+        "sparse"
+      ],
+      "zh": "稀疏数据：很多格子是空的"
+    },
+    {
+      "id": "t19",
+      "en": "Multidimensional OLAP",
+      "abbr": "MOLAP",
+      "forms": [
+        "MOLAP"
+      ],
+      "zh": "多维 OLAP：用多维数据库"
+    },
+    {
+      "id": "t20",
+      "en": "Hybrid OLAP",
+      "abbr": "HOLAP",
+      "forms": [
+        "HOLAP"
+      ],
+      "zh": "混合 OLAP：两条路都能取数据"
+    },
+    {
+      "id": "t21",
+      "en": "Desktop OLAP",
+      "abbr": "DOLAP",
+      "forms": [
+        "DOLAP"
+      ],
+      "zh": "桌面 OLAP：数据在客户端的文件里"
+    },
+    {
+      "id": "t22",
+      "en": "Web-based OLAP",
+      "abbr": "WOLAP",
+      "forms": [
+        "WOLAP"
+      ],
+      "zh": "基于 Web 的 OLAP：用浏览器访问"
+    },
+    {
+      "id": "t23",
+      "en": "Mobile OLAP",
+      "zh": "移动 OLAP：在移动设备上用"
+    },
+    {
+      "id": "t24",
+      "en": "multidimensional DBMS",
+      "abbr": "MDDBMS",
+      "forms": [
+        "MDDBMS"
+      ],
+      "zh": "多维数据库管理系统"
+    },
+    {
+      "id": "t25",
+      "en": "metadata layer",
+      "zh": "元数据层"
+    },
+    {
+      "id": "t26",
+      "en": "SQL engine",
+      "zh": "SQL 引擎"
+    },
+    {
+      "id": "t27",
+      "en": "multiple passes",
+      "forms": [
+        "several passes"
+      ],
+      "zh": "多次读取：把数据从头读好几遍"
+    },
+    {
+      "id": "t28",
+      "en": "middleware",
+      "zh": "中间件：夹在两个系统中间帮忙转换的软件"
+    },
+    {
+      "id": "t29",
+      "en": "thin client",
+      "zh": "瘦客户端：自己几乎不存、不算的电脑"
+    },
+    {
+      "id": "t30",
+      "en": "client side",
+      "zh": "客户端这一边"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "artificial",
+      "zh": "人为的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "null",
+      "zh": "空值"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "arrange",
+      "forms": [
+        "arranged"
+      ],
+      "zh": "安排、摆放"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "accuracy",
+      "zh": "准确"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "slowdown",
+      "zh": "变慢"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "excessive",
+      "zh": "过多的"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "specialised",
+      "forms": [
+        "specialized data"
+      ],
+      "zh": "专门的"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "predicted",
+      "zh": "预计的"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "skill",
+      "zh": "技能"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "costly",
+      "zh": "花钱多的"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "intermediate",
+      "zh": "中间的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "custom",
+      "zh": "自己定做的"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "on demand",
+      "zh": "要用时才做"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "routine",
+      "zh": "处理程序；常规"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "robust",
+      "zh": "功能强的、稳的"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "wireless",
+      "zh": "无线的"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "remotely",
+      "zh": "远程地"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "browser",
+      "zh": "浏览器"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "laptop",
+      "zh": "笔记本电脑"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "nonrelational",
+      "zh": "不是关系型的"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "besides",
+      "zh": "除了……还有"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "agree",
+      "zh": "一致；同意"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "double",
+      "zh": "翻一倍"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "hurt",
+      "forms": [
+        "hurting"
+      ],
+      "zh": "伤到、影响"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "deploy",
+      "forms": [
+        "deploying"
+      ],
+      "zh": "安装、部署"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "recognize",
+      "forms": [
+        "recognizes"
+      ],
+      "zh": "认出来"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "unrestricted",
+      "zh": "不受限制的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "unlimited",
+      "zh": "没有上限的"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "drag",
+      "zh": "拖动"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "adapt",
+      "forms": [
+        "adapts"
+      ],
+      "zh": "调整、适应"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Users do not need to know that the OLAP tool reads data from very different source systems. Which of Codd's rules is this?",
+        "zh": "用户不需要知道 OLAP 工具从很不一样的源系统读数据。这是 Codd 的哪条规则？"
+      },
+      "options": [
+        {
+          "en": "Accessibility",
+          "zh": "可访问",
+          "why": "它说的是工具**拿得到**各种来源的数据。题里说的是用户**感觉不到**。"
+        },
+        {
+          "en": "Transparency",
+          "zh": "透明",
+          "why": "对。"
+        },
+        {
+          "en": "Generic dimensionality",
+          "zh": "通用维度",
+          "why": "它说的是每个维度都一样。"
+        },
+        {
+          "en": "Multi-user support",
+          "zh": "支持多用户",
+          "why": "它说的是很多人同时用。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Transparency**：技术、底层数据库、架构、数据源的不同，都不让用户操心。",
+      "trap": "两条都提到不同的数据源。看重点是**用户不知道**，还是**工具能访问**。",
+      "pages": "31",
+      "topic": "Codd 的规则",
+      "variants": [
+        {
+          "stem": {
+            "en": "The OLAP tool can read relational, nonrelational and legacy systems. Which of Codd's rules does it follow?",
+            "zh": "这个 OLAP 工具能读关系的、非关系的和旧的系统。它符合 Codd 的哪条规则？"
+          },
+          "options": [
+            {
+              "en": "Accessibility",
+              "zh": "可访问",
+              "why": "对：各种来源都拿得到。"
+            },
+            {
+              "en": "Transparency",
+              "zh": "透明",
+              "why": "透明说的是用户感觉不到这些不同。"
+            },
+            {
+              "en": "Flexible reporting",
+              "zh": "灵活的报表",
+              "why": "讲的是行、列、格子怎么摆。"
+            },
+            {
+              "en": "Client–server architecture",
+              "zh": "客户端–服务器架构",
+              "why": "讲的是在这种环境里高效运行。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**Accessibility**：能从公司所有不同的数据源拿到分析需要的数据。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "The number of dimensions doubles, but users do not notice that reports are slower. Which rule is met?",
+        "zh": "维度的数量翻了一倍，用户却没觉得报表变慢。满足了哪条规则？"
+      },
+      "options": [
+        {
+          "en": "Flexible reporting",
+          "zh": "灵活的报表",
+          "why": "也有 reporting，但它讲的是报表怎么**摆**。"
+        },
+        {
+          "en": "Unlimited dimensions and levels",
+          "zh": "维度和层次不限",
+          "why": "它讲的是数量不设限，没说快慢。"
+        },
+        {
+          "en": "Consistent reporting performance",
+          "zh": "报表性能稳定",
+          "why": "对。"
+        },
+        {
+          "en": "Dynamic sparse matrix handling",
+          "zh": "动态处理稀疏矩阵",
+          "why": "它讲的是怎么处理空格子。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Consistent reporting performance**：维度、汇总层次、数据库都变大时，用户感觉不到性能**明显变差**。",
+      "pages": "32",
+      "topic": "Codd 的规则"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "What does Codd's rule of “generic dimensionality” require?",
+        "zh": "Codd 的“通用维度”这条规则要求什么？"
+      },
+      "options": [
+        {
+          "en": "All dimensions have the same structure and operations",
+          "zh": "所有维度的结构和能做的操作都一样",
+          "why": "对。"
+        },
+        {
+          "en": "The number of dimensions must have no artificial limit",
+          "zh": "维度的数量不能有人为限制",
+          "why": "这是第 12 条（unlimited dimensions）。"
+        },
+        {
+          "en": "One dimension must always be a time dimension",
+          "zh": "一定要有一个时间维度",
+          "why": "这是设计事实表时说的，不是这条规则。"
+        },
+        {
+          "en": "Dimensions are arranged freely in rows and columns",
+          "zh": "维度可以随意排成行和列",
+          "why": "这是第 11 条（flexible reporting）。"
+        }
+      ],
+      "answer": 0,
+      "explain": "每个维度在**结构**和**操作能力**上都**等同**（equivalent）。",
+      "pages": "32",
+      "topic": "Codd 的规则"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "Which rule says that nulls must be stored efficiently, without hurting accuracy or speed?",
+        "zh": "哪条规则说空值要存得省，而且不影响准确和速度？"
+      },
+      "options": [
+        {
+          "en": "Unrestricted cross-dimensional operations",
+          "zh": "跨维度操作不受限",
+          "why": "讲的是自动上卷计算。"
+        },
+        {
+          "en": "Consistent reporting performance",
+          "zh": "报表性能稳定",
+          "why": "也讲速度，但不是讲空值。"
+        },
+        {
+          "en": "Intuitive data manipulation",
+          "zh": "直观的数据操作",
+          "why": "讲的是点选、拖放。"
+        },
+        {
+          "en": "Dynamic sparse matrix handling",
+          "zh": "动态处理稀疏矩阵",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Sparse matrix** 就是有很多空格子的矩阵。系统要调整物理模式，把空值存得省，又不影响准确和速度。",
+      "pages": "33",
+      "topic": "Codd 的规则",
+      "variants": [
+        {
+          "stem": {
+            "en": "The system recognizes the hierarchies and adds up the totals by itself, within and across dimensions. Which rule is this?",
+            "zh": "系统认得出层次，自己在一个维度内、几个维度之间算好合计。这是哪条规则？"
+          },
+          "options": [
+            {
+              "en": "Multidimensional conceptual view",
+              "zh": "多维概念视图",
+              "why": "讲的是给用户的模型要直观。"
+            },
+            {
+              "en": "Unrestricted cross-dimensional operations",
+              "zh": "跨维度操作不受限",
+              "why": "对。"
+            },
+            {
+              "en": "Consistent reporting performance",
+              "zh": "报表性能稳定",
+              "why": "讲的是变大了也不变慢。"
+            },
+            {
+              "en": "Generic dimensionality",
+              "zh": "通用维度",
+              "why": "讲的是维度一律平等。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**Unrestricted cross-dimensional operations**：认出维度层次，**自动**做相关的上卷计算。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "A user drags a cell of the cube to drill down into it. Which of Codd's rules does this show?",
+        "zh": "用户拖动立方体的一个格子来下钻。这体现了 Codd 的哪条规则？"
+      },
+      "options": [
+        {
+          "en": "Flexible reporting",
+          "zh": "灵活的报表",
+          "why": "讲的是行、列、格子的摆放。"
+        },
+        {
+          "en": "Accessibility",
+          "zh": "可访问",
+          "why": "讲的是拿得到各种来源的数据。"
+        },
+        {
+          "en": "Intuitive data manipulation",
+          "zh": "直观的数据操作",
+          "why": "对：点选、拖放。"
+        },
+        {
+          "en": "Transparency",
+          "zh": "透明",
+          "why": "讲的是用户不用知道底层技术。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Intuitive data manipulation**：切片、下钻、上卷，都用 **point-and-click**、**drag-and-drop** 直接在格子上做。",
+      "pages": "34",
+      "topic": "Codd 的规则"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Which of the following is NOT one of Codd's twelve rules for OLAP tools?",
+        "zh": "下面哪一个“不是” Codd 的 12 条 OLAP 工具规则之一？"
+      },
+      "options": [
+        {
+          "en": "Incremental database refresh",
+          "zh": "数据库增量刷新",
+          "why": "对，它不是：这是其他人补充的。"
+        },
+        {
+          "en": "Multi-user support",
+          "zh": "支持多用户",
+          "why": "第 8 条。"
+        },
+        {
+          "en": "Client–server architecture",
+          "zh": "客户端–服务器架构",
+          "why": "第 5 条。"
+        },
+        {
+          "en": "Flexible reporting",
+          "zh": "灵活的报表",
+          "why": "第 11 条。"
+        }
+      ],
+      "answer": 0,
+      "explain": "其他人补充的 4 条：全面的数据库管理工具、**下钻到明细**、**增量刷新**、**SQL 接口**。",
+      "pages": "31–35",
+      "topic": "Codd 的规则和其他要求"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "Why does an OLAP server not precompute every possible cuboid?",
+        "zh": "OLAP 服务器为什么不把所有可能的 cuboid 都提前算好？"
+      },
+      "options": [
+        {
+          "en": "Precomputed cuboids make the queries slower",
+          "zh": "提前算好的 cuboid 会让查询变慢",
+          "why": "反了：提前算好会让查询更快。"
+        },
+        {
+          "en": "It would need too much storage space",
+          "zh": "要占的存储空间太大",
+          "why": "对，维度多的时候更严重。"
+        },
+        {
+          "en": "Users never ask for summarized data",
+          "zh": "用户从来不要汇总数据",
+          "why": "never 太满，而且 OLAP 就是看汇总数据。"
+        },
+        {
+          "en": "Cuboids can be computed only by the users",
+          "zh": "cuboid 只能由用户来算",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 1,
+      "explain": "提前算好能答得快，但**全部**算好要占**过多的存储空间**，维度越多越严重。所以只算一部分：**cube materialization**。",
+      "pages": "36",
+      "topic": "提前计算的取舍",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which cuboids should be created first in cube materialization?",
+            "zh": "做 cube materialization 时，应该先建哪些 cuboid？"
+          },
+          "options": [
+            {
+              "en": "Those that take the least time for the server to compute",
+              "zh": "服务器算起来最省时间的",
+              "why": "课件不是按这个选的。"
+            },
+            {
+              "en": "Those that contain only empty cells",
+              "zh": "只有空格子的",
+              "why": "空的没有用。"
+            },
+            {
+              "en": "Those that were asked for only once",
+              "zh": "只被问过一次的",
+              "why": "要照顾的是大多数查询。"
+            },
+            {
+              "en": "Those that support the majority of queries",
+              "zh": "能支持大多数查询的",
+              "why": "对，或者最耗资源的查询。"
+            }
+          ],
+          "answer": 3,
+          "explain": "目标是支持**大多数查询**，或者**最耗资源**的查询。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "In a data cube, 90% of the cells are empty. What is this data called?",
+        "zh": "一个数据立方体里，90% 的格子是空的。这种数据叫什么？"
+      },
+      "options": [
+        {
+          "en": "Dense",
+          "zh": "密集的",
+          "why": "正好相反：密集是大部分格子有值。"
+        },
+        {
+          "en": "Compressed",
+          "zh": "压缩过的",
+          "why": "压缩是一种存法。"
+        },
+        {
+          "en": "Sparse",
+          "zh": "稀疏的",
+          "why": "对。"
+        },
+        {
+          "en": "Volatile",
+          "zh": "易失的",
+          "why": "讲的是数据会不会被改掉。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Sparse data**：很大一部分格子是空的。**Dense data**：大部分格子有值。两种**分开存**更省空间。",
+      "pages": "37",
+      "topic": "密集和稀疏",
+      "variants": [
+        {
+          "stem": {
+            "en": "How can dense and sparse data be stored to save space?",
+            "zh": "密集数据和稀疏数据怎么存，可以省空间？"
+          },
+          "options": [
+            {
+              "en": "Separately from each other",
+              "zh": "彼此分开存",
+              "why": "对。"
+            },
+            {
+              "en": "Always in the same table",
+              "zh": "总是放在同一张表里",
+              "why": "混在一起，空格子就浪费空间。"
+            },
+            {
+              "en": "Only on the client machines",
+              "zh": "只存在客户端电脑上",
+              "why": "那是 DOLAP，和省空间无关。"
+            },
+            {
+              "en": "Without any compression",
+              "zh": "完全不压缩",
+              "why": "课件的办法之一正是**压缩**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "三个办法：只算**一部分** cuboid、**压缩**、把密集和稀疏的数据**分开存**。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "On what basis are OLAP servers divided into MOLAP, ROLAP, HOLAP and DOLAP?",
+        "zh": "OLAP 服务器分成 MOLAP、ROLAP、HOLAP、DOLAP，依据是什么？"
+      },
+      "options": [
+        {
+          "en": "The number of users who work with them at the same time",
+          "zh": "同时用它的人数",
+          "why": "课件不是按人数分。"
+        },
+        {
+          "en": "The price of the software for the company",
+          "zh": "软件的价钱",
+          "why": "课件不是按价钱分。"
+        },
+        {
+          "en": "The department that uses the analysis",
+          "zh": "用分析的部门",
+          "why": "那是 OLAP 应用的分法。"
+        },
+        {
+          "en": "The architecture that stores and processes the data",
+          "zh": "存储、处理数据的架构",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "按**用什么架构来存、处理多维数据**，分成 4 类。",
+      "pages": "38",
+      "topic": "OLAP 服务器的分类"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which type of OLAP server uses specialised data structures and a multidimensional DBMS?",
+        "zh": "哪种 OLAP 服务器用专门的数据结构和多维 DBMS？"
+      },
+      "options": [
+        {
+          "en": "ROLAP",
+          "zh": "ROLAP",
+          "why": "它用的是**关系** DBMS。"
+        },
+        {
+          "en": "MOLAP",
+          "zh": "MOLAP",
+          "why": "对。"
+        },
+        {
+          "en": "DOLAP",
+          "zh": "DOLAP",
+          "why": "它把数据放在客户端的文件里。"
+        },
+        {
+          "en": "WOLAP",
+          "zh": "WOLAP",
+          "why": "它靠浏览器访问。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**MOLAP** = Multidimensional OLAP：专门的数据结构 + **MDDBMS**，数据按预计的用法先汇总好。",
+      "pages": "39",
+      "topic": "MOLAP"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Why is analysis limited in a MOLAP system?",
+        "zh": "为什么 MOLAP 系统的分析会受限？"
+      },
+      "options": [
+        {
+          "en": "The data was designed for requirements decided earlier",
+          "zh": "数据是按以前定好的需求设计的",
+          "why": "对。"
+        },
+        {
+          "en": "The data must be read many times with SQL",
+          "zh": "数据要用 SQL 读很多遍",
+          "why": "这是 ROLAP 的问题。"
+        },
+        {
+          "en": "The data is stored on each user's own laptop",
+          "zh": "数据存在每个用户自己的电脑上",
+          "why": "这是 DOLAP。"
+        },
+        {
+          "en": "The data can be seen only in a web browser",
+          "zh": "数据只能在浏览器里看",
+          "why": "这是 WOLAP。"
+        }
+      ],
+      "answer": 0,
+      "explain": "MOLAP 按**事先定好的需求**准备数据。预料到的查询很快，没预料到的就不好做，也难看到详细数据。",
+      "pages": "40",
+      "topic": "MOLAP 的问题"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Which is the fastest-growing style of OLAP technology?",
+        "zh": "哪种 OLAP 技术长得最快？"
+      },
+      "options": [
+        {
+          "en": "HOLAP",
+          "zh": "HOLAP",
+          "why": "课件没说它长得最快。"
+        },
+        {
+          "en": "DOLAP",
+          "zh": "DOLAP",
+          "why": "课件没说它长得最快。"
+        },
+        {
+          "en": "ROLAP",
+          "zh": "ROLAP",
+          "why": "对。"
+        },
+        {
+          "en": "MOLAP",
+          "zh": "MOLAP",
+          "why": "正因为 MOLAP 放不下所有数据，ROLAP 才长得快。"
+        }
+      ],
+      "answer": 2,
+      "explain": "要分析的数据越来越多，用户发现不能把需要的数据全放进 **MOLAP** 数据库，所以 **ROLAP** 长得最快。",
+      "pages": "41",
+      "topic": "ROLAP"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "How does ROLAP avoid building a static multidimensional data structure?",
+        "zh": "ROLAP 怎么做到不用建固定的多维数据结构？"
+      },
+      "options": [
+        {
+          "en": "It keeps all the data in the memory of the PC",
+          "zh": "把所有数据放在 PC 的内存里",
+          "why": "这更像 DOLAP。"
+        },
+        {
+          "en": "It copies a data cube to every desktop",
+          "zh": "给每个桌面复制一个立方体",
+          "why": "这是 HOLAP。"
+        },
+        {
+          "en": "It removes all dimensions from the data",
+          "zh": "把数据的维度都去掉",
+          "why": "没有维度就不能做 OLAP 了。"
+        },
+        {
+          "en": "It uses a metadata layer over the RDBMS",
+          "zh": "在 RDBMS 上用一个元数据层",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Metadata layer** 让同一个二维关系，看起来像**好几种多维视图**，数据还留在 RDBMS 里。",
+      "pages": "41",
+      "topic": "ROLAP",
+      "variants": [
+        {
+          "stem": {
+            "en": "Some ROLAP products need a highly denormalized database design. Which design is the example?",
+            "zh": "有的 ROLAP 产品要求高度反规范化的数据库设计。例子是哪种设计？"
+          },
+          "options": [
+            {
+              "en": "The snowflake schema",
+              "zh": "雪花模式",
+              "why": "它的维度表是**规范化**的。"
+            },
+            {
+              "en": "The star schema",
+              "zh": "星型模式",
+              "why": "对：维度表反规范化。"
+            },
+            {
+              "en": "The allocation schema",
+              "zh": "分配模式",
+              "why": "这是分布式数据库里的。"
+            },
+            {
+              "en": "The global conceptual schema",
+              "zh": "全局概念模式",
+              "why": "这是分布式数据库里的。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**Star schema** 的维度表是**反规范化**的，少做连接，所以查得快。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "What is the performance problem of ROLAP?",
+        "zh": "ROLAP 的性能问题是什么？"
+      },
+      "options": [
+        {
+          "en": "The client machine has too little disk space for all the data",
+          "zh": "客户端的磁盘空间太小，放不下所有数据",
+          "why": "这和 DOLAP 有关。"
+        },
+        {
+          "en": "Complex queries need several passes through the data",
+          "zh": "复杂查询要把数据读好几遍",
+          "why": "对：multiple passes。"
+        },
+        {
+          "en": "The browser cannot show large reports",
+          "zh": "浏览器显示不了大报表",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "Every user has a different copy of the cube",
+          "zh": "每个用户的立方体都不一样",
+          "why": "这是 HOLAP 的问题，而且讲的是一致性。"
+        }
+      ],
+      "answer": 1,
+      "explain": "复杂查询要对关系数据做**多次读取**（multiple passes），所以慢。",
+      "pages": "43",
+      "topic": "ROLAP 的问题"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "What does middleware do in a ROLAP system?",
+        "zh": "在 ROLAP 系统里，中间件做什么？"
+      },
+      "options": [
+        {
+          "en": "It turns two-dimensional relations into multidimensional structures",
+          "zh": "把二维关系转成多维结构",
+          "why": "对。"
+        },
+        {
+          "en": "It stores small extracts of the data on the client machines",
+          "zh": "在客户端存小份的数据",
+          "why": "这是 DOLAP 的做法。"
+        },
+        {
+          "en": "It deletes the old facts from the warehouse at the end of each year",
+          "zh": "每年底删掉仓库里的旧事实",
+          "why": "仓库里的事实不删。"
+        },
+        {
+          "en": "It decides which department owns the multidimensional data",
+          "zh": "决定多维数据归哪个部门",
+          "why": "这是人的问题，不归中间件管。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Middleware**：把**二维的关系**转成**多维结构**的软件，方便开发多维应用。",
+      "pages": "43",
+      "topic": "ROLAP 的问题"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "A tool can query the RDBMS directly or go through an intermediate MOLAP server. Which type is it?",
+        "zh": "一个工具可以直接查 RDBMS，也可以经过中间的 MOLAP 服务器。它是哪种？"
+      },
+      "options": [
+        {
+          "en": "MOLAP",
+          "zh": "MOLAP",
+          "why": "题里有这个词，容易按字面选。可它只是两条路中的一条。"
+        },
+        {
+          "en": "ROLAP",
+          "zh": "ROLAP",
+          "why": "它只走关系数据库这一条路。"
+        },
+        {
+          "en": "HOLAP",
+          "zh": "HOLAP",
+          "why": "对：混合。"
+        },
+        {
+          "en": "DOLAP",
+          "zh": "DOLAP",
+          "why": "它把数据放在客户端的文件里。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Hybrid OLAP**：**直接查 RDBMS**，或者经过**中间的 MOLAP 服务器**，两条路都行。",
+      "pages": "44–45",
+      "topic": "HOLAP"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Every manager builds a custom data cube, and their numbers do not agree. This is a known issue of which type?",
+        "zh": "每个经理都自己建数据立方体，数字互相对不上。这是哪种类型已知的问题？"
+      },
+      "options": [
+        {
+          "en": "ROLAP",
+          "zh": "ROLAP",
+          "why": "它的问题是复杂查询要读很多遍。"
+        },
+        {
+          "en": "Mobile OLAP",
+          "zh": "移动 OLAP",
+          "why": "课件没列它的问题。"
+        },
+        {
+          "en": "MOLAP",
+          "zh": "MOLAP",
+          "why": "它的问题是主题少、要另一套技能。"
+        },
+        {
+          "en": "HOLAP",
+          "zh": "HOLAP",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "HOLAP 的三个问题：**数据冗余**和网络压力、用户之间**数据不一致**、只能维护**有限的**数据量。",
+      "pages": "46",
+      "topic": "HOLAP 的问题"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "Where is the OLAP data kept in DOLAP?",
+        "zh": "在 DOLAP 里，OLAP 数据放在哪？"
+      },
+      "options": [
+        {
+          "en": "In a multidimensional DBMS on the server",
+          "zh": "服务器上的多维 DBMS",
+          "why": "这是 MOLAP。"
+        },
+        {
+          "en": "In files on the client machine",
+          "zh": "客户端电脑的文件里",
+          "why": "对。"
+        },
+        {
+          "en": "In the relational tables of the RDBMS",
+          "zh": "RDBMS 的关系表里",
+          "why": "这是 ROLAP。"
+        },
+        {
+          "en": "In the source systems of the suppliers",
+          "zh": "供应商的源系统里",
+          "why": "这是抽取数据的来源。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**DOLAP** = Desktop OLAP：数据放在**客户端的文件**里，由客户端的多维引擎处理。",
+      "pages": "47",
+      "topic": "DOLAP",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who usually administers a DOLAP database?",
+            "zh": "DOLAP 数据库通常由谁来管理？"
+          },
+          "options": [
+            {
+              "en": "Each user, separately on their own PC",
+              "zh": "每个用户各自在自己的电脑上管",
+              "why": "数据在客户端，所以容易选它。但管理不在那里。"
+            },
+            {
+              "en": "The supplier of the source data",
+              "zh": "源数据的供应商",
+              "why": "课件没这么说。"
+            },
+            {
+              "en": "A central server or processing routine",
+              "zh": "中央服务器或处理程序",
+              "why": "对。"
+            },
+            {
+              "en": "The web browser of each client",
+              "zh": "每个客户端的浏览器",
+              "why": "课件没这么说。"
+            }
+          ],
+          "answer": 2,
+          "explain": "通常由**中央服务器**或处理程序管理，给每个用户**准备好**立方体或数据集。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "Which current trend goes against the idea of DOLAP?",
+        "zh": "现在的哪个趋势，和 DOLAP 的想法相反？"
+      },
+      "options": [
+        {
+          "en": "The move to thin client machines",
+          "zh": "转向瘦客户端",
+          "why": "对。"
+        },
+        {
+          "en": "The growth in the size of data warehouses",
+          "zh": "数据仓库越来越大",
+          "why": "这会让 OLAP 更有用。"
+        },
+        {
+          "en": "The need for more analysis",
+          "zh": "需要更多分析",
+          "why": "这不和 DOLAP 相反。"
+        },
+        {
+          "en": "The use of more powerful PCs",
+          "zh": "用更强的 PC",
+          "why": "这对 DOLAP 有利，它正要靠 PC 计算。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Thin client** 自己几乎不存、不算；DOLAP 却要客户端**存数据、做计算**。课件把这个趋势列在 DOLAP 的问题里。",
+      "pages": "49",
+      "topic": "DOLAP 的问题"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "What is the main benefit of Web-based OLAP on the client side?",
+        "zh": "基于 Web 的 OLAP，在客户端这边主要的好处是什么？"
+      },
+      "options": [
+        {
+          "en": "It has more functions than any other client",
+          "zh": "功能比任何其他客户端都多",
+          "why": "反了：别的客户端功能更强。"
+        },
+        {
+          "en": "It stores all the data on the local disk",
+          "zh": "把所有数据存在本地磁盘",
+          "why": "它不需要本地安装。"
+        },
+        {
+          "en": "It works without any connection to the data",
+          "zh": "不用连接数据也能用",
+          "why": "要通过 Web 连上数据。"
+        },
+        {
+          "en": "It needs only a browser, so it costs less",
+          "zh": "只要一个浏览器，所以花钱少",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**WOLAP**：只要**浏览器**，不用本地安装，客户端的**投入低**，也更容易连上数据。",
+      "pages": "50",
+      "topic": "WOLAP",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why do most OLAP products still offer other clients besides the Web client?",
+            "zh": "为什么多数 OLAP 产品除了 Web 客户端，还提供别的客户端？"
+          },
+          "options": [
+            {
+              "en": "The Web client is too expensive for users",
+              "zh": "Web 客户端对用户太贵",
+              "why": "反了：它的投入低。"
+            },
+            {
+              "en": "Other clients offer stronger functions",
+              "zh": "别的客户端功能更强",
+              "why": "对，比如数据建模。"
+            },
+            {
+              "en": "The Web client cannot reach any OLAP data",
+              "zh": "Web 客户端完全拿不到 OLAP 数据",
+              "why": "反了：可以从 Web 访问。"
+            },
+            {
+              "en": "Other clients never need to be installed",
+              "zh": "别的客户端不用安装",
+              "why": "反了：要安装的正是它们。"
+            }
+          ],
+          "answer": 1,
+          "explain": "别的客户端在**数据建模**等功能上更强（more robust），Web 客户端做不到那么多。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "A sales manager checks OLAP reports on a phone while travelling. Which type is this?",
+        "zh": "一位销售经理出差时，在手机上看 OLAP 报表。这是哪种？"
+      },
+      "options": [
+        {
+          "en": "Desktop OLAP",
+          "zh": "桌面 OLAP",
+          "why": "它把数据放在 PC 的文件里。"
+        },
+        {
+          "en": "Hybrid OLAP",
+          "zh": "混合 OLAP",
+          "why": "它讲的是数据从哪两条路取。"
+        },
+        {
+          "en": "Mobile OLAP",
+          "zh": "移动 OLAP",
+          "why": "对：无线或移动设备，远程访问。"
+        },
+        {
+          "en": "Relational OLAP",
+          "zh": "关系 OLAP",
+          "why": "它讲的是用关系数据库。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Mobile OLAP**：在**无线或移动设备**上，**远程**使用 OLAP 数据和应用。",
+      "pages": "51",
+      "topic": "移动 OLAP"
+    }
+  ]
+}

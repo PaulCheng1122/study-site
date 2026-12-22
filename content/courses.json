@@ -131,6 +131,13 @@
           "en": "OLAP: Concepts, Data Cubes and Analytical Operations",
           "zh": "OLAP：定义、三个关键特性、数据立方体、上卷下钻切片切块",
           "source": "Topic 4，第 1–30 页"
+        },
+        {
+          "id": "w13-2",
+          "label": "第 13 周 ②",
+          "en": "OLAP Tools: Codd's Rules and OLAP Servers",
+          "zh": "OLAP 工具：Codd 的 12 条规则、MOLAP、ROLAP、HOLAP、DOLAP",
+          "source": "Topic 4，第 31–52 页"
         }
       ]
     }
