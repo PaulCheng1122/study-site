@@ -59,6 +59,13 @@
           "en": "Design Patterns, Reuse, Configuration Management and Open Source",
           "zh": "设计模式、复用、配置管理、主机–目标开发、开源许可证",
           "source": "Lecture 7，第 29–62 页"
+        },
+        {
+          "id": "ch08-1",
+          "label": "第 8 章 ①",
+          "en": "Software Testing: Fundamentals and Test Design Techniques",
+          "zh": "测试的目的、error / defect / failure、静态和动态、黑盒和白盒、等价类划分",
+          "source": "Lecture 8，第 1–50 页"
         }
       ]
     },

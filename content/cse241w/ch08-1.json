@@ -1,0 +1,2667 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "测试是什么",
+      "en": "software testing",
+      "pages": "1–5",
+      "gist": "用**人造数据**运行程序，看它做得对不对，在上线**之前**找出缺陷。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "两个目的：证明程序**做了该做的事**；在使用之前**发现缺陷**。",
+              "en": "Testing shows that a program does its job, and it **discovers defects** before the program **is put into use**."
+            },
+            {
+              "zh": "做法：用**人造的数据**来**运行**程序。",
+              "en": "You **execute** the program with **artificial data**."
+            },
+            {
+              "zh": "看结果里有没有错误、异常，或者**非功能**方面的信息。",
+              "en": "You check the results for **errors, anomalies** and **non-functional** information."
+            },
+            {
+              "zh": "测试是**验证和确认（V&V）**的一部分，V&V 还包括**静态**的办法。",
+              "en": "Testing is part of **verification and validation**, which also uses **static** techniques."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "测试只能证明**有错**，不能证明**没错**：it shows the **presence** of errors, **NOT** their **absence**。选项说“测完就没有错了”，一定错。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "测试的两个目标",
+      "en": "validation testing and defect testing",
+      "pages": "6–7",
+      "gist": "**确认测试**：证明它**符合需求**。**缺陷测试**：想办法**找出毛病**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Validation testing",
+              "name": "确认测试",
+              "zh": "向开发者和客户证明：软件**满足需求**。",
+              "en": "It **demonstrates** that the software **meets its requirements**, for both the developer and the customer."
+            },
+            {
+              "term": "Defect testing",
+              "name": "缺陷测试",
+              "zh": "找出行为**不正确、不该有、不符合规格**的情况。",
+              "en": "It looks for **incorrect** or **undesirable** behaviour, or behaviour that does not **conform to the specification**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**定制软件**：每条需求**至少一个**测试。",
+              "en": "**Custom software**: **at least one test for every requirement**."
+            },
+            {
+              "zh": "**通用产品**：测**所有功能**，还要测功能的**组合**。",
+              "en": "**Generic products**: tests for **all the features**, plus **combinations** of them."
+            },
+            {
+              "zh": "缺陷测试要找：**崩溃**、和别的系统的意外来往、**算错**、**数据损坏**。",
+              "en": "Defect testing looks for **crashes, unwanted interactions, incorrect computations** and **data corruption**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看测试的人**想证明什么**：想证明“能用” → validation；想把它“弄坏” → defect。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "错误、缺陷、失效",
+      "en": "error, defect, failure",
+      "pages": "8–10",
+      "gist": "**人**犯错（error），**软件**里有毛病（defect），**运行时**表现不对（failure）。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Error",
+              "name": "错误",
+              "zh": "**人**做的动作，产生了不正确的结果。",
+              "en": "A **human action** that gives an **incorrect result**.",
+              "tag": "人"
+            },
+            {
+              "term": "Defect",
+              "name": "缺陷",
+              "zh": "部件或系统里的**毛病**，比如一句写错的语句。",
+              "en": "A **flaw** in a component or system, such as an **incorrect statement**.",
+              "tag": "软件里"
+            },
+            {
+              "term": "Failure",
+              "name": "失效",
+              "zh": "系统**偏离**了预期的服务或结果。",
+              "en": "A **deviation** from the **expected delivery, service or result**.",
+              "tag": "运行时"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "**Defect、Fault、Bug** 是同义词（synonymous terms），意思一样。"
+        },
+        {
+          "type": "trap",
+          "text": "这里的 **error** 说的是**人**，不是程序弹出的错误提示。看到程序算错、崩溃，那是 **failure**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "三者怎么连起来",
+      "en": "error → defect → failure",
+      "pages": "11–12",
+      "gist": "人犯错 → 软件里留下缺陷 → 运行到那里，**外面**才看得到失效。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Error",
+              "zh": "人犯了错"
+            },
+            {
+              "en": "Defect / Fault / Bug",
+              "zh": "软件里留下毛病"
+            },
+            {
+              "en": "Failure",
+              "zh": "运行时表现不对"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "缺陷在**运行时碰到**了，才**可能**引起失效。",
+              "en": "A defect **may cause a failure** when it is met **during execution**."
+            },
+            {
+              "zh": "失效是缺陷在**外面**看得到的效果。",
+              "en": "A failure is the **effect** of a defect that can be seen from the **outside**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Ariane 5 火箭：程序员**重用**了不该用的旧代码（error），代码里就有了毛病（defect），火箭飞行时爆炸（failure）。"
+        },
+        {
+          "type": "trap",
+          "text": "有缺陷**不一定**有失效。那段代码从来没运行到，就看不到失效。关键词是 **may**。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "测试的完整定义",
+      "en": "what is software testing",
+      "pages": "13",
+      "gist": "整个生命周期里，**静态和动态**的活动都算测试，为了 3 件事。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "看它**满不满足**规定的需求。",
+              "en": "To **determine** that the products **satisfy the specified requirements**."
+            },
+            {
+              "zh": "证明它**适合用途**。",
+              "en": "To **demonstrate** that they are **fit for purpose**."
+            },
+            {
+              "zh": "**找出缺陷**。",
+              "en": "To **detect defects**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "包括**计划、准备、评估**，不只是“运行程序”。测的除了软件，还有**相关的工作产品**，比如文档。"
+        },
+        {
+          "type": "trap",
+          "text": "选项说“测试只有运行程序的时候才做”，错：**static and dynamic** 都算，而且贯穿 **all life cycle activities**。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "确认和验证",
+      "en": "validation and verification",
+      "pages": "14–15",
+      "gist": "**确认**：做的是不是客户要的？**验证**：照规格做对了没有？",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Validation",
+              "name": "确认",
+              "zh": "“我们在做**对的产品**吗？”功能要满足**客户的需求**。",
+              "en": "**“Are we building the right product?”** The functions satisfy the **customer's requirements**."
+            },
+            {
+              "term": "Verification",
+              "name": "验证",
+              "zh": "“我们把产品**做对了**吗？”软件要正确地实现**定好的功能**。",
+              "en": "**“Are we building the product right?”** The software **correctly implements** a **defined functionality**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "V&V 的目的：建立**信心**，相信系统**适合用途**。",
+              "en": "V&V aims to give **confidence**: the system is **fit for purpose**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看 **right** 放在哪：**right product** = validation；**product right** = verification。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "测试用例",
+      "en": "test cases",
+      "pages": "16–17",
+      "gist": "一个用例写清 4 样：**输入、运行前的条件、预期结果、运行后的条件**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Input values",
+              "name": "输入值",
+              "zh": "给程序什么数据。"
+            },
+            {
+              "term": "Execution preconditions",
+              "name": "执行前置条件",
+              "zh": "运行**之前**要满足什么。"
+            },
+            {
+              "term": "Expected results",
+              "name": "预期结果",
+              "zh": "应该得到什么。"
+            },
+            {
+              "term": "Execution postconditions",
+              "name": "执行后置条件",
+              "zh": "运行**之后**应该是什么样。"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "一个按工作年数算年终奖的程序：输入工作年数，写好应该得到多少奖金，再和实际结果比，得出 pass 或 fail。\n课件的例子只有**正向测试（positive tests）**：全是正常的输入，没有试负数、字母这类错误的输入。"
+        },
+        {
+          "type": "trap",
+          "text": "**expected results** 要在运行**之前**就写好，不是运行完再抄一遍实际结果。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "静态测试和动态测试",
+      "en": "static vs. dynamic",
+      "pages": "18–19",
+      "gist": "**静态**：不运行，靠看。**动态**：运行起来，看它怎么表现。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "静态 static",
+            "动态 dynamic"
+          ],
+          "rows": [
+            [
+              "怎么做",
+              {
+                "en": "analyse without execution",
+                "zh": "不运行，分析"
+              },
+              {
+                "en": "execute and observe",
+                "zh": "运行，观察"
+              }
+            ],
+            [
+              "有哪些",
+              {
+                "en": "review, static analysis",
+                "zh": "审查、静态分析"
+              },
+              {
+                "en": "white-box, black-box, experience-based",
+                "zh": "白盒、黑盒、基于经验"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "黑盒再分成**功能**的和**非功能**的。",
+              "en": "**Black-box** tests are **functional** or **non-functional**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**static analysis** 用的是**工具**，但还是静态：工具只读代码，没有**运行**它。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "静态测试为了什么",
+      "en": "static test",
+      "pages": "20–21",
+      "gist": "主要目标是**预防缺陷**：越早发现，越不影响后面，越不用大改。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Defect prevention",
+          "zh": "静态测试的主要目标：在缺陷影响后面的开发之前就发现它。",
+          "en": "The **main goal** is **defect prevention**: defects are found **as soon as possible**, before they affect later work."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "测的对象大多是**文档**，靠**仔细看**来分析。",
+              "en": "The test object is mostly **documents**, studied by **intensive observation**."
+            },
+            {
+              "zh": "能找到：**偏离标准**、需求缺陷、设计缺陷、可维护性不够、接口规格写错。",
+              "en": "It finds **deviations from standards**, **requirement** and **design defects**, poor **maintainability** and wrong **interface specifications**."
+            },
+            {
+              "zh": "结果还能用来**改进开发过程**。",
+              "en": "The results can also **optimize the development process**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目问静态测试的 **main goal**，答 **defect prevention**（预防），不是 validation，也不是测性能。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "人来看，还是工具来查",
+      "en": "reviews/inspections and static analysis",
+      "pages": "22",
+      "gist": "静态测试有两种：**人工**的审查，**自动**的静态分析。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "审查 Reviews / Inspections",
+            "静态分析 Static analysis"
+          ],
+          "rows": [
+            [
+              "谁来做",
+              {
+                "en": "one or more people",
+                "zh": "一个人或几个人"
+              },
+              {
+                "en": "tools, with predefined rules",
+                "zh": "工具，照定好的规则"
+              }
+            ],
+            [
+              "能查什么",
+              {
+                "en": "requirements, design, code, test plans",
+                "zh": "需求、设计、代码、测试计划"
+              },
+              {
+                "en": "only documents with a formal structure",
+                "zh": "只能查有正式结构的"
+              }
+            ],
+            [
+              "例子",
+              {
+                "en": "reading a design specification",
+                "zh": "读设计规格"
+              },
+              {
+                "en": "a compiler checks the syntax",
+                "zh": "编译器查语法"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "静态分析只能查**有正式结构（formal structure）**的东西，比如源代码、UML 图。普通文字写的需求，要靠**人**来审。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "软件审查",
+      "en": "software inspections",
+      "pages": "23–25",
+      "gist": "**人**看源表示找异常和缺陷，**不用运行**系统。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**什么都能审**：需求、设计、配置数据、测试数据……",
+              "en": "**Any representation** of the system can be inspected: requirements, design, test data and more."
+            },
+            {
+              "zh": "优点 1：**没做完**的系统也能审，不用多花钱。",
+              "en": "**Incomplete versions** can be inspected with no **additional costs**."
+            },
+            {
+              "zh": "优点 2：能查更广的**质量属性**：合不合**标准**、**可移植性**、**可维护性**。",
+              "en": "It can check **broader quality attributes**: **compliance with standards, portability, maintainability**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 24 页的图：审查能用在需求规格、软件架构、UML 设计模型、数据库模式、程序；**测试**只能用在**系统原型和程序**，因为要能运行。"
+        },
+        {
+          "type": "trap",
+          "text": "“程序还没写完，能检查吗？”审查**可以**，动态测试要有能运行的东西才行。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "审查做不到的事",
+      "en": "inspections and testing",
+      "pages": "26",
+      "gist": "审查和测试**互补**，不对立。V&V 里**两个都要用**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "审查能不能查"
+          ],
+          "rows": [
+            [
+              {
+                "en": "conformance with the specification",
+                "zh": "符不符合规格"
+              },
+              "**能**"
+            ],
+            [
+              {
+                "en": "conformance with the customer's real requirements",
+                "zh": "符不符合客户的真实需求"
+              },
+              "**不能**"
+            ],
+            [
+              {
+                "en": "maintainability, portability",
+                "zh": "可维护性、可移植性"
+              },
+              "**能**，读就能判断"
+            ],
+            [
+              {
+                "en": "performance, usability",
+                "zh": "性能、易用性"
+              },
+              "**不能**，要真的用起来"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**complementary**（互补）和 **complimentary**（免费的、称赞的）只差一个字母。这里是互补，反义是 **opposing**。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "测试用例从哪里来",
+      "en": "test design techniques",
+      "pages": "27, 29",
+      "gist": "动态测试的用例有 3 种来源：**规格、代码结构、经验**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Specification-based",
+              "name": "基于规格",
+              "zh": "也叫**黑盒**测试。看**规格**来设计。",
+              "en": "Also called **black-box testing**. The **specification** gives the test cases."
+            },
+            {
+              "term": "Structure-based",
+              "name": "基于结构",
+              "zh": "也叫**白盒**测试。看**代码结构**来设计。",
+              "en": "Also called **white-box testing**. The **code structure** gives the test cases."
+            },
+            {
+              "term": "Experience-based",
+              "name": "基于经验",
+              "zh": "靠测试员、开发者、用户的**经验**，知道哪里**容易出错**。",
+              "en": "It uses the **knowledge** of testers, developers and users about **likely defects**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "考题常常只写别名。**structure** 指的是**代码结构**，所以是白盒。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "测试过程的 4 步",
+      "en": "software testing process",
+      "pages": "28",
+      "gist": "**设计用例 → 准备数据 → 运行程序 → 比对结果**，每步都有产出。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Design test cases",
+              "zh": "设计测试用例"
+            },
+            {
+              "en": "Prepare test data",
+              "zh": "准备测试数据"
+            },
+            {
+              "en": "Run program with test data",
+              "zh": "用数据运行程序"
+            },
+            {
+              "en": "Compare results to test cases",
+              "zh": "拿结果和用例比对"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "步骤",
+            "产出"
+          ],
+          "rows": [
+            [
+              "Design test cases",
+              {
+                "en": "test cases",
+                "zh": "测试用例"
+              }
+            ],
+            [
+              "Prepare test data",
+              {
+                "en": "test data",
+                "zh": "测试数据"
+              }
+            ],
+            [
+              "Run program with test data",
+              {
+                "en": "test results",
+                "zh": "测试结果"
+              }
+            ],
+            [
+              "Compare results to test cases",
+              {
+                "en": "test reports",
+                "zh": "测试报告"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**test cases** 用两次：给第 2 步准备数据，又拉一条线到**最后一步**去比对。填图时别漏。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "黑盒和白盒",
+      "en": "black-box vs. white-box",
+      "pages": "30–34",
+      "gist": "区别只有一个：设计用例时，**看不看**程序里面。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "黑盒 black-box",
+            "白盒 white-box"
+          ],
+          "rows": [
+            [
+              "输入值怎么来",
+              {
+                "en": "without knowledge of the program logic",
+                "zh": "不知道程序逻辑"
+              },
+              {
+                "en": "with knowledge of the program logic",
+                "zh": "知道程序逻辑"
+              }
+            ],
+            [
+              "根据什么",
+              {
+                "en": "requirements, UML models",
+                "zh": "需求、UML 模型"
+              },
+              {
+                "en": "the code structure",
+                "zh": "代码结构"
+              }
+            ],
+            [
+              "观察点 PoO",
+              {
+                "en": "outside the test object",
+                "zh": "在外面"
+              },
+              {
+                "en": "inside the test object",
+                "zh": "在里面"
+              }
+            ],
+            [
+              "控制点 PoC",
+              {
+                "en": "outside the test object",
+                "zh": "在外面"
+              },
+              {
+                "en": "can be inside",
+                "zh": "可以在里面"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**PoO** = Point of Observation（在哪里**看**），**PoC** = Point of Control（在哪里**控制**）。黑盒两个都在**外面**。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "等价类划分",
+      "en": "equivalence partitioning (EP)",
+      "pages": "35–36",
+      "gist": "把取值范围切成几**类**，同一类的值表现一样，每类**挑一个**来测。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Equivalence partitioning (EP)",
+          "zh": "一种**黑盒**技术：把输入和输出的范围切成**等价类（EC）**。",
+          "en": "A **black-box** technique. The **domain** of inputs and outputs is **partitioned** into **equivalence classes (EC)**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "同一类里的值，程序的**表现相似**。",
+              "en": "All values in one class show a **similar behavior**."
+            },
+            {
+              "zh": "**假设**：一个值能查出缺陷，同类别的值也都能查出；反过来也一样。",
+              "en": "**Assumption**: if one value finds a defect, every other value in that class would find it too, and **vice versa**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "因为有这个假设，每类只要**一个代表（representative）**，不用每个值都测。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "等价类怎么切：4 条规则",
+      "en": "EP procedure",
+      "pages": "37–38, 41–48",
+      "gist": "先看规格给的是哪种条件，再决定切成几类。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "规格写的是",
+            "切成几类"
+          ],
+          "rows": [
+            [
+              {
+                "en": "an area of validity",
+                "zh": "一个有效范围"
+              },
+              "**1 有效 + 2 无效**"
+            ],
+            [
+              {
+                "en": "a min and a max value",
+                "zh": "最小值和最大值"
+              },
+              "**1 有效 + 2 无效**"
+            ],
+            [
+              {
+                "en": "a number of values not treated separately",
+                "zh": "几个值，处理方式一样"
+              },
+              "**1 有效 + 1 无效**"
+            ],
+            [
+              {
+                "en": "“true” and “false” situations",
+                "zh": "真或假"
+              },
+              "真一类，假一类"
+            ]
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "范围 1 到 100：太小、正好、太大，3 类。\n俱乐部的 5 种运动：在名单上的、不在名单上的，2 类。\n会员号第一个字符必须是字母：是字母、不是字母，2 类。"
+        },
+        {
+          "type": "note",
+          "text": "课件第 41 页的题目写 1 到 100，第 42、44 页的答案写成 0 ≤ x ≤ 100。做题时按题目给的范围来。"
+        },
+        {
+          "type": "trap",
+          "text": "**范围**有两头，所以无效的有**两**类（太小、太大）；**名单**没有两头，无效的只有**一**类。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "覆盖率怎么算",
+      "en": "equivalence class coverage",
+      "pages": "39–40",
+      "gist": "测过的类 ÷ 定义的类 × 100%，可以当**停止测试**的标准。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "EC coverage",
+          "zh": "覆盖率 = 测过的等价类数量 ÷ 定义的等价类数量 × 100%。",
+          "en": "**Coverage = number of EC tested / number of EC defined × 100%**."
+        },
+        {
+          "type": "eg",
+          "text": "切出 18 个类，测了 15 个：15 ÷ 18 × 100% = **83.33%**。"
+        },
+        {
+          "type": "trap",
+          "text": "分母是**定义（defined）**的类数，不是输入值的个数，也不是用例的个数。用途是 **exit criteria**：到了定好的百分比就可以停。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "等价类划分的好处",
+      "en": "notes on EP",
+      "pages": "49–50",
+      "gist": "用**最少**的测试，照顾到**每一类**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "把所有可能的输入，减到**最少的一组**，每类还是测得到。",
+              "en": "It cuts the list of possible inputs down to a **minimum set**, and **each partition** is still tested."
+            },
+            {
+              "zh": "类切得对，测试就**准确又省力**。",
+              "en": "With the **right partitions**, testing is **accurate and efficient**."
+            },
+            {
+              "zh": "**每一级**测试都能用。",
+              "en": "It works at **all levels of testing**."
+            },
+            {
+              "zh": "**穷举测试**常常做不到，用它也有好的输入输出覆盖。",
+              "en": "**Exhaustive testing** is often **impossible**; EP still gives good **input and output coverage**."
+            },
+            {
+              "zh": "想更容易找到缺陷，和 **BVA**（边界值分析）**一起用**。",
+              "en": "Combine it with **BVA** to choose data that finds defects."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "EP **不是**穷举测试：正因为穷举做不到，才用 EP。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "software testing",
+      "forms": [
+        "program testing"
+      ],
+      "zh": "软件测试",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "artificial data",
+      "zh": "人造的数据"
+    },
+    {
+      "id": "t03",
+      "en": "anomaly",
+      "forms": [
+        "anomalies"
+      ],
+      "zh": "异常"
+    },
+    {
+      "id": "t04",
+      "en": "non-functional",
+      "zh": "非功能的：快不快、好不好用这类"
+    },
+    {
+      "id": "t05",
+      "en": "presence",
+      "zh": "存在",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "absence",
+      "zh": "不存在",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "verification",
+      "zh": "验证：照规格做对了没有",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "validation testing",
+      "zh": "确认测试：证明满足需求",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "defect testing",
+      "zh": "缺陷测试：想办法找毛病",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "custom software",
+      "zh": "定制软件：专门为一个客户做"
+    },
+    {
+      "id": "t11",
+      "en": "generic product",
+      "forms": [
+        "generic software product"
+      ],
+      "zh": "通用产品：卖给很多人"
+    },
+    {
+      "id": "t12",
+      "en": "requirement",
+      "zh": "需求"
+    },
+    {
+      "id": "t13",
+      "en": "specification",
+      "zh": "规格：写明系统该做什么",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "data corruption",
+      "zh": "数据损坏"
+    },
+    {
+      "id": "t15",
+      "en": "error",
+      "zh": "错误：人犯的错",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "defect",
+      "zh": "缺陷：软件里的毛病",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "fault",
+      "forms": [
+        "faulty"
+      ],
+      "zh": "故障：就是 defect"
+    },
+    {
+      "id": "t18",
+      "en": "bug",
+      "zh": "程序里的虫，也就是 defect"
+    },
+    {
+      "id": "t19",
+      "en": "failure",
+      "zh": "失效：运行时表现不对",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "deviation",
+      "forms": [
+        "deviate"
+      ],
+      "zh": "偏差：和预期不一样"
+    },
+    {
+      "id": "t21",
+      "en": "synonym",
+      "forms": [
+        "synonymous"
+      ],
+      "zh": "同义词"
+    },
+    {
+      "id": "t22",
+      "en": "fit for purpose",
+      "zh": "适合用途",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "test case",
+      "zh": "测试用例",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "input value",
+      "zh": "输入值"
+    },
+    {
+      "id": "t25",
+      "en": "precondition",
+      "zh": "前置条件：运行前要满足的",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "postcondition",
+      "zh": "后置条件：运行后应该是的",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "expected result",
+      "zh": "预期结果",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "positive test",
+      "zh": "正向测试：用正常的输入"
+    },
+    {
+      "id": "t29",
+      "en": "static testing",
+      "forms": [
+        "static test",
+        "static"
+      ],
+      "zh": "静态测试：不运行程序",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "dynamic testing",
+      "forms": [
+        "dynamic test"
+      ],
+      "zh": "动态测试：运行程序",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "defect prevention",
+      "forms": [
+        "prevention"
+      ],
+      "zh": "预防缺陷",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "maintainability",
+      "zh": "可维护性：好不好改",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "portability",
+      "zh": "可移植性：能不能换平台",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "usability",
+      "zh": "易用性",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "review",
+      "zh": "审查：人来看"
+    },
+    {
+      "id": "t36",
+      "en": "inspection",
+      "forms": [
+        "inspected",
+        "inspect"
+      ],
+      "zh": "软件审查：人看，不运行",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "static analysis",
+      "zh": "静态分析：工具来查",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "coding rule",
+      "zh": "编码规则"
+    },
+    {
+      "id": "t39",
+      "en": "compliance with standards",
+      "forms": [
+        "compliance"
+      ],
+      "zh": "符合标准"
+    },
+    {
+      "id": "t40",
+      "en": "conformance",
+      "forms": [
+        "conform",
+        "conforms"
+      ],
+      "zh": "符合、一致"
+    },
+    {
+      "id": "t41",
+      "en": "complementary",
+      "zh": "互补的",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "test design technique",
+      "zh": "测试设计技术"
+    },
+    {
+      "id": "t43",
+      "en": "black-box testing",
+      "forms": [
+        "black-box"
+      ],
+      "zh": "黑盒测试：只看规格",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "white-box testing",
+      "forms": [
+        "white-box"
+      ],
+      "zh": "白盒测试：看代码结构",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "specification-based",
+      "zh": "基于规格的（黑盒）",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "structure-based",
+      "zh": "基于结构的（白盒）",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "experience-based",
+      "zh": "基于经验的",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "test data",
+      "zh": "测试数据",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "test result",
+      "zh": "测试结果",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "test report",
+      "zh": "测试报告",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "test object",
+      "zh": "被测的东西"
+    },
+    {
+      "id": "t52",
+      "en": "point of control",
+      "abbr": "PoC",
+      "forms": [
+        "PoC"
+      ],
+      "zh": "控制点"
+    },
+    {
+      "id": "t53",
+      "en": "point of observation",
+      "abbr": "PoO",
+      "forms": [
+        "PoO"
+      ],
+      "zh": "观察点"
+    },
+    {
+      "id": "t54",
+      "en": "program logic",
+      "zh": "程序逻辑"
+    },
+    {
+      "id": "t55",
+      "en": "equivalence partitioning",
+      "abbr": "EP",
+      "forms": [
+        "EP"
+      ],
+      "zh": "等价类划分",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "equivalence class",
+      "abbr": "EC",
+      "forms": [
+        "equivalence classes",
+        "EC"
+      ],
+      "zh": "等价类：表现一样的一类值",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "partition",
+      "forms": [
+        "partitioned"
+      ],
+      "zh": "分区；切开"
+    },
+    {
+      "id": "t58",
+      "en": "representative",
+      "zh": "代表：每类挑出来的一个",
+      "spell": true
+    },
+    {
+      "id": "t59",
+      "en": "valid",
+      "zh": "有效的"
+    },
+    {
+      "id": "t60",
+      "en": "invalid",
+      "zh": "无效的"
+    },
+    {
+      "id": "t61",
+      "en": "coverage",
+      "zh": "覆盖率：测到了多少",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "exit criteria",
+      "zh": "停止测试的标准",
+      "spell": true
+    },
+    {
+      "id": "t63",
+      "en": "exhaustive testing",
+      "forms": [
+        "exhaustive"
+      ],
+      "zh": "穷举测试：每种输入都测",
+      "spell": true
+    },
+    {
+      "id": "t64",
+      "en": "boundary value analysis",
+      "abbr": "BVA",
+      "forms": [
+        "BVA"
+      ],
+      "zh": "边界值分析"
+    },
+    {
+      "id": "t65",
+      "en": "life cycle",
+      "zh": "生命周期"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "combination",
+      "zh": "组合"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "prepare",
+      "forms": [
+        "preparation"
+      ],
+      "zh": "准备"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "compare",
+      "forms": [
+        "compared"
+      ],
+      "zh": "比对"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "symbol",
+      "zh": "符号"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "minimum",
+      "zh": "最少的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "possible",
+      "zh": "可能的"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "situation",
+      "zh": "情况"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "necessary",
+      "zh": "必要的"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "incorrect",
+      "zh": "不正确的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "undesirable",
+      "zh": "不想要的"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "unwanted",
+      "zh": "不想要的、多余的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "crash",
+      "forms": [
+        "crashes"
+      ],
+      "zh": "崩溃"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "computation",
+      "zh": "计算"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "flaw",
+      "zh": "毛病、瑕疵"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "reveal",
+      "zh": "查出、露出来"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "conclude",
+      "zh": "得出结论"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "remain",
+      "forms": [
+        "remaining",
+        "remains"
+      ],
+      "zh": "剩下"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "confidence",
+      "zh": "信心"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "establish",
+      "zh": "建立"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "satisfy",
+      "zh": "满足"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "determine",
+      "zh": "判断"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "detect",
+      "zh": "发现"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "dose",
+      "zh": "剂量"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "discount",
+      "zh": "折扣"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "misread",
+      "forms": [
+        "misreads"
+      ],
+      "zh": "看错"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "mistake",
+      "zh": "失误"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "tired",
+      "zh": "累的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "output",
+      "zh": "输出"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "ordinary",
+      "zh": "普通的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "formal structure",
+      "zh": "正式的结构"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "predefined",
+      "zh": "事先定好的"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "intensive",
+      "zh": "仔细的、集中的"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "observation",
+      "zh": "观察"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "incomplete",
+      "zh": "没做完的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "additional",
+      "zh": "额外的"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "broader",
+      "zh": "更广的"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "opposing",
+      "zh": "对立的"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "likely",
+      "zh": "很可能的"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "alike",
+      "zh": "一样地"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "assumption",
+      "forms": [
+        "assumed"
+      ],
+      "zh": "假设"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "vice versa",
+      "zh": "反过来也一样"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "efficient",
+      "zh": "省力的、高效的"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "accurate",
+      "zh": "准确的"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "quantity",
+      "zh": "数量"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "salary",
+      "zh": "工资"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "measurement",
+      "zh": "测量"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "senior",
+      "zh": "资深的"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "treat",
+      "forms": [
+        "treats",
+        "treated"
+      ],
+      "zh": "处理、对待"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "A test team ran 5,000 tests and all of them passed. What can the team conclude?",
+        "zh": "测试团队跑了 5,000 个测试，全部通过。他们能得出什么结论？"
+      },
+      "options": [
+        {
+          "en": "The program has no remaining defects",
+          "zh": "程序没有剩下的缺陷",
+          "why": "陷阱：测试证明不了没有错。"
+        },
+        {
+          "en": "The program will never fail during use",
+          "zh": "程序使用时永远不会失效",
+          "why": "never 太绝对。"
+        },
+        {
+          "en": "These tests did not reveal any errors",
+          "zh": "这些测试没有查出错误",
+          "why": "对：只能说没查出，不能说没有。"
+        },
+        {
+          "en": "The customer's needs have all been met",
+          "zh": "客户的需要全部满足了",
+          "why": "通过测试不等于客户满意。"
+        }
+      ],
+      "answer": 2,
+      "explain": "测试能证明错误**存在（presence）**，不能证明错误**不存在（absence）**。",
+      "trap": "看到 no、never、all 这类绝对说法，先想 presence / absence 这一条。",
+      "pages": "5",
+      "topic": "测试的目的"
+    },
+    {
+      "id": "q02",
+      "type": "gap",
+      "stem": {
+        "en": "Testing can reveal the presence of errors, but not their ______.",
+        "zh": "测试能查出错误的存在，但不能证明错误______。"
+      },
+      "answers": [
+        "absence"
+      ],
+      "max": 1,
+      "explain": "**presence**（存在）和 **absence**（不存在）是一对。",
+      "pages": "5",
+      "topic": "测试的目的"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "A tester types negative ages and very long names to make a form crash. Which kind of testing is this?",
+        "zh": "测试员输入负数的年龄、特别长的名字，想让表单崩溃。这是哪种测试？"
+      },
+      "options": [
+        {
+          "en": "Validation testing",
+          "zh": "确认测试",
+          "why": "它要证明软件满足需求。"
+        },
+        {
+          "en": "Defect testing",
+          "zh": "缺陷测试",
+          "why": "对：想办法找出不该有的行为。"
+        },
+        {
+          "en": "Acceptance testing",
+          "zh": "验收测试",
+          "why": "那是客户决定收不收。"
+        },
+        {
+          "en": "Static testing",
+          "zh": "静态测试",
+          "why": "这里程序在运行，是动态的。"
+        }
+      ],
+      "answer": 1,
+      "explain": "想把它**弄坏** → **defect testing**。想证明它**能用** → **validation testing**。",
+      "pages": "6–7",
+      "topic": "测试的两个目标",
+      "variants": [
+        {
+          "stem": {
+            "en": "For custom software, what is the minimum for validation testing?",
+            "zh": "对定制软件来说，确认测试最少要做到什么？"
+          },
+          "options": [
+            {
+              "en": "At least one test for every requirement",
+              "zh": "每条需求至少一个测试",
+              "why": "对。"
+            },
+            {
+              "en": "One test for each combination of features",
+              "zh": "每种功能组合一个测试",
+              "why": "这是通用产品多出来的要求。"
+            },
+            {
+              "en": "One test for each line of the source code",
+              "zh": "每行源代码一个测试",
+              "why": "这是看代码结构，不是看需求。"
+            },
+            {
+              "en": "One test for each member of the team",
+              "zh": "每个组员一个测试",
+              "why": "没有关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**custom** 看**需求文档**，每条至少一个；**generic** 看**所有功能**，加上组合。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "A programmer misreads a rule and types < instead of <=. Later the shop gives a customer the wrong discount. What is the wrong symbol in the code?",
+        "zh": "程序员看错规则，把 <= 打成 <。后来商店给客人算错了折扣。代码里那个错的符号是什么？"
+      },
+      "options": [
+        {
+          "en": "An error",
+          "zh": "错误",
+          "why": "error 是人看错规则这个动作。"
+        },
+        {
+          "en": "A failure",
+          "zh": "失效",
+          "why": "failure 是客人拿到错的折扣。"
+        },
+        {
+          "en": "A validation",
+          "zh": "确认",
+          "why": "这是一种检查，不是毛病。"
+        },
+        {
+          "en": "A defect",
+          "zh": "缺陷",
+          "why": "对：软件里的毛病。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**看错规则** = error，**写错的符号** = defect，**折扣算错** = failure。",
+      "trap": "先问：说的是**人**、是**代码**，还是**运行时的表现**？",
+      "pages": "9–11",
+      "topic": "error、defect、failure",
+      "variants": [
+        {
+          "stem": {
+            "en": "A nurse sees the wrong dose on the screen because of a mistake in the code. What is the wrong dose on the screen?",
+            "zh": "因为代码里有毛病，护士在屏幕上看到错的剂量。屏幕上错的剂量是什么？"
+          },
+          "options": [
+            {
+              "en": "A failure",
+              "zh": "失效",
+              "why": "对：外面看得到，偏离了预期结果。"
+            },
+            {
+              "en": "An error",
+              "zh": "错误",
+              "why": "error 是人的动作。"
+            },
+            {
+              "en": "A defect",
+              "zh": "缺陷",
+              "why": "defect 在代码里面。"
+            },
+            {
+              "en": "A bug",
+              "zh": "bug（程序里的虫）",
+              "why": "bug 就是 defect 的同义词。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**外面看得到**的偏差 → **failure**。"
+        },
+        {
+          "stem": {
+            "en": "A tired developer forgets one of the pricing rules while coding. What is this mistake called?",
+            "zh": "一位很累的开发者写代码时忘了一条定价规则。这个失误叫什么？"
+          },
+          "options": [
+            {
+              "en": "A failure",
+              "zh": "失效",
+              "why": "还没有运行，没有表现出来。"
+            },
+            {
+              "en": "A fault",
+              "zh": "故障",
+              "why": "fault 在软件里，是 defect 的同义词。"
+            },
+            {
+              "en": "An error",
+              "zh": "错误",
+              "why": "对：a human action。"
+            },
+            {
+              "en": "A deviation",
+              "zh": "偏差",
+              "why": "这是用来定义 failure 的词。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**人的动作** → **error**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "stem": {
+        "en": "When a person does something that leads to an incorrect result, this human action is called an ______.",
+        "zh": "人做的、产生不正确结果的动作，叫______。"
+      },
+      "answers": [
+        "error"
+      ],
+      "max": 1,
+      "explain": "**error** 是人犯的，**defect** 在软件里，**failure** 在运行时。",
+      "pages": "10",
+      "topic": "error、defect、failure"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Which pair of words are synonyms in software testing?",
+        "zh": "软件测试里，哪一对词是同义词？"
+      },
+      "options": [
+        {
+          "en": "Error and failure",
+          "zh": "错误和失效",
+          "why": "一个是人的动作，一个是运行时的表现。"
+        },
+        {
+          "en": "Fault and defect",
+          "zh": "fault 和 defect",
+          "why": "对：bug 也是同一个意思。"
+        },
+        {
+          "en": "Failure and bug",
+          "zh": "失效和 bug",
+          "why": "bug 在软件里，failure 在外面看得到。"
+        },
+        {
+          "en": "Error and bug",
+          "zh": "错误和 bug",
+          "why": "error 是人的动作。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Defect = Fault = Bug**。",
+      "pages": "10",
+      "topic": "error、defect、failure"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "A program contains a defect, but no failure has ever been seen. Is this possible?",
+        "zh": "一个程序里有缺陷，但从来没有看到失效。可能吗？"
+      },
+      "options": [
+        {
+          "en": "No, every defect causes a failure at once",
+          "zh": "不可能，每个缺陷都会马上引起失效",
+          "why": "错：课件用的是 may。"
+        },
+        {
+          "en": "No, a defect and a failure are the same thing",
+          "zh": "不可能，缺陷和失效是同一个东西",
+          "why": "错：不是同义词。"
+        },
+        {
+          "en": "Yes, if failures are caused only by the users",
+          "zh": "可能，如果失效都只是用户造成的",
+          "why": "错：失效是缺陷的效果。"
+        },
+        {
+          "en": "Yes, if the faulty code has never been executed",
+          "zh": "可能，如果有毛病的代码从来没运行过",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "缺陷要在**运行时碰到**，才**可能（may）**引起失效。",
+      "pages": "10–12",
+      "topic": "error、defect、failure"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "Which statement about software testing is correct?",
+        "zh": "关于软件测试，哪句对？"
+      },
+      "options": [
+        {
+          "en": "It covers both static and dynamic activities",
+          "zh": "它包括静态和动态的活动",
+          "why": "对。"
+        },
+        {
+          "en": "It begins only when all the code is finished",
+          "zh": "代码全部写完才开始",
+          "why": "错：贯穿整个生命周期。"
+        },
+        {
+          "en": "It checks programs but never documents",
+          "zh": "它只查程序，从不查文档",
+          "why": "错：还包括相关的工作产品。"
+        },
+        {
+          "en": "It has no need for planning or preparation",
+          "zh": "它不需要计划和准备",
+          "why": "错：包括计划、准备、评估。"
+        }
+      ],
+      "answer": 0,
+      "explain": "测试 = 整个生命周期里的**静态 + 动态**活动，包括**计划、准备、评估**。",
+      "pages": "13",
+      "topic": "测试的定义"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "An app does exactly what its specification says, but the customers say it is not what they need. What is the situation?",
+        "zh": "一个应用完全照规格做，可是客户说这不是他们要的。这是什么情况？"
+      },
+      "options": [
+        {
+          "en": "Validation is fine, but verification failed",
+          "zh": "确认没问题，验证没通过",
+          "why": "对调了。"
+        },
+        {
+          "en": "Both verification and validation failed",
+          "zh": "验证和确认都没通过",
+          "why": "照规格做对了，验证是通过的。"
+        },
+        {
+          "en": "Verification is fine, but validation failed",
+          "zh": "验证没问题，确认没通过",
+          "why": "对：做对了，但不是对的产品。"
+        },
+        {
+          "en": "Both are fine, because the tests passed",
+          "zh": "都没问题，因为测试通过了",
+          "why": "客户不要，确认就没通过。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Verification**：照规格做对了没有。**Validation**：是不是客户要的。",
+      "pages": "14",
+      "topic": "确认和验证",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which question does verification ask?",
+            "zh": "验证（verification）问的是哪个问题？"
+          },
+          "options": [
+            {
+              "en": "Are we building the right product?",
+              "zh": "我们在做对的产品吗？",
+              "why": "这是 validation。"
+            },
+            {
+              "en": "Are we building the product right?",
+              "zh": "我们把产品做对了吗？",
+              "why": "对：right 在后面。"
+            },
+            {
+              "en": "Are we building the product cheaply?",
+              "zh": "我们做得便宜吗？",
+              "why": "这是项目管理的事。"
+            },
+            {
+              "en": "Are we building the product quickly?",
+              "zh": "我们做得快吗？",
+              "why": "这是项目管理的事。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**product right** = verification；**right product** = validation。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "gap",
+      "stem": {
+        "en": "“Are we building the right product?” is the question asked by ______.",
+        "zh": "“我们在做对的产品吗？”是______问的问题。（一个词）"
+      },
+      "answers": [
+        "validation"
+      ],
+      "max": 1,
+      "explain": "**right product** → **validation**（确认）。",
+      "pages": "14",
+      "topic": "确认和验证"
+    },
+    {
+      "id": "q11",
+      "type": "gap",
+      "stem": {
+        "en": "V&V should give people confidence that a system is fit for ______.",
+        "zh": "V&V 要让人有信心，相信系统适合______。"
+      },
+      "answers": [
+        "purpose"
+      ],
+      "max": 1,
+      "explain": "**fit for purpose** = 适合它的用途。",
+      "pages": "15",
+      "topic": "V&V 的目的"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Which item is NOT part of a test case?",
+        "zh": "哪一项不是测试用例的一部分？"
+      },
+      "options": [
+        {
+          "en": "Input values",
+          "zh": "输入值",
+          "why": "是。"
+        },
+        {
+          "en": "Expected results",
+          "zh": "预期结果",
+          "why": "是。"
+        },
+        {
+          "en": "Execution preconditions",
+          "zh": "执行前置条件",
+          "why": "是。"
+        },
+        {
+          "en": "The salary of the tester",
+          "zh": "测试员的工资",
+          "why": "对，它不是。"
+        }
+      ],
+      "answer": 3,
+      "explain": "4 样：**input values、execution preconditions、expected results、execution postconditions**。",
+      "pages": "16",
+      "topic": "测试用例",
+      "variants": [
+        {
+          "stem": {
+            "en": "A tester uses only normal, correct inputs. What is missing from the test cases?",
+            "zh": "测试员只用了正常、正确的输入。测试用例里缺了什么？"
+          },
+          "options": [
+            {
+              "en": "Tests with wrong input",
+              "zh": "用错误输入的测试",
+              "why": "对：只有正向测试还不够。"
+            },
+            {
+              "en": "Expected results",
+              "zh": "预期结果",
+              "why": "题目没有说没写预期结果。"
+            },
+            {
+              "en": "A release version",
+              "zh": "发布版本",
+              "why": "它不是用例的内容。"
+            },
+            {
+              "en": "Static analysis",
+              "zh": "静态分析",
+              "why": "它是另一种测试。"
+            }
+          ],
+          "answer": 0,
+          "explain": "课件的奖金例子也只有 **positive tests**。错误的输入同样要测。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Which of these is a dynamic test?",
+        "zh": "哪一个是动态测试？"
+      },
+      "options": [
+        {
+          "en": "Two people read the design document together",
+          "zh": "两个人一起读设计文档",
+          "why": "审查，静态。"
+        },
+        {
+          "en": "A tool checks the source code against coding rules",
+          "zh": "工具照编码规则检查源代码",
+          "why": "静态分析。工具没有运行程序。"
+        },
+        {
+          "en": "A tester runs the program and watches the output",
+          "zh": "测试员运行程序，观察输出",
+          "why": "对：有运行。"
+        },
+        {
+          "en": "A compiler reports a syntax problem in a file",
+          "zh": "编译器报告文件里的语法问题",
+          "why": "静态分析，程序还没运行。"
+        }
+      ],
+      "answer": 2,
+      "explain": "分界线只有一条：**有没有运行程序（execution）**。",
+      "trap": "“用了工具”不等于动态。看**程序**有没有跑。",
+      "pages": "18–19, 22",
+      "topic": "静态和动态"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "What is the main goal of static testing?",
+        "zh": "静态测试的主要目标是什么？"
+      },
+      "options": [
+        {
+          "en": "Defect prevention",
+          "zh": "预防缺陷",
+          "why": "对。"
+        },
+        {
+          "en": "Performance measurement",
+          "zh": "测量性能",
+          "why": "要运行才测得出。"
+        },
+        {
+          "en": "Customer acceptance",
+          "zh": "客户验收",
+          "why": "那是用户测试。"
+        },
+        {
+          "en": "Faster execution",
+          "zh": "运行得更快",
+          "why": "它不改运行速度。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Defect prevention**：早点发现，免得影响后面，省得以后大改。",
+      "pages": "20–21",
+      "topic": "静态测试"
+    },
+    {
+      "id": "q15",
+      "type": "gap",
+      "stem": {
+        "en": "The main goal of static testing is defect ______.",
+        "zh": "静态测试的主要目标是缺陷______。"
+      },
+      "answers": [
+        "prevention"
+      ],
+      "max": 1,
+      "explain": "**prevention** = 预防。",
+      "pages": "21",
+      "topic": "静态测试"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Requirements are written in ordinary English sentences. Which static technique can check them?",
+        "zh": "需求是用普通英文句子写的。哪种静态办法能检查它们？"
+      },
+      "options": [
+        {
+          "en": "Static analysis by a tool",
+          "zh": "工具做的静态分析",
+          "why": "它只能查有正式结构的文档。"
+        },
+        {
+          "en": "White-box testing",
+          "zh": "白盒测试",
+          "why": "它是动态的，要看代码。"
+        },
+        {
+          "en": "Review by people",
+          "zh": "人来审查",
+          "why": "对：人能读普通文字。"
+        },
+        {
+          "en": "Running the compiler",
+          "zh": "运行编译器",
+          "why": "编译器只看源代码。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Static analysis** 只用于有**正式结构**的文档（源代码、UML 图）；其他的靠**人审**。",
+      "pages": "22",
+      "topic": "审查和静态分析"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Which of the following can a software inspection NOT check?",
+        "zh": "哪一项是软件审查查不了的？"
+      },
+      "options": [
+        {
+          "en": "Whether the code follows the company standard",
+          "zh": "代码合不合公司标准",
+          "why": "能查：compliance with standards。"
+        },
+        {
+          "en": "Whether pages load fast enough for users",
+          "zh": "页面对用户来说加载得够不够快",
+          "why": "对：性能要运行才知道。"
+        },
+        {
+          "en": "Whether the design matches its specification",
+          "zh": "设计符不符合规格",
+          "why": "能查：conformance with a specification。"
+        },
+        {
+          "en": "Whether the program will be easy to maintain",
+          "zh": "程序好不好维护",
+          "why": "能查：maintainability。"
+        }
+      ],
+      "answer": 1,
+      "explain": "审查查不了**性能、易用性**这类非功能特性，也查不了**客户真实的需求**。",
+      "pages": "25–26",
+      "topic": "审查的限制",
+      "variants": [
+        {
+          "stem": {
+            "en": "Only half of a system has been written. Why can it already be inspected?",
+            "zh": "系统只写了一半。为什么已经可以审查了？"
+          },
+          "options": [
+            {
+              "en": "Because inspections always use the final version",
+              "zh": "因为审查总是用最终版本",
+              "why": "反了。"
+            },
+            {
+              "en": "Because inspections are done by the customers",
+              "zh": "因为审查由客户来做",
+              "why": "课件没有这样说。"
+            },
+            {
+              "en": "Because the finished half can never contain defects",
+              "zh": "因为写完的一半不会有缺陷",
+              "why": "没有根据。"
+            },
+            {
+              "en": "Because inspections do not execute the system",
+              "zh": "因为审查不用运行系统",
+              "why": "对：没做完也能审。"
+            }
+          ],
+          "answer": 3,
+          "explain": "审查**不用运行**，所以**没做完的版本**也能审，不用多花钱。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "How are inspections and testing related?",
+        "zh": "审查和测试是什么关系？"
+      },
+      "options": [
+        {
+          "en": "They are complementary, and both should be used",
+          "zh": "它们互补，两个都应该用",
+          "why": "对。"
+        },
+        {
+          "en": "They are opposing, so a team must choose one",
+          "zh": "它们对立，团队要选一个",
+          "why": "错：not opposing。"
+        },
+        {
+          "en": "Inspections make all later testing unnecessary",
+          "zh": "审查以后就不用再测试",
+          "why": "错：性能等审查查不了。"
+        },
+        {
+          "en": "Testing must always come before inspections",
+          "zh": "测试一定要在审查之前",
+          "why": "课件没有这样说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两个**互补（complementary）**，V&V 过程里都要用。",
+      "pages": "26",
+      "topic": "审查和测试"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "Test cases are written from the code structure. What is another name for this technique?",
+        "zh": "测试用例是照代码结构写的。这种技术的另一个名字是什么？"
+      },
+      "options": [
+        {
+          "en": "Black-box testing",
+          "zh": "黑盒测试",
+          "why": "黑盒看规格，不看代码。"
+        },
+        {
+          "en": "Experience-based testing",
+          "zh": "基于经验的测试",
+          "why": "它靠人的经验。"
+        },
+        {
+          "en": "White-box testing",
+          "zh": "白盒测试",
+          "why": "对：structure-based = white-box。"
+        },
+        {
+          "en": "Release testing",
+          "zh": "发布测试",
+          "why": "它是测试的一个阶段。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**structure-based = white-box**；**specification-based = black-box**。",
+      "pages": "27, 33",
+      "topic": "测试设计技术",
+      "variants": [
+        {
+          "stem": {
+            "en": "A senior tester tries the date field first, because similar projects often had defects there. Which technique is this?",
+            "zh": "一位资深测试员先试日期栏，因为类似的项目常在那里出缺陷。这是哪种技术？"
+          },
+          "options": [
+            {
+              "en": "Specification-based",
+              "zh": "基于规格",
+              "why": "它看规格来设计。"
+            },
+            {
+              "en": "Structure-based",
+              "zh": "基于结构",
+              "why": "它看代码结构。"
+            },
+            {
+              "en": "Static analysis",
+              "zh": "静态分析",
+              "why": "它用工具查代码，不运行。"
+            },
+            {
+              "en": "Experience-based",
+              "zh": "基于经验",
+              "why": "对：知道哪里容易出错。"
+            }
+          ],
+          "answer": 3,
+          "explain": "知道**哪里容易有缺陷（likely defects）** → **experience-based**。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "In the software testing process, what does the step “run program with test data” produce?",
+        "zh": "测试过程里，“用测试数据运行程序”这一步产出什么？"
+      },
+      "options": [
+        {
+          "en": "Test cases",
+          "zh": "测试用例",
+          "why": "第 1 步的产出。"
+        },
+        {
+          "en": "Test results",
+          "zh": "测试结果",
+          "why": "对：第 3 步的产出。"
+        },
+        {
+          "en": "Test data",
+          "zh": "测试数据",
+          "why": "第 2 步的产出。"
+        },
+        {
+          "en": "Test reports",
+          "zh": "测试报告",
+          "why": "第 4 步的产出。"
+        }
+      ],
+      "answer": 1,
+      "explain": "4 步的产出依次是：**test cases → test data → test results → test reports**。",
+      "pages": "28",
+      "topic": "测试过程",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is the correct order of the software testing process?",
+            "zh": "测试过程的正确顺序是什么？"
+          },
+          "options": [
+            {
+              "en": "Prepare data, design cases, run, compare",
+              "zh": "准备数据、设计用例、运行、比对",
+              "why": "用例要先设计，才知道准备什么数据。"
+            },
+            {
+              "en": "Design cases, run, prepare data, compare",
+              "zh": "设计用例、运行、准备数据、比对",
+              "why": "没有数据就没法运行。"
+            },
+            {
+              "en": "Design cases, prepare data, run, compare",
+              "zh": "设计用例、准备数据、运行、比对",
+              "why": "对。"
+            },
+            {
+              "en": "Run, compare, design cases, prepare data",
+              "zh": "运行、比对、设计用例、准备数据",
+              "why": "顺序全乱了。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**Design → Prepare → Run → Compare**。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "gap",
+      "stem": {
+        "en": "In the last step of the testing process, the test results are compared to the test ______.",
+        "zh": "测试过程的最后一步，拿测试结果和测试______比对。"
+      },
+      "answers": [
+        "cases"
+      ],
+      "max": 1,
+      "explain": "图上有一条线，从 **test cases** 直接拉到最后一步。",
+      "pages": "28",
+      "topic": "测试过程"
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "In black-box testing, where are the point of control and the point of observation?",
+        "zh": "黑盒测试里，控制点和观察点在哪里？"
+      },
+      "options": [
+        {
+          "en": "Both are inside the test object",
+          "zh": "两个都在测试对象里面",
+          "why": "这是白盒。"
+        },
+        {
+          "en": "Control is inside, observation is outside",
+          "zh": "控制在里面，观察在外面",
+          "why": "黑盒进不去里面。"
+        },
+        {
+          "en": "Control is outside, observation is inside",
+          "zh": "控制在外面，观察在里面",
+          "why": "黑盒看不到里面。"
+        },
+        {
+          "en": "Both are outside the test object",
+          "zh": "两个都在测试对象外面",
+          "why": "对：只能给输入、看输出。"
+        }
+      ],
+      "answer": 3,
+      "explain": "黑盒：**PoC、PoO 都在外面**，只能选输入、看输出。",
+      "pages": "30–34",
+      "topic": "黑盒和白盒"
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "An online form accepts a quantity from 5 to 20. How many equivalence classes should be defined?",
+        "zh": "网上表单接受的数量是 5 到 20。应该定义几个等价类？"
+      },
+      "options": [
+        {
+          "en": "One",
+          "zh": "1 个",
+          "why": "还有不接受的值要分。"
+        },
+        {
+          "en": "Two",
+          "zh": "2 个",
+          "why": "陷阱：无效的有太小、太大两类。"
+        },
+        {
+          "en": "Three",
+          "zh": "3 个",
+          "why": "对：小于 5、5 到 20、大于 20。"
+        },
+        {
+          "en": "Sixteen",
+          "zh": "16 个",
+          "why": "那是把每个值都当成一类。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**范围** → **1 个有效 + 2 个无效** = 3 类。",
+      "trap": "范围有两头，所以无效的有两类。",
+      "pages": "36–38, 42–44",
+      "topic": "等价类划分",
+      "variants": [
+        {
+          "stem": {
+            "en": "A café takes orders for tea, coffee or juice, and treats all three in the same way. How many equivalence classes should be defined?",
+            "zh": "咖啡店接受茶、咖啡、果汁，三样的处理方式一样。应该定义几个等价类？"
+          },
+          "options": [
+            {
+              "en": "Three, one for each drink",
+              "zh": "3 个，每种饮料一个",
+              "why": "处理方式一样，不用分开。"
+            },
+            {
+              "en": "Two, one valid and one invalid",
+              "zh": "2 个，一个有效、一个无效",
+              "why": "对：名单上的、不在名单上的。"
+            },
+            {
+              "en": "Four, three valid and one invalid",
+              "zh": "4 个，3 个有效、1 个无效",
+              "why": "三样不分开处理，算 1 个有效类。"
+            },
+            {
+              "en": "Three, one valid and two invalid",
+              "zh": "3 个，1 个有效、2 个无效",
+              "why": "这是范围的规则，名单没有两头。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**几个值不分开处理** → **1 有效 + 1 无效**。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "Why is one test value enough for each equivalence class?",
+        "zh": "为什么每个等价类测一个值就够？"
+      },
+      "options": [
+        {
+          "en": "All values in the class are assumed to behave alike",
+          "zh": "假设同一类的值表现都一样",
+          "why": "对：一个查得出，同类都查得出。"
+        },
+        {
+          "en": "The other values in the class are always invalid",
+          "zh": "同一类里别的值都是无效的",
+          "why": "错：同一类要么都有效，要么都无效。"
+        },
+        {
+          "en": "The program can store only one value at a time",
+          "zh": "程序一次只能存一个值",
+          "why": "没有关系。"
+        },
+        {
+          "en": "The tester has already read the source code",
+          "zh": "测试员已经读过源代码",
+          "why": "EP 是黑盒，不看代码。"
+        }
+      ],
+      "answer": 0,
+      "explain": "EP 的**假设**：同一类的值**表现相似**，所以挑一个**代表**就行。",
+      "pages": "36",
+      "topic": "等价类划分"
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "A tester defined 8 equivalence classes and tested 6 of them. What is the equivalence class coverage?",
+        "zh": "测试员定义了 8 个等价类，测了 6 个。等价类覆盖率是多少？"
+      },
+      "options": [
+        {
+          "en": "60%",
+          "zh": "60%",
+          "why": "不是直接把 6 变成 60%。"
+        },
+        {
+          "en": "48%",
+          "zh": "48%",
+          "why": "这是 6 乘 8。"
+        },
+        {
+          "en": "133%",
+          "zh": "133%",
+          "why": "分子分母倒过来了。"
+        },
+        {
+          "en": "75%",
+          "zh": "75%",
+          "why": "对：6 ÷ 8 × 100%。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**测过的 ÷ 定义的 × 100%** = 6 ÷ 8 × 100% = **75%**。",
+      "pages": "39",
+      "topic": "等价类覆盖率",
+      "variants": [
+        {
+          "stem": {
+            "en": "What can equivalence class coverage be used for?",
+            "zh": "等价类覆盖率可以拿来做什么？"
+          },
+          "options": [
+            {
+              "en": "To choose the programming language",
+              "zh": "选编程语言",
+              "why": "没有关系。"
+            },
+            {
+              "en": "To decide when testing can stop",
+              "zh": "决定什么时候可以停止测试",
+              "why": "对：exit criteria。"
+            },
+            {
+              "en": "To prove that no defects remain",
+              "zh": "证明没有剩下的缺陷",
+              "why": "测试证明不了没有错。"
+            },
+            {
+              "en": "To calculate the price of the software",
+              "zh": "算软件的价钱",
+              "why": "没有关系。"
+            }
+          ],
+          "answer": 1,
+          "explain": "它可以当 **exit criteria**（停止测试的标准）。"
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "stem": {
+        "en": "Which statement about equivalence partitioning is correct?",
+        "zh": "关于等价类划分，哪句对？"
+      },
+      "options": [
+        {
+          "en": "It can be used only for unit testing",
+          "zh": "只能用在单元测试",
+          "why": "错：每一级都能用。"
+        },
+        {
+          "en": "It reduces the number of tests that are needed",
+          "zh": "它减少需要的测试数量",
+          "why": "对：减到最少的一组。"
+        },
+        {
+          "en": "It is another name for exhaustive testing",
+          "zh": "它是穷举测试的另一个名字",
+          "why": "错：正因为穷举做不到才用它。"
+        },
+        {
+          "en": "It must not be combined with other techniques",
+          "zh": "不能和别的技术一起用",
+          "why": "错：可以和 BVA 一起用。"
+        }
+      ],
+      "answer": 1,
+      "explain": "EP 用**最少**的测试照顾到每一类，**每一级**都能用，还可以配 **BVA**。",
+      "pages": "49–50",
+      "topic": "EP 的好处"
+    }
+  ]
+}
