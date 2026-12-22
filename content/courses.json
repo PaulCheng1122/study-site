@@ -117,6 +117,13 @@
           "en": "Data Warehousing: Concepts, Architecture, ETL and DBMS Requirements",
           "zh": "数据仓库：定义、好处和问题、架构、ETL、对 DBMS 的要求",
           "source": "Topic 3，第 1–37 页"
+        },
+        {
+          "id": "w12-2",
+          "label": "第 12 周 ②",
+          "en": "Data Marts, Kimball and Inmon, and Dimensional Modeling",
+          "zh": "数据集市、Kimball 和 Inmon、星型和雪花模式、维度建模四步",
+          "source": "Topic 3，第 38–77 页"
         }
       ]
     }

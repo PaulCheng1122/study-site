@@ -1,0 +1,3195 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "数据集市是什么",
+      "en": "data mart",
+      "pages": "38",
+      "gist": "**数据集市**只装公司数据的**一部分**，给一个部门或一个业务流程做分析用。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Data mart",
+          "zh": "一个数据库，只装公司数据的一个**子集**，满足一小群人的分析需求。",
+          "en": "It is a database with only a **subset of corporate data**. It serves the **analytical requirements** of one **business unit**, or of users who study the same **business process**."
+        },
+        {
+          "type": "eg",
+          "text": "业务单位：销售部门（Sales）。\n业务流程：卖房（property sales）。几个部门的人都要分析卖房，也可以共用一个数据集市。"
+        },
+        {
+          "type": "trap",
+          "text": "数据集市也是用来**分析**的，不是业务数据库。它和数据仓库的差别是**范围**：一个部门或流程，对整个公司。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "为什么建数据集市（一）：用起来好",
+      "en": "reasons for data marts: use",
+      "pages": "39",
+      "gist": "给用户的 4 个好处：**常用的数据**、**合用的形式**、**更快**、**结构对口**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "让用户拿到自己**最常分析**的数据。",
+              "en": "Users can reach the data they **analyze most often**."
+            },
+            {
+              "zh": "数据的样子，符合一群用户**共同的看法**。",
+              "en": "The data has a form that fits the **collective view** of a group of users."
+            },
+            {
+              "zh": "要访问的数据少了，**响应时间**变短。",
+              "en": "There is **less data** to access, so the **response time** is better."
+            },
+            {
+              "zh": "数据的结构，正好适合**最终用户工具**。",
+              "en": "The data is **structured** in the way the **end-user access tools** need."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "变快的原因是**数据量小了**（volume reduced），不是机器更好。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "为什么建数据集市（二）：建起来易",
+      "en": "reasons for data marts: building",
+      "pages": "40",
+      "gist": "和企业级数据仓库（EDW）比：**更简单**、**更便宜**、**用户更清楚**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "建一个数据集市，比建全公司的数据仓库**简单**。",
+              "en": "A data mart is **simpler** to build than an **enterprise-wide** data warehouse."
+            },
+            {
+              "zh": "**成本**通常更低。",
+              "en": "It normally **costs less**."
+            },
+            {
+              "zh": "将来谁用，更容易说清楚，也更容易争取到他们的**支持**。",
+              "en": "Its **future users** are easier to define, so it is easier to **get their support**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这三条都是**和 EDW 比**。题目换成“数据集市比 EDW 更全面”，就错了。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "设计数据仓库，从哪开始",
+      "en": "where to start",
+      "pages": "41–42",
+      "gist": "很多公司先建**数据集市**，避开一上来就很复杂；最终目标还是**数据仓库**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "开始前要问：哪些用户需求最重要？先放哪些数据？",
+              "en": "First ask: which **user requirements** matter most, and which **data** comes first?"
+            },
+            {
+              "zh": "还要问：项目要不要**缩小**？缩小以后的基础设施，将来撑得起全公司的仓库吗？",
+              "en": "Also ask: should the project be **scaled down**, and could it still grow into a full **enterprise-wide** warehouse?"
+            },
+            {
+              "zh": "很少有设计者愿意一次就满足**所有**用户需求。",
+              "en": "Few designers want to promise a design that meets **all** needs **at one time**."
+            },
+            {
+              "zh": "数据集市是**过渡**办法，最终还是要建出支持整个企业的仓库。",
+              "en": "Data marts are an **interim** solution. The **ultimate goal** is still a warehouse for the whole enterprise."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "interim = 过渡的，ultimate = 最终的。建数据集市**没有改变**最终目标。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "需求怎么来：访谈两种人",
+      "en": "interviews: top-down and bottom-up",
+      "pages": "43–44",
+      "gist": "访谈**业务用户**得到需求（自顶向下），访谈**管系统的人**得到数据源（自底向上）。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Top-down view",
+              "name": "自顶向下",
+              "zh": "从**用户需求**看。访谈市场、财务、销售的人，得到一份**排好优先级**的需求。",
+              "en": "It starts from **user requirements**. Talks with marketing, finance and sales users give a **prioritized** list."
+            },
+            {
+              "term": "Bottom-up view",
+              "name": "自底向上",
+              "zh": "从**有哪些数据源**看。访谈管业务系统的人，找出数据**干净、有效、一致**，而且今后几年还有人维护的来源。",
+              "en": "It starts from the **available data sources**. Staff who run the operational systems say which sources are **clean, valid and consistent**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向容易反：**用户需求**在上（top-down），**数据源**在下（bottom-up）。"
+        },
+        {
+          "type": "note",
+          "text": "仓库里数据库这一部分，用一种叫 **dimensionality modeling**（维度建模）的技术来描述，后面几张卡讲。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "两大方法：Inmon 和 Kimball",
+      "en": "two development methodologies",
+      "pages": "45–46",
+      "gist": "**Inmon** 先建大的、统一的；**Kimball** 先建小的，再合起来。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "主要优点",
+            "主要缺点"
+          ],
+          "rows": [
+            [
+              "**Inmon** Corporate Information Factory (CIF)",
+              {
+                "en": "a consistent, comprehensive view",
+                "zh": "有望给出全公司一致、全面的数据视图"
+              },
+              {
+                "en": "a large, complex project",
+                "zh": "可能在规定的时间、预算内做不出成果"
+              }
+            ],
+            [
+              "**Kimball** Business Dimensional Lifecycle",
+              {
+                "en": "a scaled-down project",
+                "zh": "更容易按时、按预算让人看到价值"
+              },
+              {
+                "en": "a consistent view may be hard to reach",
+                "zh": "各团队用不同的系统先后建，最后难统一"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两家的优缺点正好**对调**：一家全面但项目太大，一家项目小但难统一。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "Kimball 从哪一步开始",
+      "en": "Kimball's starting point",
+      "pages": "47",
+      "gist": "先找出公司要什么**信息**、涉及哪些**业务流程**，写成一张**总线矩阵**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Analytical themes",
+              "zh": "信息需求，也叫分析主题"
+            },
+            {
+              "en": "Business processes",
+              "zh": "相关的业务流程"
+            },
+            {
+              "en": "Data Warehouse Bus Matrix",
+              "zh": "得到一份关键文件：总线矩阵"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "目标是建一套能满足**整个企业**信息需求的基础设施。",
+              "en": "The aim is an infrastructure for **all the information needs** of the enterprise."
+            },
+            {
+              "zh": "建 EDW 时用的是**新的**方法和技术。",
+              "en": "It builds the EDW with **new methods and techniques**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "Kimball 虽然先建小的数据集市，目标仍然是**整个企业**。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "总线矩阵",
+      "en": "Data Warehouse Bus Matrix",
+      "pages": "48–49",
+      "gist": "一张表：**行**是业务流程，**列**是维度，打 X 表示这个流程要用这个维度分析。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "业务流程",
+            "Date",
+            "Product",
+            "Store",
+            "Customer"
+          ],
+          "rows": [
+            [
+              "Purchase Orders 采购",
+              "X",
+              "X",
+              "",
+              ""
+            ],
+            [
+              "Store Inventory 门店库存",
+              "X",
+              "X",
+              "X",
+              ""
+            ],
+            [
+              "Store Sales 门店销售",
+              "X",
+              "X",
+              "X",
+              "X"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它列出**所有关键业务流程**，还标出每个流程**怎么分析**。",
+              "en": "It lists **all key business processes** and shows **how each one will be analysed**."
+            },
+            {
+              "zh": "用它来挑**第一个数据集市**。第一个很关键，后面的都要和它合得起来。",
+              "en": "It helps to choose the **first data mart**, which prepares the way for **integrating** the later ones."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "表格只取了课件例子的一部分。课件里还有 Vendor、Shipper、Promo 等维度。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "Kimball 怎么往下做",
+      "en": "how the lifecycle works",
+      "pages": "50–51",
+      "gist": "**增量、迭代**地一个个建数据集市，最后合成 **EDW**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Technology track",
+              "name": "技术线",
+              "zh": "图上最上面一条。",
+              "en": "The **top** track."
+            },
+            {
+              "term": "Data track",
+              "name": "数据线",
+              "zh": "中间一条，维度建模在这里。",
+              "en": "The **middle** track, with dimensional modeling."
+            },
+            {
+              "term": "Business intelligence (BI) applications track",
+              "name": "商业智能应用线",
+              "zh": "最下面一条。",
+              "en": "The **bottom** track."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每个数据集市都用维度建模，得到的数据模型叫**星型模式**。",
+              "en": "Each data mart gets a data model by dimensional modeling: a **star schema**."
+            },
+            {
+              "zh": "最后交付的是**整套**：仓库、即席查询工具、报表、高级分析，还有用户的**培训和支持**。",
+              "en": "The final delivery is the **entire solution**: warehouse, tools, reports, analytics, plus **training and support**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**incremental** 是一块一块加，**iterative** 是一轮一轮重复做。两个词都用来说 Kimball。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "生命周期图",
+      "en": "the lifecycle diagram",
+      "pages": "52",
+      "gist": "先**计划**，再**定需求**，三条线同时走，然后**部署**，最后**维护和扩展**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Project Planning",
+              "zh": "项目计划"
+            },
+            {
+              "en": "Business Requirements Definition",
+              "zh": "定义业务需求"
+            },
+            {
+              "en": "Three tracks",
+              "zh": "三条线同时走"
+            },
+            {
+              "en": "Deployment",
+              "zh": "部署"
+            },
+            {
+              "en": "Maintenance and Growth",
+              "zh": "维护和扩展"
+            }
+          ]
+        },
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Technology",
+              "zh": "技术线",
+              "items": [
+                {
+                  "term": "Technical Architecture Design",
+                  "name": "技术架构设计"
+                },
+                {
+                  "term": "Product Selection & Installation",
+                  "name": "选产品、安装"
+                }
+              ]
+            },
+            {
+              "en": "Data",
+              "zh": "数据线",
+              "items": [
+                {
+                  "term": "Dimensional Modeling",
+                  "name": "维度建模"
+                },
+                {
+                  "term": "Physical Design",
+                  "name": "物理设计"
+                },
+                {
+                  "term": "ETL Design & Development",
+                  "name": "ETL 设计和开发"
+                }
+              ]
+            },
+            {
+              "en": "BI",
+              "zh": "商业智能线",
+              "items": [
+                {
+                  "term": "BI Application Specification",
+                  "name": "BI 应用的规格"
+                },
+                {
+                  "term": "BI Application Development",
+                  "name": "BI 应用开发"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**ETL 设计**在**数据线**，不在技术线。**Project Management** 贯穿全程。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "维度建模：两种表",
+      "en": "dimensionality modeling",
+      "pages": "53",
+      "gist": "一张**事实表**，加几张小的**维度表**。目标是让人看得懂，又查得快。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Dimensionality modeling",
+              "name": "维度建模",
+              "zh": "一种**逻辑设计**技术，用标准、直观的形式来放数据，访问起来很快。",
+              "en": "A **logical design** technique. It shows data in a **standard, intuitive** form with **high-performance access**."
+            },
+            {
+              "term": "Fact table",
+              "name": "事实表",
+              "zh": "主键是**复合**的，由好几个外键拼成。",
+              "en": "It has a **composite primary key**."
+            },
+            {
+              "term": "Dimension table",
+              "name": "维度表",
+              "zh": "比事实表小，主键是**简单**的，只有一列。",
+              "en": "It is a **smaller** table with a **simple (non-composite) primary key**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "复合主键的是**事实表**，简单主键的是**维度表**。维度表的主键，正好对应事实表复合主键里的**一个**部分。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "星型模式和代理键",
+      "en": "star schema and surrogate keys",
+      "pages": "54",
+      "gist": "事实表在中间，维度表围一圈，像**星星**；表和表之间用**代理键**连。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Star schema",
+              "name": "星型模式",
+              "zh": "也叫 **star join**。事实表在中间，维度表在四周。",
+              "en": "Also called a **star join**: a **star-like** structure."
+            },
+            {
+              "term": "Natural key",
+              "name": "自然键",
+              "zh": "业务里本来就有的编号，比如 branchNo。在仓库里要换掉。",
+              "en": "A key that already exists in the business data. It is **replaced** in the warehouse."
+            },
+            {
+              "term": "Surrogate key",
+              "name": "代理键",
+              "zh": "系统造的键，比如 branchID。事实表和维度表的**每次连接**都用它。",
+              "en": "A key made by the system. **Every join** between fact and dimension tables uses it."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "换成代理键，是为了让仓库的数据对 **OLTP 系统有一些独立性**：那边改了编号，仓库不受影响。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "例子：DreamHome 卖房的星型模式",
+      "en": "an example star schema",
+      "pages": "55",
+      "gist": "中间是事实表 **PropertySale**，外面 **7 张**维度表，里面 **4 个**数字度量。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "PropertySale",
+              "name": "事实表",
+              "zh": "7 个外键，加上 4 个**数字度量**：offerPrice、sellingPrice、saleCommission、saleRevenue。",
+              "en": "The fact table: 7 foreign keys and 4 **numerical measures**."
+            },
+            {
+              "term": "Time, Branch, Promotion, Owner",
+              "name": "维度表（一）",
+              "zh": "时间、分公司、促销、业主。",
+              "en": "Dimension tables: when, which branch, which promotion, which owner."
+            },
+            {
+              "term": "PropertyForSale, ClientBuyer, Staff",
+              "name": "维度表（二）",
+              "zh": "待售房产、买家、员工。",
+              "en": "Dimension tables: which property, which buyer, which staff member."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**价格、佣金、收入**这种能加的数字在事实表里；**城市、类型、姓名**这种描述在维度表里。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "事实表和维度表对照",
+      "en": "fact tables versus dimension tables",
+      "pages": "56–57",
+      "gist": "事实表存**数字**、很大、不改；维度表存**文字描述**，用来做查询条件。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "事实表 fact table",
+            "维度表 dimension table"
+          ],
+          "rows": [
+            [
+              "内容",
+              {
+                "en": "numeric, additive facts",
+                "zh": "数字，能相加"
+              },
+              {
+                "en": "descriptive text",
+                "zh": "描述性的文字，也叫参考数据"
+              }
+            ],
+            [
+              "位置",
+              {
+                "en": "in the center",
+                "zh": "在中间"
+              },
+              {
+                "en": "around it",
+                "zh": "围在四周"
+              }
+            ],
+            [
+              "大小",
+              {
+                "en": "extremely large",
+                "zh": "可以非常大，占仓库的大部分"
+              },
+              {
+                "en": "smaller",
+                "zh": "比较小"
+              }
+            ],
+            [
+              "用法",
+              {
+                "en": "read-only",
+                "zh": "当只读数据，不会变"
+              },
+              {
+                "en": "constraints in queries",
+                "zh": "它的属性用来做查询条件"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "事实是**过去发生的事**，不管怎么分析都不太会变，所以当**只读**。星型模式的维度表是**反规范化**的，少连几张表，查得更快。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "ROLLUP：小计和总计",
+      "en": "the ROLLUP operator",
+      "pages": "58–59",
+      "gist": "**ROLLUP** 和 **GROUP BY** 一起用，给一组列算**小计**和**总计**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "ROLLUP",
+          "zh": "GROUP BY 后面的一个运算符，除了每组的合计，还给出各层小计和总计。",
+          "en": "It works together with **GROUP BY**. It produces **subtotals** and a **grand total** for a set of columns."
+        },
+        {
+          "type": "eg",
+          "text": "课件练习：按房产和时间，把 **sellingPrice** 和 **saleRevenue** 加起来，还要按层次给小计。\n做法：SUM 两个度量；用代理键把 PropertySale 和两张维度表连起来；GROUP BY 后面写两个 ROLLUP，一个管房产，一个管时间。"
+        },
+        {
+          "type": "note",
+          "text": "课件的 SQL 有两处没写好：groupby 应该是 **GROUP BY**；两个 rollup 中间少了一个**逗号**。"
+        },
+        {
+          "type": "trap",
+          "text": "题干出现 **subtotals and grand totals**，就是 ROLLUP。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "星型、雪花、星雪",
+      "en": "star, snowflake and starflake",
+      "pages": "60–61",
+      "gist": "看**维度表**有没有**规范化**：没有是星型，有是雪花，两种混着用是星雪。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Star schema",
+              "name": "星型模式",
+              "zh": "维度表**反规范化**，一个维度一张表。",
+              "en": "**Denormalized** dimension tables."
+            },
+            {
+              "term": "Snowflake schema",
+              "name": "雪花模式",
+              "zh": "维度表**规范化**，一个维度拆成几张表。",
+              "en": "**Normalized** dimension tables. It is a **variant** of the star schema."
+            },
+            {
+              "term": "Starflake schema",
+              "name": "星雪模式",
+              "zh": "**混合**：有的维度规范化，有的不。",
+              "en": "A **hybrid**: some dimension tables are normalized and some are not."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "雪花：Branch 维度拆成 **Branch → City → Region** 三张表，靠外键一层层连起来。"
+        },
+        {
+          "type": "trap",
+          "text": "三种的**事实表都在中间**，不同的只是维度表。规范化的是**雪花**，不是星型。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "维度建模：两个阶段、四步",
+      "en": "two phases and four steps",
+      "pages": "62–63",
+      "gist": "**第一阶段**按四步建高层模型；**第二阶段**给模型补上维度的细节。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "1. Select Business Process",
+              "zh": "选业务流程"
+            },
+            {
+              "en": "2. Declare Grain",
+              "zh": "定粒度"
+            },
+            {
+              "en": "3. Choose Dimensions",
+              "zh": "选维度"
+            },
+            {
+              "en": "4. Identify Facts",
+              "zh": "定事实"
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Phase 1",
+              "name": "第一阶段",
+              "zh": "用上面四步，做出**高层**的维度模型。",
+              "en": "It makes a **high-level** dimensional model in **four steps**."
+            },
+            {
+              "term": "Phase 2",
+              "name": "第二阶段",
+              "zh": "给模型加细节：找出维度的**属性**。",
+              "en": "It adds **detail** by finding the **attributes** of the dimensions."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "**DM** 在这几页是 dimensional model（维度模型）。第 76 页的 DW/DM 看上下文像是 data mart。看到缩写先看前后文。"
+        },
+        {
+          "type": "trap",
+          "text": "顺序考得多：先定**粒度**，再选**维度**，**事实**放最后。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "第 1 步：选业务流程",
+      "en": "step 1: select business process",
+      "pages": "64–66",
+      "gist": "业务流程就是这个数据集市的**主题**，比如卖房。先挑最稳、最有用的做。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Business process",
+          "zh": "一个数据集市要讲的那件事。",
+          "en": "It is the **subject matter** of one data mart."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "第一个数据集市要最可能**按时**交付。",
+              "en": "The first data mart should be the one most likely to be finished **on time**."
+            },
+            {
+              "zh": "还要在**预算**内。",
+              "en": "It should also stay **within budget**."
+            },
+            {
+              "zh": "并且能回答**商业上最重要**的问题。",
+              "en": "And it should answer the questions that matter most to the **business**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "DreamHome 整张 ER 图里有出租、看房、广告、维修、卖房等业务。只做卖房时，就从里面取出和 **PropertySale** 有关的部分：Branch、Staff、Owner、ClientBuyer、PropertyForSale、Promotion。"
+        },
+        {
+          "type": "trap",
+          "text": "第一个不是挑**最大**的，也不是挑最容易的，要同时看：按时、不超预算、问题重要。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "第 2 步：定粒度",
+      "en": "step 2: declare grain",
+      "pages": "67",
+      "gist": "**粒度**：决定事实表里**一行代表什么**，比如“一套房的一次销售”。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Grain",
+          "zh": "事实表的一条记录代表什么。",
+          "en": "It says **what one record** of the fact table stands for."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "粒度定了，才能找出事实表的**维度**。",
+              "en": "After that, you can identify the **dimensions** of the fact table."
+            },
+            {
+              "zh": "事实表的粒度，也决定了每张**维度表**的粒度。",
+              "en": "The grain of the fact table also sets the grain of **every dimension table**."
+            },
+            {
+              "zh": "一定要把**时间**放进来，当核心维度。",
+              "en": "**Time** is always included as a **core dimension**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "是**事实表**的粒度决定**维度表**的粒度，不是反过来。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "第 3 步：选维度",
+      "en": "step 3: choose dimensions",
+      "pages": "68–69",
+      "gist": "维度给事实提供**提问的背景**；两个数据集市共用的维度叫**一致性维度**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Conformed dimension",
+          "zh": "在**不止一个**数据集市里用到的维度。",
+          "en": "Two or more data marts **share** this dimension."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "同一个维度出现在两个数据集市里，要么**完全一样**。",
+              "en": "If two data marts have the same dimension, the two must be **exactly the same**,"
+            },
+            {
+              "zh": "要么其中一个是另一个的**数学子集**。",
+              "en": "or one of them has to be a **mathematical subset** of its partner."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "PropertySale 和 Advert 两张事实表，共用 4 个维度：**Time、PropertyForSale、Branch、Promotion**。\nNewspaper 只有 Advert 用；ClientBuyer、Staff、Owner 只有 PropertySale 用，都不是一致性维度。"
+        },
+        {
+          "type": "trap",
+          "text": "一致的好处：两个数据集市以后能**合起来**。各做各的，合并时就对不上。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "第 4 步：定事实",
+      "en": "step 4: identify facts",
+      "pages": "70–71",
+      "gist": "事实要是**数字**、**能相加**，而且和表里其他事实**粒度一样**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Non-numeric facts",
+              "name": "不是数字的",
+              "zh": "不能用，比如一段文字评价。",
+              "en": "They **cannot be used**, for example a text comment."
+            },
+            {
+              "term": "Non-additive facts",
+              "name": "不能相加的",
+              "zh": "不能用，比如百分比，加起来没意义。",
+              "en": "They **cannot be used**, for example a percentage."
+            },
+            {
+              "term": "Facts at a different granularity",
+              "name": "粒度不同的",
+              "zh": "不能用，比如每行是一次销售，却放进全年总额。",
+              "en": "They **cannot be used**, for example a yearly total in a table of single sales."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "能用哪些事实，由事实表的**粒度**决定。",
+              "en": "The **grain** of the fact table decides which facts are possible."
+            },
+            {
+              "zh": "选好以后再看一遍，有没有可以**提前算好**的。",
+              "en": "Then check each fact again for chances to use **pre-calculations**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "三个例子是帮助理解加的，课件只列了名字。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "第二阶段：把维度表写完整",
+      "en": "phase 2: rounding out the dimension tables",
+      "pages": "72",
+      "gist": "给维度表加上**文字描述**，要让用户一看就懂。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "加的文字描述要**直观、好懂**。",
+              "en": "The **text descriptions** should be **intuitive** and easy for users to understand."
+            },
+            {
+              "zh": "一个数据集市有没有用，看维度表**属性**的范围和性质。",
+              "en": "How **useful** a data mart is depends on the **scope and nature** of its dimension **attributes**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "决定数据集市有没有用的，是**维度表的属性**，不是事实表有多大。用户只能按这些属性来提问。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "缓慢变化的维度",
+      "en": "duration and slowly changing dimensions",
+      "pages": "73–74",
+      "gist": "旧的事实要配**旧的**维度描述，不能配现在的。这叫**缓慢变化维度**问题。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Duration",
+              "name": "时长",
+              "zh": "事实表往回能查到**多久以前**。",
+              "en": "It tells you **how far back in time** the data in the fact table reaches."
+            },
+            {
+              "term": "Slowly changing dimension",
+              "name": "缓慢变化的维度",
+              "zh": "维度会慢慢变，旧事实必须配**当时**的描述。",
+              "en": "Old fact data must be read with the **old description** of the dimension, not the **current** one."
+            },
+            {
+              "term": "Generalized key",
+              "name": "通用键",
+              "zh": "给重要的维度加上这种键，用来区分它在不同时间的**多个快照**。",
+              "en": "It is given to an important dimension to tell its **snapshots** apart over time."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "客户去年住槟城，今年搬到吉隆坡。去年的那笔销售，仍然要算在槟城头上。"
+        },
+        {
+          "type": "trap",
+          "text": "事实表很大时有两个问题：**很旧的数据难找**；要用维度的**旧版本**。别只记第二个。"
+        }
+      ]
+    },
+    {
+      "id": "n24",
+      "title": "事实星座",
+      "en": "fact constellation",
+      "pages": "75",
+      "gist": "**不止一张事实表**，共用一个或几个一致性维度，就叫**事实星座**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Fact constellation",
+          "zh": "一个维度模型里有好几张事实表，它们共用一致性维度表。",
+          "en": "It is a dimensional model with **more than one fact table**, and the tables **share conformed dimensions**."
+        },
+        {
+          "type": "eg",
+          "text": "PropertySale 和 Advert 共用 Time、Branch 等维度，合起来就是一个事实星座。"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "Kimball 每走一轮，得到一个支持**某个业务流程**的数据集市。",
+              "en": "Each round of Kimball's lifecycle gives a data mart for **one business process**."
+            },
+            {
+              "zh": "它和别的数据集市容易合起来，最后组成**全企业的数据仓库**。",
+              "en": "It is **easy to integrate** with other data marts, and together they become the **enterprise-wide** warehouse."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "star 只有**一张**事实表，constellation（星座）是**好几颗星**连在一起。"
+        }
+      ]
+    },
+    {
+      "id": "n25",
+      "title": "建仓库时要管的 8 件事",
+      "en": "development issues",
+      "pages": "76–77",
+      "gist": "从选**方法**、找**数据源**、选**工具**，一直到处理**人和部门**的问题。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Choose",
+              "zh": "要选的",
+              "items": [
+                {
+                  "term": "Development methodology",
+                  "name": "开发方法"
+                },
+                {
+                  "term": "ETL tool",
+                  "name": "ETL 工具"
+                },
+                {
+                  "term": "Analytical tools",
+                  "name": "分析工具"
+                }
+              ]
+            },
+            {
+              "en": "Work out",
+              "zh": "要弄清的",
+              "items": [
+                {
+                  "term": "Data sources and their quality",
+                  "name": "数据源和数据质量"
+                },
+                {
+                  "term": "Characteristics of the data",
+                  "name": "数据的特点：粒度、延迟、时长、血缘"
+                },
+                {
+                  "term": "Storage capacity",
+                  "name": "存储容量"
+                },
+                {
+                  "term": "Architecture",
+                  "name": "合适的架构"
+                }
+              ]
+            },
+            {
+              "en": "Deal with",
+              "zh": "要处理的",
+              "items": [
+                {
+                  "term": "Organisational, cultural and political issues",
+                  "name": "数据归谁引起的组织、文化、政治问题"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "最后一件不是技术问题，是**人**的问题，来源是**数据归谁**（data ownership）。\n**Data lineage**（血缘）是数据从哪来、怎么变过来的。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "business unit",
+      "zh": "业务单位：公司里的一个部门"
+    },
+    {
+      "id": "t02",
+      "en": "business process",
+      "zh": "业务流程：公司要做的一件事，比如卖房"
+    },
+    {
+      "id": "t03",
+      "en": "collective view",
+      "zh": "一群人共同的看法"
+    },
+    {
+      "id": "t04",
+      "en": "response time",
+      "zh": "响应时间：发出查询到看见结果的时间"
+    },
+    {
+      "id": "t05",
+      "en": "enterprise-wide",
+      "forms": [
+        "enterprise wide"
+      ],
+      "zh": "整个企业范围的"
+    },
+    {
+      "id": "t06",
+      "en": "user requirement",
+      "zh": "用户需求"
+    },
+    {
+      "id": "t07",
+      "en": "scaled-down",
+      "forms": [
+        "scaled down",
+        "scale down"
+      ],
+      "zh": "缩小了的"
+    },
+    {
+      "id": "t08",
+      "en": "top-down",
+      "zh": "自顶向下：从用户需求看"
+    },
+    {
+      "id": "t09",
+      "en": "bottom-up",
+      "zh": "自底向上：从有哪些数据源看"
+    },
+    {
+      "id": "t10",
+      "en": "dimensionality modeling",
+      "forms": [
+        "dimensional modeling",
+        "dimensional modelling",
+        "dimensionality modelling"
+      ],
+      "zh": "维度建模：用事实表和维度表来设计"
+    },
+    {
+      "id": "t11",
+      "en": "dimensional model",
+      "abbr": "DM",
+      "zh": "维度模型"
+    },
+    {
+      "id": "t12",
+      "en": "methodology",
+      "forms": [
+        "methodologies"
+      ],
+      "zh": "方法论：一整套做事的方法"
+    },
+    {
+      "id": "t13",
+      "en": "Business Dimensional Lifecycle",
+      "forms": [
+        "Kimball's Lifecycle"
+      ],
+      "zh": "业务维度生命周期：Kimball 的方法"
+    },
+    {
+      "id": "t14",
+      "en": "Corporate Information Factory",
+      "abbr": "CIF",
+      "zh": "企业信息工厂：Inmon 的方法"
+    },
+    {
+      "id": "t15",
+      "en": "bus matrix",
+      "forms": [
+        "Data Warehouse Bus Matrix"
+      ],
+      "zh": "总线矩阵：行是业务流程、列是维度的表"
+    },
+    {
+      "id": "t16",
+      "en": "analytical theme",
+      "zh": "分析主题：公司要什么信息"
+    },
+    {
+      "id": "t17",
+      "en": "business intelligence",
+      "abbr": "BI",
+      "zh": "商业智能：用数据帮公司做决定"
+    },
+    {
+      "id": "t18",
+      "en": "iterative",
+      "zh": "迭代的：一轮一轮重复做"
+    },
+    {
+      "id": "t19",
+      "en": "track",
+      "zh": "线：同时进行的一条工作；当动词是“跟踪”"
+    },
+    {
+      "id": "t20",
+      "en": "deployment",
+      "zh": "部署：装好、开始用"
+    },
+    {
+      "id": "t21",
+      "en": "logical design",
+      "zh": "逻辑设计"
+    },
+    {
+      "id": "t22",
+      "en": "dimension",
+      "zh": "维度：看数据的一个角度，比如时间、地点"
+    },
+    {
+      "id": "t23",
+      "en": "dimension table",
+      "zh": "维度表：存描述信息的小表"
+    },
+    {
+      "id": "t24",
+      "en": "composite primary key",
+      "forms": [
+        "composite key"
+      ],
+      "zh": "复合主键：由几列拼成"
+    },
+    {
+      "id": "t25",
+      "en": "simple primary key",
+      "forms": [
+        "non-composite"
+      ],
+      "zh": "简单主键：只有一列"
+    },
+    {
+      "id": "t26",
+      "en": "star schema",
+      "forms": [
+        "star join"
+      ],
+      "zh": "星型模式：事实表在中间，维度表围一圈"
+    },
+    {
+      "id": "t27",
+      "en": "snowflake schema",
+      "forms": [
+        "snowflake"
+      ],
+      "zh": "雪花模式：维度表规范化了"
+    },
+    {
+      "id": "t28",
+      "en": "starflake schema",
+      "forms": [
+        "starflake"
+      ],
+      "zh": "星雪模式：星型和雪花混着用"
+    },
+    {
+      "id": "t29",
+      "en": "natural key",
+      "zh": "自然键：业务里本来就有的编号"
+    },
+    {
+      "id": "t30",
+      "en": "fact",
+      "zh": "事实：事实表里的业务数字"
+    },
+    {
+      "id": "t31",
+      "en": "measure",
+      "forms": [
+        "numerical measure"
+      ],
+      "zh": "度量：可以计算的数字；当动词是“衡量”"
+    },
+    {
+      "id": "t32",
+      "en": "additive",
+      "zh": "可以相加的"
+    },
+    {
+      "id": "t33",
+      "en": "non-additive",
+      "zh": "不能相加的"
+    },
+    {
+      "id": "t34",
+      "en": "numeric",
+      "forms": [
+        "numerical"
+      ],
+      "zh": "数字的"
+    },
+    {
+      "id": "t35",
+      "en": "non-numeric",
+      "zh": "不是数字的"
+    },
+    {
+      "id": "t36",
+      "en": "reference data",
+      "zh": "参考数据：用来描述、查对的数据"
+    },
+    {
+      "id": "t37",
+      "en": "dimension attribute",
+      "zh": "维度属性：维度表里的列"
+    },
+    {
+      "id": "t38",
+      "en": "read-only",
+      "zh": "只读的"
+    },
+    {
+      "id": "t39",
+      "en": "normalized",
+      "forms": [
+        "normalize",
+        "normalizes"
+      ],
+      "zh": "规范化的：拆开，不留重复"
+    },
+    {
+      "id": "t40",
+      "en": "denormalized",
+      "forms": [
+        "denormalizing",
+        "denormalize"
+      ],
+      "zh": "反规范化的：合在一张表，留重复"
+    },
+    {
+      "id": "t41",
+      "en": "ROLLUP",
+      "zh": "给 GROUP BY 加小计和总计的运算符"
+    },
+    {
+      "id": "t42",
+      "en": "GROUP BY",
+      "zh": "SQL 里分组的写法"
+    },
+    {
+      "id": "t43",
+      "en": "subtotal",
+      "zh": "小计"
+    },
+    {
+      "id": "t44",
+      "en": "grand total",
+      "zh": "总计"
+    },
+    {
+      "id": "t45",
+      "en": "grain",
+      "zh": "粒度：事实表一行代表什么"
+    },
+    {
+      "id": "t46",
+      "en": "core dimension",
+      "zh": "核心维度"
+    },
+    {
+      "id": "t47",
+      "en": "conformed dimension",
+      "forms": [
+        "conformed"
+      ],
+      "zh": "一致性维度：几个数据集市共用的维度"
+    },
+    {
+      "id": "t48",
+      "en": "pre-calculation",
+      "forms": [
+        "pre-calculated"
+      ],
+      "zh": "提前计算"
+    },
+    {
+      "id": "t49",
+      "en": "duration",
+      "zh": "时长：事实表能往回查多久"
+    },
+    {
+      "id": "t50",
+      "en": "slowly changing dimension",
+      "zh": "缓慢变化的维度：描述会慢慢变，旧事实要配旧描述"
+    },
+    {
+      "id": "t51",
+      "en": "generalized key",
+      "zh": "通用键：区分维度在不同时间的快照"
+    },
+    {
+      "id": "t52",
+      "en": "fact constellation",
+      "zh": "事实星座：好几张事实表共用维度"
+    },
+    {
+      "id": "t53",
+      "en": "data lineage",
+      "forms": [
+        "lineage"
+      ],
+      "zh": "数据血缘：从哪来、怎么变过来的"
+    },
+    {
+      "id": "t54",
+      "en": "storage capacity",
+      "zh": "存储容量"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "matrix",
+      "zh": "矩阵、表格"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "interview",
+      "zh": "访谈"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "marketing",
+      "zh": "市场营销"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "finance",
+      "zh": "财务"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "interim",
+      "zh": "过渡的、临时顶一下的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "ultimate",
+      "forms": [
+        "ultimately"
+      ],
+      "zh": "最终的"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "comprehensive",
+      "zh": "全面的"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "budget",
+      "zh": "预算"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "prioritized",
+      "zh": "排好优先级的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "deliver",
+      "forms": [
+        "delivered",
+        "delivery"
+      ],
+      "zh": "交付、拿出来"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "purchase",
+      "zh": "购买、采购"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "inventory",
+      "zh": "存货、库存"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "commission",
+      "zh": "佣金"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "buyer",
+      "zh": "买家"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "advert",
+      "zh": "广告"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "newspaper",
+      "zh": "报纸"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "postcode",
+      "zh": "邮政编码"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "descriptive",
+      "zh": "描述性的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "hybrid",
+      "zh": "混合的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "variant",
+      "zh": "变体"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "phase",
+      "zh": "阶段"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "represent",
+      "forms": [
+        "represents"
+      ],
+      "zh": "表示、代表"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "mathematical",
+      "zh": "数学的"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "comment",
+      "zh": "评论"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "percentage",
+      "zh": "百分比"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "discount",
+      "zh": "折扣"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "examine",
+      "forms": [
+        "examined"
+      ],
+      "zh": "仔细看"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "description",
+      "zh": "描述"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "current",
+      "zh": "现在的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "scope",
+      "zh": "范围"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "nature",
+      "zh": "性质"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "useful",
+      "zh": "有用的"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "cultural",
+      "zh": "文化的"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "political",
+      "zh": "政治的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "suit",
+      "forms": [
+        "suits"
+      ],
+      "zh": "适合"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "reliable",
+      "zh": "可靠的"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "event",
+      "zh": "发生的事"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "rank",
+      "zh": "排顺序"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "step by step",
+      "zh": "一步一步"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "in practice",
+      "zh": "实际上"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "neither",
+      "zh": "两个都不"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "apart",
+      "zh": "分开；tell … apart 是“分清”"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "lifecycle",
+      "zh": "生命周期：从开始到结束的全过程"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "independent",
+      "zh": "独立的"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "approach",
+      "zh": "做法、路子"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "identify",
+      "forms": [
+        "identifies",
+        "identifying",
+        "identified"
+      ],
+      "zh": "找出来"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "analytics",
+      "zh": "数据分析"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "The sales department wants its own small database, with only the company data it needs for analysis. What should be built?",
+        "zh": "销售部门想要一个自己的小数据库，里面只放它做分析要用的公司数据。应该建什么？"
+      },
+      "options": [
+        {
+          "en": "An enterprise data warehouse",
+          "zh": "企业级数据仓库",
+          "why": "它装的是全公司的数据。"
+        },
+        {
+          "en": "An OLTP database",
+          "zh": "OLTP 数据库",
+          "why": "它用来处理日常业务，不是做分析。"
+        },
+        {
+          "en": "A data mart",
+          "zh": "数据集市",
+          "why": "对：公司数据的一个子集，给一个部门用。"
+        },
+        {
+          "en": "A metadata repository",
+          "zh": "元数据仓库",
+          "why": "它存的是关于数据的数据。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Data mart**：公司数据的**子集**（subset），满足一个业务单位、或者一个业务流程的分析需求。",
+      "pages": "38",
+      "topic": "数据集市",
+      "variants": [
+        {
+          "stem": {
+            "en": "People from three departments all analyze property sales. Can one data mart serve them?",
+            "zh": "三个部门的人都要分析卖房。一个数据集市能不能给他们一起用？"
+          },
+          "options": [
+            {
+              "en": "No, a data mart may be used by one department only",
+              "zh": "不能，一个数据集市只能给一个部门用",
+              "why": "课件说的是一个业务单位，**或者**需求相同的一群用户。"
+            },
+            {
+              "en": "Yes, because they analyze the same business process",
+              "zh": "能，因为他们分析的是同一个业务流程",
+              "why": "对。"
+            },
+            {
+              "en": "No, a data mart cannot hold data about sales",
+              "zh": "不能，数据集市不能放销售数据",
+              "why": "课件的例子就是销售。"
+            },
+            {
+              "en": "Yes, because a data mart holds all corporate data",
+              "zh": "能，因为数据集市有全公司的数据",
+              "why": "结论对，理由错：它只有一个**子集**。"
+            }
+          ],
+          "answer": 1,
+          "explain": "数据集市有两种用法：给**一个业务单位**，或者给分析**同一个业务流程**的一群用户。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "Why do end-users usually get faster answers from a data mart than from an enterprise data warehouse?",
+        "zh": "为什么最终用户从数据集市得到答案，通常比从企业级数据仓库快？"
+      },
+      "options": [
+        {
+          "en": "There is less data to access",
+          "zh": "要访问的数据更少",
+          "why": "对。"
+        },
+        {
+          "en": "Its data is updated in real time",
+          "zh": "它的数据实时更新",
+          "why": "实时更新和查询快慢是两件事，课件没这么说。"
+        },
+        {
+          "en": "It always runs on better hardware",
+          "zh": "它总是用更好的硬件",
+          "why": "课件没这么说，always 也太满。"
+        },
+        {
+          "en": "It does not need any end-user tools",
+          "zh": "它不需要最终用户工具",
+          "why": "它的数据结构正是为了适合这些工具。"
+        }
+      ],
+      "answer": 0,
+      "explain": "数据集市里的**数据量小**（reduction in volume），所以**响应时间**更短。",
+      "pages": "39",
+      "topic": "建数据集市的原因"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Compared with an enterprise data warehouse, which statement about a data mart is NOT true?",
+        "zh": "和企业级数据仓库比，关于数据集市，哪句“不对”？"
+      },
+      "options": [
+        {
+          "en": "It is simpler to build",
+          "zh": "更容易建",
+          "why": "是对的，所以不选。"
+        },
+        {
+          "en": "It normally costs less",
+          "zh": "通常更便宜",
+          "why": "是对的，所以不选。"
+        },
+        {
+          "en": "Its users are easier to define",
+          "zh": "用户更容易说清楚",
+          "why": "是对的，所以不选。"
+        },
+        {
+          "en": "It covers more of the company",
+          "zh": "覆盖公司更多的部分",
+          "why": "对，这句是错的：它只有一个子集。"
+        }
+      ],
+      "answer": 3,
+      "explain": "数据集市比 EDW **简单、便宜、用户清楚**。但它的范围**更小**，不是更大。",
+      "trap": "NOT 题：先把对的三条划掉，剩下的就是答案。",
+      "pages": "40",
+      "topic": "数据集市和 EDW"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "Many enterprises start with data marts. What is their ultimate goal?",
+        "zh": "很多企业先建数据集市。它们的最终目标是什么？"
+      },
+      "options": [
+        {
+          "en": "To replace their operational systems with data marts",
+          "zh": "用数据集市代替业务系统",
+          "why": "数据集市做分析，不能代替业务系统。"
+        },
+        {
+          "en": "To create a data warehouse for the whole enterprise",
+          "zh": "建出支持整个企业的数据仓库",
+          "why": "对。"
+        },
+        {
+          "en": "To keep one separate data mart for every department",
+          "zh": "每个部门一直各有一个数据集市",
+          "why": "数据集市只是**过渡**（interim）办法。"
+        },
+        {
+          "en": "To meet all user requirements at the very first step",
+          "zh": "第一步就满足所有用户需求",
+          "why": "很少有设计者愿意这样做，太复杂了。"
+        }
+      ],
+      "answer": 1,
+      "explain": "数据集市是 **interim solution**（过渡办法）。**Ultimate goal**（最终目标）没变：支持整个企业的数据仓库。",
+      "pages": "42",
+      "topic": "先建数据集市"
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Interviews with marketing, finance and sales users give the designer which view of the data warehouse?",
+        "zh": "访谈市场、财务、销售的用户，让设计者得到数据仓库的哪种视图？"
+      },
+      "options": [
+        {
+          "en": "The bottom-up view, about the data sources",
+          "zh": "自底向上，关于数据源",
+          "why": "这来自访谈**管业务系统的人**。"
+        },
+        {
+          "en": "The top-down view, about the data sources",
+          "zh": "自顶向下，关于数据源",
+          "why": "前半对了，后半错：top-down 看的是用户需求。"
+        },
+        {
+          "en": "The top-down view, about user requirements",
+          "zh": "自顶向下，关于用户需求",
+          "why": "对。"
+        },
+        {
+          "en": "The bottom-up view, about user requirements",
+          "zh": "自底向上，关于用户需求",
+          "why": "后半对了，方向反了。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Top-down = 用户需求**（访谈业务用户）；**bottom-up = 有哪些数据源**（访谈管业务系统的人）。",
+      "trap": "每个选项有两个部分，要两个都对。",
+      "pages": "43–44",
+      "topic": "两种视图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why does the designer interview the staff responsible for operational systems?",
+            "zh": "设计者为什么要访谈负责业务系统的员工？"
+          },
+          "options": [
+            {
+              "en": "To find sources with clean, valid and consistent data",
+              "zh": "找出数据干净、有效、一致的来源",
+              "why": "对，而且今后几年还有人维护。"
+            },
+            {
+              "en": "To rank the needs of the sales and finance users",
+              "zh": "给销售、财务用户的需求排顺序",
+              "why": "这来自访谈业务用户。"
+            },
+            {
+              "en": "To teach them how to use the new OLAP tools",
+              "zh": "教他们用新的 OLAP 工具",
+              "why": "课件没这么说。"
+            },
+            {
+              "en": "To ask them which department owns the data mart",
+              "zh": "问他们数据集市归哪个部门",
+              "why": "课件没这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "他们知道**哪些数据源**靠得住：数据干净、有效、一致，今后几年还会有人维护。这是 **bottom-up** 视图。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Which technique is used to describe the database component of a data warehouse?",
+        "zh": "用什么技术来描述数据仓库的数据库部分？"
+      },
+      "options": [
+        {
+          "en": "Query decomposition",
+          "zh": "查询分解",
+          "why": "这是分布式查询优化里的一步。"
+        },
+        {
+          "en": "Data homogenization",
+          "zh": "数据同质化",
+          "why": "这是数据仓库的一个问题。"
+        },
+        {
+          "en": "Data profiling",
+          "zh": "数据剖析",
+          "why": "这是 ETL 工具看数据质量的功能。"
+        },
+        {
+          "en": "Dimensionality modeling",
+          "zh": "维度建模",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "数据仓库的数据库部分，用 **dimensionality modeling**（维度建模）来描述。",
+      "pages": "44, 53",
+      "topic": "维度建模"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "What is the main advantage of Inmon's Corporate Information Factory?",
+        "zh": "Inmon 的 Corporate Information Factory 主要优点是什么？"
+      },
+      "options": [
+        {
+          "en": "It is small, so it can show value on time",
+          "zh": "项目小，能按时让人看到价值",
+          "why": "这是 **Kimball** 的优点。"
+        },
+        {
+          "en": "It may give one consistent view of all enterprise data",
+          "zh": "有望给出全企业数据的一致视图",
+          "why": "对。"
+        },
+        {
+          "en": "It lets each team choose its own system",
+          "zh": "让每个团队选自己的系统",
+          "why": "这是 Kimball 难统一的原因，是缺点。"
+        },
+        {
+          "en": "It needs no interviews with the users",
+          "zh": "不需要访谈用户",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Inmon（CIF）**：优点是**一致、全面**；缺点是项目大而复杂，可能超时、超预算。**Kimball** 正好对调。",
+      "pages": "46",
+      "topic": "Inmon 和 Kimball",
+      "variants": [
+        {
+          "stem": {
+            "en": "Different teams build data marts one after another on different systems, so a consistent view may be hard to reach. Whose approach has this disadvantage?",
+            "zh": "不同团队用不同的系统，先后建数据集市，所以一致的视图可能很难做到。这是谁的方法的缺点？"
+          },
+          "options": [
+            {
+              "en": "Inmon's CIF",
+              "zh": "Inmon 的 CIF",
+              "why": "它的缺点是项目太大、太复杂。"
+            },
+            {
+              "en": "Codd's relational model",
+              "zh": "Codd 的关系模型",
+              "why": "它不是建数据仓库的方法。"
+            },
+            {
+              "en": "Kimball's Lifecycle",
+              "zh": "Kimball 的生命周期",
+              "why": "对。"
+            },
+            {
+              "en": "The ANSI-SPARC architecture",
+              "zh": "ANSI-SPARC 架构",
+              "why": "它讲的是数据库的三层架构。"
+            }
+          ],
+          "answer": 2,
+          "explain": "Kimball 先建**小的数据集市**，好处是快，坏处是**各做各的**，最后不容易统一。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "A company has little time and a small budget. It wants to show useful results soon. Which approach suits it better?",
+        "zh": "一家公司时间少、预算小，想早点拿出有用的成果。哪种方法更适合？"
+      },
+      "options": [
+        {
+          "en": "Kimball's, because the project is scaled down",
+          "zh": "Kimball 的，因为项目缩小了",
+          "why": "对。"
+        },
+        {
+          "en": "Inmon's, because the project is scaled down",
+          "zh": "Inmon 的，因为项目缩小了",
+          "why": "理由说的是 Kimball，人名错了。"
+        },
+        {
+          "en": "Kimball's, because it builds the whole warehouse first",
+          "zh": "Kimball 的，因为它先建整个仓库",
+          "why": "人名对了，理由错：它先建数据集市。"
+        },
+        {
+          "en": "Inmon's, because it starts with one data mart",
+          "zh": "Inmon 的，因为它从一个数据集市开始",
+          "why": "从数据集市开始的是 Kimball。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Scaled-down project**：项目小，更容易在规定的**时间和预算**内让人看到价值。这是 **Kimball** 的优点。",
+      "trap": "人名和理由要**配对**，只看一半会选错。",
+      "pages": "46",
+      "topic": "Inmon 和 Kimball"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "In Kimball's lifecycle, which document results from identifying the information requirements and business processes?",
+        "zh": "在 Kimball 的生命周期里，找出信息需求和业务流程以后，得到哪份文件？"
+      },
+      "options": [
+        {
+          "en": "The query profile",
+          "zh": "查询概况",
+          "why": "它记录查询的特点。"
+        },
+        {
+          "en": "The snowflake schema",
+          "zh": "雪花模式",
+          "why": "它是一种数据模型，不是这一步的文件。"
+        },
+        {
+          "en": "The metadata repository",
+          "zh": "元数据仓库",
+          "why": "它存关于数据的数据。"
+        },
+        {
+          "en": "The Data Warehouse Bus Matrix",
+          "zh": "数据仓库总线矩阵",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "先找出**信息需求**（也叫 analytical themes）和相关**业务流程**，得到 **Data Warehouse Bus Matrix**。",
+      "pages": "47",
+      "topic": "总线矩阵"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "What do the rows and columns of a Data Warehouse Bus Matrix show?",
+        "zh": "数据仓库总线矩阵的行和列各是什么？"
+      },
+      "options": [
+        {
+          "en": "Rows are fact tables, columns are surrogate keys",
+          "zh": "行是事实表，列是代理键",
+          "why": "矩阵里没有键。"
+        },
+        {
+          "en": "Rows are dimensions, columns are business processes",
+          "zh": "行是维度，列是业务流程",
+          "why": "两个都对，但是行和列反了。"
+        },
+        {
+          "en": "Rows are business processes, columns are dimensions",
+          "zh": "行是业务流程，列是维度",
+          "why": "对。"
+        },
+        {
+          "en": "Rows are departments, columns are user requirements",
+          "zh": "行是部门，列是用户需求",
+          "why": "课件的例子不是这样。"
+        }
+      ],
+      "answer": 2,
+      "explain": "行 = **业务流程**（采购、门店销售……），列 = **维度**（日期、产品、门店……）。打 X 的格子表示这个流程要用这个维度分析。",
+      "pages": "48–49",
+      "topic": "总线矩阵",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is the bus matrix used to choose?",
+            "zh": "总线矩阵用来挑什么？"
+          },
+          "options": [
+            {
+              "en": "The hardware for the warehouse",
+              "zh": "仓库的硬件",
+              "why": "选产品是技术线的事。"
+            },
+            {
+              "en": "The first data mart to develop",
+              "zh": "第一个要做的数据集市",
+              "why": "对。"
+            },
+            {
+              "en": "The users who will be trained",
+              "zh": "要培训的用户",
+              "why": "课件没这么说。"
+            },
+            {
+              "en": "The oldest data to delete",
+              "zh": "要删掉的最旧的数据",
+              "why": "仓库不删旧数据。"
+            }
+          ],
+          "answer": 1,
+          "explain": "矩阵帮忙挑出、开发**第一个数据集市**。第一个很关键，后面的数据集市都要能和它合起来。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Kimball's approach is described as incremental and iterative. What does this mean in practice?",
+        "zh": "Kimball 的方法是增量、迭代的。实际上是什么意思？"
+      },
+      "options": [
+        {
+          "en": "Data marts are built step by step and later integrated",
+          "zh": "数据集市一步步建，以后再合起来",
+          "why": "对。"
+        },
+        {
+          "en": "The whole warehouse is finished before any data mart",
+          "zh": "先做完整个仓库，再做数据集市",
+          "why": "顺序反了。"
+        },
+        {
+          "en": "Data marts are deleted as soon as the warehouse is ready",
+          "zh": "仓库一好，就把数据集市删掉",
+          "why": "是合进去，不是删掉。"
+        },
+        {
+          "en": "Each data mart is used once and then built again",
+          "zh": "每个数据集市用一次就重建",
+          "why": "iterative 是一轮轮地做，不是重做同一个。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Incremental**：一块一块加；**iterative**：一轮一轮做。数据集市做好以后，最终**合成 EDW**。",
+      "pages": "51",
+      "topic": "增量和迭代"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Which are the three tracks of Kimball's lifecycle?",
+        "zh": "Kimball 生命周期的三条线是哪三条？"
+      },
+      "options": [
+        {
+          "en": "Extraction, transformation and loading",
+          "zh": "抽取、转换、装载",
+          "why": "这是 ETL 的三步。"
+        },
+        {
+          "en": "Technology, data and business intelligence",
+          "zh": "技术、数据、商业智能",
+          "why": "对：上、中、下。"
+        },
+        {
+          "en": "Planning, deployment and maintenance",
+          "zh": "计划、部署、维护",
+          "why": "它们在图上，但不是三条并行的线。"
+        },
+        {
+          "en": "Star, snowflake and starflake schemas",
+          "zh": "星型、雪花、星雪模式",
+          "why": "这是三种模式。"
+        }
+      ],
+      "answer": 1,
+      "explain": "三条线：**Technology**（上）、**Data**（中）、**Business intelligence (BI) applications**（下）。",
+      "pages": "51–52",
+      "topic": "三条线"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Dimensional modeling, physical design and ETL design belong to which track?",
+        "zh": "维度建模、物理设计、ETL 设计，属于哪条线？"
+      },
+      "options": [
+        {
+          "en": "The technology track",
+          "zh": "技术线",
+          "why": "ETL 听起来很“技术”，但图上它在数据线。技术线只有架构设计、选产品和安装。"
+        },
+        {
+          "en": "The BI applications track",
+          "zh": "商业智能应用线",
+          "why": "这条线是 BI 应用的规格和开发。"
+        },
+        {
+          "en": "The project management track",
+          "zh": "项目管理线",
+          "why": "项目管理贯穿全程，不是三条线之一。"
+        },
+        {
+          "en": "The data track",
+          "zh": "数据线",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Data track**：Dimensional Modeling → Physical Design → ETL Design & Development。",
+      "trap": "看到 ETL、design 就想到 technology，是按字面联想。",
+      "pages": "52",
+      "topic": "生命周期图"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "Which description fits a fact table in a dimensional model?",
+        "zh": "哪个说法符合维度模型里的事实表？"
+      },
+      "options": [
+        {
+          "en": "It is small and has a composite primary key",
+          "zh": "很小，主键是复合的",
+          "why": "后半对了，前半错：事实表很大。"
+        },
+        {
+          "en": "It is large and has a simple primary key",
+          "zh": "很大，主键是简单的",
+          "why": "前半对了，后半错：简单主键的是维度表。"
+        },
+        {
+          "en": "It is large and has a composite primary key",
+          "zh": "很大，主键是复合的",
+          "why": "对。"
+        },
+        {
+          "en": "It is small and has a simple primary key",
+          "zh": "很小，主键是简单的",
+          "why": "这是维度表。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**事实表**：大，**复合主键**，由各个外键拼成。**维度表**：较小，**简单主键**，正好对应复合主键里的一个部分。",
+      "trap": "两个条件都要看：大小 + 主键。",
+      "pages": "53, 56",
+      "topic": "事实表和维度表"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "A dimensional model has 5 dimension tables. How many parts from these tables does the fact table's composite key contain?",
+        "zh": "一个维度模型有 5 张维度表。事实表的复合主键里，有几个部分来自这些表？"
+      },
+      "options": [
+        {
+          "en": "1",
+          "zh": "1",
+          "why": "每张维度表都要对应一个部分。"
+        },
+        {
+          "en": "4",
+          "zh": "4",
+          "why": "少了一个。"
+        },
+        {
+          "en": "5",
+          "zh": "5",
+          "why": "对：一张维度表对应一个。"
+        },
+        {
+          "en": "10",
+          "zh": "10",
+          "why": "没有这样的规则。"
+        }
+      ],
+      "answer": 2,
+      "explain": "每张维度表的**简单主键**，正好对应事实表复合主键里的**一个**部分。5 张维度表 → 5 个部分。",
+      "pages": "53",
+      "topic": "复合主键"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Why are natural keys replaced with surrogate keys in a star schema?",
+        "zh": "在星型模式里，为什么把自然键换成代理键？"
+      },
+      "options": [
+        {
+          "en": "To make the warehouse data partly independent of the OLTP systems",
+          "zh": "让仓库的数据对 OLTP 系统有一些独立性",
+          "why": "对。"
+        },
+        {
+          "en": "To let the users remember the key of each customer more easily",
+          "zh": "让用户更容易记住每个客户的键",
+          "why": "代理键没有业务含义，更难记。"
+        },
+        {
+          "en": "To stop the users from joining the fact and dimension tables",
+          "zh": "不让用户连接事实表和维度表",
+          "why": "反了：连接正是靠代理键。"
+        },
+        {
+          "en": "To make every dimension table larger than the fact table it joins",
+          "zh": "让每张维度表比事实表大",
+          "why": "反了：事实表大得多。"
+        }
+      ],
+      "answer": 0,
+      "explain": "事实表和维度表的**每次连接**都用代理键。这样 OLTP 系统改了编号，仓库也不受影响：**some independence**。",
+      "pages": "54",
+      "topic": "代理键",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the Branch dimension table, which column is most likely the surrogate key?",
+            "zh": "在 Branch 维度表里，哪一列最可能是代理键？"
+          },
+          "options": [
+            {
+              "en": "branchNo",
+              "zh": "branchNo",
+              "why": "这是业务里本来的编号，是**自然键**。"
+            },
+            {
+              "en": "branchType",
+              "zh": "branchType",
+              "why": "这是描述分公司的属性。"
+            },
+            {
+              "en": "city",
+              "zh": "city",
+              "why": "这也是描述用的属性。"
+            },
+            {
+              "en": "branchID",
+              "zh": "branchID",
+              "why": "对：图上标着 {PK}，事实表里也有它。"
+            }
+          ],
+          "answer": 3,
+          "explain": "课件的星型模式里，**branchID** 是主键（代理键），**branchNo** 是业务系统原来的编号（自然键）。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Which column belongs in the fact table PropertySale, not in a dimension table?",
+        "zh": "哪一列应该在事实表 PropertySale 里，不在维度表里？"
+      },
+      "options": [
+        {
+          "en": "clientName",
+          "zh": "clientName",
+          "why": "这是文字描述，在 ClientBuyer 维度表里。"
+        },
+        {
+          "en": "saleRevenue",
+          "zh": "saleRevenue",
+          "why": "对：是数字，能相加。"
+        },
+        {
+          "en": "branchType",
+          "zh": "branchType",
+          "why": "这是文字描述，在 Branch 维度表里。"
+        },
+        {
+          "en": "postcode",
+          "zh": "postcode",
+          "why": "这是描述房产的，在 PropertyForSale 里。"
+        }
+      ],
+      "answer": 1,
+      "explain": "事实表放**数字度量**：offerPrice、sellingPrice、saleCommission、**saleRevenue**。文字描述放维度表。",
+      "pages": "55, 57",
+      "topic": "事实还是维度"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "Why should fact data be treated as read-only?",
+        "zh": "为什么事实数据要当成只读的？"
+      },
+      "options": [
+        {
+          "en": "Because only the managers have the right to see it",
+          "zh": "因为只有经理有权看",
+          "why": "这是权限问题，不是原因。"
+        },
+        {
+          "en": "Because it is stored as descriptive text in small tables",
+          "zh": "因为它是小表里的描述文字",
+          "why": "这说的是维度表。"
+        },
+        {
+          "en": "Because it records past events, which are unlikely to change",
+          "zh": "因为它记的是过去的事，不太会变",
+          "why": "对。"
+        },
+        {
+          "en": "Because the dimension tables will change it at the end of the day",
+          "zh": "因为维度表每天结束会改它",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 2,
+      "explain": "事实是**过去发生的事**产生的，怎么分析都**不太会变**，所以当**只读**的参考数据。",
+      "pages": "56",
+      "topic": "事实数据"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "In a data warehouse query, what are dimension attributes mainly used for?",
+        "zh": "在数据仓库的查询里，维度属性主要用来做什么？"
+      },
+      "options": [
+        {
+          "en": "As the constraints of the query",
+          "zh": "当查询的条件",
+          "why": "对。"
+        },
+        {
+          "en": "As the numbers that are added up",
+          "zh": "当要加起来的数字",
+          "why": "加起来的是事实表里的度量。"
+        },
+        {
+          "en": "As the composite key of the fact table",
+          "zh": "当事实表的复合主键",
+          "why": "主键里是代理键，不是这些描述属性。"
+        },
+        {
+          "en": "As a backup of the fact data",
+          "zh": "当事实数据的备份",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "比如“2001 年、某个城市、公寓”：年份、城市、类型都是**维度属性**，用来**限定条件**（constraints）。加起来的是事实。",
+      "pages": "57",
+      "topic": "维度属性"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "Which operator is used with GROUP BY to produce subtotals and grand totals?",
+        "zh": "哪个运算符和 GROUP BY 一起用，产生小计和总计？"
+      },
+      "options": [
+        {
+          "en": "SUM",
+          "zh": "SUM",
+          "why": "它只算每组的合计，不会自己多出小计和总计。"
+        },
+        {
+          "en": "JOIN",
+          "zh": "JOIN",
+          "why": "它把表连起来。"
+        },
+        {
+          "en": "ORDER BY",
+          "zh": "ORDER BY",
+          "why": "它给结果排序。"
+        },
+        {
+          "en": "ROLLUP",
+          "zh": "ROLLUP",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**ROLLUP** 跟在 GROUP BY 后面，给一组列产生 **subtotals** 和 **grand totals**。",
+      "pages": "59",
+      "topic": "ROLLUP"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "A designer splits the Branch dimension into the tables Branch, City and Region. The fact table stays in the center. Which schema is this?",
+        "zh": "设计者把 Branch 维度拆成 Branch、City、Region 三张表。事实表还在中间。这是哪种模式？"
+      },
+      "options": [
+        {
+          "en": "Star schema",
+          "zh": "星型模式",
+          "why": "星型的维度表不拆，一个维度一张表。"
+        },
+        {
+          "en": "Fact constellation",
+          "zh": "事实星座",
+          "why": "它说的是有不止一张**事实表**。"
+        },
+        {
+          "en": "Snowflake schema",
+          "zh": "雪花模式",
+          "why": "对：维度表规范化了。"
+        },
+        {
+          "en": "Allocation schema",
+          "zh": "分配模式",
+          "why": "这是分布式数据库里的。"
+        }
+      ],
+      "answer": 2,
+      "explain": "维度表被**规范化**，一个维度拆成几张 → **snowflake schema**。",
+      "pages": "60–61",
+      "topic": "雪花模式",
+      "variants": [
+        {
+          "stem": {
+            "en": "A model keeps its Time dimension in one denormalized table but normalizes its Branch dimension. What is this model called?",
+            "zh": "一个模型的 Time 维度放在一张反规范化的表里，Branch 维度却规范化了。这个模型叫什么？"
+          },
+          "options": [
+            {
+              "en": "Star schema",
+              "zh": "星型模式",
+              "why": "星型的维度表全都不规范化。"
+            },
+            {
+              "en": "Starflake schema",
+              "zh": "星雪模式",
+              "why": "对：两种混着用。"
+            },
+            {
+              "en": "Snowflake schema",
+              "zh": "雪花模式",
+              "why": "雪花的维度表是规范化的，这里只有一部分是。"
+            },
+            {
+              "en": "Global schema",
+              "zh": "全局模式",
+              "why": "这是分布式数据库里的。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**Starflake = star + snowflake**：有的维度反规范化，有的规范化，是**混合**结构（hybrid）。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "How does a star schema speed up queries?",
+        "zh": "星型模式怎么让查询变快？"
+      },
+      "options": [
+        {
+          "en": "It normalizes every dimension table",
+          "zh": "把每张维度表都规范化",
+          "why": "反了：这是雪花模式，要多连几张表。"
+        },
+        {
+          "en": "It puts reference data into one denormalized table per dimension",
+          "zh": "把一个维度的参考数据放进一张反规范化的表",
+          "why": "对：少连几张表。"
+        },
+        {
+          "en": "It removes the fact table and keeps the reference data only",
+          "zh": "去掉事实表，只留参考数据",
+          "why": "事实表是中心，不能去掉。"
+        },
+        {
+          "en": "It stores every fact as descriptive text in the center",
+          "zh": "把每个事实存成中间的描述文字",
+          "why": "事实是数字。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Denormalizing**：一个维度的参考信息都放在**一张表**里，查询时少做连接，所以快。",
+      "pages": "57",
+      "topic": "反规范化"
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "What is the correct order of the four steps in Phase 1 of dimensional modeling?",
+        "zh": "维度建模第一阶段的四步，正确顺序是什么？"
+      },
+      "options": [
+        {
+          "en": "Business process → facts → grain → dimensions",
+          "zh": "业务流程 → 事实 → 粒度 → 维度",
+          "why": "第一步对，后面乱了。"
+        },
+        {
+          "en": "Grain → business process → dimensions → facts",
+          "zh": "粒度 → 业务流程 → 维度 → 事实",
+          "why": "前两步反了。"
+        },
+        {
+          "en": "Business process → dimensions → grain → facts",
+          "zh": "业务流程 → 维度 → 粒度 → 事实",
+          "why": "中间两步反了，最像对的。"
+        },
+        {
+          "en": "Business process → grain → dimensions → facts",
+          "zh": "业务流程 → 粒度 → 维度 → 事实",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Select Business Process → Declare Grain → Choose Dimensions → Identify Facts**。",
+      "trap": "粒度在维度**前面**：先说清一行代表什么，才知道要哪些维度。",
+      "pages": "63",
+      "topic": "四个步骤",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team has just decided what one record of the fact table stands for. What is the next step?",
+            "zh": "一个小组刚定好事实表的一行代表什么。下一步是什么？"
+          },
+          "options": [
+            {
+              "en": "Choose the dimensions",
+              "zh": "选维度",
+              "why": "对：刚做完的是第 2 步定粒度，下一步是第 3 步。"
+            },
+            {
+              "en": "Select the business process",
+              "zh": "选业务流程",
+              "why": "这是第 1 步，已经做过了。"
+            },
+            {
+              "en": "Identify the facts",
+              "zh": "定事实",
+              "why": "这是第 4 步，还要先选维度。"
+            },
+            {
+              "en": "Declare the grain",
+              "zh": "定粒度",
+              "why": "这就是刚做完的那一步。"
+            }
+          ],
+          "answer": 0,
+          "explain": "“一行代表什么”就是**粒度**（第 2 步）。接下来是第 3 步：**choose dimensions**。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "What is done in Phase 2 of dimensional modeling?",
+        "zh": "维度建模的第二阶段做什么？"
+      },
+      "options": [
+        {
+          "en": "The business process is selected",
+          "zh": "选业务流程",
+          "why": "这是第一阶段的第 1 步。"
+        },
+        {
+          "en": "The dimension tables get text descriptions",
+          "zh": "给维度表加上文字描述",
+          "why": "对。"
+        },
+        {
+          "en": "The grain of the fact table is declared",
+          "zh": "定事实表的粒度",
+          "why": "这是第一阶段的第 2 步。"
+        },
+        {
+          "en": "Non-numeric facts are added to the fact table",
+          "zh": "给事实表加上非数字的事实",
+          "why": "非数字的事实不能用。"
+        }
+      ],
+      "answer": 1,
+      "explain": "第二阶段给**维度表**补细节，加上**直观、好懂的文字描述**。",
+      "pages": "62, 72",
+      "topic": "第二阶段"
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "Which data mart should be built first?",
+        "zh": "应该先建哪个数据集市？"
+      },
+      "options": [
+        {
+          "en": "The one with the largest number of dimension tables",
+          "zh": "维度表最多的那个",
+          "why": "课件没说看数量。"
+        },
+        {
+          "en": "The one whose data is the oldest in the company",
+          "zh": "数据最老的那个",
+          "why": "老数据反而难找。"
+        },
+        {
+          "en": "The one that can be on time, in budget and most useful to the business",
+          "zh": "能按时、不超预算、对业务最有用的那个",
+          "why": "对。"
+        },
+        {
+          "en": "The one that covers all of the business processes of the enterprise at once",
+          "zh": "一次覆盖企业所有业务流程的那个",
+          "why": "一个数据集市只讲一个业务流程。"
+        }
+      ],
+      "answer": 2,
+      "explain": "三个条件：最可能**按时**、在**预算内**、能回答**商业上最重要的问题**。",
+      "pages": "64",
+      "topic": "选业务流程"
+    },
+    {
+      "id": "q26",
+      "stem": {
+        "en": "“One row represents one sale of one property.” Which design step does this sentence belong to?",
+        "zh": "“一行代表一套房的一次销售。”这句话属于哪个设计步骤？"
+      },
+      "options": [
+        {
+          "en": "Declare grain",
+          "zh": "定粒度",
+          "why": "对。"
+        },
+        {
+          "en": "Choose dimensions",
+          "zh": "选维度",
+          "why": "选维度是列出时间、分公司这些角度。"
+        },
+        {
+          "en": "Identify facts",
+          "zh": "定事实",
+          "why": "定事实是选售价、佣金这些数字。"
+        },
+        {
+          "en": "Select business process",
+          "zh": "选业务流程",
+          "why": "那一步只说“这个数据集市讲卖房”。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Grain**：事实表的一条记录**代表什么**。",
+      "pages": "67",
+      "topic": "粒度",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which dimension should always be included as a core dimension?",
+            "zh": "哪个维度一定要放进来，当核心维度？"
+          },
+          "options": [
+            {
+              "en": "Staff",
+              "zh": "员工",
+              "why": "有用，但不是一定要有。"
+            },
+            {
+              "en": "Promotion",
+              "zh": "促销",
+              "why": "不是每个业务流程都有。"
+            },
+            {
+              "en": "Newspaper",
+              "zh": "报纸",
+              "why": "只有广告那张事实表用它。"
+            },
+            {
+              "en": "Time",
+              "zh": "时间",
+              "why": "对。"
+            }
+          ],
+          "answer": 3,
+          "explain": "课件在定粒度那一步说：**时间**要当**核心维度**（core dimension）放进来。数据仓库的数据都和时间绑在一起。"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "stem": {
+        "en": "Two data marts both use the same Time dimension. What is a dimension like this called?",
+        "zh": "两个数据集市都用同一个 Time 维度。这样的维度叫什么？"
+      },
+      "options": [
+        {
+          "en": "Generalized",
+          "zh": "通用的",
+          "why": "generalized key 是用来区分维度的不同快照。"
+        },
+        {
+          "en": "Normalized",
+          "zh": "规范化的",
+          "why": "规范化是把一个维度拆成几张表。"
+        },
+        {
+          "en": "Slowly changing",
+          "zh": "缓慢变化的",
+          "why": "讲的是维度的描述会随时间变。"
+        },
+        {
+          "en": "Conformed",
+          "zh": "一致的",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "用在**不止一个**数据集市里的维度，叫 **conformed dimension**（一致性维度）。",
+      "pages": "68",
+      "topic": "一致性维度",
+      "variants": [
+        {
+          "stem": {
+            "en": "The same dimension appears in two data marts, but the two versions are not identical. When is this still allowed?",
+            "zh": "同一个维度出现在两个数据集市里，但两份不完全一样。什么情况下还可以？"
+          },
+          "options": [
+            {
+              "en": "When one is much larger than the other",
+              "zh": "一个比另一个大很多",
+              "why": "大小不是条件。"
+            },
+            {
+              "en": "When one is a mathematical subset of the other",
+              "zh": "一个是另一个的数学子集",
+              "why": "对。"
+            },
+            {
+              "en": "When they belong to different departments",
+              "zh": "它们属于不同部门",
+              "why": "正因为不同部门要合并，才要求一致。"
+            },
+            {
+              "en": "When both have been normalized",
+              "zh": "两个都规范化了",
+              "why": "课件没这么说。"
+            }
+          ],
+          "answer": 1,
+          "explain": "同一个维度：要么**完全一样**，要么一个是另一个的**数学子集**。"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "stem": {
+        "en": "PropertySale and Advert share the dimensions Time, PropertyForSale, Branch and Promotion. Which dimension is NOT conformed?",
+        "zh": "PropertySale 和 Advert 共用 Time、PropertyForSale、Branch、Promotion 这几个维度。哪个“不是”一致性维度？"
+      },
+      "options": [
+        {
+          "en": "Time",
+          "zh": "时间",
+          "why": "两张事实表都用，是一致性维度。"
+        },
+        {
+          "en": "Newspaper",
+          "zh": "报纸",
+          "why": "对：只有 Advert 用。"
+        },
+        {
+          "en": "Branch",
+          "zh": "分公司",
+          "why": "两张事实表都用。"
+        },
+        {
+          "en": "Promotion",
+          "zh": "促销",
+          "why": "两张事实表都用。"
+        }
+      ],
+      "answer": 1,
+      "explain": "要被**两张以上**事实表共用才叫 conformed。Newspaper 只有 Advert 用；ClientBuyer、Staff、Owner 只有 PropertySale 用。",
+      "pages": "69",
+      "topic": "一致性维度"
+    },
+    {
+      "id": "q29",
+      "stem": {
+        "en": "Each row of a fact table is one sale. Which of these facts can be used in it?",
+        "zh": "事实表的每一行是一次销售。下面哪个事实可以放进去？"
+      },
+      "options": [
+        {
+          "en": "A comment written by the buyer",
+          "zh": "买家写的评论",
+          "why": "不是数字（non-numeric）。"
+        },
+        {
+          "en": "The total sales of the branch for the year",
+          "zh": "分公司全年的总销售额",
+          "why": "是数字，但**粒度不同**：每行是一次销售，它是一整年。"
+        },
+        {
+          "en": "The commission paid for the sale",
+          "zh": "这次销售付的佣金",
+          "why": "对：是数字、能相加、粒度也一样。"
+        },
+        {
+          "en": "The discount of the sale as a percentage",
+          "zh": "这次销售的折扣百分比",
+          "why": "是数字，但百分比**不能相加**（non-additive）。"
+        }
+      ],
+      "answer": 2,
+      "explain": "事实要满足三条：**数字**（numeric）、**可相加**（additive）、和其他事实**粒度相同**。",
+      "trap": "只记得“要是数字”，就会漏掉后面两条。",
+      "pages": "70",
+      "topic": "哪些事实不能用"
+    },
+    {
+      "id": "q30",
+      "stem": {
+        "en": "After the facts have been selected, why is each one examined again?",
+        "zh": "事实选好以后，为什么每个还要再看一遍？"
+      },
+      "options": [
+        {
+          "en": "To see if it can be pre-calculated",
+          "zh": "看能不能提前算好",
+          "why": "对。"
+        },
+        {
+          "en": "To turn it into descriptive text",
+          "zh": "把它变成描述文字",
+          "why": "文字放在维度表里。"
+        },
+        {
+          "en": "To give it a new natural key",
+          "zh": "给它一个新的自然键",
+          "why": "仓库里用的是代理键。"
+        },
+        {
+          "en": "To move it to the OLTP system",
+          "zh": "把它移到 OLTP 系统",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "再看一遍，是找**提前计算**（pre-calculations）的机会，查询时就不用现算。",
+      "pages": "71",
+      "topic": "提前计算"
+    },
+    {
+      "id": "q31",
+      "stem": {
+        "en": "A customer moved from Penang to Kuala Lumpur this year. To which city should last year's sales be linked?",
+        "zh": "一位客户今年从槟城搬到吉隆坡。去年的销售应该连到哪个城市？"
+      },
+      "options": [
+        {
+          "en": "Kuala Lumpur, because it is the current address",
+          "zh": "吉隆坡，因为它是现在的地址",
+          "why": "这正是缓慢变化维度要避免的错。"
+        },
+        {
+          "en": "Both cities, because the customer has lived in both",
+          "zh": "两个城市，因为他都住过",
+          "why": "这样会算重。"
+        },
+        {
+          "en": "Neither city, because the address is not reliable",
+          "zh": "都不连，因为地址不可靠",
+          "why": "旧地址在当时是对的。"
+        },
+        {
+          "en": "Penang, because old facts need the old description",
+          "zh": "槟城，因为旧事实要用旧描述",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Slowly changing dimension**：旧的事实数据，要配**当时**的维度描述。",
+      "pages": "73–74",
+      "topic": "缓慢变化的维度",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is often given to an important dimension to tell its snapshots over time apart?",
+            "zh": "为了区分一个重要维度在不同时间的快照，常给它加什么？"
+          },
+          "options": [
+            {
+              "en": "A generalized key",
+              "zh": "通用键",
+              "why": "对。"
+            },
+            {
+              "en": "A foreign key",
+              "zh": "外键",
+              "why": "外键用来连接另一张表。"
+            },
+            {
+              "en": "A natural key",
+              "zh": "自然键",
+              "why": "客户的编号一直没变，区分不出是哪一个时期。"
+            },
+            {
+              "en": "A shared lock",
+              "zh": "共享锁",
+              "why": "这是并发控制里的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "客户的业务编号没变，但他的描述变了。给一个 **generalized key**，才能区分**不同时间的快照**。"
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "stem": {
+        "en": "In data warehouse design, what does “duration” measure?",
+        "zh": "在数据仓库设计里，duration 衡量的是什么？"
+      },
+      "options": [
+        {
+          "en": "How long a user query takes to finish",
+          "zh": "用户的查询要多久做完",
+          "why": "这是响应时间。看到“时长”容易选它。"
+        },
+        {
+          "en": "How far back in time the fact data reaches",
+          "zh": "事实表能往回查到多久以前",
+          "why": "对。"
+        },
+        {
+          "en": "How long it takes to build a data mart",
+          "zh": "建一个数据集市要多久",
+          "why": "这是项目时间。"
+        },
+        {
+          "en": "How late the data arrives in the warehouse",
+          "zh": "数据多晚才进仓库",
+          "why": "这是数据延迟（latency）。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Duration**：事实表里的数据往回有多远。太长时，旧数据**难找**，还要用维度的**旧版本**。",
+      "trap": "**latency** 是进仓库的延迟，**duration** 是往回能查多久。",
+      "pages": "73",
+      "topic": "时长"
+    },
+    {
+      "id": "q33",
+      "stem": {
+        "en": "A dimensional model has two fact tables that share conformed dimension tables. What is it called?",
+        "zh": "一个维度模型有两张事实表，共用一致性维度表。它叫什么？"
+      },
+      "options": [
+        {
+          "en": "A starflake schema",
+          "zh": "星雪模式",
+          "why": "星雪说的是**维度表**有的规范化、有的没有。"
+        },
+        {
+          "en": "A snowflake schema",
+          "zh": "雪花模式",
+          "why": "雪花也只有一张事实表。"
+        },
+        {
+          "en": "A fact constellation",
+          "zh": "事实星座",
+          "why": "对。"
+        },
+        {
+          "en": "A bus matrix",
+          "zh": "总线矩阵",
+          "why": "它是一张计划用的表格，不是模型。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Fact constellation**：**不止一张事实表**，共用一个或几个一致性维度。",
+      "trap": "先数**事实表**：一张的看维度表（star / snowflake / starflake），多张的是 constellation。",
+      "pages": "75",
+      "topic": "事实星座"
+    },
+    {
+      "id": "q34",
+      "stem": {
+        "en": "Which data warehouse development issue is about people, not technology?",
+        "zh": "数据仓库的开发问题里，哪个和人有关，不是技术问题？"
+      },
+      "options": [
+        {
+          "en": "Political issues over data ownership",
+          "zh": "数据归谁引起的政治问题",
+          "why": "对。"
+        },
+        {
+          "en": "The storage capacity of the database",
+          "zh": "数据库的存储容量",
+          "why": "这是技术问题。"
+        },
+        {
+          "en": "The selection of the ETL tool",
+          "zh": "选 ETL 工具",
+          "why": "这是选工具。"
+        },
+        {
+          "en": "The granularity of the data",
+          "zh": "数据的粒度",
+          "why": "这是数据的特点。"
+        }
+      ],
+      "answer": 0,
+      "explain": "8 件事里最后一件是：处理和 **data ownership** 有关的**组织、文化、政治**问题。",
+      "pages": "76",
+      "topic": "开发时要管的事"
+    },
+    {
+      "id": "q35",
+      "stem": {
+        "en": "A manager asks where a figure came from and how it was changed on the way. Which data characteristic is this?",
+        "zh": "经理问一个数字从哪来、一路上怎么变的。这是数据的哪个特点？"
+      },
+      "options": [
+        {
+          "en": "Data latency",
+          "zh": "数据延迟",
+          "why": "讲的是多久才进仓库。"
+        },
+        {
+          "en": "Data granularity",
+          "zh": "数据粒度",
+          "why": "讲的是数据有多细。"
+        },
+        {
+          "en": "Data duration",
+          "zh": "数据时长",
+          "why": "讲的是往回能查多久。"
+        },
+        {
+          "en": "Data lineage",
+          "zh": "数据血缘",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "课件列的数据特点有 4 个：**granularity、latency、duration、lineage**。lineage 是数据的来历和变化过程。",
+      "pages": "76",
+      "topic": "数据的特点"
+    }
+  ]
+}
