@@ -124,6 +124,13 @@
           "en": "Data Marts, Kimball and Inmon, and Dimensional Modeling",
           "zh": "数据集市、Kimball 和 Inmon、星型和雪花模式、维度建模四步",
           "source": "Topic 3，第 38–77 页"
+        },
+        {
+          "id": "w13-1",
+          "label": "第 13 周 ①",
+          "en": "OLAP: Concepts, Data Cubes and Analytical Operations",
+          "zh": "OLAP：定义、三个关键特性、数据立方体、上卷下钻切片切块",
+          "source": "Topic 4，第 1–30 页"
         }
       ]
     }

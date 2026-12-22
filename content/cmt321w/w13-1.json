@@ -1,0 +1,1879 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "OLAP、数据挖掘和商业智能",
+      "en": "OLAP, data mining and BI",
+      "pages": "1–4",
+      "gist": "数据仓库 + **OLAP**、**数据挖掘**这些工具，合起来叫**商业智能（BI）**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "数据仓库越来越多，用户也想要**分析能力更强**的工具。",
+              "en": "As data warehouses grow, users want more powerful tools with **advanced analytical** functions."
+            },
+            {
+              "zh": "OLAP 和数据挖掘给用户的东西不一样，所以两种技术是**互补**的。",
+              "en": "OLAP and data mining give users different things, so they are **complementary**."
+            },
+            {
+              "zh": "数据仓库（或几个数据集市）加上这些工具，统称 **BI 技术**。",
+              "en": "A data warehouse or data marts plus these tools are called **Business Intelligence (BI)** technologies."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**complementary** 是互相补充，不是互相代替，也不是同一种东西。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "会问“为什么”的才是 OLAP",
+      "en": "who, what and why",
+      "pages": "4–6",
+      "gist": "普通查询工具能答“**谁、什么**”；OLAP 还能答“**为什么**”。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "General-purpose tools",
+              "name": "通用工具",
+              "zh": "报表、查询工具，容易回答 who、what。",
+              "en": "**Reporting and query** tools answer **who** and **what** easily."
+            },
+            {
+              "term": "OLAP",
+              "name": "联机分析处理",
+              "zh": "还能回答 **why** 这类问题。",
+              "en": "It can also answer **why** questions."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "what：某地区第三季度的总收入是多少？\nwhy：为什么第三季度的收入比其他季度**高**？"
+        },
+        {
+          "type": "trap",
+          "text": "关系 DBMS 本来是为 **OLTP** 做的：大量、**比较简单**的交易，执行得很快。能不能回答复杂问题，要看用什么**访问工具**。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "OLAP 的定义",
+      "en": "definition of OLAP",
+      "pages": "7",
+      "gist": "对大量**多维**数据做动态的**综合、分析、合并**，让人很快拿到信息。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Online analytical processing (OLAP)",
+          "zh": "对大量多维数据，动态地综合、分析、合并。",
+          "en": "It means the dynamic **synthesis**, **analysis** and **consolidation** of a lot of **multidimensional data**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它用**汇总数据**的多维视图，让人**快速**拿到信息，做高级分析（Codd，1995）。",
+              "en": "It gives **quick access** to information through a **multidimensional view of aggregated data** (Codd, 1995)."
+            },
+            {
+              "zh": "它和通用查询工具的区别：能回答 **why**。",
+              "en": "What makes it different from general query tools is that it can answer **why**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "OLAP 看的是**汇总过的**数据（aggregated），不是一笔一笔的交易。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "OLAP 用在哪些部门",
+      "en": "OLAP applications",
+      "pages": "8",
+      "gist": "4 个部门：**财务、销售、市场、制造**，各有自己常做的分析。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "部门",
+            "例子"
+          ],
+          "rows": [
+            [
+              "**Finance** 财务",
+              {
+                "en": "budgeting, activity-based costing, financial performance analysis and modeling",
+                "zh": "预算、作业成本、财务表现分析、财务建模"
+              }
+            ],
+            [
+              "**Sales** 销售",
+              {
+                "en": "sales analysis, sales forecasting",
+                "zh": "销售分析、销售预测"
+              }
+            ],
+            [
+              "**Marketing** 市场",
+              {
+                "en": "market research, sales forecasting, promotions, customer analysis, segmentation",
+                "zh": "市场调查、销售预测、促销分析、客户分析、市场和客户细分"
+              }
+            ],
+            [
+              "**Manufacturing** 制造",
+              {
+                "en": "production planning, defect analysis",
+                "zh": "生产计划、缺陷分析"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**sales forecasting** 出现两次：销售部门和市场部门都有。**defect analysis** 只在制造。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "OLAP 应用要做到什么",
+      "en": "what OLAP applications need",
+      "pages": "9",
+      "gist": "给出能**支持决策**的信息，响应要**一直很快**，数据模型要**灵活**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "最根本的要求：给用户做**有效决策**需要的信息。",
+              "en": "The basic need is to give users information for **effective decisions**."
+            },
+            {
+              "zh": "只有**响应时间一直短**，分析复杂关系才现实。",
+              "en": "Complex analysis is practical only when **response times are always short**."
+            },
+            {
+              "zh": "数据之间的关系，事先可能不知道，所以**数据模型要灵活**。",
+              "en": "Data relationships may be **unknown in advance**, so the **data model must be flexible**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "问“为什么数据模型要灵活？”，答案是**关系事先不知道**，不是因为数据太多。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "三个关键特性",
+      "en": "three key features",
+      "pages": "10",
+      "gist": "不管哪个部门用，OLAP 都要有：**多维视图、复杂计算、时间智能**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Multidimensional views of data",
+              "name": "数据的多维视图",
+              "zh": "能从多个角度看数据。",
+              "en": "Users can see data from **many dimensions**."
+            },
+            {
+              "term": "Support for complex calculations",
+              "name": "支持复杂计算",
+              "zh": "比如**销售预测**要用的那种计算。",
+              "en": "For example, the methods behind **sales forecasting**."
+            },
+            {
+              "term": "Time intelligence",
+              "name": "时间智能",
+              "zh": "能比较不同的时间段。",
+              "en": "It can **compare periods of time**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "出处是 OLAP Council 2001 年的白皮书。后面三张卡各讲一个。"
+        },
+        {
+          "type": "trap",
+          "text": "只有这三个。选项里常混进**事务处理**、**数据加密**这类听着也重要的东西。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "特性一：多维视图",
+      "en": "multidimensional view of data",
+      "pages": "11–13",
+      "gist": "所有维度**一视同仁**；用户在任何维度、任何汇总层次上都能一样方便地分析。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "多维视图是建“真实”业务模型的**核心要求**。",
+              "en": "A multidimensional view is a **core requirement** for a realistic business model."
+            },
+            {
+              "zh": "底层设计要**平等对待**每个维度，不限制能做什么操作、做得多快。",
+              "en": "The design should **treat all dimensions equally**. It must not limit which operations are possible or how fast they run."
+            },
+            {
+              "zh": "用户能在**任何维度**、**任何汇总层次**上分析，一样容易。",
+              "en": "Analysis is just as easy for **any dimension** and for **any level of aggregation**."
+            },
+            {
+              "zh": "尽量把复杂的查询**语法藏起来**，响应时间也要稳定。",
+              "en": "The system should **hide complex query syntax** and keep response times **consistent**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "DreamHome 的用户想按**房产类型、位置、分公司、销售人员、时间**来看卖房数据。这就是 5 个维度。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "特性二：复杂计算",
+      "en": "support for complex calculations",
+      "pages": "14",
+      "gist": "软件要有强的**计算方法**，用起来要**清楚**，而且是**非过程式**的。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "比如做**销售预测**（sales forecasting）需要的计算。",
+              "en": "One example is the calculation for **sales forecasting**."
+            },
+            {
+              "zh": "实现计算的机制要**清楚**、**非过程式**：只说要什么，不写怎么一步步算。",
+              "en": "The mechanism should be **clear** and **nonprocedural**: you say **what** you want, not **how** to compute it."
+            },
+            {
+              "zh": "这样用户做事更快，也更能**自己搞定**。",
+              "en": "Users then work more **efficiently** and are more **self-sufficient**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "是 **non**procedural。选项写成 procedural 就反了。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "特性三：时间智能",
+      "en": "time intelligence",
+      "pages": "15",
+      "gist": "表现好不好，几乎总是**和时间比**出来的，所以要容易做时间比较。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Year-to-date",
+              "name": "年初至今",
+              "zh": "从一年开始到现在的合计。",
+              "en": "The total **from the start of the year until now**."
+            },
+            {
+              "term": "Period-over-period",
+              "name": "同期或环比比较",
+              "zh": "一段时间和另一段时间比。",
+              "en": "It **compares** one period with **another period**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "这个月和上个月比；这个月和**去年同一个月**比；只看五月；看前五个月的合计。"
+        },
+        {
+          "type": "trap",
+          "text": "time intelligence 不是“系统很快”，也不是人工智能，是方便做**时间上的比较**。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "同一份数据的三种样子",
+      "en": "table, matrix and cube",
+      "pages": "16–18",
+      "gist": "**关系表**一行一行；两个维度更适合**矩阵**；三个维度更适合**立方体**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Relational table",
+              "name": "关系表",
+              "zh": "每行写：城市、季度、收入。同一个城市要写很多遍。",
+              "en": "Each row has the city, the quarter and the revenue, so values **repeat**."
+            },
+            {
+              "term": "Two-dimensional matrix",
+              "name": "二维矩阵",
+              "zh": "横着是城市，竖着是季度，格子里是收入。适合**三个字段**的表。",
+              "en": "City across, quarter down, revenue in each cell. It suits a **three-field** table."
+            },
+            {
+              "term": "Data cube",
+              "name": "数据立方体",
+              "zh": "再加一个维度，比如房产类型。适合**四个字段**的表。",
+              "en": "It adds one more dimension, such as **type**. It suits a **four-field** table."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "字段数比维度数**多一个**：3 个字段 = 2 个维度 + 1 个事实；4 个字段 = 3 个维度 + 1 个事实。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "立方体的一个格子",
+      "en": "cells of a data cube",
+      "pages": "19",
+      "gist": "**格子**里放的是**事实**；用每个维度的一个值，就能找到一个格子。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Cell",
+          "zh": "立方体的一个格子，存着一个事实（比如收入）。它在各维度取值的**交叉点**上。",
+          "en": "A cell holds a **fact**. It sits at the **intersection** of one value from each dimension."
+        },
+        {
+          "type": "eg",
+          "text": "type = Flat，city = Glasgow，quarter = Q1，三个值交叉在一个格子上，里面是 **15056**，就是这份收入。"
+        },
+        {
+          "type": "trap",
+          "text": "名字叫 cube，可不只三维。在 OLAP 里，数据立方体是 **n 维**的结构。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "四维怎么画",
+      "en": "a four-dimensional cube",
+      "pages": "20",
+      "gist": "四维画不出来，就当成**一排三维立方体**来看。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "四维立方体不好想象，可以看成**一系列**三维立方体。",
+              "en": "A **four-dimensional** cube is hard to picture, so we see it as a **series of 3-D cubes**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "前三个维度是 type、city、quarter。第四个维度是**分公司**（office）：B003 一个立方体，B005 一个，B007 一个，排成一排。"
+        },
+        {
+          "type": "trap",
+          "text": "第四个维度的**每个值**对应一个三维立方体。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "立方体的格",
+      "en": "lattice of cuboids",
+      "pages": "21–22",
+      "gist": "把所有维度组合排成一层层：最上面 **0 维**最粗，最下面 **n 维**最细。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Cuboid",
+          "zh": "只用给定维度的一个**子集**来汇总得到的结果。",
+          "en": "It is the data summarized over a **subset** of the given dimensions."
+        },
+        {
+          "type": "table",
+          "head": [
+            "层",
+            "时间、位置、类型、分公司这 4 个维度时",
+            "有几个"
+          ],
+          "rows": [
+            [
+              "**0-D** 最高层",
+              {
+                "en": "all",
+                "zh": "全部加成一个数"
+              },
+              "1"
+            ],
+            [
+              "**1-D**",
+              {
+                "en": "time / location / type / office",
+                "zh": "一次用 1 个维度"
+              },
+              "4"
+            ],
+            [
+              "**2-D**",
+              {
+                "en": "e.g. time, location",
+                "zh": "一次用 2 个维度"
+              },
+              "6"
+            ],
+            [
+              "**3-D**",
+              {
+                "en": "e.g. time, location, type",
+                "zh": "一次用 3 个维度"
+              },
+              "4"
+            ],
+            [
+              "**4-D** 最低层",
+              {
+                "en": "all four dimensions",
+                "zh": "4 个维度都用，最详细"
+              },
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向容易反：**0 维是 highest level**（汇总得最多），**4 维是 lowest level**（最详细）。维度越多，层越低。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "维度层次",
+      "en": "dimensional hierarchy",
+      "pages": "23–24",
+      "gist": "一个维度里从**细到粗**的层，比如邮编 → 区 → 城市 → 地区 → 国家。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Dimensional hierarchy",
+          "zh": "把**低层**的概念对应到**高层**的概念。",
+          "en": "It maps **lower-level** concepts to **higher-level** concepts."
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "zipCode",
+              "zh": "邮编"
+            },
+            {
+              "en": "area",
+              "zh": "城市里的区"
+            },
+            {
+              "en": "city",
+              "zh": "城市"
+            },
+            {
+              "en": "region",
+              "zh": "地区"
+            },
+            {
+              "en": "country",
+              "zh": "国家"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "时间维度有**两条路**：day → month → quarter → year，或者 day → week → season → year。"
+        },
+        {
+          "type": "trap",
+          "text": "一个维度**不一定只有一条**层次。时间就有两条，都从 day 开始，到 year 结束。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "上卷和下钻",
+      "en": "roll-up and drill-down",
+      "pages": "25–27",
+      "gist": "**上卷**：越看越粗；**下钻**：越看越细。两个正好相反。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Roll-up",
+              "name": "上卷",
+              "zh": "顺着层次**往上**走，把数据汇总（邮编 → 区 → 城市）；或者**减少一个维度**。",
+              "en": "It **aggregates** data by **moving up** the hierarchy, or by **dimensional reduction**."
+            },
+            {
+              "term": "Drill-down",
+              "name": "下钻",
+              "zh": "顺着层次**往下**走，露出详细数据（城市 → 区 → 邮编）；或者**加进一个维度**。",
+              "en": "It **reveals detail** by **moving down** the hierarchy, or by **dimensional introduction**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "上卷：4 维（位置、时间、类型、分公司）变成 3 维，去掉分公司。\n下钻：3 维变成 4 维，把分公司加回来。"
+        },
+        {
+          "type": "trap",
+          "text": "两种操作都有**两种做法**：走层次，或者改维度数。**季度 → 月**是往细走，所以是 drill-down。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "切片、切块、旋转",
+      "en": "slice, dice and pivot",
+      "pages": "28–30",
+      "gist": "**切片**挑 1 个维度，**切块**挑 2 个以上，**旋转**换个方向看，数据不变。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Slice",
+              "name": "切片",
+              "zh": "在**一个**维度上做选择，比如只看 Q1。",
+              "en": "It selects on **one dimension**."
+            },
+            {
+              "term": "Dice",
+              "name": "切块",
+              "zh": "在**两个或更多**维度上做选择，得到一个小立方体。",
+              "en": "It selects on **two or more dimensions**."
+            },
+            {
+              "term": "Pivot",
+              "name": "旋转",
+              "zh": "把数据**转个方向**，换一种看法，数据本身没变。",
+              "en": "It **rotates** the data to give another view of the **same data**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "切块：城市是 Toronto 或 Vancouver，**而且**季度是 Q1 或 Q2，**而且**商品是 Mobile 或 Modem。3 个维度都有条件，是 dice。"
+        },
+        {
+          "type": "trap",
+          "text": "数有几个**维度**，不数有几个值。“只看 Q1”是 1 个维度 → slice。“城市 + 季度”是 2 个维度 → dice。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "general-purpose",
+      "forms": [
+        "general purpose"
+      ],
+      "zh": "通用的：什么都能做一点"
+    },
+    {
+      "id": "t02",
+      "en": "synthesis",
+      "zh": "综合：把几样东西合起来"
+    },
+    {
+      "id": "t03",
+      "en": "consolidation",
+      "zh": "合并、汇总；在 OLAP 里就是上卷"
+    },
+    {
+      "id": "t04",
+      "en": "aggregated data",
+      "zh": "汇总过的数据"
+    },
+    {
+      "id": "t05",
+      "en": "multidimensional view",
+      "zh": "多维视图：从多个角度看"
+    },
+    {
+      "id": "t06",
+      "en": "multidimensional data",
+      "zh": "多维数据：事实加上好几个维度"
+    },
+    {
+      "id": "t07",
+      "en": "functional area",
+      "zh": "职能部门：财务、销售这些"
+    },
+    {
+      "id": "t08",
+      "en": "sales forecasting",
+      "forms": [
+        "forecasting",
+        "forecast"
+      ],
+      "zh": "销售预测"
+    },
+    {
+      "id": "t09",
+      "en": "activity-based costing",
+      "zh": "作业成本法：按做的事情来算成本"
+    },
+    {
+      "id": "t10",
+      "en": "market segmentation",
+      "forms": [
+        "segmentation",
+        "customer segmentation"
+      ],
+      "zh": "市场细分：把客户分成几类"
+    },
+    {
+      "id": "t11",
+      "en": "production planning",
+      "zh": "生产计划"
+    },
+    {
+      "id": "t12",
+      "en": "defect analysis",
+      "zh": "缺陷分析：找产品哪里出了毛病"
+    },
+    {
+      "id": "t13",
+      "en": "complex calculation",
+      "zh": "复杂计算"
+    },
+    {
+      "id": "t14",
+      "en": "time intelligence",
+      "zh": "时间智能：方便比较不同时间段"
+    },
+    {
+      "id": "t15",
+      "en": "year-to-date",
+      "zh": "年初至今"
+    },
+    {
+      "id": "t16",
+      "en": "period-over-period",
+      "zh": "一段时间和另一段时间比"
+    },
+    {
+      "id": "t17",
+      "en": "nonprocedural",
+      "forms": [
+        "non-procedural"
+      ],
+      "zh": "非过程式的：只说要什么，不说怎么做"
+    },
+    {
+      "id": "t18",
+      "en": "level of aggregation",
+      "forms": [
+        "levels of aggregation",
+        "aggregation level"
+      ],
+      "zh": "汇总层次：汇总到多粗"
+    },
+    {
+      "id": "t19",
+      "en": "relational table",
+      "zh": "关系表"
+    },
+    {
+      "id": "t20",
+      "en": "two-dimensional",
+      "forms": [
+        "2-D"
+      ],
+      "zh": "二维的"
+    },
+    {
+      "id": "t21",
+      "en": "three-dimensional",
+      "forms": [
+        "3-D"
+      ],
+      "zh": "三维的"
+    },
+    {
+      "id": "t22",
+      "en": "four-dimensional",
+      "forms": [
+        "4-D"
+      ],
+      "zh": "四维的"
+    },
+    {
+      "id": "t23",
+      "en": "data cube",
+      "forms": [
+        "cube"
+      ],
+      "zh": "数据立方体：多维数据的样子"
+    },
+    {
+      "id": "t24",
+      "en": "n-dimensional",
+      "zh": "n 维的：几维都可以"
+    },
+    {
+      "id": "t25",
+      "en": "cell",
+      "zh": "格子：立方体里放一个事实的地方"
+    },
+    {
+      "id": "t26",
+      "en": "cuboid",
+      "zh": "按一部分维度汇总得到的小立方体"
+    },
+    {
+      "id": "t27",
+      "en": "lattice of cuboids",
+      "forms": [
+        "lattice"
+      ],
+      "zh": "立方体的格：把所有维度组合排成一层层"
+    },
+    {
+      "id": "t28",
+      "en": "dimensional hierarchy",
+      "forms": [
+        "dimensional hierarchies"
+      ],
+      "zh": "维度层次：从细到粗的几层"
+    },
+    {
+      "id": "t29",
+      "en": "roll-up",
+      "forms": [
+        "roll up"
+      ],
+      "zh": "上卷：往粗的层走"
+    },
+    {
+      "id": "t30",
+      "en": "drill-down",
+      "forms": [
+        "drill down"
+      ],
+      "zh": "下钻：往细的层走"
+    },
+    {
+      "id": "t31",
+      "en": "dimensional reduction",
+      "zh": "减少维度"
+    },
+    {
+      "id": "t32",
+      "en": "dimensional introduction",
+      "zh": "加进一个维度"
+    },
+    {
+      "id": "t33",
+      "en": "slice",
+      "forms": [
+        "slicing"
+      ],
+      "zh": "切片：在一个维度上选"
+    },
+    {
+      "id": "t34",
+      "en": "dice",
+      "forms": [
+        "dicing"
+      ],
+      "zh": "切块：在两个以上维度上选"
+    },
+    {
+      "id": "t35",
+      "en": "pivot",
+      "forms": [
+        "pivoting"
+      ],
+      "zh": "旋转：换个方向看同一份数据"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "complementary",
+      "zh": "互补的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "quarter",
+      "zh": "季度"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "flat",
+      "zh": "公寓"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "volume",
+      "zh": "数量、量"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "practical",
+      "zh": "现实可行的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "effective",
+      "zh": "有效的"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "equally",
+      "zh": "平等地、一样地"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "syntax",
+      "zh": "语法"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "mechanism",
+      "zh": "机制、做法"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "self-sufficient",
+      "zh": "能自己搞定的"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "intersection",
+      "zh": "交叉点"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "rotate",
+      "forms": [
+        "rotates",
+        "rotating"
+      ],
+      "zh": "旋转"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "reveal",
+      "forms": [
+        "reveals",
+        "revealing"
+      ],
+      "zh": "露出来"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "season",
+      "zh": "季节"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "region",
+      "zh": "地区"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "manufacturing",
+      "zh": "制造、生产"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "budgeting",
+      "zh": "做预算"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "naturally",
+      "zh": "自然地"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "encrypted",
+      "zh": "加密的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "concept",
+      "zh": "概念"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "compute",
+      "zh": "计算"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Why are OLAP and data mining described as complementary technologies?",
+        "zh": "为什么说 OLAP 和数据挖掘是互补的技术？"
+      },
+      "options": [
+        {
+          "en": "Because one of them will soon replace the other",
+          "zh": "因为一个很快会代替另一个",
+          "why": "互补正好相反：两个都需要。"
+        },
+        {
+          "en": "Because they offer the user different things",
+          "zh": "因为它们给用户的东西不一样",
+          "why": "对。"
+        },
+        {
+          "en": "Because both were made for simple transactions",
+          "zh": "因为两个都是为简单交易做的",
+          "why": "那是关系 DBMS、OLTP。"
+        },
+        {
+          "en": "Because they do the same job at different speeds",
+          "zh": "因为它们做同一件事，只是快慢不同",
+          "why": "给用户的东西不同，不是同一件事。"
+        }
+      ],
+      "answer": 1,
+      "explain": "两种工具能做的事**不一样**，合在一起更完整，所以叫 **complementary**（互补）。",
+      "pages": "3",
+      "topic": "OLAP 和数据挖掘"
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "A data warehouse used together with OLAP and data mining tools is called…",
+        "zh": "数据仓库和 OLAP、数据挖掘工具一起用，合称……"
+      },
+      "options": [
+        {
+          "en": "Online Transaction Processing",
+          "zh": "联机事务处理",
+          "why": "这是处理日常交易的系统。"
+        },
+        {
+          "en": "Enterprise Resource Planning",
+          "zh": "企业资源计划",
+          "why": "这是一种业务软件，是数据来源。"
+        },
+        {
+          "en": "Business Intelligence",
+          "zh": "商业智能",
+          "why": "对。"
+        },
+        {
+          "en": "Time intelligence",
+          "zh": "时间智能",
+          "why": "也有 intelligence，但它是 OLAP 的一个特性。"
+        }
+      ],
+      "answer": 2,
+      "explain": "数据仓库（或数据集市）+ OLAP + 数据挖掘 = **Business Intelligence (BI) technologies**。",
+      "pages": "4",
+      "topic": "商业智能"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Which question needs OLAP, not just a general-purpose query tool?",
+        "zh": "哪个问题需要 OLAP，光用通用查询工具不够？"
+      },
+      "options": [
+        {
+          "en": "Which branch sold the most flats in May?",
+          "zh": "哪个分公司五月卖出的公寓最多？",
+          "why": "问的是“哪个、谁”，通用工具能答。"
+        },
+        {
+          "en": "What was the total revenue in 2013?",
+          "zh": "2013 年总收入是多少？",
+          "why": "问的是 what，通用工具能答。"
+        },
+        {
+          "en": "Who managed the London office last year?",
+          "zh": "去年谁管伦敦分公司？",
+          "why": "问的是 who，通用工具能答。"
+        },
+        {
+          "en": "Why was revenue higher in the third quarter?",
+          "zh": "为什么第三季度收入更高？",
+          "why": "对：why 类的问题。"
+        }
+      ],
+      "answer": 3,
+      "explain": "通用工具能答 **who、what**。OLAP 的特别之处是能答 **why**。",
+      "pages": "5–7",
+      "topic": "OLAP 和通用工具"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "OLAP gives quick access to information by using a multidimensional view of what kind of data?",
+        "zh": "OLAP 用哪种数据的多维视图，让人快速拿到信息？"
+      },
+      "options": [
+        {
+          "en": "Aggregated data",
+          "zh": "汇总过的数据",
+          "why": "对。"
+        },
+        {
+          "en": "Encrypted data",
+          "zh": "加密的数据",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "Uncommitted data",
+          "zh": "还没提交的数据",
+          "why": "这是并发控制里的说法。"
+        },
+        {
+          "en": "Personal data",
+          "zh": "个人数据",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "OLAP：对大量多维数据做动态的**综合、分析、合并**，用的是 **aggregated data** 的多维视图。",
+      "pages": "7",
+      "topic": "OLAP 的定义"
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Defect analysis is an OLAP application in which functional area?",
+        "zh": "缺陷分析是哪个部门的 OLAP 应用？"
+      },
+      "options": [
+        {
+          "en": "Finance",
+          "zh": "财务",
+          "why": "财务做预算、成本、财务分析。"
+        },
+        {
+          "en": "Marketing",
+          "zh": "市场",
+          "why": "市场做调查、促销、客户分析。"
+        },
+        {
+          "en": "Manufacturing",
+          "zh": "制造",
+          "why": "对，还有生产计划。"
+        },
+        {
+          "en": "Sales",
+          "zh": "销售",
+          "why": "销售做销售分析和预测。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Manufacturing**：production planning 和 **defect analysis**。",
+      "pages": "8",
+      "topic": "OLAP 应用",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which OLAP application is listed for both sales and marketing?",
+            "zh": "哪个 OLAP 应用，销售和市场两个部门都有？"
+          },
+          "options": [
+            {
+              "en": "Budgeting",
+              "zh": "预算",
+              "why": "只在财务。"
+            },
+            {
+              "en": "Sales forecasting",
+              "zh": "销售预测",
+              "why": "对。"
+            },
+            {
+              "en": "Production planning",
+              "zh": "生产计划",
+              "why": "只在制造。"
+            },
+            {
+              "en": "Customer segmentation",
+              "zh": "客户细分",
+              "why": "只在市场。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**Sales forecasting** 在销售和市场两栏都出现。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Why must the data model of an OLAP application be flexible?",
+        "zh": "为什么 OLAP 应用的数据模型一定要灵活？"
+      },
+      "options": [
+        {
+          "en": "The relationships in the data may not be known in advance",
+          "zh": "数据里的关系，事先可能不知道",
+          "why": "对。"
+        },
+        {
+          "en": "The users are not allowed to change the data model at all",
+          "zh": "完全不许用户改数据模型",
+          "why": "这不是要灵活的理由。"
+        },
+        {
+          "en": "The number of source systems is always the same",
+          "zh": "源系统的数量总是一样",
+          "why": "一样的话就不用灵活了。"
+        },
+        {
+          "en": "The response time of the system is not important",
+          "zh": "系统的响应时间不重要",
+          "why": "反了：响应时间要一直很短。"
+        }
+      ],
+      "answer": 0,
+      "explain": "数据关系**事先可能不知道**，所以模型要灵活，才能在分析时发现新的关系。",
+      "pages": "9",
+      "topic": "对 OLAP 应用的要求"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "Which of the following is NOT one of the three key features that all OLAP applications need?",
+        "zh": "下面哪一个“不是”所有 OLAP 应用都要有的三个关键特性之一？"
+      },
+      "options": [
+        {
+          "en": "Support for complex calculations",
+          "zh": "支持复杂计算",
+          "why": "是三个之一。"
+        },
+        {
+          "en": "Time intelligence",
+          "zh": "时间智能",
+          "why": "是三个之一。"
+        },
+        {
+          "en": "Multidimensional views of data",
+          "zh": "数据的多维视图",
+          "why": "是三个之一。"
+        },
+        {
+          "en": "High transaction throughput",
+          "zh": "交易吞吐量高",
+          "why": "对，它不是：这是 OLTP 系统的特点。"
+        }
+      ],
+      "answer": 3,
+      "explain": "三个关键特性：**multidimensional views、complex calculations、time intelligence**。",
+      "pages": "10",
+      "topic": "三个关键特性"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "How should the database design behind a multidimensional view treat the dimensions?",
+        "zh": "支撑多维视图的数据库设计，应该怎么对待各个维度？"
+      },
+      "options": [
+        {
+          "en": "It should make the time dimension faster than the others",
+          "zh": "让时间维度比别的快",
+          "why": "维度不该有快慢之分。"
+        },
+        {
+          "en": "It should treat all of them equally",
+          "zh": "平等对待所有维度",
+          "why": "对。"
+        },
+        {
+          "en": "It should allow only roll-up on small dimensions",
+          "zh": "小的维度只允许上卷",
+          "why": "设计不该限制维度上能做什么操作。"
+        },
+        {
+          "en": "It should put the largest dimension first",
+          "zh": "把最大的维度放在前面",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 1,
+      "explain": "底层设计要**平等对待所有维度**，不影响能做哪些操作、做得多快。",
+      "pages": "11, 13",
+      "topic": "多维视图"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "What should an OLAP system hide from its users as much as possible?",
+        "zh": "OLAP 系统应该尽量把什么藏起来，不让用户看到？"
+      },
+      "options": [
+        {
+          "en": "The detailed data behind a total",
+          "zh": "合计背后的详细数据",
+          "why": "下钻就是要让用户看到它。"
+        },
+        {
+          "en": "The names of the dimensions",
+          "zh": "维度的名字",
+          "why": "用户要按维度来分析。"
+        },
+        {
+          "en": "The syntax of complex queries",
+          "zh": "复杂查询的语法",
+          "why": "对。"
+        },
+        {
+          "en": "The results from earlier periods",
+          "zh": "以前时间段的结果",
+          "why": "时间比较要用到它。"
+        }
+      ],
+      "answer": 2,
+      "explain": "系统要尽量**藏起复杂查询的语法**，同时让所有查询的响应时间稳定。",
+      "pages": "13",
+      "topic": "多维视图"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "The way OLAP software performs calculations should be clear and nonprocedural. What does nonprocedural mean here?",
+        "zh": "OLAP 软件做计算的方式要清楚、非过程式。这里的非过程式是什么意思？"
+      },
+      "options": [
+        {
+          "en": "Users write each step of the calculation in order",
+          "zh": "用户按顺序写出计算的每一步",
+          "why": "这是过程式，正好相反。"
+        },
+        {
+          "en": "Users cannot do any calculations by themselves",
+          "zh": "用户自己不能做任何计算",
+          "why": "反了：要让用户更能自己搞定。"
+        },
+        {
+          "en": "The calculation is done only once per year",
+          "zh": "计算一年只做一次",
+          "why": "没有这个意思。"
+        },
+        {
+          "en": "Users say what they want, not how to compute it",
+          "zh": "用户说要什么，不说怎么算",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Nonprocedural**：只说**要什么结果**，不写怎么一步步算。这样用户更高效，也更能**自己做**（self-sufficient）。",
+      "pages": "14",
+      "topic": "复杂计算"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "A manager compares sales in this May with sales in May last year. Which OLAP feature is used?",
+        "zh": "经理把今年五月的销售和去年五月的比。用到了 OLAP 的哪个特性？"
+      },
+      "options": [
+        {
+          "en": "Time intelligence",
+          "zh": "时间智能",
+          "why": "对：不同时间段的比较。"
+        },
+        {
+          "en": "Data mining",
+          "zh": "数据挖掘",
+          "why": "它是另一种工具，不是 OLAP 的特性。"
+        },
+        {
+          "en": "Data latency",
+          "zh": "数据延迟",
+          "why": "讲的是数据多久才进仓库。"
+        },
+        {
+          "en": "Dimensional reduction",
+          "zh": "减少维度",
+          "why": "这是上卷的一种做法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Time intelligence**：表现几乎总是和时间比出来的，比如 **period-over-period** 比较。",
+      "pages": "15",
+      "topic": "时间智能",
+      "variants": [
+        {
+          "stem": {
+            "en": "A report shows total sales from 1 January until today. What is this kind of figure called?",
+            "zh": "一份报表显示从 1 月 1 日到今天的总销售。这种数字叫什么？"
+          },
+          "options": [
+            {
+              "en": "Period-over-period",
+              "zh": "时间段比较",
+              "why": "这是两段时间互相比。"
+            },
+            {
+              "en": "Year-to-date",
+              "zh": "年初至今",
+              "why": "对。"
+            },
+            {
+              "en": "Real-time",
+              "zh": "实时",
+              "why": "讲的是数据更新得多快。"
+            },
+            {
+              "en": "Time-variant",
+              "zh": "随时间变化",
+              "why": "这是数据仓库的特征。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**Year-to-date**：从一年开始到现在的合计。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "Sales revenue is stored by city and by quarter. Which representation fits this data most naturally?",
+        "zh": "销售收入按城市和季度来存。哪种表示最适合这份数据？"
+      },
+      "options": [
+        {
+          "en": "A single list of all revenue figures",
+          "zh": "一列所有收入数字",
+          "why": "看不出是哪个城市、哪个季度。"
+        },
+        {
+          "en": "A three-dimensional data cube",
+          "zh": "三维数据立方体",
+          "why": "只有两个维度，用不到三维。"
+        },
+        {
+          "en": "A two-dimensional matrix",
+          "zh": "二维矩阵",
+          "why": "对：两个维度。"
+        },
+        {
+          "en": "A lattice of four-dimensional cuboids",
+          "zh": "四维立方体的格",
+          "why": "只有两个维度。"
+        }
+      ],
+      "answer": 2,
+      "explain": "两个维度（城市、季度）+ 一个事实（收入）→ **二维矩阵**。它是三个字段的关系表变来的。",
+      "trap": "数**维度**，不要把收入也数进去。收入是**事实**。",
+      "pages": "16–17",
+      "topic": "数据的表示",
+      "variants": [
+        {
+          "stem": {
+            "en": "A relational table has four fields: type, city, quarter and revenue. How many dimensions does the matching cube have?",
+            "zh": "一张关系表有四个字段：类型、城市、季度、收入。对应的立方体有几个维度？"
+          },
+          "options": [
+            {
+              "en": "Two",
+              "zh": "两个",
+              "why": "少了一个：type、city、quarter 有三个。"
+            },
+            {
+              "en": "Five",
+              "zh": "五个",
+              "why": "一共才四个字段。"
+            },
+            {
+              "en": "Four",
+              "zh": "四个",
+              "why": "把收入也数进去了。收入是事实，不是维度。"
+            },
+            {
+              "en": "Three",
+              "zh": "三个",
+              "why": "对：type、city、quarter。"
+            }
+          ],
+          "answer": 3,
+          "explain": "4 个字段 = **3 个维度** + 1 个事实（revenue）。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "What does one cell of a data cube contain?",
+        "zh": "数据立方体的一个格子里放什么？"
+      },
+      "options": [
+        {
+          "en": "The name of one dimension",
+          "zh": "一个维度的名字",
+          "why": "名字在立方体的边上。"
+        },
+        {
+          "en": "A fact, such as the sales revenue",
+          "zh": "一个事实，比如销售收入",
+          "why": "对。"
+        },
+        {
+          "en": "The surrogate key of the fact table",
+          "zh": "事实表的代理键",
+          "why": "键在表里，不在格子里。"
+        },
+        {
+          "en": "A complete copy of the relational table",
+          "zh": "关系表的完整副本",
+          "why": "一个格子只有一个值。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Cell** 放**事实**，位置是各个维度取值的**交叉点**（intersection）。",
+      "pages": "19",
+      "topic": "立方体的格子"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "In OLAP, how many dimensions can a data cube have?",
+        "zh": "在 OLAP 里，数据立方体可以有几个维度？"
+      },
+      "options": [
+        {
+          "en": "Exactly three, because it is a cube",
+          "zh": "正好三个，因为它是立方体",
+          "why": "按字面联想会选它。名字叫 cube，不等于只有三维。"
+        },
+        {
+          "en": "At most four, because more cannot be drawn",
+          "zh": "最多四个，再多画不出来",
+          "why": "画不出来不代表不能有。"
+        },
+        {
+          "en": "At least five, because business data is complex",
+          "zh": "最少五个，因为业务数据复杂",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "Any number, because it is n-dimensional",
+          "zh": "任意个，因为它是 n 维的",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "在 OLAP 里，data cube 是 **n-dimensional** 结构。四维可以看成**一系列三维立方体**。",
+      "pages": "19–20",
+      "topic": "n 维立方体"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "In a lattice of cuboids for four dimensions, which cuboid holds the most detailed data?",
+        "zh": "四个维度的立方体格里，哪个 cuboid 的数据最详细？"
+      },
+      "options": [
+        {
+          "en": "The 4-D cuboid at the lowest level",
+          "zh": "最低层的 4 维 cuboid",
+          "why": "对。"
+        },
+        {
+          "en": "The 0-D cuboid at the highest level",
+          "zh": "最高层的 0 维 cuboid",
+          "why": "它把全部加成一个数，最粗。"
+        },
+        {
+          "en": "The 1-D cuboid for time",
+          "zh": "时间的 1 维 cuboid",
+          "why": "只按时间分，还是很粗。"
+        },
+        {
+          "en": "The 2-D cuboid for time and location",
+          "zh": "时间和位置的 2 维 cuboid",
+          "why": "比 4 维粗。"
+        }
+      ],
+      "answer": 0,
+      "explain": "维度越多越详细。**4-D 在最低层**（lowest level），**0-D 在最高层**（highest level，写着 all）。",
+      "trap": "highest 指汇总得最多，不是最详细。",
+      "pages": "21–22",
+      "topic": "立方体的格",
+      "variants": [
+        {
+          "stem": {
+            "en": "With the dimensions time, location, type and office, how many 2-D cuboids are there?",
+            "zh": "有时间、位置、类型、分公司四个维度时，2 维的 cuboid 有几个？"
+          },
+          "options": [
+            {
+              "en": "4",
+              "zh": "4",
+              "why": "这是 1 维或 3 维的个数。"
+            },
+            {
+              "en": "2",
+              "zh": "2",
+              "why": "2 是维度数，不是个数。"
+            },
+            {
+              "en": "6",
+              "zh": "6",
+              "why": "对：四个里挑两个，有 6 种。"
+            },
+            {
+              "en": "8",
+              "zh": "8",
+              "why": "数一数：时间+位置、时间+类型、时间+分公司、位置+类型、位置+分公司、类型+分公司，只有 6 种。"
+            }
+          ],
+          "answer": 2,
+          "explain": "四个维度里**每次挑两个**，共 **6** 种。整个格从上到下是 1、4、6、4、1。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "What is a cuboid in a lattice of cuboids?",
+        "zh": "在立方体的格里，cuboid 是什么？"
+      },
+      "options": [
+        {
+          "en": "A copy of the cube kept on another server",
+          "zh": "放在另一台服务器上的立方体副本",
+          "why": "这是复制，不是 cuboid。"
+        },
+        {
+          "en": "A cube that has lost some of its cells",
+          "zh": "少了一些格子的立方体",
+          "why": "格子没有丢，是换了汇总的维度。"
+        },
+        {
+          "en": "The data summarized over a subset of the dimensions",
+          "zh": "按一部分维度汇总得到的数据",
+          "why": "对。"
+        },
+        {
+          "en": "A dimension that has no hierarchy",
+          "zh": "没有层次的维度",
+          "why": "讲的是另一回事。"
+        }
+      ],
+      "answer": 2,
+      "explain": "每个 **cuboid** 用的是给定维度的一个**子集**，比如只用时间和位置。",
+      "pages": "21",
+      "topic": "立方体的格"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Which statement about dimensional hierarchies is correct?",
+        "zh": "关于维度层次，哪句对？"
+      },
+      "options": [
+        {
+          "en": "Every dimension has exactly one hierarchy",
+          "zh": "每个维度正好有一条层次",
+          "why": "时间维度就有两条。"
+        },
+        {
+          "en": "A dimension may have more than one hierarchy",
+          "zh": "一个维度可以有不止一条层次",
+          "why": "对。"
+        },
+        {
+          "en": "A hierarchy maps higher levels to lower levels only",
+          "zh": "层次只能从高层对应到低层",
+          "why": "课件说的是低层**对应到**高层。"
+        },
+        {
+          "en": "A hierarchy always starts with the country",
+          "zh": "层次总是从国家开始",
+          "why": "country 是位置维度的**最高**层。"
+        }
+      ],
+      "answer": 1,
+      "explain": "层次**不一定只有一条**：day → month → quarter → year，或者 day → week → season → year。",
+      "trap": "exactly、only、always 这种绝对词，先怀疑。",
+      "pages": "23–24",
+      "topic": "维度层次",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the location hierarchy, which level comes directly above area?",
+            "zh": "在位置层次里，area 上面一层是什么？"
+          },
+          "options": [
+            {
+              "en": "city",
+              "zh": "城市",
+              "why": "对。"
+            },
+            {
+              "en": "zipCode",
+              "zh": "邮编",
+              "why": "它在 area **下面**。"
+            },
+            {
+              "en": "region",
+              "zh": "地区",
+              "why": "它在 city 上面，隔了一层。"
+            },
+            {
+              "en": "country",
+              "zh": "国家",
+              "why": "它是最高层。"
+            }
+          ],
+          "answer": 0,
+          "explain": "从低到高：zipCode → area → **city** → region → country。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "A user changes the view from sales per city to sales per country. Which operation is this?",
+        "zh": "用户把“每个城市的销售”换成“每个国家的销售”。这是哪种操作？"
+      },
+      "options": [
+        {
+          "en": "Drill-down",
+          "zh": "下钻",
+          "why": "方向反了：下钻是越看越细。"
+        },
+        {
+          "en": "Pivot",
+          "zh": "旋转",
+          "why": "旋转只换方向，不改变粗细。"
+        },
+        {
+          "en": "Slice",
+          "zh": "切片",
+          "why": "切片是在一个维度上挑出一部分。"
+        },
+        {
+          "en": "Roll-up",
+          "zh": "上卷",
+          "why": "对：顺着层次往上，数据变粗。"
+        }
+      ],
+      "answer": 3,
+      "explain": "城市 → 国家是**顺着维度层次往上走**，数据被汇总，是 **roll-up**。",
+      "pages": "26",
+      "topic": "上卷",
+      "variants": [
+        {
+          "stem": {
+            "en": "A user looks at sales by location, time and type, then adds the office dimension. Which operation is this?",
+            "zh": "用户按位置、时间、类型看销售，然后加进分公司这个维度。这是哪种操作？"
+          },
+          "options": [
+            {
+              "en": "Roll-up",
+              "zh": "上卷",
+              "why": "上卷是**减少**维度。"
+            },
+            {
+              "en": "Dice",
+              "zh": "切块",
+              "why": "切块是在两个以上维度上做选择，维度没变多。"
+            },
+            {
+              "en": "Drill-down",
+              "zh": "下钻",
+              "why": "对：加进一个维度，数据更细。"
+            },
+            {
+              "en": "Pivot",
+              "zh": "旋转",
+              "why": "旋转不改变维度的数量。"
+            }
+          ],
+          "answer": 2,
+          "explain": "加进一个维度叫 **dimensional introduction**，是 **drill-down** 的一种做法。反过来，减少维度（dimensional reduction）是 roll-up。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "Sales are shown per quarter. The user wants to see them per month. Which operation is needed?",
+        "zh": "销售按季度显示。用户想看每个月的。要用哪种操作？"
+      },
+      "options": [
+        {
+          "en": "Drill-down",
+          "zh": "下钻",
+          "why": "对：季度 → 月，往细走。"
+        },
+        {
+          "en": "Roll-up",
+          "zh": "上卷",
+          "why": "上卷是往粗走，比如月 → 季度。"
+        },
+        {
+          "en": "Slice",
+          "zh": "切片",
+          "why": "切片只挑出一部分，不改变粗细。"
+        },
+        {
+          "en": "Consolidation",
+          "zh": "合并",
+          "why": "它是上卷的另一个说法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "季度 → 月是沿着时间层次**往下走**，露出更细的数据：**drill-down**。",
+      "trap": "先判断是变粗还是变细，再选名字。",
+      "pages": "27",
+      "topic": "下钻"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "From a cube of location, time and item, a user keeps only the data for quarter Q1. Which operation is this?",
+        "zh": "从位置、时间、商品的立方体里，用户只留 Q1 季度的数据。这是哪种操作？"
+      },
+      "options": [
+        {
+          "en": "Dice",
+          "zh": "切块",
+          "why": "切块要在两个或更多维度上选。这里只有时间一个。"
+        },
+        {
+          "en": "Slice",
+          "zh": "切片",
+          "why": "对：只在一个维度上选。"
+        },
+        {
+          "en": "Pivot",
+          "zh": "旋转",
+          "why": "旋转不挑数据。"
+        },
+        {
+          "en": "Roll-up",
+          "zh": "上卷",
+          "why": "没有汇总到更高的层。"
+        }
+      ],
+      "answer": 1,
+      "explain": "只在**一个**维度（时间）上做选择 → **slice**。",
+      "pages": "28",
+      "topic": "切片",
+      "variants": [
+        {
+          "stem": {
+            "en": "A user selects Toronto or Vancouver, and also Q1 or Q2. Which operation is this?",
+            "zh": "用户选了 Toronto 或 Vancouver，同时还选了 Q1 或 Q2。这是哪种操作？"
+          },
+          "options": [
+            {
+              "en": "Slice",
+              "zh": "切片",
+              "why": "切片只在一个维度上选。"
+            },
+            {
+              "en": "Drill-down",
+              "zh": "下钻",
+              "why": "没有往更细的层走。"
+            },
+            {
+              "en": "Pivot",
+              "zh": "旋转",
+              "why": "旋转不挑数据。"
+            },
+            {
+              "en": "Dice",
+              "zh": "切块",
+              "why": "对：位置和时间，两个维度。"
+            }
+          ],
+          "answer": 3,
+          "explain": "**两个维度**（位置 + 时间）都有条件 → **dice**。数的是维度，不是选了几个值。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "Which operation gives another view of the same data by rotating it?",
+        "zh": "哪种操作把数据转个方向，换一种看法，数据还是同一份？"
+      },
+      "options": [
+        {
+          "en": "Slice",
+          "zh": "切片",
+          "why": "切片会挑出一部分数据。"
+        },
+        {
+          "en": "Dice",
+          "zh": "切块",
+          "why": "切块也会挑出一部分数据。"
+        },
+        {
+          "en": "Pivot",
+          "zh": "旋转",
+          "why": "对。"
+        },
+        {
+          "en": "Drill-down",
+          "zh": "下钻",
+          "why": "下钻会露出更细的数据。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Pivot** 只是**旋转**，比如把行和列对换，数据没有变多、变少。",
+      "pages": "30",
+      "topic": "旋转"
+    }
+  ]
+}
