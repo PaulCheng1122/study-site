@@ -1,0 +1,3036 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "关系 DBMS 应付不好的 3 件事",
+      "en": "issues in OODBMSs",
+      "pages": "22–23",
+      "gist": "OODBMS 要处理的 3 个难题：**长事务、版本、模式演化**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Long-duration transactions",
+              "name": "长事务",
+              "zh": "一个事务要做几小时，甚至几天。",
+              "en": "Some transactions run for **hours or even days**."
+            },
+            {
+              "term": "Versions",
+              "name": "版本",
+              "zh": "要能看到一个对象以前的样子。",
+              "en": "Users want to see **earlier states** of an object."
+            },
+            {
+              "term": "Schema evolution",
+              "name": "模式演化",
+              "zh": "类的定义以后会改，改的时候系统不停。",
+              "en": "Class definitions **change over time**, without stopping the system."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这 3 件事是**关系** DBMS 觉得难办的。后面讲 OODBMS 的**优点**时，支持模式演化和支持长事务又会各出现一次。看清题目问的是 issue 还是 advantage。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "长事务是什么",
+      "en": "long-duration transactions",
+      "pages": "24",
+      "gist": "商业事务通常很短；**工程、设计**里的事务可能做**几小时甚至几天**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "long-duration transaction",
+          "zh": "处理**复杂对象**的事务，常见于工程和设计应用，可以持续几小时，甚至几天。",
+          "en": "A transaction on **complex objects**, often in **engineering or design** work, that can last **several hours, or even several days**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "事务是一个**逻辑工作单位**，把数据库从一个一致状态带到下一个一致状态。",
+              "en": "Think of a transaction as one **logical unit of work**: it takes the database from one **consistent state** to the next."
+            },
+            {
+              "zh": "**商业**应用里的事务通常很短。",
+              "en": "In **business** applications, transactions are usually **short**."
+            },
+            {
+              "zh": "支持长事务，要用和传统数据库**不同的协议**。",
+              "en": "Supporting long ones needs **different protocols** from those that traditional databases use."
+            },
+            {
+              "zh": "OODBMS 里最常见的并发控制机制，是**基于加锁的协议**。",
+              "en": "In OODBMSs, the most common way to control concurrency is **locking-based protocols**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "时间长的是 **engineering / design** 里的事务，不是 business 的。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "长事务不能随便中止",
+      "en": "solutions for long-duration transactions",
+      "pages": "25",
+      "gist": "长事务因**锁冲突**被中止，几小时的工作就没了，这**不能接受**。办法有 2 类。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Multiversion concurrency control protocols",
+              "name": "多版本并发控制协议",
+              "zh": "第 1 类办法。",
+              "en": "The first kind of solution: concurrency control that keeps **several versions** of the data."
+            },
+            {
+              "term": "Advanced transaction models",
+              "name": "高级事务模型",
+              "zh": "第 2 类办法。3 个例子：**nested transactions**（嵌套事务）、**sagas**、**multilevel transactions**（多层事务）。",
+              "en": "The second kind, for example **nested transactions**, **sagas** and **multilevel transactions**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "nested、sagas、multilevel 都属于 **advanced transaction models**；**multiversion** 是另外一类。multi**level** 和 multi**version** 长得像，别看错。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "为什么要保存对象的版本",
+      "en": "version management",
+      "pages": "26",
+      "gist": "设计是**边试边改**的，数据库要记下对象怎么变过来的，这叫**版本管理**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Version management",
+              "name": "版本管理",
+              "zh": "维护对象**怎么一步步演化**的过程。",
+              "en": "The process of keeping track of the **evolution of objects**."
+            },
+            {
+              "term": "Object version",
+              "name": "对象版本",
+              "zh": "对象的一个**可以识别的状态**。",
+              "en": "One **identifiable state** of an object."
+            },
+            {
+              "term": "Version history",
+              "name": "版本历史",
+              "zh": "一个对象**从头到尾的演化**。",
+              "en": "How one object **evolved** from start to end."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "很多应用要用到对象**以前的状态**。",
+              "en": "Many applications need to look back at an object's **previous state**."
+            },
+            {
+              "zh": "做一个设计，往往是**试验性的、一步步增加**的过程。",
+              "en": "Designing something is often **experimental and incremental** work."
+            },
+            {
+              "zh": "存设计的数据库要跟踪两样：设计对象怎么演化，各个事务改了什么。",
+              "en": "A database of designs must track two things: how the **design objects evolve**, and what each transaction changed."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "object **version** 是某一个状态（一个点）；version **history** 是整个变化过程（一条线）。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "三种版本：能不能改、能不能删",
+      "en": "transient, working and released versions",
+      "pages": "27–28",
+      "gist": "**transient** 可改可删；**working** 能删不能改；**released** 不能改也不能删。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "transient 瞬态",
+            "working 工作",
+            "released 发布"
+          ],
+          "rows": [
+            [
+              "稳定吗",
+              {
+                "en": "unstable",
+                "zh": "不稳定"
+              },
+              {
+                "en": "stable",
+                "zh": "稳定"
+              },
+              {
+                "en": "stable",
+                "zh": "稳定"
+              }
+            ],
+            [
+              "能改吗",
+              "能",
+              "**不能**",
+              "**不能**"
+            ],
+            [
+              "能删吗",
+              "能",
+              "能，由创建者删",
+              "**不能**"
+            ],
+            [
+              "存在哪里",
+              {
+                "en": "creator's private workspace",
+                "zh": "创建者的私有工作区"
+              },
+              {
+                "en": "creator's private workspace",
+                "zh": "创建者的私有工作区"
+              },
+              {
+                "en": "public database",
+                "zh": "公共数据库"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**working** version 听着像“还在做，可以改”，其实它是**稳定的、不能改**。能改的只有 **transient**。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "版本怎么变来变去",
+      "en": "check-out, promote, check-in",
+      "pages": "27–29",
+      "gist": "**check-out** 变 transient，**promote** 变 working，**check-in** 变 released。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "released version",
+              "zh": "公共数据库里的发布版本"
+            },
+            {
+              "en": "check-out → transient",
+              "zh": "取到私有工作区，变成瞬态版本"
+            },
+            {
+              "en": "promote → working",
+              "zh": "升级成工作版本"
+            },
+            {
+              "en": "check-in → released",
+              "zh": "放回公共数据库，变成发布版本"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "transient 版本有 3 个来源：**从零创建**、从公共数据库 **check-out**、从私有数据库里的 working 或 transient 版本**派生**。",
+              "en": "A transient version can start in three ways: **from scratch**, by **check-out**, or **derived** from another version (working or transient) in the private database."
+            },
+            {
+              "zh": "从一个 transient 版本派生新版本时，**原来那个**会升级成 working 版本。",
+              "en": "When you derive from a **transient** version, that **base** version is **promoted** to a working version."
+            },
+            {
+              "zh": "**可版本化的类**每建一个实例，除了第一个版本，还会建一个 **generic object**，里面放版本管理的信息。",
+              "en": "Each instance of a **versionable class** also gets a **generic object**, which holds its **version management information**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件点名有某种版本管理的产品：Ontos、Versant、ObjectStore、Objectivity/DB、Itasca。"
+        },
+        {
+          "type": "trap",
+          "text": "check-**out**：从公共数据库**取出**，得到 transient。check-**in**：**放回**公共数据库，得到 released。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "模式演化：改类不停机",
+      "en": "schema evolution",
+      "pages": "30–31",
+      "gist": "类、继承结构、属性和方法都要能改，**不用关系统**。常见的改动分 3 类。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Changes to the class definition",
+              "zh": "改类的定义",
+              "items": [
+                {
+                  "term": "modify attributes",
+                  "name": "改属性"
+                },
+                {
+                  "term": "modify methods",
+                  "name": "改方法"
+                }
+              ]
+            },
+            {
+              "en": "Changes to the inheritance hierarchy",
+              "zh": "改继承层次",
+              "items": [
+                {
+                  "term": "add a superclass to a class",
+                  "name": "给一个类加父类"
+                },
+                {
+                  "term": "remove a superclass from a class",
+                  "name": "从一个类去掉父类"
+                },
+                {
+                  "term": "change the order of superclasses",
+                  "name": "改父类的顺序"
+                }
+              ]
+            },
+            {
+              "en": "Changes to the set of classes",
+              "zh": "改有哪些类",
+              "items": [
+                {
+                  "term": "create a class",
+                  "name": "建类"
+                },
+                {
+                  "term": "delete a class",
+                  "name": "删类"
+                },
+                {
+                  "term": "rename a class",
+                  "name": "改类名"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "改模式和**版本管理**关系很密切。",
+              "en": "Changing a schema is closely tied to **version management**."
+            },
+            {
+              "zh": "模式演化的问题很复杂，有些还没有研究得够深入。",
+              "en": "The problems here are **complex**, and some of them still need deeper study."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "改父类的**顺序**也算改模式（第 2 类）。因为同名的属性会从**第一个**父类继承，顺序一变，继承的结果就变了。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "模式不变量：3 组规则",
+      "en": "schema invariants",
+      "pages": "32",
+      "gist": "改模式时**必须遵守的规则**叫模式不变量。Itasca 和 GemStone 定了 3 组。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "schema invariants",
+          "zh": "保证模式一致的规则。模式被修改时，**必须遵守**它们。",
+          "en": "**Rules for schema consistency**: whenever the schema is modified, these must be followed."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Group 1: resolving conflicts",
+              "name": "解决冲突",
+              "zh": "冲突来自**多重继承**，和子类**重新定义**属性或方法。规则 1.1–1.3。"
+            },
+            {
+              "term": "Group 2: propagating modifications",
+              "name": "把改动传给子类",
+              "zh": "父类改了，子类怎么跟着变。规则 2.1–2.3。"
+            },
+            {
+              "term": "Group 3: changing relationships and classes",
+              "name": "增删继承关系、增删类",
+              "zh": "加父类、去父类、加类、删类。规则 3.1–3.4。"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "invariant 的意思是“不变的”，但它说的不是“属性的值不变”，是**改模式时不能违反的规则**。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "规则 1：同名冲突听谁的",
+      "en": "resolving conflicts",
+      "pages": "32–34",
+      "gist": "**子类**优先于父类；来源**不同**，听第一个父类；来源**相同**，只继承一次。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "1.1 Subclass over superclass",
+              "name": "子类优先",
+              "zh": "子类定义了同名的属性或方法，就用**子类的**。",
+              "en": "When a subclass defines the **same name**, **its own definition wins**."
+            },
+            {
+              "term": "1.2 Superclasses of a different origin",
+              "name": "来源不同的父类",
+              "zh": "几个父类有同名的属性或方法，但**来源不同**，就继承**第一个父类**的。",
+              "en": "Same name but **different origin**: take it from the **first superclass**."
+            },
+            {
+              "term": "1.3 Superclasses of the same origin",
+              "name": "来源相同的父类",
+              "zh": "同名又**同一个来源**，**只继承一次**。有父类改过它的值域，就继承值域**最特化**的那个；值域没法比较，就听第一个父类。",
+              "en": "Same name and **same origin**: inherit it **only once**, with the **most specialized domain**. If the domains cannot be compared, use the first superclass."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "SalesStaffClient 有两个父类：SalesStaff 和 Client。\ntelNo 在两边**各自定义**，来源不同 → 1.2，用第一个父类的。\nname 在两边都来自 **Person**，来源相同 → 1.3，只继承一次。\nSalesStaff 自己定义了 getMonthlySalary → 1.1，不用 Staff 的。"
+        },
+        {
+          "type": "trap",
+          "text": "先看 **origin**：different → 第一个父类；same → 只继承一次。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "规则 2：改动怎么传给子类",
+      "en": "propagating modifications",
+      "pages": "34–35",
+      "gist": "改动会往子类传，但**会撞名的子类不传**；值域只能往**泛化**的方向改。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "2.1 Propagation of modifications",
+              "name": "改动的传递",
+              "zh": "父类的改动传给子类。",
+              "en": "The rule about how a change **reaches the subclasses**."
+            },
+            {
+              "term": "2.2 Propagation with name conflicts",
+              "name": "有冲突时的传递",
+              "zh": "新加属性或方法，或者给它们改名，只传给**不会撞名**的子类。",
+              "en": "A **new or renamed** attribute or method goes only to subclasses where **no name conflict** would appear."
+            },
+            {
+              "term": "2.3 Modification of domains",
+              "name": "改值域",
+              "zh": "属性的值域只能用**泛化**来改，也就是改得更宽、更一般。",
+              "en": "You can change an attribute's domain only by **generalization**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "2.1 这条课件只写了标题，没写内容。"
+        },
+        {
+          "type": "trap",
+          "text": "两个“值域”方向相反：继承冲突时取**最特化**的（1.3）；改值域时只能**泛化**（2.3）。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "规则 3：增删父类、增删类",
+      "en": "changing superclasses and classes",
+      "pages": "36–37",
+      "gist": "新父类排**最后**；唯一的父类没了，就接到**上一层**；没写父类，就接到 **OBJECT**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "3.1 Inserting a superclass",
+              "name": "加一个父类",
+              "zh": "新父类排在父类名单的**最后**；有冲突就按 1.1–1.3 解决。",
+              "en": "The new superclass goes to the **end** of the list; rules 1.1–1.3 solve any conflict."
+            },
+            {
+              "term": "3.2 Removing a superclass",
+              "name": "去掉一个父类",
+              "zh": "类 C 只有一个父类 Cs。去掉 Cs，C 就成为 **Cs 的每个直接父类**的直接子类。",
+              "en": "If C loses its **only** superclass Cs, it moves up one level: every direct superclass of Cs now has C as a **direct subclass**."
+            },
+            {
+              "term": "3.3 Inserting a class",
+              "name": "加一个类",
+              "zh": "新类没指定父类，就成为 **OBJECT** 的子类。OBJECT 是整个模式的**根**。",
+              "en": "A new class without a superclass goes under **OBJECT**, the **root** of the schema."
+            },
+            {
+              "term": "3.4 Removing a class",
+              "name": "删一个类",
+              "zh": "对它的每个子类**依次用规则 3.2**，把它从父类名单里去掉。",
+              "en": "To delete C, use rule 3.2 on **each of its subclasses in turn**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Person → Staff → Manager，Manager 只有 Staff 一个父类。去掉 Staff，Manager 就直接接到 Person 下面。"
+        },
+        {
+          "type": "trap",
+          "text": "去掉唯一的父类，是接到**父类的父类**，不是直接接到 OBJECT。只有**新加的类没写父类**时才接到 OBJECT。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "三种 client–server 架构",
+      "en": "client–server architectures",
+      "pages": "38–40",
+      "gist": "谁干得多：object server 分担，page server 客户端多，database server 服务器多。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "object server",
+            "page server",
+            "database server"
+          ],
+          "rows": [
+            [
+              "处理在哪边",
+              {
+                "en": "shared by both",
+                "zh": "两边分担"
+              },
+              {
+                "en": "mostly the client",
+                "zh": "大多在客户端"
+              },
+              {
+                "en": "mostly the server",
+                "zh": "大多在服务器"
+              }
+            ],
+            [
+              "去程传什么",
+              {
+                "en": "requests",
+                "zh": "请求"
+              },
+              {
+                "en": "addresses",
+                "zh": "地址"
+              },
+              {
+                "en": "SQL",
+                "zh": "SQL 语句"
+              }
+            ],
+            [
+              "回程传什么",
+              {
+                "en": "objects",
+                "zh": "对象"
+              },
+              {
+                "en": "pages",
+                "zh": "页"
+              },
+              {
+                "en": "tables",
+                "zh": "表"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "很多商用 OODBMS 用 client–server 架构，在**分布式环境**里提供数据。",
+              "en": "Many commercial OODBMSs use a **client–server** design, so they can work in a **distributed environment**."
+            },
+            {
+              "zh": "服务器和**物理数据库**在同一台机器上；客户端可以在同一台，也可以在别的机器。",
+              "en": "The server sits on the machine that holds the **physical database**; the client can be there or on another machine."
+            },
+            {
+              "zh": "page server 的服务器只管**外存**，客户端要哪页就给哪页。",
+              "en": "In a page server, the server only handles **secondary storage** and hands over the **pages** the client asks for."
+            },
+            {
+              "zh": "database server 的客户端只负责**转交**：把请求交给服务器，把结果交给应用。",
+              "en": "In a database server, the client just **passes requests on** and hands the results to the application."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“大部分处理在**客户端**”是 **page** server，“大部分在**服务器**”是 **database** server。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "object server 里谁管什么",
+      "en": "object server",
+      "pages": "39",
+      "gist": "服务器管**存储、锁、恢复、安全、查询优化**；客户端管**事务**和编程语言接口。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Server",
+              "zh": "服务器",
+              "items": [
+                {
+                  "term": "storage",
+                  "name": "管理存储"
+                },
+                {
+                  "term": "locks",
+                  "name": "管理锁"
+                },
+                {
+                  "term": "commits to secondary storage",
+                  "name": "提交到外存"
+                },
+                {
+                  "term": "logging and recovery",
+                  "name": "日志和恢复"
+                },
+                {
+                  "term": "security and integrity",
+                  "name": "安全性和完整性"
+                },
+                {
+                  "term": "query optimization",
+                  "name": "查询优化"
+                },
+                {
+                  "term": "executing stored procedures",
+                  "name": "执行存储过程"
+                }
+              ]
+            },
+            {
+              "en": "Client",
+              "zh": "客户端",
+              "items": [
+                {
+                  "term": "transaction management",
+                  "name": "事务管理"
+                },
+                {
+                  "term": "interface to the programming language",
+                  "name": "和编程语言的接口"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "在**开放的分布式环境**里，做**对象对对象**的协作处理，object server 是最好的架构。",
+              "en": "For **cooperative, object-to-object** processing in open, distributed systems, this is the **best architecture**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**locks**（锁）在服务器，**transaction management**（事务管理）在客户端。两样都和并发有关，容易放到同一边。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "方法存在哪里",
+      "en": "storing and executing methods",
+      "pages": "41–42",
+      "gist": "两种做法：放在**外部文件**里，或者放在**数据库**里。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Store methods in external files",
+              "name": "存在外部文件里",
+              "zh": "像传统 DBMS 的**函数库、API**：程序把厂商提供的函数链接进来。**编译和链接时**绑定。",
+              "en": "Like the **function libraries** or **APIs** of a traditional DBMS: a program links in functions from the vendor, **at compile and link time**."
+            },
+            {
+              "term": "Store methods in the database",
+              "name": "存在数据库里",
+              "zh": "方法放在数据库里，**运行时**才**动态绑定**到应用程序。",
+              "en": "The database holds the methods and **binds them dynamically** to the application **at run time**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**compile / link time** → 外部文件；**runtime、dynamically bound** → 数据库里。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "方法存进数据库的 5 个好处",
+      "en": "benefits of storing methods in the database",
+      "pages": "43",
+      "gist": "代码不重复、好修改、更安全、能并发共享、完整性更好。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Eliminates redundant code",
+              "name": "没有重复代码",
+              "zh": "方法在数据库里只存**一份**，不用每个程序各放一份。",
+              "en": "The method is kept **only once**, not copied into every program that uses the data."
+            },
+            {
+              "term": "Simplifies modifications",
+              "name": "修改更简单",
+              "zh": "只改**一个地方**，所有程序**自动**用上新的。",
+              "en": "Edit it in **one place**, and all programs get the new version **automatically**."
+            },
+            {
+              "term": "More secure",
+              "name": "更安全",
+              "zh": "OODBMS 的安全机制自动保护这些方法。",
+              "en": "The methods get the **security** that the OODBMS already gives to data."
+            },
+            {
+              "term": "Shared concurrently",
+              "name": "可以并发共享",
+              "zh": "多个用户同时使用，由 OODBMS 自动处理。",
+              "en": "The OODBMS handles **concurrent access** automatically."
+            },
+            {
+              "term": "Improved integrity",
+              "name": "完整性更好",
+              "zh": "OODBMS 对**所有应用**一致地执行完整性约束。",
+              "en": "**Integrity constraints** are applied the same way for **every application**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这 5 条都是存在**数据库**里的好处，不是存在外部文件里的。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "优点（1）：建模更丰富、可扩展",
+      "en": "enriched modelling · extensibility",
+      "pages": "44",
+      "gist": "OODBMS 有 8 个优点。前 2 个：**更贴近真实世界**、**能从旧类型造新类型**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Enriched modelling capabilities",
+              "name": "建模能力更丰富",
+              "zh": "把**状态和行为**封装在一起，再存上和其他对象的**关系**，更贴近真实世界。",
+              "en": "An object holds its **state and behaviour** together with all its **relationships**, so the model is closer to the **real world**."
+            },
+            {
+              "term": "Extensibility",
+              "name": "可扩展性",
+              "zh": "可以在**已有类型**上造出**新的数据类型**。",
+              "en": "You can make **new data types** out of ones that **already exist**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "可扩展性 ①：把几个类共有的属性提出来，做成**父类**（泛化），大大减少**冗余**。",
+              "en": "**Factoring out** what several classes have in common into a **superclass** (generalization) greatly cuts **redundancy**."
+            },
+            {
+              "zh": "可扩展性 ②：**重写（overriding）**让特殊情况很好处理，对系统其他部分影响很小。",
+              "en": "**Overriding** makes **special cases** easy to handle, and the rest of the system hardly changes."
+            },
+            {
+              "zh": "可扩展性 ③：类可以**重用（reusability）**，开发更快，数据库更好维护。",
+              "en": "**Reusing classes** gives faster development and a database that is easier to maintain."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题干说 real world、state and behaviour → **enriched modelling**；说从 existing types 造新类型 → **extensibility**。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "优点（2）：另外 6 个",
+      "en": "six more advantages",
+      "pages": "45–46",
+      "gist": "没有阻抗失配、查询表达力强、支持模式演化和长事务、适合高级应用、性能好。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Removal of impedance mismatch",
+              "name": "没有阻抗失配",
+              "zh": "DML 和编程语言用**同一种语言**接口。和 SQL 比，多数 OODBMS 的 DML 是**计算完备**的。",
+              "en": "**One language** covers both the DML and the programming language. Unlike SQL, the DML of most OODBMSs is **computationally complete**."
+            },
+            {
+              "term": "More expressive query language",
+              "name": "查询语言表达力更强",
+              "zh": "最常见的访问方式是**导航**：从一个对象走到下一个。",
+              "en": "Most data access is **navigational**: you move from one object to the next."
+            },
+            {
+              "term": "Support for schema evolution",
+              "name": "支持模式演化",
+              "zh": "**泛化和继承**让模式结构更好、更直观，表达更多语义。",
+              "en": "**Generalization and inheritance** give a better structured, more **intuitive** schema that holds more **semantics**."
+            },
+            {
+              "term": "Support for long-duration transactions",
+              "name": "支持长事务",
+              "zh": "关系 DBMS 强制**可串行化**；有些 OODBMS 用**别的协议**来处理长事务。",
+              "en": "Relational DBMSs insist on **serializability**; some OODBMSs handle long transactions with a **different protocol**."
+            },
+            {
+              "term": "Applicability to advanced applications",
+              "name": "适合高级应用",
+              "zh": "传统 DBMS 在 **CAD、CASE、OIS、多媒体**上不太成功，OODBMS 建模能力强，适合这些。",
+              "en": "Traditional DBMSs did not do well in **CAD, CASE, OIS and multimedia**; OODBMSs suit these areas."
+            },
+            {
+              "term": "Improved performance",
+              "name": "性能更好",
+              "zh": "1989 和 1990 年的 **OO1 基准测试**里，OODBMS 平均快 **30 倍**。",
+              "en": "In the **OO1 benchmark** (1989 and 1990), OODBMSs were on average **30 times** faster than RDBMSs."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "OO1 测的 OODBMS：GemStone、Ontos、ObjectStore、Objectivity/DB、Versant。测的 RDBMS：INGRES、Sybase。"
+        },
+        {
+          "type": "trap",
+          "text": "**30 倍（30-fold）**说的是性能。上一份里的 **30%** 说的是转换数据格式花掉的编程工作量。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "缺点（1）：缺模型、缺经验、缺标准、有竞争",
+      "en": "disadvantages of OODBMSs (1)",
+      "pages": "47–48",
+      "gist": "没有**通用的数据模型**，缺**经验**，缺**标准**，还要和关系型产品**竞争**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Lack of universal data model",
+              "name": "没有通用的数据模型",
+              "zh": "这是**重大**缺点，和关系模型**之前**的系统差不多。不过 **ODMG** 的对象模型已经成了**事实标准**。",
+              "en": "A **significant drawback**, like **pre-relational** systems. Still, the object model from the **ODMG** is now the **de facto standard**."
+            },
+            {
+              "term": "Lack of experience",
+              "name": "缺少经验",
+              "zh": "OODBMS 主要面向**程序员**，不是面向没经验的终端用户。",
+              "en": "OODBMSs are made mainly for **programmers**, not for **naive end-users**."
+            },
+            {
+              "term": "Lack of standards",
+              "name": "缺少标准",
+              "zh": "没有**标准的面向对象查询语言**。",
+              "en": "No **standard query language** for objects exists."
+            },
+            {
+              "term": "Competition",
+              "name": "竞争",
+              "zh": "对手是 **RDBMS** 和新出现的 **ORDBMS**：用户多、经验多，**SQL** 又是**已批准的标准**。",
+              "en": "RDBMS and **ORDBMS** products already have a large **user base** and much experience, and SQL is an **approved standard**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 48 页 Competition 的最后半句（说 ODBC 的那句）课件排错了，读不通，这里没写。"
+        },
+        {
+          "type": "trap",
+          "text": "三个“标准”分清：ODMG 对象模型是 **de facto（事实上的）**标准；SQL 是 **approved（正式批准的）**标准；面向对象**查询语言没有**标准。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "缺点（2）：封装、锁、复杂、视图、安全",
+      "en": "disadvantages of OODBMSs (2)",
+      "pages": "48–51",
+      "gist": "查询优化**伤封装**，对象级锁**伤性能**，功能多就**复杂**，没有**视图**，**安全**不够。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Query optimization compromises encapsulation",
+              "name": "查询优化破坏封装",
+              "zh": "想高效访问，就得知道**底层怎么实现**，这和封装矛盾。",
+              "en": "To be efficient, the optimizer must know the **underlying implementation**, which encapsulation tries to hide."
+            },
+            {
+              "term": "Locking at object level",
+              "name": "对象级加锁",
+              "zh": "锁一整个**继承层次**会有麻烦，还可能**影响性能**。",
+              "en": "With object-level locks, locking a whole **inheritance hierarchy** is hard, and **performance** may suffer."
+            },
+            {
+              "term": "Complexity",
+              "name": "复杂",
+              "zh": "OODBMS 功能更多，所以更复杂。",
+              "en": "More **functionality** also means more **complexity**."
+            },
+            {
+              "term": "Lack of support for views",
+              "name": "不支持视图",
+              "zh": "多数 OODBMS **没有视图机制**，也就没有它的好处：数据独立性、安全性、降低复杂度、按需定制。",
+              "en": "Most have no **view** mechanism, so they lose its benefits: **data independence**, security, less complexity and **customization**."
+            },
+            {
+              "term": "Lack of support for security",
+              "name": "安全支持不够",
+              "zh": "多数安全机制**粒度太粗**，不能对**单个**对象或类授权。",
+              "en": "Most security is **coarse-grained**: you cannot **grant access rights** for one object or class only."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "安全的问题是**粒度太粗（coarse granularity）**，不是完全没有安全机制。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "long-duration transaction",
+      "zh": "长事务：做几小时甚至几天的事务"
+    },
+    {
+      "id": "t02",
+      "en": "multiversion concurrency control",
+      "forms": [
+        "multi-version concurrency control"
+      ],
+      "zh": "多版本并发控制"
+    },
+    {
+      "id": "t03",
+      "en": "advanced transaction model",
+      "zh": "高级事务模型",
+      "note": "例子：nested、sagas、multilevel"
+    },
+    {
+      "id": "t04",
+      "en": "nested transaction",
+      "zh": "嵌套事务"
+    },
+    {
+      "id": "t05",
+      "en": "saga",
+      "zh": "saga 事务",
+      "note": "高级事务模型的一种"
+    },
+    {
+      "id": "t06",
+      "en": "multilevel transaction",
+      "zh": "多层事务"
+    },
+    {
+      "id": "t07",
+      "en": "version management",
+      "zh": "版本管理：记下对象怎么演化"
+    },
+    {
+      "id": "t08",
+      "en": "object version",
+      "zh": "对象版本：对象的一个状态"
+    },
+    {
+      "id": "t09",
+      "en": "version history",
+      "zh": "版本历史：对象的整个演化过程"
+    },
+    {
+      "id": "t10",
+      "en": "transient version",
+      "zh": "瞬态版本",
+      "note": "不稳定，能改也能删"
+    },
+    {
+      "id": "t11",
+      "en": "working version",
+      "zh": "工作版本",
+      "note": "稳定，不能改，创建者能删"
+    },
+    {
+      "id": "t12",
+      "en": "released version",
+      "zh": "发布版本",
+      "note": "稳定，不能改也不能删"
+    },
+    {
+      "id": "t13",
+      "en": "check-out",
+      "forms": [
+        "checking out",
+        "checked out"
+      ],
+      "zh": "从公共数据库取出来"
+    },
+    {
+      "id": "t14",
+      "en": "check-in",
+      "forms": [
+        "checking in",
+        "checked in"
+      ],
+      "zh": "放回公共数据库"
+    },
+    {
+      "id": "t15",
+      "en": "public database",
+      "zh": "公共数据库"
+    },
+    {
+      "id": "t16",
+      "en": "private workspace",
+      "zh": "私有工作区"
+    },
+    {
+      "id": "t17",
+      "en": "generic object",
+      "zh": "通用对象",
+      "note": "存一个实例的版本管理信息"
+    },
+    {
+      "id": "t18",
+      "en": "versionable class",
+      "zh": "可版本化的类"
+    },
+    {
+      "id": "t19",
+      "en": "schema invariant",
+      "zh": "模式不变量：改模式时必须遵守的规则"
+    },
+    {
+      "id": "t20",
+      "en": "multiple inheritance",
+      "zh": "多重继承：一个类有几个父类"
+    },
+    {
+      "id": "t21",
+      "en": "superclass",
+      "zh": "父类"
+    },
+    {
+      "id": "t22",
+      "en": "subclass",
+      "zh": "子类"
+    },
+    {
+      "id": "t23",
+      "en": "overriding",
+      "forms": [
+        "override",
+        "overrides",
+        "overridden"
+      ],
+      "zh": "重写：子类换成自己的定义"
+    },
+    {
+      "id": "t24",
+      "en": "domain",
+      "zh": "值域：一个属性能取哪些值"
+    },
+    {
+      "id": "t25",
+      "en": "client-server architecture",
+      "forms": [
+        "client–server architecture",
+        "client–server",
+        "client-server"
+      ],
+      "zh": "客户端—服务器架构"
+    },
+    {
+      "id": "t26",
+      "en": "object server",
+      "zh": "对象服务器",
+      "note": "处理由两边分担，传的是对象"
+    },
+    {
+      "id": "t27",
+      "en": "page server",
+      "zh": "页服务器",
+      "note": "大部分处理在客户端，传的是页"
+    },
+    {
+      "id": "t28",
+      "en": "database server",
+      "zh": "数据库服务器",
+      "note": "大部分处理在服务器，传的是表"
+    },
+    {
+      "id": "t29",
+      "en": "stored procedure",
+      "zh": "存储过程"
+    },
+    {
+      "id": "t30",
+      "en": "transaction management",
+      "zh": "事务管理"
+    },
+    {
+      "id": "t31",
+      "en": "dynamic binding",
+      "forms": [
+        "dynamically bound",
+        "bound dynamically",
+        "binds them dynamically"
+      ],
+      "zh": "动态绑定：运行时才接上"
+    },
+    {
+      "id": "t32",
+      "en": "compile time",
+      "zh": "编译时"
+    },
+    {
+      "id": "t33",
+      "en": "link time",
+      "zh": "链接时"
+    },
+    {
+      "id": "t34",
+      "en": "run time",
+      "forms": [
+        "runtime"
+      ],
+      "zh": "运行时"
+    },
+    {
+      "id": "t35",
+      "en": "function library",
+      "forms": [
+        "function libraries"
+      ],
+      "zh": "函数库"
+    },
+    {
+      "id": "t36",
+      "en": "application programming interface",
+      "abbr": "API",
+      "forms": [
+        "APIs"
+      ],
+      "zh": "应用编程接口"
+    },
+    {
+      "id": "t37",
+      "en": "data manipulation language",
+      "abbr": "DML",
+      "zh": "数据操纵语言：查询和修改数据用的语言"
+    },
+    {
+      "id": "t38",
+      "en": "computationally complete",
+      "zh": "计算完备的：任何计算都能写出来"
+    },
+    {
+      "id": "t39",
+      "en": "computer-aided design",
+      "abbr": "CAD",
+      "zh": "计算机辅助设计"
+    },
+    {
+      "id": "t40",
+      "en": "computer-aided software engineering",
+      "abbr": "CASE",
+      "zh": "计算机辅助软件工程"
+    },
+    {
+      "id": "t41",
+      "en": "office information system",
+      "abbr": "OIS",
+      "zh": "办公信息系统"
+    },
+    {
+      "id": "t42",
+      "en": "universal data model",
+      "zh": "通用的数据模型"
+    },
+    {
+      "id": "t43",
+      "en": "Object Data Management Group",
+      "abbr": "ODMG",
+      "zh": "对象数据管理组织"
+    },
+    {
+      "id": "t44",
+      "en": "de facto standard",
+      "zh": "事实标准",
+      "note": "没有正式批准，但大家都在用"
+    },
+    {
+      "id": "t45",
+      "en": "object-relational DBMS",
+      "abbr": "ORDBMS",
+      "zh": "对象关系数据库管理系统"
+    },
+    {
+      "id": "t46",
+      "en": "enriched modelling",
+      "forms": [
+        "enriched modeling"
+      ],
+      "zh": "更丰富的建模"
+    },
+    {
+      "id": "t47",
+      "en": "reusability",
+      "forms": [
+        "reuse",
+        "reused",
+        "reusing",
+        "reusable"
+      ],
+      "zh": "可重用性"
+    },
+    {
+      "id": "t48",
+      "en": "granularity",
+      "forms": [
+        "coarse-grained"
+      ],
+      "zh": "粒度：管到多细"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "problematic",
+      "zh": "难办的、有问题的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "unacceptable",
+      "zh": "不能接受的"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "evolution",
+      "forms": [
+        "evolve",
+        "evolves",
+        "evolved"
+      ],
+      "zh": "演化：一步步变化"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "identifiable",
+      "zh": "能认出来的"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "experimental",
+      "zh": "试验性的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "unstable",
+      "zh": "不稳定的"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "stable",
+      "zh": "稳定的"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "derive",
+      "forms": [
+        "derives",
+        "deriving"
+      ],
+      "zh": "派生：从已有的造出新的"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "from scratch",
+      "zh": "从零开始"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "promote",
+      "forms": [
+        "promoted",
+        "promotes",
+        "promotion"
+      ],
+      "zh": "升级"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "shutdown",
+      "forms": [
+        "shut down"
+      ],
+      "zh": "关机、停机"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "rename",
+      "forms": [
+        "renamed",
+        "renaming"
+      ],
+      "zh": "改名"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "precedence",
+      "zh": "优先：谁先听谁的"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "origin",
+      "zh": "来源"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "specialized",
+      "zh": "特化的：更具体、范围更窄的"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "in turn",
+      "zh": "依次，一个接一个"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "reside",
+      "forms": [
+        "resides"
+      ],
+      "zh": "位于、在某个地方"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "cooperative",
+      "zh": "互相协作的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "simplify",
+      "forms": [
+        "simplifies",
+        "simplified",
+        "simplification"
+      ],
+      "zh": "让事情变简单"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "redundant",
+      "zh": "重复多余的"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "concurrently",
+      "zh": "同时地、并发地"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "intuitive",
+      "zh": "直观的、一看就懂的"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "expressive",
+      "zh": "表达力强的"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "applicability",
+      "zh": "适不适用"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "multimedia",
+      "zh": "多媒体"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "benchmark",
+      "zh": "基准测试"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "pre-relational",
+      "zh": "关系模型出现之前的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "naive",
+      "forms": [
+        "naïve"
+      ],
+      "zh": "没有经验的"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "end-user",
+      "forms": [
+        "end user"
+      ],
+      "zh": "终端用户"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "user base",
+      "zh": "用户群"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "compromise",
+      "forms": [
+        "compromises",
+        "compromised"
+      ],
+      "zh": "削弱、破坏"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "approved",
+      "zh": "正式批准的"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "customization",
+      "forms": [
+        "customize",
+        "customized"
+      ],
+      "zh": "按需要定制"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "coarse",
+      "zh": "粗的、不细的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "significant",
+      "zh": "重大的、明显的"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "factor out",
+      "forms": [
+        "factoring out",
+        "factored out"
+      ],
+      "zh": "把共同的部分提出来"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "engineering",
+      "zh": "工程"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Relational DBMSs have trouble with three areas that OODBMSs must support. Which of the following is NOT one of them?",
+        "zh": "有三个方面是关系 DBMS 不好办、OODBMS 要支持的。下面哪一项**不是**其中之一？"
+      },
+      "options": [
+        {
+          "en": "Long-duration transactions",
+          "zh": "长事务",
+          "why": "是三个之一：工程、设计里的事务可能做好几天。"
+        },
+        {
+          "en": "Versions of objects",
+          "zh": "对象的版本",
+          "why": "是三个之一：很多应用要看对象以前的状态。"
+        },
+        {
+          "en": "Ad hoc SQL queries",
+          "zh": "临时写的 SQL 查询",
+          "why": "这正是关系 DBMS 的强项，不是难处。"
+        },
+        {
+          "en": "Schema evolution",
+          "zh": "模式演化",
+          "why": "是三个之一：类的定义会变，又不能停系统。"
+        }
+      ],
+      "answer": 2,
+      "explain": "三个难题：**long-duration transactions、versions、schema evolution**。",
+      "trap": "NOT 题：先把课件里的三项一个个对上，剩下的那项才是答案。",
+      "pages": "23",
+      "topic": "OODBMS 的 3 个问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which task is an area where relational DBMSs have problems?",
+            "zh": "下面哪件事是关系 DBMS 不好办的？"
+          },
+          "options": [
+            {
+              "en": "Keeping earlier versions of a design object",
+              "zh": "保存一个设计对象以前的版本",
+              "why": "版本（versions）是三个难题之一。"
+            },
+            {
+              "en": "Running many short business transactions",
+              "zh": "执行很多很短的商业事务",
+              "why": "短的商业事务正是传统数据库擅长的。"
+            },
+            {
+              "en": "Storing data in tables with a primary key",
+              "zh": "把数据存进有主键的表里",
+              "why": "这就是关系 DBMS 的基本做法。"
+            },
+            {
+              "en": "Answering ad hoc queries written in SQL",
+              "zh": "回答临时写的 SQL 查询",
+              "why": "这是关系 DBMS 的强项。"
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "Engineers work on the design of a bridge inside one transaction, and the transaction stays open for two days. What is this called?",
+        "zh": "几个工程师在一个事务里做一座桥的设计，这个事务一开就是两天。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "A distributed transaction",
+          "zh": "分布式事务",
+          "why": "分布式说的是数据在几个站点，和做多久没关系。"
+        },
+        {
+          "en": "A long-duration transaction",
+          "zh": "长事务",
+          "why": "处理复杂对象、一做就是几小时甚至几天，正是长事务。"
+        },
+        {
+          "en": "A sub-transaction of a global transaction",
+          "zh": "全局事务的子事务",
+          "why": "子事务是全局事务在一个站点上的部分，题干没说有几个站点。"
+        },
+        {
+          "en": "A serializable schedule",
+          "zh": "可串行化的调度",
+          "why": "调度是几个事务的执行顺序，不是一个事务。"
+        }
+      ],
+      "answer": 1,
+      "explain": "处理**复杂对象**的事务，在**工程、设计**应用里可以持续**几小时甚至几天**。商业应用里的事务通常很短。",
+      "pages": "24",
+      "topic": "长事务"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Which kind of concurrency control mechanism is the most common in OODBMSs?",
+        "zh": "OODBMS 里最常见的并发控制机制是哪一种？"
+      },
+      "options": [
+        {
+          "en": "Validation at commit time",
+          "zh": "提交时验证",
+          "why": "课件没说这种最常见。"
+        },
+        {
+          "en": "Timestamping",
+          "zh": "时间戳",
+          "why": "也是并发控制，但不是 OODBMS 里最常见的。"
+        },
+        {
+          "en": "Keeping many versions of each data item",
+          "zh": "每个数据项保存很多版本",
+          "why": "多版本是给长事务用的一种办法，不是最常见的机制。"
+        },
+        {
+          "en": "Locking-based protocols",
+          "zh": "基于加锁的协议",
+          "why": "课件：OODBMS 最常用的就是加锁。"
+        }
+      ],
+      "answer": 3,
+      "explain": "OODBMS 最常用的是**基于加锁的协议（locking-based protocols）**。正因为用锁，长事务才会因为锁冲突被中止，才需要多版本这类办法。",
+      "pages": "24",
+      "topic": "OODBMS 的并发控制"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "Why is it unacceptable to abort a long-duration transaction because of a lock conflict?",
+        "zh": "为什么不能因为锁冲突就中止一个长事务？"
+      },
+      "options": [
+        {
+          "en": "The other transactions would also have to abort",
+          "zh": "其他事务也得跟着中止",
+          "why": "那是级联回滚，不是这里说的原因。"
+        },
+        {
+          "en": "Many hours of work would be lost",
+          "zh": "几小时的工作会白做",
+          "why": "课件：用户发现事务被中止、工作都丢了，这完全不能接受。"
+        },
+        {
+          "en": "The database could not be recovered later",
+          "zh": "数据库以后就没法恢复了",
+          "why": "中止事务不影响数据库恢复。"
+        },
+        {
+          "en": "The lock manager would stop working",
+          "zh": "锁管理器会停止工作",
+          "why": "中止一个事务，锁管理器照样工作。"
+        }
+      ],
+      "answer": 1,
+      "explain": "长事务一做就是几小时、几天，一中止，用户的**工作全丢了**。所以要用**多版本并发控制**或**高级事务模型**。",
+      "pages": "25",
+      "topic": "长事务的解决办法",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is an advanced transaction model?",
+            "zh": "下面哪一个是高级事务模型（advanced transaction model）？"
+          },
+          "options": [
+            {
+              "en": "Sagas",
+              "zh": "sagas",
+              "why": "对：nested transactions、sagas、multilevel transactions 都是高级事务模型。"
+            },
+            {
+              "en": "Two-phase locking",
+              "zh": "两阶段加锁",
+              "why": "这是普通的加锁协议。"
+            },
+            {
+              "en": "Multiversion concurrency control",
+              "zh": "多版本并发控制",
+              "why": "它也是给长事务用的办法，但属于**另一类**，不是高级事务模型。"
+            },
+            {
+              "en": "Read-one-write-all",
+              "zh": "读一写全部",
+              "why": "这是有复制时的加锁协议。"
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "What is an object version?",
+        "zh": "什么是对象版本（object version）？"
+      },
+      "options": [
+        {
+          "en": "The whole history of an object from its creation",
+          "zh": "对象从创建到现在的整个历史",
+          "why": "那是 version history。"
+        },
+        {
+          "en": "A copy of an object on another site",
+          "zh": "放在另一个站点上的对象副本",
+          "why": "那是分布式数据库里的副本（replica）。"
+        },
+        {
+          "en": "An identifiable state of an object",
+          "zh": "对象的一个可以识别的状态",
+          "why": "课件的定义：一个可以识别的状态。"
+        },
+        {
+          "en": "The class that an object belongs to",
+          "zh": "对象所属的类",
+          "why": "类是类型，不是版本。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**object version** = 一个可识别的**状态**；**version history** = 对象的**演化过程**；**version management** = 维护这个演化的过程。",
+      "pages": "26",
+      "topic": "对象版本",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does a version history represent?",
+            "zh": "版本历史（version history）表示的是什么？"
+          },
+          "options": [
+            {
+              "en": "One identifiable state of an object",
+              "zh": "对象的一个可以识别的状态",
+              "why": "那是 object version，只是一个点。"
+            },
+            {
+              "en": "The evolution of an object",
+              "zh": "一个对象的演化",
+              "why": "对：从头到尾怎么变过来的。"
+            },
+            {
+              "en": "The log used to recover the database",
+              "zh": "用来恢复数据库的日志",
+              "why": "日志记的是事务做了什么，用来恢复。"
+            },
+            {
+              "en": "The list of classes in a schema",
+              "zh": "模式里有哪些类",
+              "why": "这是模式的内容，不是历史。"
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Which type of version can be both updated and deleted?",
+        "zh": "哪一种版本既能改也能删？"
+      },
+      "options": [
+        {
+          "en": "A transient version",
+          "zh": "瞬态版本",
+          "why": "对：它不稳定，能改也能删。"
+        },
+        {
+          "en": "A working version",
+          "zh": "工作版本",
+          "why": "working 听着像还在改，其实它稳定、**不能改**，只能由创建者删。"
+        },
+        {
+          "en": "A released version",
+          "zh": "发布版本",
+          "why": "发布版本不能改也不能删。"
+        },
+        {
+          "en": "The first version of any object",
+          "zh": "任何对象的第一个版本",
+          "why": "能不能改看的是版本的类型，不是第几个。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**transient**：不稳定，可改可删。**working**：稳定，不能改，创建者能删。**released**：稳定，不能改也不能删。",
+      "trap": "按字面联想会选 working（工作中 = 可以改），正好错。",
+      "pages": "27–28",
+      "topic": "三种版本",
+      "variants": [
+        {
+          "stem": {
+            "en": "A version is stable and cannot be updated, but its creator can still delete it. Which type is it?",
+            "zh": "一个版本是稳定的，不能改，但创建者还可以删掉它。它是哪一种？"
+          },
+          "options": [
+            {
+              "en": "A transient version",
+              "zh": "瞬态版本",
+              "why": "瞬态版本不稳定，能改。"
+            },
+            {
+              "en": "A released version",
+              "zh": "发布版本",
+              "why": "发布版本连删也不行。"
+            },
+            {
+              "en": "A working version",
+              "zh": "工作版本",
+              "why": "对：稳定、不能改、创建者能删。"
+            },
+            {
+              "en": "A generic object",
+              "zh": "通用对象",
+              "why": "它放的是版本管理信息，不是一种版本。"
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "Where is a released version stored?",
+        "zh": "发布版本存在哪里？"
+      },
+      "options": [
+        {
+          "en": "In the creator's private workspace",
+          "zh": "创建者的私有工作区",
+          "why": "transient 和 working 版本才存在那里。"
+        },
+        {
+          "en": "In the main memory of the server",
+          "zh": "服务器的主存",
+          "why": "课件没这么说；主存里的东西断电就没了。"
+        },
+        {
+          "en": "In an external file on the client",
+          "zh": "客户端的外部文件里",
+          "why": "外部文件说的是方法存在哪，不是版本。"
+        },
+        {
+          "en": "In a public database",
+          "zh": "公共数据库里",
+          "why": "对：working 版本 check-in 之后，就放在公共数据库里。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**released** 放在**公共数据库**；transient 和 working 放在创建者的**私有工作区**。",
+      "pages": "27–28",
+      "topic": "版本存在哪里",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement about a working version is TRUE?",
+            "zh": "关于工作版本（working version），下面哪一句是对的？"
+          },
+          "options": [
+            {
+              "en": "It is unstable, so anyone may change it",
+              "zh": "它不稳定，所以谁都可以改",
+              "why": "不稳定的是 transient 版本。"
+            },
+            {
+              "en": "It is kept in a public database",
+              "zh": "它存在公共数据库里",
+              "why": "放在公共数据库里的是 released 版本。"
+            },
+            {
+              "en": "It can be updated but never deleted",
+              "zh": "它能改，但永远不能删",
+              "why": "正好反了：working 不能改，但创建者能删。"
+            },
+            {
+              "en": "It is stable, but its creator may delete it",
+              "zh": "它是稳定的，但创建者可以删掉它",
+              "why": "对。"
+            }
+          ],
+          "answer": 3
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "Which operation turns a working version into a released version?",
+        "zh": "哪个操作把工作版本变成发布版本？"
+      },
+      "options": [
+        {
+          "en": "Check-out",
+          "zh": "取出（check-out）",
+          "why": "方向反了：check-out 从公共数据库取出，得到 transient 版本。"
+        },
+        {
+          "en": "Check-in",
+          "zh": "放回（check-in）",
+          "why": "对：把 working 版本放进公共数据库，它就成了 released。"
+        },
+        {
+          "en": "Overriding",
+          "zh": "重写（overriding）",
+          "why": "重写是子类换成自己的定义，和版本无关。"
+        },
+        {
+          "en": "Promotion",
+          "zh": "升级（promotion）",
+          "why": "升级是从 transient 到 **working**，不是到 released。"
+        }
+      ],
+      "answer": 1,
+      "explain": "check-out：公共数据库 → transient；promote：transient → working；**check-in：working → released**。",
+      "pages": "27–29",
+      "topic": "版本的转换",
+      "variants": [
+        {
+          "stem": {
+            "en": "A designer takes a released version out of the public database to start changing it. What is this operation called, and what type is the new version?",
+            "zh": "一位设计师从公共数据库取出一个发布版本，准备开始修改。这个操作叫什么？新版本是什么类型？"
+          },
+          "options": [
+            {
+              "en": "Check-in, and a working version",
+              "zh": "check-in，工作版本",
+              "why": "两个都不对：check-in 是放回去。"
+            },
+            {
+              "en": "Check-out, and a transient version",
+              "zh": "check-out，瞬态版本",
+              "why": "对：取出叫 check-out，新版本是 transient，可以改。"
+            },
+            {
+              "en": "Check-out, and a released version",
+              "zh": "check-out，发布版本",
+              "why": "操作对了，类型错了：released 不能改。"
+            },
+            {
+              "en": "Promotion, and a transient version",
+              "zh": "promotion，瞬态版本",
+              "why": "类型对了，操作错了：promotion 是从 transient 升到 working。"
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "What does a generic object hold?",
+        "zh": "generic object（通用对象）里放的是什么？"
+      },
+      "options": [
+        {
+          "en": "Properties that all subclasses share",
+          "zh": "所有子类共有的属性",
+          "why": "那是父类。generic 看着像 general，容易想到父类。"
+        },
+        {
+          "en": "The code of all methods in a class",
+          "zh": "一个类里所有方法的代码",
+          "why": "课件没说；方法存在外部文件或数据库里。"
+        },
+        {
+          "en": "Version management information",
+          "zh": "版本管理的信息",
+          "why": "对：可版本化的类建一个实例，就同时建一个通用对象。"
+        },
+        {
+          "en": "A copy of each deleted version",
+          "zh": "每个被删掉的版本的备份",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 2,
+      "explain": "可版本化的类每建一个实例，除了这个实例的第一个版本，还会建一个 **generic object**，里面放**版本管理信息**。",
+      "pages": "28",
+      "topic": "generic object"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which of these is a change to the inheritance hierarchy?",
+        "zh": "下面哪一个是对继承层次（inheritance hierarchy）的改动？"
+      },
+      "options": [
+        {
+          "en": "Adding a new attribute to an existing class",
+          "zh": "给一个已有的类加属性",
+          "why": "这是改类的定义。"
+        },
+        {
+          "en": "Changing the order of superclasses",
+          "zh": "改父类的顺序",
+          "why": "对：加父类、去父类、改父类的顺序，都算改继承层次。"
+        },
+        {
+          "en": "Changing the name of a class",
+          "zh": "改类名",
+          "why": "这是改“有哪些类”。"
+        },
+        {
+          "en": "Changing how a method works",
+          "zh": "改一个方法的做法",
+          "why": "这是改类的定义。"
+        }
+      ],
+      "answer": 1,
+      "explain": "3 类改动：**类的定义**（属性、方法）；**继承层次**（加父类、去父类、改父类顺序）；**有哪些类**（建、删、改名）。",
+      "pages": "30–31",
+      "topic": "模式改动的 3 类"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "At noon a company adds a new attribute to the class Staff. The system is not shut down, and users keep working. Which feature of OODBMSs is this?",
+        "zh": "一家公司中午给 Staff 类加了一个新属性。系统没有关掉，用户照样工作。这是 OODBMS 的哪个特性？"
+      },
+      "options": [
+        {
+          "en": "Object identity",
+          "zh": "对象标识",
+          "why": "对象标识是每个对象有唯一的编号。"
+        },
+        {
+          "en": "Version management",
+          "zh": "版本管理",
+          "why": "版本管理记的是对象以前的状态；这里改的是类的定义。"
+        },
+        {
+          "en": "Encapsulation",
+          "zh": "封装",
+          "why": "封装是把数据和操作包在一起，隐藏内部实现。"
+        },
+        {
+          "en": "Schema evolution",
+          "zh": "模式演化",
+          "why": "对：改类的定义，又不用关系统。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**模式演化**：类的定义、继承结构、属性和方法的说明都应该能改，而且**不要求关掉系统**。",
+      "pages": "30",
+      "topic": "schema evolution"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "What are schema invariants?",
+        "zh": "什么是模式不变量（schema invariants）？"
+      },
+      "options": [
+        {
+          "en": "Rules that must hold when the schema changes",
+          "zh": "模式改变时必须遵守的规则",
+          "why": "对：Itasca 和 GemStone 用它们保证模式一致。"
+        },
+        {
+          "en": "Attributes whose values can never be changed",
+          "zh": "值永远不能改的属性",
+          "why": "按字面联想（invariant = 不变的）会选它，但它说的是规则，不是属性的值。"
+        },
+        {
+          "en": "Versions of a schema that are kept for ever",
+          "zh": "永远保存下来的模式版本",
+          "why": "这是版本管理的事。"
+        },
+        {
+          "en": "Tables that are never changed by transactions",
+          "zh": "事务永远不会改的表",
+          "why": "和表无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**schema invariants**：保证模式一致性的规则，改模式时**必须遵守**。分 3 组：解决冲突、把改动传给子类、增删继承关系和类。",
+      "pages": "32",
+      "topic": "schema invariants"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "SalesStaffClient has two superclasses, SalesStaff first and then Client. Each of them defines its own attribute telNo. Which telNo does SalesStaffClient inherit?",
+        "zh": "SalesStaffClient 有两个父类，先是 SalesStaff，再是 Client。两个父类各自定义了属性 telNo。SalesStaffClient 继承哪一个 telNo？"
+      },
+      "options": [
+        {
+          "en": "The one with the most specialized domain",
+          "zh": "值域最特化的那个",
+          "why": "这条只用在**来源相同**的时候。这里两个 telNo 各自定义，来源不同。"
+        },
+        {
+          "en": "Both of them, under two different names",
+          "zh": "两个都继承，各起一个名字",
+          "why": "规则里没有这种做法。"
+        },
+        {
+          "en": "The one from SalesStaff",
+          "zh": "SalesStaff 的那个",
+          "why": "对：来源不同，用**第一个父类**的。"
+        },
+        {
+          "en": "Neither, because the names conflict",
+          "zh": "两个都不继承，因为撞名了",
+          "why": "撞名有规则来解决，不会干脆不要。"
+        }
+      ],
+      "answer": 2,
+      "explain": "规则 1.2：几个父类有同名但**来源不同**的属性，继承**第一个父类**的。",
+      "pages": "32–33",
+      "topic": "规则 1.2",
+      "variants": [
+        {
+          "stem": {
+            "en": "SalesStaff and Client both get the attribute name from Person. How often does SalesStaffClient, a subclass of both, inherit name?",
+            "zh": "SalesStaff 和 Client 的属性 name 都来自 Person。SalesStaffClient 是它们两个的子类，它继承几次 name？"
+          },
+          "options": [
+            {
+              "en": "Never, because the names are the same",
+              "zh": "一次也不继承，因为名字一样",
+              "why": "撞名有规则来解决。"
+            },
+            {
+              "en": "Once, because the origin is the same",
+              "zh": "一次，因为来源相同",
+              "why": "对：规则 1.3，来源相同，只继承一次。"
+            },
+            {
+              "en": "Twice, once from each superclass",
+              "zh": "两次，每个父类一次",
+              "why": "来源相同就只继承一次。"
+            },
+            {
+              "en": "Three times, also from Person directly",
+              "zh": "三次，还直接从 Person 继承一次",
+              "why": "Person 不是它的直接父类，而且来源相同只继承一次。"
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "Staff has a method getMonthlySalary. Its subclass SalesStaff defines its own method with the same name. Which one is used for SalesStaff objects?",
+        "zh": "Staff 有一个方法 getMonthlySalary。它的子类 SalesStaff 又定义了一个同名的方法。SalesStaff 的对象用哪一个？"
+      },
+      "options": [
+        {
+          "en": "The one defined in Staff",
+          "zh": "Staff 里的那个",
+          "why": "子类优先于父类。"
+        },
+        {
+          "en": "The one defined in SalesStaff",
+          "zh": "SalesStaff 里的那个",
+          "why": "对：规则 1.1，子类的定义优先。"
+        },
+        {
+          "en": "Both, one after the other",
+          "zh": "两个都用，一个接一个",
+          "why": "规则是选一个，不是都用。"
+        },
+        {
+          "en": "The one that was created first",
+          "zh": "先建的那个",
+          "why": "看的是谁是子类，不看先后。"
+        }
+      ],
+      "answer": 1,
+      "explain": "规则 1.1：子类和父类有同名的属性或方法，**子类的优先**。这就是重写（overriding）。",
+      "pages": "32–33",
+      "topic": "规则 1.1"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "In what way can the domain of an attribute be changed when a schema evolves?",
+        "zh": "模式演化时，一个属性的值域（domain）可以怎么改？"
+      },
+      "options": [
+        {
+          "en": "Only by generalization",
+          "zh": "只能泛化（改得更宽）",
+          "why": "对：规则 2.3。"
+        },
+        {
+          "en": "Only by specialization",
+          "zh": "只能特化（改得更窄）",
+          "why": "反了。特化的值域是继承冲突时用的（规则 1.3）。"
+        },
+        {
+          "en": "Freely, to any other domain",
+          "zh": "随便改成任何值域",
+          "why": "规则只允许泛化。"
+        },
+        {
+          "en": "Never, it is fixed for ever",
+          "zh": "永远不能改",
+          "why": "可以改，只是只能泛化。"
+        }
+      ],
+      "answer": 0,
+      "explain": "规则 2.3：属性的值域**只能用泛化来改**。别和 1.3 混：1.3 是继承冲突时取**最特化**的值域。",
+      "pages": "35",
+      "topic": "规则 2.3",
+      "variants": [
+        {
+          "stem": {
+            "en": "A new attribute called grade is added to the class Staff, but the subclass Manager already has its own attribute called grade. What happens?",
+            "zh": "给 Staff 类新加一个属性 grade，但子类 Manager 已经有自己的属性 grade。会怎么样？"
+          },
+          "options": [
+            {
+              "en": "The new attribute is not passed to Manager",
+              "zh": "新属性不传给 Manager",
+              "why": "对：规则 2.2，只传给不会撞名的子类。"
+            },
+            {
+              "en": "Manager's own attribute is replaced",
+              "zh": "Manager 自己的属性被换掉",
+              "why": "规则没有让子类的属性被换掉。"
+            },
+            {
+              "en": "The change to Staff is not allowed",
+              "zh": "不允许改 Staff",
+              "why": "可以改 Staff，只是不传给会撞名的子类。"
+            },
+            {
+              "en": "Manager is removed from the schema",
+              "zh": "Manager 从模式里被删掉",
+              "why": "改属性不会删掉一个类。"
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Manager has only one superclass, Staff, and Staff is a direct subclass of Person. Staff is removed from the superclass list of Manager. What is the result?",
+        "zh": "Manager 只有一个父类 Staff，Staff 是 Person 的直接子类。现在把 Staff 从 Manager 的父类名单里去掉。结果是什么？"
+      },
+      "options": [
+        {
+          "en": "Manager becomes a direct subclass of OBJECT",
+          "zh": "Manager 直接成为 OBJECT 的子类",
+          "why": "只有**新加的类没写父类**时，才接到 OBJECT。"
+        },
+        {
+          "en": "Manager is deleted from the schema",
+          "zh": "Manager 从模式里被删掉",
+          "why": "去掉一个父类，类还在。"
+        },
+        {
+          "en": "Manager becomes a direct subclass of Person",
+          "zh": "Manager 直接成为 Person 的子类",
+          "why": "对：规则 3.2，接到 Staff 的直接父类下面。"
+        },
+        {
+          "en": "Manager has no superclass and stands alone",
+          "zh": "Manager 没有父类，自己单独待着",
+          "why": "规则会给它接上一层的父类。"
+        }
+      ],
+      "answer": 2,
+      "explain": "规则 3.2：去掉**唯一**的父类 Cs，C 就成为 Cs 的每个直接父类的直接子类，也就是往上接一层。",
+      "pages": "37",
+      "topic": "规则 3.2",
+      "variants": [
+        {
+          "stem": {
+            "en": "A new class is added to the schema, and nobody gives it a superclass. What happens?",
+            "zh": "模式里新加了一个类，没有人给它指定父类。会怎么样？"
+          },
+          "options": [
+            {
+              "en": "It becomes a subclass of the last class that was added",
+              "zh": "它成为最后加的那个类的子类",
+              "why": "没有这种规则。"
+            },
+            {
+              "en": "It becomes a subclass of OBJECT",
+              "zh": "它成为 OBJECT 的子类",
+              "why": "对：规则 3.3，OBJECT 是整个模式的根。"
+            },
+            {
+              "en": "The schema refuses to add it",
+              "zh": "模式不让加",
+              "why": "可以加，只是自动接到根下面。"
+            },
+            {
+              "en": "It becomes the new root of the schema",
+              "zh": "它成为模式的新根",
+              "why": "根还是 OBJECT。"
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Class C already has two superclasses. A third one is added. Where is it placed in the list of superclasses?",
+        "zh": "类 C 已经有两个父类。现在加上第三个，它排在父类名单的哪里？"
+      },
+      "options": [
+        {
+          "en": "At the front, before the other two",
+          "zh": "最前面，在另外两个之前",
+          "why": "反了：新的排在最后。"
+        },
+        {
+          "en": "In the middle, between the other two",
+          "zh": "中间，夹在另外两个之间",
+          "why": "规则没有这样写。"
+        },
+        {
+          "en": "In alphabetical order of the class names",
+          "zh": "按类名的字母顺序",
+          "why": "和字母无关。"
+        },
+        {
+          "en": "At the end, after the other two",
+          "zh": "最后面，在另外两个之后",
+          "why": "对：规则 3.1。"
+        }
+      ],
+      "answer": 3,
+      "explain": "规则 3.1：新加的父类排在**最后**；如果有继承冲突，按 1.1、1.2、1.3 解决。排在最后，同名又不同来源的属性就还是听原来的父类。",
+      "pages": "36",
+      "topic": "规则 3.1"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "In which architecture does the client do most of the database processing?",
+        "zh": "哪种架构里，大部分数据库处理由**客户端**完成？"
+      },
+      "options": [
+        {
+          "en": "Object server",
+          "zh": "对象服务器",
+          "why": "object server 是两边**分担**。"
+        },
+        {
+          "en": "Page server",
+          "zh": "页服务器",
+          "why": "对：page server 的服务器只管外存，把页给客户端。"
+        },
+        {
+          "en": "Database server",
+          "zh": "数据库服务器",
+          "why": "正好相反：大部分在服务器。"
+        },
+        {
+          "en": "Transaction server",
+          "zh": "事务服务器",
+          "why": "课件讲的三种架构里没有它。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**page server**：客户端多；**database server**：服务器多；**object server**：两边分担。",
+      "pages": "38–40",
+      "topic": "三种架构",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which architecture tries to share the processing between the client and the server?",
+            "zh": "哪种架构想把处理**分给**客户端和服务器两边？"
+          },
+          "answer": 0,
+          "options": [
+            {
+              "en": "Object server",
+              "zh": "对象服务器",
+              "why": "对：它把处理分给两边。"
+            },
+            {
+              "en": "Page server",
+              "zh": "页服务器",
+              "why": "page server 是客户端做大部分。"
+            },
+            {
+              "en": "Database server",
+              "zh": "数据库服务器",
+              "why": "database server 是服务器做大部分。"
+            },
+            {
+              "en": "Transaction server",
+              "zh": "事务服务器",
+              "why": "课件讲的三种架构里没有它。"
+            }
+          ]
+        },
+        {
+          "stem": {
+            "en": "The client only passes requests to the server and gives the results to the application. Which architecture is this?",
+            "zh": "客户端只把请求交给服务器，再把结果交给应用。这是哪种架构？"
+          },
+          "answer": 2,
+          "options": [
+            {
+              "en": "Object server",
+              "zh": "对象服务器",
+              "why": "object server 的客户端还要管事务和编程语言接口。"
+            },
+            {
+              "en": "Page server",
+              "zh": "页服务器",
+              "why": "page server 的客户端做大部分处理。"
+            },
+            {
+              "en": "Database server",
+              "zh": "数据库服务器",
+              "why": "对：大部分处理在服务器，客户端只管转交。"
+            },
+            {
+              "en": "Transaction server",
+              "zh": "事务服务器",
+              "why": "课件讲的三种架构里没有它。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "In a page server, what travels between the client and the server?",
+        "zh": "在 page server 里，客户端和服务器之间来回传的是什么？"
+      },
+      "options": [
+        {
+          "en": "Requests go to the server, and objects come back",
+          "zh": "请求过去，对象回来",
+          "why": "这是 object server。"
+        },
+        {
+          "en": "SQL statements go to the server, and tables come back",
+          "zh": "SQL 语句过去，表回来",
+          "why": "这是 database server。"
+        },
+        {
+          "en": "Pages go to the server, and addresses come back",
+          "zh": "页过去，地址回来",
+          "why": "方向反了。"
+        },
+        {
+          "en": "Addresses go to the server, and pages come back",
+          "zh": "地址过去，页回来",
+          "why": "对：客户端给出地址，服务器把页发回来。"
+        }
+      ],
+      "answer": 3,
+      "explain": "object server：requests → objects；**page server：addresses → pages**；database server：SQL → tables。",
+      "pages": "39–40",
+      "topic": "三种架构传什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a database server, what travels between the client and the server?",
+            "zh": "在 database server 里，客户端和服务器之间来回传的是什么？"
+          },
+          "answer": 1,
+          "options": [
+            {
+              "en": "Requests go to the server, and objects come back",
+              "zh": "请求过去，对象回来",
+              "why": "这是 object server。"
+            },
+            {
+              "en": "SQL statements go to the server, and tables come back",
+              "zh": "SQL 语句过去，表回来",
+              "why": "对：database server 大部分处理在服务器，客户端只管转交 SQL 和结果。"
+            },
+            {
+              "en": "Tables go to the server, and SQL statements come back",
+              "zh": "表过去，SQL 语句回来",
+              "why": "方向反了。"
+            },
+            {
+              "en": "Addresses go to the server, and pages come back",
+              "zh": "地址过去，页回来",
+              "why": "这是 page server。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "In an object server architecture, which task belongs to the CLIENT?",
+        "zh": "在 object server 架构里，下面哪个任务归**客户端**？"
+      },
+      "options": [
+        {
+          "en": "Managing locks",
+          "zh": "管理锁",
+          "why": "锁归**服务器**。它和事务管理都和并发有关，容易混。"
+        },
+        {
+          "en": "Logging and recovery",
+          "zh": "日志和恢复",
+          "why": "归服务器。"
+        },
+        {
+          "en": "Transaction management",
+          "zh": "事务管理",
+          "why": "对：客户端管事务，还管和编程语言的接口。"
+        },
+        {
+          "en": "Query optimization",
+          "zh": "查询优化",
+          "why": "归服务器。"
+        }
+      ],
+      "answer": 2,
+      "explain": "客户端：**事务管理**、和编程语言的接口。服务器：存储、锁、提交到外存、日志和恢复、安全和完整性、查询优化、执行存储过程。",
+      "trap": "题目有两个条件：object server，并且是**客户端**。",
+      "pages": "39",
+      "topic": "object server 的分工",
+      "variants": [
+        {
+          "stem": {
+            "en": "In an object server architecture, which task belongs to the SERVER?",
+            "zh": "在 object server 架构里，下面哪个任务归**服务器**？"
+          },
+          "options": [
+            {
+              "en": "Connecting to the programming language",
+              "zh": "和编程语言对接",
+              "why": "归客户端。"
+            },
+            {
+              "en": "Running stored procedures",
+              "zh": "执行存储过程",
+              "why": "对：归服务器。"
+            },
+            {
+              "en": "Managing transactions",
+              "zh": "管理事务",
+              "why": "归客户端。"
+            },
+            {
+              "en": "Running the user's application",
+              "zh": "运行用户的应用",
+              "why": "课件的图里，应用在客户端那边。"
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "An OODBMS keeps its methods inside the database. When are the methods bound to the application?",
+        "zh": "一个 OODBMS 把方法存在数据库里。这些方法什么时候绑定到应用程序？"
+      },
+      "options": [
+        {
+          "en": "At compile time",
+          "zh": "编译时",
+          "why": "存在外部文件里的方法才是编译和链接时绑定。"
+        },
+        {
+          "en": "At link time",
+          "zh": "链接时",
+          "why": "这也是存在外部文件里的情况。"
+        },
+        {
+          "en": "At run time",
+          "zh": "运行时",
+          "why": "对：动态绑定（dynamically bound）。"
+        },
+        {
+          "en": "When the system is installed",
+          "zh": "安装系统时",
+          "why": "课件没有这种说法。"
+        }
+      ],
+      "answer": 2,
+      "explain": "存在**数据库**里：**运行时动态绑定**。存在**外部文件**里：**编译和链接时**绑定。",
+      "pages": "41–42",
+      "topic": "方法存在哪里",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which way of storing methods is most like the function libraries of a traditional DBMS?",
+            "zh": "哪种存方法的做法，最像传统 DBMS 的函数库？"
+          },
+          "options": [
+            {
+              "en": "Keeping the methods in external files",
+              "zh": "把方法存在外部文件里",
+              "why": "对：程序把厂商提供的函数链接进来。"
+            },
+            {
+              "en": "Keeping the methods in the database",
+              "zh": "把方法存在数据库里",
+              "why": "这种是运行时动态绑定。"
+            },
+            {
+              "en": "Keeping the methods in the released version",
+              "zh": "把方法存在发布版本里",
+              "why": "released version 说的是对象的版本。"
+            },
+            {
+              "en": "Keeping the methods in the schema root",
+              "zh": "把方法存在模式的根里",
+              "why": "根（OBJECT）是类层次的最顶上，和这里无关。"
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "A bank changes one method that is stored in the database. All its programs start using the new version at once. Which benefit is this?",
+        "zh": "一家银行改了数据库里存的一个方法，所有程序马上就用上了新版本。这是哪个好处？"
+      },
+      "options": [
+        {
+          "en": "Improved integrity",
+          "zh": "完整性更好",
+          "why": "完整性说的是约束一致地执行。"
+        },
+        {
+          "en": "Simplified modification",
+          "zh": "修改更简单",
+          "why": "对：只改一处，所有程序自动用上新的。"
+        },
+        {
+          "en": "Less redundant code",
+          "zh": "重复代码更少",
+          "why": "很像，但那条说的是“只存一份”；题干强调的是**改一次、到处生效**。"
+        },
+        {
+          "en": "More secure methods",
+          "zh": "方法更安全",
+          "why": "和安全无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Simplifies modifications**：改方法只要改**一个地方**，所有程序**自动**用上更新后的方法。",
+      "pages": "43",
+      "topic": "方法存进数据库的好处",
+      "variants": [
+        {
+          "stem": {
+            "en": "Before, every program had its own copy of a method. Now the method is stored once in the database. Which benefit is this?",
+            "zh": "以前每个程序都有这个方法的一份副本，现在方法只在数据库里存一份。这是哪个好处？"
+          },
+          "options": [
+            {
+              "en": "It eliminates redundant code",
+              "zh": "消除了重复代码",
+              "why": "对：方法只存一份。"
+            },
+            {
+              "en": "It makes methods run faster",
+              "zh": "方法跑得更快",
+              "why": "5 个好处里没有速度。"
+            },
+            {
+              "en": "It makes methods more secure",
+              "zh": "方法更安全",
+              "why": "题干没提安全。"
+            },
+            {
+              "en": "It enforces integrity constraints",
+              "zh": "强制执行完整性约束",
+              "why": "题干没提约束。"
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "A programmer builds a new type, Coordinate, out of the types that already exist in the OODBMS. Which advantage of OODBMSs does this show?",
+        "zh": "一位程序员用 OODBMS 里已有的类型，造出一个新类型 Coordinate。这体现了 OODBMS 的哪个优点？"
+      },
+      "options": [
+        {
+          "en": "Improved performance",
+          "zh": "性能更好",
+          "why": "题干没提速度。"
+        },
+        {
+          "en": "Navigational data access",
+          "zh": "导航式的数据访问",
+          "why": "导航是从一个对象走到下一个。"
+        },
+        {
+          "en": "Enriched modelling capabilities",
+          "zh": "建模能力更丰富",
+          "why": "很像，但那条说的是把状态、行为、关系放在一起，更贴近真实世界。"
+        },
+        {
+          "en": "Extensibility",
+          "zh": "可扩展性",
+          "why": "对：从已有类型造新的数据类型。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**extensibility**：可以在已有类型上造**新的数据类型**。它还带来 3 样：用父类减少冗余、重写处理特殊情况、类可以重用。",
+      "pages": "44",
+      "topic": "可扩展性",
+      "variants": [
+        {
+          "stem": {
+            "en": "An OODBMS stores the state and the behaviour of an object together, so the model is close to the real world. Which advantage is this?",
+            "zh": "OODBMS 把对象的状态和行为存在一起，所以模型很贴近真实世界。这是哪个优点？"
+          },
+          "options": [
+            {
+              "en": "Extensibility",
+              "zh": "可扩展性",
+              "why": "可扩展性说的是从已有类型造新类型。"
+            },
+            {
+              "en": "Enriched modelling capabilities",
+              "zh": "建模能力更丰富",
+              "why": "对：state and behaviour、real world 是这条的关键词。"
+            },
+            {
+              "en": "Support for long-duration transactions",
+              "zh": "支持长事务",
+              "why": "和事务无关。"
+            },
+            {
+              "en": "Removal of the impedance mismatch",
+              "zh": "没有阻抗失配",
+              "why": "阻抗失配说的是两种语言配不上。"
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "What did the OO1 benchmark of 1989 and 1990 show?",
+        "zh": "1989 和 1990 年的 OO1 基准测试得到什么结果？"
+      },
+      "options": [
+        {
+          "en": "OODBMSs were 30% faster than RDBMSs on average",
+          "zh": "OODBMS 平均比 RDBMS 快 30%",
+          "why": "是 30 **倍**（30-fold），不是 30%。30% 是另一章里转换数据格式的工作量。"
+        },
+        {
+          "en": "RDBMSs were 30 times faster than OODBMSs on average",
+          "zh": "RDBMS 平均比 OODBMS 快 30 倍",
+          "why": "方向反了。"
+        },
+        {
+          "en": "OODBMSs were 30 times faster than RDBMSs on average",
+          "zh": "OODBMS 平均比 RDBMS 快 30 倍",
+          "why": "对：平均快 30 倍。"
+        },
+        {
+          "en": "The two kinds of system were equally fast on average",
+          "zh": "两种系统平均一样快",
+          "why": "课件说差得很多。"
+        }
+      ],
+      "answer": 2,
+      "explain": "OO1 测的是 GemStone、Ontos、ObjectStore、Objectivity/DB、Versant 这些 OODBMS，和 INGRES、Sybase 这两个 RDBMS。OODBMS 平均**快 30 倍**。",
+      "trap": "看清两点：谁比谁快，是 30 倍还是 30%。",
+      "pages": "46",
+      "topic": "OO1 基准测试"
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "Most OODBMSs do not suffer from the impedance mismatch. Why?",
+        "zh": "多数 OODBMS 没有阻抗失配的问题。为什么？"
+      },
+      "options": [
+        {
+          "en": "The DML and the programming language are one language",
+          "zh": "DML 和编程语言是同一种语言",
+          "why": "对：一种语言同时管数据库操作和编程。"
+        },
+        {
+          "en": "All the data is stored in tables that SQL can read",
+          "zh": "所有数据都存在 SQL 能读的表里",
+          "why": "那是关系 DBMS 的做法。"
+        },
+        {
+          "en": "Every object has a unique identifier that never changes",
+          "zh": "每个对象都有一个不会变的唯一标识",
+          "why": "那是对象标识，和两种语言配不配得上无关。"
+        },
+        {
+          "en": "Methods are kept in external files instead of the database",
+          "zh": "方法存在外部文件里，不存在数据库里",
+          "why": "方法存在哪和阻抗失配无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "阻抗失配来自**两种语言范式**一起用。OODBMS 用**一种语言**同时当 DML 和编程语言，而且多数 OODBMS 的 DML 是**计算完备**的。",
+      "pages": "45",
+      "topic": "没有阻抗失配"
+    },
+    {
+      "id": "q26",
+      "stem": {
+        "en": "Which statement about OODBMS standards is correct?",
+        "zh": "关于 OODBMS 的标准，下面哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "SQL is the approved query standard for OODBMSs",
+          "zh": "SQL 是 OODBMS 的正式查询标准",
+          "why": "SQL 是**关系** DBMS 的正式标准。"
+        },
+        {
+          "en": "There is a standard object-oriented query language",
+          "zh": "有一种标准的面向对象查询语言",
+          "why": "正好相反：没有标准的面向对象查询语言。"
+        },
+        {
+          "en": "OODBMSs have more standards than RDBMSs",
+          "zh": "OODBMS 的标准比 RDBMS 多",
+          "why": "缺少标准正是 OODBMS 的缺点。"
+        },
+        {
+          "en": "The ODMG object model is the de facto standard",
+          "zh": "ODMG 的对象模型是事实标准",
+          "why": "对：没有正式批准，但大家都用它。"
+        }
+      ],
+      "answer": 3,
+      "explain": "OODBMS **没有通用的数据模型**，也**没有标准的查询语言**；不过 **ODMG** 的对象模型成了 **de facto standard（事实标准）**。",
+      "pages": "47",
+      "topic": "缺少标准"
+    },
+    {
+      "id": "q27",
+      "stem": {
+        "en": "Why does query optimization in an OODBMS compromise encapsulation?",
+        "zh": "为什么 OODBMS 的查询优化会破坏封装？"
+      },
+      "options": [
+        {
+          "en": "It stores the same method in many programs",
+          "zh": "它把同一个方法存进很多程序",
+          "why": "这是存在外部文件里的坏处，和优化无关。"
+        },
+        {
+          "en": "It needs to know how objects are implemented",
+          "zh": "它要知道对象是怎么实现的",
+          "why": "对：要高效访问，就得知道底层的实现。"
+        },
+        {
+          "en": "It locks a whole inheritance hierarchy at once",
+          "zh": "它一次锁住整个继承层次",
+          "why": "那是对象级加锁的问题。"
+        },
+        {
+          "en": "It lets users see all the tables in the database",
+          "zh": "它让用户看到数据库里所有的表",
+          "why": "和封装的意思不一样，封装是隐藏对象内部的实现。"
+        }
+      ],
+      "answer": 1,
+      "explain": "封装要**隐藏内部实现**；查询优化要高效，就得**看底层怎么实现**。两者冲突，所以说优化破坏了封装。",
+      "pages": "48",
+      "topic": "查询优化和封装",
+      "variants": [
+        {
+          "stem": {
+            "en": "In an OODBMS, query optimization compromises one property of objects. Which one?",
+            "zh": "在 OODBMS 里，查询优化会破坏对象的一个特性。是哪一个？"
+          },
+          "options": [
+            {
+              "en": "Inheritance",
+              "zh": "继承",
+              "why": "和继承冲突的是对象级加锁。"
+            },
+            {
+              "en": "Persistence",
+              "zh": "持久性",
+              "why": "优化不影响数据能不能保存。"
+            },
+            {
+              "en": "Encapsulation",
+              "zh": "封装",
+              "why": "对：优化要看底层实现，封装要隐藏它。"
+            },
+            {
+              "en": "Polymorphism",
+              "zh": "多态",
+              "why": "课件没说优化影响多态。"
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "stem": {
+        "en": "A user may read the whole database, but the OODBMS has no way to let this user read just one object. Which weakness is this?",
+        "zh": "一个用户可以读整个数据库，但 OODBMS 没办法只让他读某一个对象。这是哪个弱点？"
+      },
+      "options": [
+        {
+          "en": "Security that is too coarse",
+          "zh": "安全的粒度太粗",
+          "why": "对：不能对单个对象或类授权。"
+        },
+        {
+          "en": "The lack of a view mechanism",
+          "zh": "没有视图机制",
+          "why": "视图是另一条缺点。题干说的是**给权限的粒度**。"
+        },
+        {
+          "en": "Object-level locking",
+          "zh": "对象级加锁",
+          "why": "加锁是并发的问题，不是谁能看。"
+        },
+        {
+          "en": "The lack of experience",
+          "zh": "缺少经验",
+          "why": "和权限无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "多数 OODBMS 的安全机制**粒度太粗（coarse granularity）**，用户没法对**单个对象或类**授权。",
+      "pages": "50",
+      "topic": "安全支持不够"
+    },
+    {
+      "id": "q29",
+      "stem": {
+        "en": "Which of these is NOT a disadvantage of OODBMSs?",
+        "zh": "下面哪一个**不是** OODBMS 的缺点？"
+      },
+      "options": [
+        {
+          "en": "The system is more complex",
+          "zh": "系统更复杂",
+          "why": "是缺点：功能多，所以更复杂。"
+        },
+        {
+          "en": "Most systems have no views",
+          "zh": "多数系统没有视图",
+          "why": "是缺点：没有视图机制。"
+        },
+        {
+          "en": "Data access is mostly navigational",
+          "zh": "访问数据主要靠导航",
+          "why": "这是**优点**：查询语言表达力更强那条说的就是导航。"
+        },
+        {
+          "en": "RDBMS products are strong competitors",
+          "zh": "关系型产品是很强的对手",
+          "why": "是缺点：竞争。"
+        }
+      ],
+      "answer": 2,
+      "explain": "导航式访问（navigational access）写在**优点**里（More expressive query language）。复杂、没有视图、竞争都是缺点。",
+      "trap": "NOT 题：把 4 个选项一个个对到优点表或缺点表里，再选。",
+      "pages": "45, 48–49",
+      "topic": "优点还是缺点"
+    }
+  ]
+}
