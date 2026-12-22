@@ -1,0 +1,2052 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "面向对象建模和概念建模的区别",
+      "en": "OODM vs CDM",
+      "pages": "1–3",
+      "gist": "OODM 把**状态和行为**都包进对象；CDM 只管**状态**，不知道行为。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "OODM 面向对象数据建模",
+            "CDM 概念数据建模",
+            "区别"
+          ],
+          "rows": [
+            [
+              {
+                "en": "object",
+                "zh": "对象"
+              },
+              {
+                "en": "entity",
+                "zh": "实体"
+              },
+              "对象还**包含行为**"
+            ],
+            [
+              {
+                "en": "attribute",
+                "zh": "属性"
+              },
+              {
+                "en": "attribute",
+                "zh": "属性"
+              },
+              "没有区别"
+            ],
+            [
+              {
+                "en": "association",
+                "zh": "关联"
+              },
+              {
+                "en": "relationship",
+                "zh": "关系"
+              },
+              "关联一样，但 OODM 的继承包括状态**和行为**"
+            ],
+            [
+              {
+                "en": "message",
+                "zh": "消息"
+              },
+              "（没有）",
+              "CDM **没有对应的概念**"
+            ],
+            [
+              {
+                "en": "class",
+                "zh": "类"
+              },
+              {
+                "en": "entity type, supertype",
+                "zh": "实体类型、超类型"
+              },
+              "没有区别"
+            ],
+            [
+              {
+                "en": "instance",
+                "zh": "实例"
+              },
+              {
+                "en": "entity",
+                "zh": "实体"
+              },
+              "没有区别"
+            ],
+            [
+              {
+                "en": "encapsulation",
+                "zh": "封装"
+              },
+              "（没有）",
+              "CDM **没有对应的概念**"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "CDM 里找不到对应概念的只有两个：**message** 和 **encapsulation**。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "对象之间的关系怎么存",
+      "en": "relationships and reference attributes",
+      "pages": "4–6",
+      "gist": "关系用**引用属性**表示，通常靠 **OID** 实现。A、B 两边各放什么，看是几对几。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "关系",
+            "A 里加什么",
+            "B 里加什么",
+            "例子（A 和 B）"
+          ],
+          "rows": [
+            [
+              "1:1",
+              {
+                "en": "one reference",
+                "zh": "一个引用"
+              },
+              {
+                "en": "one reference",
+                "zh": "一个引用"
+              },
+              "Manager 和 Branch"
+            ],
+            [
+              "1:*",
+              {
+                "en": "a set of references",
+                "zh": "一组引用"
+              },
+              {
+                "en": "one reference",
+                "zh": "一个引用"
+              },
+              "Branch 和 SalesStaff"
+            ],
+            [
+              "*:*",
+              {
+                "en": "a set of references",
+                "zh": "一组引用"
+              },
+              {
+                "en": "a set of references",
+                "zh": "一组引用"
+              },
+              "Client 和 PropertyForRent"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "1:1 时 B 那边也放一个引用，是为了**保持参照完整性**。",
+              "en": "In a 1:1 relationship, B also gets a reference so that **referential integrity** is kept."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "1:* 里，**“一”那边**放一组引用，**“多”那边**只放一个。一个 Branch 有很多 SalesStaff，所以 Branch 里放一组。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "OODB 里的参照完整性",
+      "en": "referential integrity in an OODB",
+      "pages": "7",
+      "gist": "关系数据库看主键和外键；OODB 要求：**被引用的对象必须存在**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "referential integrity (OODB)",
+          "zh": "任何被引用的对象，都**必须存在**。",
+          "en": "If an object is **referenced**, that object **must exist**."
+        },
+        {
+          "type": "eg",
+          "text": "Branch 实例 OID1 引用了 Manager 实例 OID6。用户把 OID6 删了，却没有更新 OID1，OID1 就指着一个不存在的对象：参照完整性丢了。"
+        },
+        {
+          "type": "trap",
+          "text": "用 **primary key / foreign key** 来说参照完整性，是**关系**数据库的说法；OODB 里说的是**被引用的对象存不存在**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "保持参照完整性的 3 种办法",
+      "en": "techniques for referential integrity",
+      "pages": "8–9",
+      "gist": "①不让用户删；②能删，系统把引用设成 **NULL** 或不让删；③随便改，系统自动维护。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "1. Users cannot delete objects",
+              "name": "用户不能自己删",
+              "zh": "对象没人能访问到时，系统自动删掉，这叫**垃圾回收**。例子：**GemStone**。",
+              "en": "The system deletes an object by itself once nobody can **access** it (**garbage collection**). Used by **GemStone**."
+            },
+            {
+              "term": "2. Users can delete objects",
+              "name": "用户可以删对象",
+              "zh": "系统发现无效引用，就自动把它设成 **NULL**，或者**不准删**。例子：**Versant**。",
+              "en": "The system may find an **invalid reference** and set it to **NULL**, or refuse the deletion. Used by **Versant**."
+            },
+            {
+              "term": "3. Users can change objects and relationships",
+              "name": "用户可以改、删对象和关系",
+              "zh": "系统自动维护完整性，可能用到**逆属性**。例子：**Ontos、Objectivity/DB、ObjectStore**，还有 **ODMG 对象模型**。",
+              "en": "The system **keeps integrity automatically**, perhaps with **inverse attributes**. Used by **Ontos, Objectivity/DB, ObjectStore** and the **ODMG Object Model**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Branch 指向 Manager，Manager 也有一条**逆关系**指回 Branch。删掉一个 Manager，系统顺着逆关系就找得到该改哪个 Branch。"
+        },
+        {
+          "type": "trap",
+          "text": "记住三个关键词配对：garbage collection → **GemStone**；NULL → **Versant**；inverse → **Ontos、Objectivity/DB、ObjectStore**。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "行为设计：EER 不够用",
+      "en": "behavioral design",
+      "pages": "10",
+      "gist": "**EER** 只管数据，设计 OODB 还要另一种技术，写清每个类的**行为**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "单靠 **EER** 方法，不能完成面向对象数据库的设计。",
+              "en": "On its own, the **EER** approach is **not enough** to design an object-oriented database."
+            },
+            {
+              "zh": "还要有一种技术，找出并记下每类对象的**行为**。",
+              "en": "It needs help from a technique that **identifies and documents behaviour** for each class."
+            },
+            {
+              "zh": "处理需求会变成一组**方法**，每个类的方法都是自己独有的。",
+              "en": "**Processing requirements** become a set of **methods**, and each class has its own."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Public methods",
+              "name": "公有方法",
+              "zh": "用户或其他对象**看得见**的方法。",
+              "en": "Users or other objects can **see** these methods."
+            },
+            {
+              "term": "Private methods",
+              "name": "私有方法",
+              "zh": "只在类**内部**用的方法。",
+              "en": "These methods are used only **inside** the class."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "EER 不够用，是因为它**没有行为**，不是因为它不能表示关系。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "三类方法",
+      "en": "types of methods",
+      "pages": "11–12",
+      "gist": "**构造和析构**：建、删实例；**访问方法**：读值；**转换方法**：改状态。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Constructors and destructors",
+              "name": "构造方法和析构方法",
+              "zh": "构造方法建新实例，每个新实例有**唯一的 OID**；析构方法删掉不再需要的实例。",
+              "en": "**Constructors** make new instances, each with a **unique OID**; **destructors** remove instances nobody needs."
+            },
+            {
+              "term": "Access methods",
+              "name": "访问方法",
+              "zh": "**返回**一个或一组属性的值。",
+              "en": "They **return a value** from one or more attributes."
+            },
+            {
+              "term": "Transform methods",
+              "name": "转换方法",
+              "zh": "**改变**实例的状态。",
+              "en": "They **change the state** of an instance."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "访问方法：getSalary（返回工资）、getContactDetails（返回地址和电话）、getAge（用出生日期算年龄）。\n转换方法：incrementSalary（把工资加上一个指定的数）。"
+        },
+        {
+          "type": "trap",
+          "text": "**getAge** 要计算，但它只是返回结果，没有改对象，所以还是 **access method**。看有没有**改状态**，不看有没有计算。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "市场情况",
+      "en": "market share",
+      "pages": "13",
+      "gist": "RDBMS 还是主流；OODBMS 可能长得更快，但**不太可能超过**关系系统。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "RDBMS 是**占主导**的数据库技术，每年销售额估计 60–100 亿美元；算上工具约 250 亿。",
+              "en": "RDBMSs are the **dominant** technology: an estimated $6–$10 billion a year in sales, or $25 billion with tools."
+            },
+            {
+              "zh": "OODBMS 还在找新的应用领域，比如 **Web**。",
+              "en": "OODBMSs keep finding **new application areas**, such as the **Web**."
+            },
+            {
+              "zh": "有些分析师认为 OODBMS 市场会比整个数据库市场**长得快**，但**不太可能超过**关系系统。",
+              "en": "Some analysts think the OODBMS market will **grow faster** than the whole database market, but it probably will not **overtake** relational systems."
+            },
+            {
+              "zh": "RDBMS 厂商清楚：OODBMS 既是**威胁**，也有**前景**。",
+              "en": "RDBMS vendors know that OODBMSs are both a **threat** and a **promise**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“长得更快”和“会超过”是两件事。课件说会长得快，但**不太可能超过**。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "RDBMS 厂商的回应：扩展关系模型",
+      "en": "the vendors' answer",
+      "pages": "14",
+      "gist": "厂商承认现在的 RDBMS 不适合高级应用，办法是给关系模型**加上面向对象特性**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**承认**：RDBMS 目前不适合高级数据库应用，需要更多功能。",
+              "en": "They **agree** that RDBMSs do not suit advanced applications yet, and that more **functionality** is needed."
+            },
+            {
+              "zh": "**不接受**这种说法：扩展后的 RDBMS 功能还是不够，或者太慢，应付不了新的复杂度。",
+              "en": "They **reject** the claim that an extended RDBMS would still lack functions, or be **too slow** for the new complexity."
+            },
+            {
+              "zh": "关系模型的**不足**可以补救：用面向对象特性去扩展它。",
+              "en": "Adding **object-oriented features** can fix the **shortcomings** of the relational model."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "agree 和 reject 各说一件事：**同意**“现在不够用”，**反对**“扩展以后也不行”。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "ORDBMS 加了哪 7 个面向对象特性",
+      "en": "OO features in ORDBMSs",
+      "pages": "15",
+      "gist": "7 个：可扩展类型、封装、继承、多态、动态绑定、复杂对象、对象标识。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "User-extensible types",
+              "name": "用户可扩展的类型"
+            },
+            {
+              "term": "Encapsulation",
+              "name": "封装"
+            },
+            {
+              "term": "Inheritance",
+              "name": "继承"
+            },
+            {
+              "term": "Polymorphism",
+              "name": "多态"
+            },
+            {
+              "term": "Dynamic binding of methods",
+              "name": "方法的动态绑定"
+            },
+            {
+              "term": "Complex objects, including non-1NF objects",
+              "name": "复杂对象，包括不满足 1NF 的对象"
+            },
+            {
+              "term": "Object identity",
+              "name": "对象标识"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "复杂对象**包括非 1NF** 的对象：一个格子里可以放一组值或一个对象。普通关系表要求满足 1NF。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "没有统一的扩展关系模型",
+      "en": "no single extended relational model",
+      "pages": "16",
+      "gist": "各家的扩展关系模型**不一样**，但有 2 点所有模型都有，第 3 点只有**一部分**有。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**所有**模型都有同样的基本关系表和查询语言。",
+              "en": "**All** of them share the same **basic relational tables** and query language."
+            },
+            {
+              "zh": "**所有**模型都有某种“对象”的概念。",
+              "en": "**All** of them include some idea of an **object**."
+            },
+            {
+              "zh": "**有些**模型可以把方法（或过程、触发器）存进数据库。",
+              "en": "**Some** can keep **methods**, **procedures** or **triggers** in the database."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "注意 **all** 和 **some**：能存方法的只是**一部分**模型。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "Stonebraker 的四象限",
+      "en": "Stonebraker's view",
+      "pages": "17–18",
+      "gist": "横轴看**数据复不复杂**，纵轴看**查询要求高不高**，四格各配一种系统。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "简单数据 simple data",
+            "复杂数据 complex data"
+          ],
+          "rows": [
+            [
+              "复杂查询 complex querying",
+              {
+                "en": "RDBMS",
+                "zh": "传统商业应用（左上）"
+              },
+              {
+                "en": "ORDBMS",
+                "zh": "高级数据库应用（右上）"
+              }
+            ],
+            [
+              "不怎么查询 no querying",
+              {
+                "en": "file system",
+                "zh": "Word 文件，用操作系统存（左下）"
+              },
+              {
+                "en": "OODBMS",
+                "zh": "CAD 软件（右下）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "图上的轴：横轴 data complexity / extensibility（数据复杂度、可扩展性）；纵轴 search capabilities / multiuser support（查询能力、多用户支持）。"
+        },
+        {
+          "type": "trap",
+          "text": "数据复杂时，还要看**要不要复杂查询**：不要 → **OODBMS**；要 → **ORDBMS**。只看 complex data 就选 OODBMS 会错。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "ORDBMS 的优点",
+      "en": "advantages of ORDBMSs",
+      "pages": "19",
+      "gist": "补上 RDBMS 的弱点，能**重用和共享**，还**保住**已有的关系型经验。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "解决了 RDBMS 很多**已知的弱点**。",
+              "en": "It fixes many **known weaknesses** of RDBMSs."
+            },
+            {
+              "zh": "**重用和共享**：标准功能可以放在服务器上**集中执行**，不用每个应用各写一遍。",
+              "en": "**Reuse and sharing**: the server can be extended to run **standard functions** in one place, so each application need not code them again."
+            },
+            {
+              "zh": "开发人员和终端用户的**生产力**都提高。",
+              "en": "Both **developers** and **end-users** become more **productive**."
+            },
+            {
+              "zh": "保住了开发关系型应用积累下来的大量**知识和经验**。",
+              "en": "The large body of **knowledge and experience** from relational applications is **kept**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "保住知识和经验，是 **ORDBMS** 的优点。OODBMS 正好相反：缺少经验（lack of experience）是它的缺点。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "ORDBMS 的缺点",
+      "en": "disadvantages of ORDBMSs",
+      "pages": "20",
+      "gist": "更**复杂**、更**贵**，丢了关系模型的**简单和纯粹**，**SQL** 也变得很复杂。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Complexity",
+              "name": "复杂",
+              "zh": "功能多了，系统更复杂。"
+            },
+            {
+              "term": "Increased costs",
+              "name": "成本增加",
+              "zh": "更贵。"
+            },
+            {
+              "term": "Loss of simplicity and purity",
+              "name": "丢了简单和纯粹",
+              "zh": "支持关系方法的人认为，关系模型的**简单和纯粹**没有了。",
+              "en": "Supporters of the relational approach feel its **simplicity and purity** are gone."
+            },
+            {
+              "term": "Extension for a minority of applications",
+              "name": "只为少数应用扩展",
+              "zh": "有人认为，扩展 RDBMS 只是为了**一小部分**应用。",
+              "en": "Some think the RDBMS is being changed for only a **minority of applications**."
+            },
+            {
+              "term": "SQL is now very complex",
+              "name": "SQL 变得非常复杂",
+              "zh": "为了支持新特性，SQL 加了很多东西。"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“简单和纯粹没有了”说的是**关系模型**，持这种看法的是**支持关系方法**的人，不是支持面向对象的人。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "比较（1）：数据建模",
+      "en": "data modelling comparison",
+      "pages": "21",
+      "gist": "ORDBMS 靠 **REF** 和 **UDT** 来实现；OODBMS 大多**直接支持**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "特性",
+            "ORDBMS",
+            "OODBMS"
+          ],
+          "rows": [
+            [
+              {
+                "en": "object identity (OID)",
+                "zh": "对象标识"
+              },
+              "通过 **REF 类型**",
+              "支持"
+            ],
+            [
+              {
+                "en": "encapsulation",
+                "zh": "封装"
+              },
+              "通过 **UDT**",
+              "支持，但**查询时会被打破**"
+            ],
+            [
+              {
+                "en": "inheritance",
+                "zh": "继承"
+              },
+              "支持，UDT 和表各有**自己的层次**",
+              "支持"
+            ],
+            [
+              {
+                "en": "polymorphism",
+                "zh": "多态"
+              },
+              "支持，按**通用函数**调用 UDF",
+              "支持，和面向对象编程语言一样"
+            ],
+            [
+              {
+                "en": "complex objects",
+                "zh": "复杂对象"
+              },
+              "通过 **UDT**",
+              "支持"
+            ],
+            [
+              {
+                "en": "relationships",
+                "zh": "关系"
+              },
+              "**强**，可以自定义参照完整性约束",
+              "支持，比如用**类库**"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "UDT 是用户定义的**类型**（type），UDF 是用户定义的**函数**（function）。封装和复杂对象靠 **UDT**，多态靠 **UDF**，对象标识靠 **REF**。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "比较（2）：数据访问",
+      "en": "data access comparison",
+      "pages": "22",
+      "gist": "ORDBMS 强在**临时查询**和**完整性约束**；OODBMS 强在**导航**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "特性",
+            "ORDBMS",
+            "OODBMS"
+          ],
+          "rows": [
+            [
+              {
+                "en": "creating and accessing persistent data",
+                "zh": "创建和访问持久数据"
+              },
+              "支持，但**不透明**",
+              "支持，透明的程度**看产品**"
+            ],
+            [
+              {
+                "en": "ad hoc query",
+                "zh": "临时查询"
+              },
+              "**强**",
+              "通过 **ODMG 3.0** 支持"
+            ],
+            [
+              {
+                "en": "navigation",
+                "zh": "导航"
+              },
+              "通过 **REF 类型**",
+              "**强**"
+            ],
+            [
+              {
+                "en": "integrity constraints",
+                "zh": "完整性约束"
+              },
+              "**强**",
+              "**不支持**"
+            ],
+            [
+              {
+                "en": "object server / page server",
+                "zh": "用哪种服务器"
+              },
+              "object server",
+              "两种都行"
+            ],
+            [
+              {
+                "en": "schema evolution",
+                "zh": "模式演化"
+              },
+              "**有限**",
+              "支持，程度**看产品**"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这张表里 OODBMS 唯一写“**不支持**”的是 **integrity constraints**。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "比较（3）：数据共享",
+      "en": "data sharing comparison",
+      "pages": "23–24",
+      "gist": "事务、恢复、安全都是 **ORDBMS 强**；只有**高级事务模型**它不支持。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "特性",
+            "ORDBMS",
+            "OODBMS"
+          ],
+          "rows": [
+            [
+              {
+                "en": "ACID transactions",
+                "zh": "ACID 事务"
+              },
+              "**强**",
+              "支持"
+            ],
+            [
+              {
+                "en": "recovery",
+                "zh": "恢复"
+              },
+              "**强**",
+              "支持，程度看产品"
+            ],
+            [
+              {
+                "en": "advanced transaction models",
+                "zh": "高级事务模型"
+              },
+              "**不支持**",
+              "支持，程度看产品"
+            ],
+            [
+              {
+                "en": "security, integrity, and views",
+                "zh": "安全、完整性、视图"
+              },
+              "**强**",
+              "**有限**"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两张表里各有一个“不支持”：**ORDBMS 不支持高级事务模型**；**OODBMS 不支持完整性约束**。这两个最容易考。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "object-oriented data modelling",
+      "abbr": "OODM",
+      "forms": [
+        "object-oriented data modeling"
+      ],
+      "zh": "面向对象数据建模"
+    },
+    {
+      "id": "t02",
+      "en": "conceptual data modelling",
+      "abbr": "CDM",
+      "forms": [
+        "conceptual data modeling"
+      ],
+      "zh": "概念数据建模"
+    },
+    {
+      "id": "t03",
+      "en": "association",
+      "zh": "关联：对象之间的联系"
+    },
+    {
+      "id": "t04",
+      "en": "message",
+      "zh": "消息：对象之间传的请求"
+    },
+    {
+      "id": "t05",
+      "en": "behaviour",
+      "forms": [
+        "behavior"
+      ],
+      "zh": "行为：对象能做什么"
+    },
+    {
+      "id": "t06",
+      "en": "reference attribute",
+      "zh": "引用属性：存着另一个对象的 OID"
+    },
+    {
+      "id": "t07",
+      "en": "object identifier",
+      "abbr": "OID",
+      "zh": "对象标识符：每个对象唯一的编号"
+    },
+    {
+      "id": "t08",
+      "en": "garbage collection",
+      "zh": "垃圾回收：系统自动删掉没人用的对象"
+    },
+    {
+      "id": "t09",
+      "en": "inverse attribute",
+      "zh": "逆属性：指回来的那个引用"
+    },
+    {
+      "id": "t10",
+      "en": "behavioral design",
+      "forms": [
+        "behavioural design"
+      ],
+      "zh": "行为设计"
+    },
+    {
+      "id": "t11",
+      "en": "Enhanced Entity-Relationship",
+      "abbr": "EER",
+      "forms": [
+        "Enhanced Entity Relationship"
+      ],
+      "zh": "增强的实体—关系模型"
+    },
+    {
+      "id": "t12",
+      "en": "public method",
+      "zh": "公有方法"
+    },
+    {
+      "id": "t13",
+      "en": "private method",
+      "zh": "私有方法"
+    },
+    {
+      "id": "t14",
+      "en": "constructor",
+      "zh": "构造方法：建新实例"
+    },
+    {
+      "id": "t15",
+      "en": "destructor",
+      "zh": "析构方法：删掉实例"
+    },
+    {
+      "id": "t16",
+      "en": "transform method",
+      "zh": "转换方法：改对象的状态"
+    },
+    {
+      "id": "t17",
+      "en": "user-extensible type",
+      "zh": "用户可以扩展的类型"
+    },
+    {
+      "id": "t18",
+      "en": "non-1NF",
+      "forms": [
+        "non-first normal form"
+      ],
+      "zh": "不满足第一范式的"
+    },
+    {
+      "id": "t19",
+      "en": "user-defined type",
+      "abbr": "UDT",
+      "zh": "用户定义的类型"
+    },
+    {
+      "id": "t20",
+      "en": "user-defined function",
+      "abbr": "UDF",
+      "zh": "用户定义的函数"
+    },
+    {
+      "id": "t21",
+      "en": "REF type",
+      "zh": "REF 类型：存放指向对象的引用"
+    },
+    {
+      "id": "t22",
+      "en": "trigger",
+      "zh": "触发器：某事发生时自动执行"
+    },
+    {
+      "id": "t23",
+      "en": "ad hoc query",
+      "forms": [
+        "ad hoc queries",
+        "ad hoc"
+      ],
+      "zh": "临时查询：没有事先写好的查询"
+    },
+    {
+      "id": "t24",
+      "en": "navigation",
+      "zh": "导航：顺着引用从一个对象走到另一个"
+    },
+    {
+      "id": "t25",
+      "en": "class library",
+      "forms": [
+        "class libraries"
+      ],
+      "zh": "类库"
+    },
+    {
+      "id": "t26",
+      "en": "ACID transaction",
+      "abbr": "ACID",
+      "zh": "满足原子性、一致性、隔离性、持久性的事务"
+    },
+    {
+      "id": "t27",
+      "en": "extended relational model",
+      "zh": "扩展的关系模型"
+    },
+    {
+      "id": "t28",
+      "en": "file system",
+      "zh": "文件系统"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "accessible",
+      "zh": "能访问到的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "invalid",
+      "zh": "无效的"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "disallow",
+      "zh": "不允许"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "adjust",
+      "zh": "调整"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "visible",
+      "zh": "看得见的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "internal",
+      "zh": "内部的"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "increment",
+      "zh": "增加一个数"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "dominant",
+      "zh": "占主导地位的"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "estimated",
+      "zh": "估计的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "overtake",
+      "zh": "超过、赶过"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "threat",
+      "zh": "威胁"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "promise",
+      "zh": "前景、好的可能"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "conscious",
+      "zh": "清楚知道的"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "reject",
+      "zh": "不接受、反对"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "remedy",
+      "zh": "补救"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "shortcoming",
+      "zh": "不足、缺点"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "cope with",
+      "zh": "应付"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "quadrant",
+      "zh": "象限：四格里的一格"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "package",
+      "zh": "软件包"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "productivity",
+      "forms": [
+        "productive"
+      ],
+      "zh": "生产力、效率"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "proponent",
+      "zh": "支持者"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "purity",
+      "zh": "纯粹"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "simplicity",
+      "zh": "简单"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "minority",
+      "zh": "少数"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "invocation",
+      "zh": "调用"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "limited",
+      "zh": "有限的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "What is the main difference between object-oriented data modelling (OODM) and conceptual data modelling (CDM)?",
+        "zh": "面向对象数据建模（OODM）和概念数据建模（CDM）的主要区别是什么？"
+      },
+      "options": [
+        {
+          "en": "CDM models behaviour, but OODM does not",
+          "zh": "CDM 表示行为，OODM 不表示",
+          "why": "正好反了。"
+        },
+        {
+          "en": "OODM models state and behaviour, but CDM only models state",
+          "zh": "OODM 表示状态和行为，CDM 只表示状态",
+          "why": "对：CDM 完全不知道行为。"
+        },
+        {
+          "en": "OODM has no attributes, but CDM has many of them",
+          "zh": "OODM 没有属性，CDM 有很多属性",
+          "why": "两边都有属性，没有区别。"
+        },
+        {
+          "en": "CDM can show relationships between data, but OODM cannot",
+          "zh": "CDM 能表示数据之间的关系，OODM 不能",
+          "why": "OODM 用 association 表示关系。"
+        }
+      ],
+      "answer": 1,
+      "explain": "主要区别：对象把**状态和行为**都封装起来；CDM **只有状态，不知道行为**。",
+      "pages": "3",
+      "topic": "OODM 和 CDM",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which OODM concept has no matching concept in CDM?",
+            "zh": "OODM 的哪个概念，在 CDM 里没有对应的？"
+          },
+          "answer": 3,
+          "options": [
+            {
+              "en": "Class",
+              "zh": "类",
+              "why": "对应 entity type、supertype。"
+            },
+            {
+              "en": "Attribute",
+              "zh": "属性",
+              "why": "CDM 也有属性。"
+            },
+            {
+              "en": "Association",
+              "zh": "关联",
+              "why": "对应 relationship。"
+            },
+            {
+              "en": "Message",
+              "zh": "消息",
+              "why": "对：message 和 encapsulation 在 CDM 里都没有对应概念。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "One branch has many sales staff, and each member of staff works at one branch. How is this relationship stored in an object-oriented database?",
+        "zh": "一个分店有很多销售员工，每个员工只在一个分店工作。面向对象数据库里怎么存这个关系？"
+      },
+      "options": [
+        {
+          "en": "Branch holds a set of references, and SalesStaff holds one",
+          "zh": "Branch 里放一组引用，SalesStaff 里放一个",
+          "why": "对：1:* 的“一”边放一组，“多”边放一个。"
+        },
+        {
+          "en": "Branch holds one reference, and SalesStaff holds a set",
+          "zh": "Branch 里放一个引用，SalesStaff 里放一组",
+          "why": "两边反了。"
+        },
+        {
+          "en": "Both of them hold a set of references to each other",
+          "zh": "两边都放一组引用",
+          "why": "这是 *:*（多对多）的做法。"
+        },
+        {
+          "en": "Only SalesStaff holds a foreign key to the Branch table",
+          "zh": "只有 SalesStaff 里放一个指向 Branch 表的外键",
+          "why": "这是关系数据库的做法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "1:* 关系：“一”的对象（Branch）放**一组引用**，“多”的对象（SalesStaff）放**一个引用属性**。",
+      "pages": "5",
+      "topic": "1:* 关系",
+      "variants": [
+        {
+          "stem": {
+            "en": "A client can view many properties, and each property can be viewed by many clients. How is this stored in an object-oriented database?",
+            "zh": "一个客户可以看很多房产，每个房产也可以被很多客户看。面向对象数据库里怎么存？"
+          },
+          "answer": 2,
+          "options": [
+            {
+              "en": "Client holds one reference to a property",
+              "zh": "Client 里放一个指向房产的引用",
+              "why": "一个客户有很多房产，一个引用放不下。"
+            },
+            {
+              "en": "Client holds a set, and the property holds one reference",
+              "zh": "Client 放一组，房产放一个引用",
+              "why": "这是 1:*，但这里两边都是“多”。"
+            },
+            {
+              "en": "Each of them holds a set of references",
+              "zh": "两边各放一组引用",
+              "why": "对：*:* 时两边都放一组。"
+            },
+            {
+              "en": "A third table holds pairs of primary keys",
+              "zh": "用第三张表放成对的主键",
+              "why": "这是关系数据库拆多对多的做法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "What does referential integrity require in an object-oriented database?",
+        "zh": "在面向对象数据库里，参照完整性要求什么？"
+      },
+      "options": [
+        {
+          "en": "Every foreign key must match a primary key",
+          "zh": "每个外键都要对应一个主键",
+          "why": "这是**关系**数据库里的说法。"
+        },
+        {
+          "en": "Every object must have at least one method",
+          "zh": "每个对象至少有一个方法",
+          "why": "和参照完整性无关。"
+        },
+        {
+          "en": "Any object that is referenced must exist",
+          "zh": "被引用的对象必须存在",
+          "why": "对。"
+        },
+        {
+          "en": "No object may ever be deleted by a user",
+          "zh": "用户永远不能删对象",
+          "why": "这只是三种办法里的一种，不是要求本身。"
+        }
+      ],
+      "answer": 2,
+      "explain": "OODB 的参照完整性：**任何被引用的对象都必须存在**。例子里 Branch 引用 Manager，删了 Manager 又不更新 Branch，完整性就丢了。",
+      "pages": "7",
+      "topic": "参照完整性"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "Which OODBMS does not let users delete objects, and uses garbage collection instead?",
+        "zh": "哪个 OODBMS 不让用户删对象，而是用垃圾回收？"
+      },
+      "options": [
+        {
+          "en": "Versant",
+          "zh": "Versant",
+          "why": "Versant 让用户删，系统把无效引用设成 NULL 或不准删。"
+        },
+        {
+          "en": "ObjectStore",
+          "zh": "ObjectStore",
+          "why": "它让用户改、删，系统自动维护完整性。"
+        },
+        {
+          "en": "Ontos",
+          "zh": "Ontos",
+          "why": "和 ObjectStore 一样，属于第 3 种办法。"
+        },
+        {
+          "en": "GemStone",
+          "zh": "GemStone",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "垃圾回收（garbage collection）→ **GemStone**；NULL 或不准删 → **Versant**；系统自动维护、可能用逆属性 → **Ontos、Objectivity/DB、ObjectStore**、ODMG。",
+      "pages": "8–9",
+      "topic": "保持参照完整性的产品",
+      "variants": [
+        {
+          "stem": {
+            "en": "A user deletes a Manager object. The system follows an inverse relationship and fixes the Branch object by itself. Which systems work this way?",
+            "zh": "用户删掉一个 Manager 对象。系统顺着逆关系，自己把 Branch 对象改好。哪些系统这样做？"
+          },
+          "answer": 1,
+          "options": [
+            {
+              "en": "GemStone and Versant",
+              "zh": "GemStone 和 Versant",
+              "why": "GemStone 用垃圾回收；Versant 设成 NULL 或不准删。"
+            },
+            {
+              "en": "Ontos and ObjectStore",
+              "zh": "Ontos 和 ObjectStore",
+              "why": "对：第 3 种办法，还有 Objectivity/DB 和 ODMG 对象模型。"
+            },
+            {
+              "en": "Versant and Ontos",
+              "zh": "Versant 和 Ontos",
+              "why": "Ontos 对，Versant 不对。"
+            },
+            {
+              "en": "GemStone and ObjectStore",
+              "zh": "GemStone 和 ObjectStore",
+              "why": "ObjectStore 对，GemStone 不对。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Why is the EER approach alone not enough to design an object-oriented database?",
+        "zh": "为什么光用 EER 方法，不能完成面向对象数据库的设计？"
+      },
+      "options": [
+        {
+          "en": "It does not describe the behaviour of objects",
+          "zh": "它不描述对象的行为",
+          "why": "对：还需要一种技术来找出、记下每个类的行为。"
+        },
+        {
+          "en": "It cannot show any relationships between entities",
+          "zh": "它不能表示实体之间的关系",
+          "why": "EER 就是用来表示实体和关系的。"
+        },
+        {
+          "en": "It can only be used for data that is stored in files",
+          "zh": "它只能用在文件里的数据",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "It does not allow entities to have attributes",
+          "zh": "它不让实体有属性",
+          "why": "EER 里实体有属性。"
+        }
+      ],
+      "answer": 0,
+      "explain": "EER 描述的是数据（状态）。OODB 的对象还有**行为**，所以要加上**行为设计**：把处理需求变成每个类的方法。",
+      "pages": "10",
+      "topic": "行为设计"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "A method can only be used inside its own class, and other objects cannot see it. What is it called?",
+        "zh": "一个方法只能在自己的类里用，其他对象看不见。它叫什么？"
+      },
+      "options": [
+        {
+          "en": "A public method",
+          "zh": "公有方法",
+          "why": "公有方法是用户和其他对象**看得见**的。"
+        },
+        {
+          "en": "A private method",
+          "zh": "私有方法",
+          "why": "对：只在类内部用。"
+        },
+        {
+          "en": "An access method",
+          "zh": "访问方法",
+          "why": "access 说的是读属性的值，不是能不能被别人看见。"
+        },
+        {
+          "en": "A destructor method",
+          "zh": "析构方法",
+          "why": "析构方法是用来删实例的。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**public**：用户或其他对象看得见。**private**：只在类内部用。",
+      "pages": "10",
+      "topic": "公有方法和私有方法"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "The method getAge takes someone's date of birth, works out the age, and returns it. Which type of method is it?",
+        "zh": "方法 getAge 用出生日期算出一个人的年龄，再返回。它是哪类方法？"
+      },
+      "options": [
+        {
+          "en": "Transform method",
+          "zh": "转换方法",
+          "why": "它没有改变对象的状态，只是返回一个算出来的值。"
+        },
+        {
+          "en": "Constructor method",
+          "zh": "构造方法",
+          "why": "没有建新实例。"
+        },
+        {
+          "en": "Access method",
+          "zh": "访问方法",
+          "why": "对：返回一个值，不改状态。"
+        },
+        {
+          "en": "Destructor method",
+          "zh": "析构方法",
+          "why": "没有删实例。"
+        }
+      ],
+      "answer": 2,
+      "explain": "看有没有**改状态**：没有改，只返回值 → **access method**。算一算再返回，也还是访问方法。",
+      "trap": "看到“算出来”就想到 transform，这是按字面联想。",
+      "pages": "11–12",
+      "topic": "三类方法",
+      "variants": [
+        {
+          "stem": {
+            "en": "The method incrementSalary adds a given amount to the salary of one staff member. Which type of method is it?",
+            "zh": "方法 incrementSalary 把一个员工的工资加上一个指定的数。它是哪类方法？"
+          },
+          "answer": 0,
+          "options": [
+            {
+              "en": "Transform method",
+              "zh": "转换方法",
+              "why": "对：工资变了，对象的状态变了。"
+            },
+            {
+              "en": "Constructor method",
+              "zh": "构造方法",
+              "why": "没有建新实例。"
+            },
+            {
+              "en": "Access method",
+              "zh": "访问方法",
+              "why": "访问方法只返回值，不改值。"
+            },
+            {
+              "en": "Destructor method",
+              "zh": "析构方法",
+              "why": "没有删实例。"
+            }
+          ]
+        },
+        {
+          "stem": {
+            "en": "Which kind of method gives a new instance its unique OID?",
+            "zh": "哪种方法给新实例一个唯一的 OID？"
+          },
+          "answer": 1,
+          "options": [
+            {
+              "en": "A transform method",
+              "zh": "转换方法",
+              "why": "它改的是已有实例的状态。"
+            },
+            {
+              "en": "A constructor method",
+              "zh": "构造方法",
+              "why": "对：构造方法建新实例，每个新实例有唯一的 OID。"
+            },
+            {
+              "en": "An access method",
+              "zh": "访问方法",
+              "why": "它只返回属性的值。"
+            },
+            {
+              "en": "A destructor method",
+              "zh": "析构方法",
+              "why": "它删掉不要的实例。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "What do some analysts expect of the OODBMS market?",
+        "zh": "有些分析师对 OODBMS 市场怎么看？"
+      },
+      "options": [
+        {
+          "en": "It will soon become larger than the relational market",
+          "zh": "很快会比关系市场更大",
+          "why": "课件：不太可能超过关系系统。"
+        },
+        {
+          "en": "It will grow faster than the total database market",
+          "zh": "会比整个数据库市场长得快",
+          "why": "对；但还是不太可能超过关系系统。"
+        },
+        {
+          "en": "It will stop growing because of the Web",
+          "zh": "因为 Web，会停止增长",
+          "why": "Web 正是它的新应用领域。"
+        },
+        {
+          "en": "It will shrink as new tools for RDBMSs appear",
+          "zh": "会随着 RDBMS 新工具出现而缩小",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 1,
+      "explain": "有些分析师：OODBMS 市场**长得更快**，但**不太可能超过**关系系统。RDBMS 仍占主导。",
+      "pages": "13",
+      "topic": "市场情况"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "How do RDBMS vendors plan to deal with the needs of advanced applications?",
+        "zh": "RDBMS 厂商打算怎么应对高级应用的需要？"
+      },
+      "options": [
+        {
+          "en": "By replacing the relational model with an object model",
+          "zh": "用对象模型换掉关系模型",
+          "why": "他们要扩展关系模型，不是换掉它。"
+        },
+        {
+          "en": "By building faster hardware for complex queries",
+          "zh": "为复杂查询造更快的硬件",
+          "why": "课件没提硬件。"
+        },
+        {
+          "en": "By adding object-oriented features to the relational model",
+          "zh": "给关系模型加上面向对象特性",
+          "why": "对：用面向对象特性扩展关系模型。"
+        },
+        {
+          "en": "By saying that advanced applications do not need an RDBMS",
+          "zh": "说高级应用不需要 RDBMS",
+          "why": "相反：他们承认现在不够用，要加功能。"
+        }
+      ],
+      "answer": 2,
+      "explain": "厂商**承认** RDBMS 现在不适合高级应用，**不接受**“扩展后还是不行”的说法，办法是用**面向对象特性扩展关系模型**。这就是 ORDBMS。",
+      "pages": "14",
+      "topic": "扩展关系模型"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which of these is NOT an object-oriented feature being added to ORDBMSs?",
+        "zh": "下面哪个**不是** ORDBMS 新加的面向对象特性？"
+      },
+      "options": [
+        {
+          "en": "Dynamic binding of methods",
+          "zh": "方法的动态绑定",
+          "why": "是 7 个之一。"
+        },
+        {
+          "en": "User-extensible types",
+          "zh": "用户可扩展的类型",
+          "why": "是 7 个之一。"
+        },
+        {
+          "en": "Object identity",
+          "zh": "对象标识",
+          "why": "是 7 个之一。"
+        },
+        {
+          "en": "Primary and foreign keys",
+          "zh": "主键和外键",
+          "why": "这是关系模型本来就有的，不是面向对象特性。"
+        }
+      ],
+      "answer": 3,
+      "explain": "7 个：user-extensible types、encapsulation、inheritance、polymorphism、dynamic binding、complex objects（含非 1NF）、object identity。",
+      "pages": "15",
+      "topic": "ORDBMS 的特性"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Which statement is true of ALL extended relational models?",
+        "zh": "下面哪一句，对**所有**扩展关系模型都成立？"
+      },
+      "options": [
+        {
+          "en": "They have some concept of an object",
+          "zh": "都有某种“对象”的概念",
+          "why": "对：所有模型都有。"
+        },
+        {
+          "en": "They can store methods in the database",
+          "zh": "都能把方法存进数据库",
+          "why": "只有**有些**模型能存方法、过程或触发器。"
+        },
+        {
+          "en": "They follow one standard extended model",
+          "zh": "都按同一个标准扩展模型来做",
+          "why": "课件：没有单一的扩展关系模型。"
+        },
+        {
+          "en": "They have given up relational tables",
+          "zh": "都不再用关系表了",
+          "why": "正好相反：都有基本的关系表。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**所有**模型：基本关系表 + 查询语言、某种对象概念。**有些**模型：能存方法、过程、触发器。",
+      "trap": "题干的 ALL 是关键词：some 才成立的选项要排除。",
+      "pages": "16",
+      "topic": "扩展关系模型"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "A CAD package works with very complex drawings, but users almost never query the data. According to Stonebraker, which system fits best?",
+        "zh": "一个 CAD 软件处理很复杂的图，但用户几乎不查询这些数据。按 Stonebraker 的看法，哪种系统最合适？"
+      },
+      "options": [
+        {
+          "en": "A file system",
+          "zh": "文件系统",
+          "why": "文件系统配的是**简单**数据，比如 Word 文件。"
+        },
+        {
+          "en": "An RDBMS",
+          "zh": "关系 DBMS",
+          "why": "RDBMS 配的是简单数据加复杂查询。"
+        },
+        {
+          "en": "An OODBMS",
+          "zh": "面向对象 DBMS",
+          "why": "对：复杂数据、不怎么查询（右下角）。"
+        },
+        {
+          "en": "An ORDBMS",
+          "zh": "对象关系 DBMS",
+          "why": "ORDBMS 配的是复杂数据**加**复杂查询。题干说几乎不查询。"
+        }
+      ],
+      "answer": 2,
+      "explain": "右下角：**复杂数据、没有明显的查询要求** → **OODBMS**，例子就是 CAD。",
+      "trap": "两个条件：数据复不复杂，查询复不复杂。",
+      "pages": "17–18",
+      "topic": "Stonebraker 四象限",
+      "variants": [
+        {
+          "stem": {
+            "en": "An application handles complex data and also needs complex queries. According to Stonebraker, which system fits best?",
+            "zh": "一个应用处理复杂数据，也需要复杂查询。按 Stonebraker 的看法，哪种系统最合适？"
+          },
+          "answer": 3,
+          "options": [
+            {
+              "en": "A file system",
+              "zh": "文件系统",
+              "why": "文件系统配简单数据、不查询。"
+            },
+            {
+              "en": "An RDBMS",
+              "zh": "关系 DBMS",
+              "why": "RDBMS 配简单数据、复杂查询。"
+            },
+            {
+              "en": "An OODBMS",
+              "zh": "面向对象 DBMS",
+              "why": "OODBMS 配复杂数据、但不怎么查询。"
+            },
+            {
+              "en": "An ORDBMS",
+              "zh": "对象关系 DBMS",
+              "why": "对：右上角，两个都要。"
+            }
+          ]
+        },
+        {
+          "stem": {
+            "en": "In Stonebraker's view, where do most traditional business applications belong?",
+            "zh": "按 Stonebraker 的看法，多数传统商业应用属于哪一格？"
+          },
+          "answer": 1,
+          "options": [
+            {
+              "en": "Simple data and no querying",
+              "zh": "简单数据、不查询",
+              "why": "这是 Word 文件那种。"
+            },
+            {
+              "en": "Simple data and complex querying",
+              "zh": "简单数据、复杂查询",
+              "why": "对：左上角，适合 RDBMS。"
+            },
+            {
+              "en": "Complex data and no querying",
+              "zh": "复杂数据、不查询",
+              "why": "这是 CAD，适合 OODBMS。"
+            },
+            {
+              "en": "Complex data and complex querying",
+              "zh": "复杂数据、复杂查询",
+              "why": "这是高级数据库应用，适合 ORDBMS。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Why does an ORDBMS help with reuse and sharing?",
+        "zh": "为什么 ORDBMS 有利于重用和共享？"
+      },
+      "options": [
+        {
+          "en": "Every user gets a private copy of the database",
+          "zh": "每个用户有一份自己的数据库副本",
+          "why": "这不是共享。"
+        },
+        {
+          "en": "Standard functions run centrally in the server",
+          "zh": "标准功能在服务器上集中执行",
+          "why": "对：扩展服务器，让它集中做标准功能。"
+        },
+        {
+          "en": "Each application codes its own functions",
+          "zh": "每个应用自己写自己的功能",
+          "why": "这正是没有重用时的情况。"
+        },
+        {
+          "en": "All data is moved into external files",
+          "zh": "所有数据都移到外部文件",
+          "why": "和重用无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "重用来自**扩展服务器**：标准功能在服务器上**集中执行**，开发人员和终端用户的**生产力**都提高。",
+      "pages": "19",
+      "topic": "ORDBMS 的优点",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is an advantage of ORDBMSs?",
+            "zh": "下面哪个是 ORDBMS 的优点？"
+          },
+          "answer": 0,
+          "options": [
+            {
+              "en": "It keeps existing relational knowledge and experience",
+              "zh": "保住了已有的关系型知识和经验",
+              "why": "对。"
+            },
+            {
+              "en": "It makes SQL much simpler than it was before",
+              "zh": "让 SQL 比以前简单得多",
+              "why": "相反：SQL 变得非常复杂。"
+            },
+            {
+              "en": "It is much cheaper than a normal RDBMS",
+              "zh": "比普通 RDBMS 便宜得多",
+              "why": "相反：成本增加是缺点。"
+            },
+            {
+              "en": "It keeps the relational model pure and simple",
+              "zh": "保持关系模型的纯粹和简单",
+              "why": "相反：有人认为正是丢了这个。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "Which complaint about ORDBMSs comes from supporters of the relational approach?",
+        "zh": "支持关系方法的人，对 ORDBMS 有什么不满？"
+      },
+      "options": [
+        {
+          "en": "The relational model has lost its simplicity",
+          "zh": "关系模型不再简单了",
+          "why": "对：他们认为关系模型的简单和纯粹没有了。"
+        },
+        {
+          "en": "The system has no way to store objects",
+          "zh": "系统没办法存对象",
+          "why": "ORDBMS 能存对象。"
+        },
+        {
+          "en": "The system no longer supports SQL",
+          "zh": "系统不再支持 SQL",
+          "why": "还支持，只是 SQL 变得很复杂。"
+        },
+        {
+          "en": "The system cannot control transactions",
+          "zh": "系统不能控制事务",
+          "why": "ORDBMS 的 ACID 事务很强。"
+        }
+      ],
+      "answer": 0,
+      "explain": "ORDBMS 的缺点：复杂、成本高、丢了关系模型的**简单和纯粹**、为**少数应用**而扩展、**SQL** 变得非常复杂。",
+      "pages": "20",
+      "topic": "ORDBMS 的缺点"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "In an ORDBMS, how is object identity supported?",
+        "zh": "ORDBMS 怎么支持对象标识？"
+      },
+      "options": [
+        {
+          "en": "Through UDFs",
+          "zh": "通过 UDF",
+          "why": "UDF 是用户定义的函数，用在多态上。"
+        },
+        {
+          "en": "Through UDTs",
+          "zh": "通过 UDT",
+          "why": "UDT 用来支持封装和复杂对象。"
+        },
+        {
+          "en": "Through class libraries",
+          "zh": "通过类库",
+          "why": "类库是 OODBMS 支持关系的一种方式。"
+        },
+        {
+          "en": "Through the REF type",
+          "zh": "通过 REF 类型",
+          "why": "对；导航也靠 REF。"
+        }
+      ],
+      "answer": 3,
+      "explain": "ORDBMS：对象标识 → **REF**；封装、复杂对象 → **UDT**；多态 → 按通用函数调用 **UDF**。",
+      "pages": "21",
+      "topic": "数据建模比较",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which feature does an ORDBMS support through user-defined types (UDTs)?",
+            "zh": "ORDBMS 通过用户定义的类型（UDT）支持哪个特性？"
+          },
+          "answer": 2,
+          "options": [
+            {
+              "en": "Navigation",
+              "zh": "导航",
+              "why": "导航靠 REF 类型。"
+            },
+            {
+              "en": "Ad hoc queries",
+              "zh": "临时查询",
+              "why": "临时查询靠 SQL。"
+            },
+            {
+              "en": "Complex objects",
+              "zh": "复杂对象",
+              "why": "对；封装也靠 UDT。"
+            },
+            {
+              "en": "Object identity",
+              "zh": "对象标识",
+              "why": "对象标识靠 REF 类型。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Which feature is supported by an OODBMS but broken when queries run?",
+        "zh": "OODBMS 支持哪个特性，但在查询时会被打破？"
+      },
+      "options": [
+        {
+          "en": "Inheritance",
+          "zh": "继承",
+          "why": "表里写的是支持，没有说会被打破。"
+        },
+        {
+          "en": "Encapsulation",
+          "zh": "封装",
+          "why": "对：supported but broken for queries。"
+        },
+        {
+          "en": "Object identity",
+          "zh": "对象标识",
+          "why": "OODBMS 直接支持。"
+        },
+        {
+          "en": "Complex objects",
+          "zh": "复杂对象",
+          "why": "OODBMS 直接支持。"
+        }
+      ],
+      "answer": 1,
+      "explain": "OODBMS 支持封装，但**查询时会被打破**。这和上一份的“查询优化破坏封装”说的是同一件事。",
+      "pages": "21",
+      "topic": "数据建模比较"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Which feature does an OODBMS NOT support, while an ORDBMS supports it strongly?",
+        "zh": "哪个特性 OODBMS **不支持**，而 ORDBMS 支持得很强？"
+      },
+      "options": [
+        {
+          "en": "Navigation between objects",
+          "zh": "对象之间的导航",
+          "why": "反了：导航是 OODBMS 的强项。"
+        },
+        {
+          "en": "Schema evolution",
+          "zh": "模式演化",
+          "why": "OODBMS 支持，ORDBMS 才是有限支持。"
+        },
+        {
+          "en": "Integrity constraints",
+          "zh": "完整性约束",
+          "why": "对：ORDBMS 强，OODBMS 不支持。"
+        },
+        {
+          "en": "Persistent data",
+          "zh": "持久数据",
+          "why": "两边都支持。"
+        }
+      ],
+      "answer": 2,
+      "explain": "数据访问比较：**完整性约束**这一行，ORDBMS 强，OODBMS **不支持**。临时查询也是 ORDBMS 强，但 OODBMS 可以通过 ODMG 3.0 支持。",
+      "pages": "22",
+      "topic": "数据访问比较",
+      "variants": [
+        {
+          "stem": {
+            "en": "For which feature does an OODBMS have strong support, while an ORDBMS needs the REF type?",
+            "zh": "哪个特性 OODBMS 支持得很强，而 ORDBMS 要靠 REF 类型？"
+          },
+          "answer": 0,
+          "options": [
+            {
+              "en": "Navigation",
+              "zh": "导航",
+              "why": "对。"
+            },
+            {
+              "en": "Ad hoc queries",
+              "zh": "临时查询",
+              "why": "反了：临时查询是 ORDBMS 强。"
+            },
+            {
+              "en": "Integrity constraints",
+              "zh": "完整性约束",
+              "why": "OODBMS 不支持。"
+            },
+            {
+              "en": "Recovery",
+              "zh": "恢复",
+              "why": "恢复是 ORDBMS 强。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "Which feature is NOT supported by an ORDBMS?",
+        "zh": "哪个特性 ORDBMS **不支持**？"
+      },
+      "options": [
+        {
+          "en": "Advanced transaction models",
+          "zh": "高级事务模型",
+          "why": "对：表里 ORDBMS 写的是 no support。"
+        },
+        {
+          "en": "ACID transactions",
+          "zh": "ACID 事务",
+          "why": "ORDBMS 很强。"
+        },
+        {
+          "en": "Security and views",
+          "zh": "安全和视图",
+          "why": "ORDBMS 很强，OODBMS 有限。"
+        },
+        {
+          "en": "Recovery",
+          "zh": "恢复",
+          "why": "ORDBMS 很强。"
+        }
+      ],
+      "answer": 0,
+      "explain": "数据共享比较里，ORDBMS 只有**高级事务模型**不支持；ACID、恢复、安全、完整性、视图都很强。",
+      "trap": "和上一张表对着记：OODBMS 不支持的是**完整性约束**。",
+      "pages": "23",
+      "topic": "数据共享比较",
+      "variants": [
+        {
+          "stem": {
+            "en": "In data sharing, which area has only LIMITED support in an OODBMS?",
+            "zh": "在数据共享方面，OODBMS 的哪一块只有**有限**支持？"
+          },
+          "answer": 3,
+          "options": [
+            {
+              "en": "ACID transactions",
+              "zh": "ACID 事务",
+              "why": "OODBMS 支持。"
+            },
+            {
+              "en": "Advanced transaction models",
+              "zh": "高级事务模型",
+              "why": "OODBMS 支持，程度看产品。"
+            },
+            {
+              "en": "Recovery",
+              "zh": "恢复",
+              "why": "OODBMS 支持，程度看产品。"
+            },
+            {
+              "en": "Security, integrity and views",
+              "zh": "安全、完整性、视图",
+              "why": "对：limited support。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

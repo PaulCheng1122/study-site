@@ -103,6 +103,13 @@
           "en": "Issues, Architecture, and Pros and Cons of OODBMSs",
           "zh": "OODBMS 的 3 个问题、架构、方法存在哪、优缺点",
           "source": "Topic 2 Part 1，第 22–51 页"
+        },
+        {
+          "id": "w11-3",
+          "label": "第 11 周 ③",
+          "en": "OODB Design and Object-Relational DBMSs",
+          "zh": "面向对象数据库设计、对象关系数据库（ORDBMS）",
+          "source": "Topic 2 Part 2，24 页"
         }
       ]
     }
