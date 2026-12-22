@@ -1,0 +1,2299 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "开发测试分 3 级",
+      "en": "development testing",
+      "pages": "51–52",
+      "gist": "**开发团队自己**做的测试：从**单元**，到**部件**，到**整个系统**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Unit testing",
+              "name": "单元测试",
+              "zh": "测单个的程序单元或类，重点是对象和方法的**功能**。",
+              "en": "It tests **individual units or classes** and focuses on their **functionality**."
+            },
+            {
+              "term": "Component testing",
+              "name": "部件（集成）测试",
+              "zh": "把几个单元合成部件来测，重点是**接口**。",
+              "en": "Several units are **integrated**; the focus is on **component interfaces**."
+            },
+            {
+              "term": "System testing",
+              "name": "系统测试",
+              "zh": "把部件合成系统，当成**一个整体**来测，重点是**交互**。",
+              "en": "The system is tested **as a whole**; the focus is on **component interactions**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "三个重点对号入座：unit → **functionality**，component → **interfaces**，system → **interactions**。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "单元测试",
+      "en": "unit testing",
+      "pages": "53",
+      "gist": "把单个部件**隔离开**来测，目的是**找缺陷**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Unit testing",
+          "zh": "单独测一个部件，不和别的部件连在一起。",
+          "en": "It tests **individual components in isolation**, to find **defects**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "单元可以是：对象里的一个**函数或方法**。",
+              "en": "A unit may be a **function or method** inside an object."
+            },
+            {
+              "zh": "有好几个属性和方法的**对象类**。",
+              "en": "An **object class** with attributes and methods."
+            },
+            {
+              "zh": "有定好接口的**复合部件**。",
+              "en": "A **composite component** with **defined interfaces**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**in isolation** = 隔离开、单独。题干说“两个部件连起来测”，就不是单元测试。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "一个类要测全，做 3 件事",
+      "en": "object class testing",
+      "pages": "54–55",
+      "gist": "**所有操作**、**所有属性**、**所有状态**，都要测到。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "测和对象有关的**所有操作**。",
+              "en": "Test **all operations** of the object."
+            },
+            {
+              "zh": "**设置并查询**所有的属性。",
+              "en": "**Set and interrogate** all its **attributes**."
+            },
+            {
+              "zh": "让对象进入**每一种可能的状态**。",
+              "en": "Exercise the object in **all possible states**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "一个类用“速度 = 距离 ÷ 时间”来算速度。用不同的距离和时间去试，输入**时间 = 0** 时，程序崩溃：缺陷找到了。"
+        },
+        {
+          "type": "trap",
+          "text": "只测操作不够，**状态**最容易漏。除法的题，先想**分母是 0**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "部件测试看接口",
+      "en": "component / integration testing",
+      "pages": "56",
+      "gist": "部件由几个互相来往的对象组成，要证明**接口**照规格工作。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**复合部件**：由几个**互相来往的对象**组成。",
+              "en": "A **composite component** is made of **several interacting objects**."
+            },
+            {
+              "zh": "要通过**接口**才用得到这些对象的功能。",
+              "en": "You reach their functions through the **component interface**."
+            },
+            {
+              "zh": "前提：里面每个对象的**单元测试**已经做完。",
+              "en": "It **assumes** that the **unit tests** on the objects are **completed**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "顺序是先 **unit**，后 **component**。选项说“用部件测试代替单元测试”，错。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "4 种接口",
+      "en": "interface types",
+      "pages": "57",
+      "gist": "按**怎么传东西**来分：**参数、共享内存、过程、消息**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Parameter interfaces",
+              "name": "参数接口",
+              "zh": "一个方法把**数据**传给另一个。",
+              "en": "**Data is passed** from one method to another."
+            },
+            {
+              "term": "Shared memory interfaces",
+              "name": "共享内存接口",
+              "zh": "几个过程**共用一块内存**。",
+              "en": "Procedures **share a block of memory**."
+            },
+            {
+              "term": "Procedural interfaces",
+              "name": "过程接口",
+              "zh": "子系统包好**一组过程**，给别的子系统**调用**。",
+              "en": "A sub-system **encapsulates a set of procedures** that others **call**."
+            },
+            {
+              "term": "Message passing interfaces",
+              "name": "消息传递接口",
+              "zh": "子系统向别的子系统**请求服务**。",
+              "en": "Sub-systems **request services** from each other."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**procedural** 是**调用**一组过程；**message passing** 是发消息**请求服务**。看动词：call 还是 request。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "3 种接口错误",
+      "en": "interface errors",
+      "pages": "58",
+      "gist": "**用错了**、**想错了**、**时间对不上**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Interface misuse",
+              "name": "误用接口",
+              "zh": "调用时**用错**，比如参数**顺序**反了。",
+              "en": "The caller makes an **error in its use** of the interface, such as **parameters in the wrong order**."
+            },
+            {
+              "term": "Interface misunderstanding",
+              "name": "误解接口",
+              "zh": "对被调用的部件**想当然**，而那个假设是错的。",
+              "en": "The caller has **wrong assumptions about the behaviour** of the called component."
+            },
+            {
+              "term": "Timing errors",
+              "name": "时间错误",
+              "zh": "两边**速度不同**，拿到**过时**的信息。",
+              "en": "The two sides work at **different speeds**, so **out-of-date information** is used."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "误解的例子：二分查找要求数组**已经排好序**，调用的人不知道，传了没排序的数组。"
+        },
+        {
+          "type": "trap",
+          "text": "**misuse** 是手上用错（顺序、个数、类型），**misunderstanding** 是脑子里想错（以为它能处理没排序的数组）。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "测接口的 5 条建议",
+      "en": "interface testing guidelines",
+      "pages": "59",
+      "gist": "专挑**极端、空、会失败、压力大、顺序乱**的情况去试。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "参数取范围**两头的极端值**。",
+              "en": "Use parameters at the **extreme ends** of their ranges."
+            },
+            {
+              "zh": "指针参数一定要试**空指针**。",
+              "en": "Always try **null pointers**."
+            },
+            {
+              "zh": "设计能让部件**失败**的测试。",
+              "en": "Design tests that make the component **fail**."
+            },
+            {
+              "zh": "消息传递系统：做**压力测试**。",
+              "en": "Use **stress testing** for **message passing** systems."
+            },
+            {
+              "zh": "共享内存系统：**改变**部件启动的**顺序**。",
+              "en": "In **shared memory** systems, **vary the order** of activation."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "后两条要配对：**message passing → stress testing**；**shared memory → vary the order**。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "系统测试",
+      "en": "system testing",
+      "pages": "60–61",
+      "gist": "把部件合成一个版本来测，重点是部件之间的**交互**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "查部件**合不合得来**、交互对不对、**对的数据在对的时间**传过去。",
+              "en": "It checks that components are **compatible** and pass the **right data at the right time**."
+            },
+            {
+              "zh": "测系统**合起来才出现**的行为。",
+              "en": "It tests the **emergent behaviour** of the system."
+            },
+            {
+              "zh": "可复用的部件、现成系统，和新写的部件**合在一起**测。",
+              "en": "**Reusable components** and **off-the-shelf systems** are joined with new parts and tested."
+            },
+            {
+              "zh": "不同**组员或小组**做的部件，这时合到一起。",
+              "en": "Parts from different **team members or sub-teams** are integrated here."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**emergent** 不是“紧急（emergency）”，是“合起来以后才冒出来的”，比如整体的速度和可靠性。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "用例测试",
+      "en": "use-case testing",
+      "pages": "62",
+      "gist": "拿**用例**当系统测试的基础，因为一个用例会带动**好几个部件**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每个用例通常涉及好几个部件，测它就**逼**这些交互发生。",
+              "en": "Each use case involves **several components**, so testing it **forces the interactions to occur**."
+            },
+            {
+              "zh": "和用例配套的**时序图**，写明正在测哪些部件和交互。",
+              "en": "The **sequence diagrams** show which **components and interactions** are tested."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目问看哪种图知道测了哪些交互：**sequence diagram**，不是类图。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "测试政策",
+      "en": "testing policies",
+      "pages": "63",
+      "gist": "**穷举做不到**，所以先定政策，写明要测到什么程度。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Testing policy",
+          "zh": "规定系统测试要**覆盖到哪里**的规矩。",
+          "en": "It **defines the required system test coverage**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "从菜单进去的**所有功能**都要测。",
+              "en": "Test **all functions** reached through **menus**."
+            },
+            {
+              "zh": "同一个菜单里的功能，还要测**组合**。",
+              "en": "Test **combinations** of functions from the **same menu**."
+            },
+            {
+              "zh": "要用户输入的地方，**对的和错的**输入都要测。",
+              "en": "Test user input with both **correct and incorrect** values."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "为什么要有政策？因为 **exhaustive system testing is impossible**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "测试用例表怎么写",
+      "en": "test case tables",
+      "pages": "64–68",
+      "gist": "同一个医疗系统，在 3 级测试里各写一张表，栏目差不多。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "级别",
+            "课件例子在测什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "unit test level",
+                "zh": "单元"
+              },
+              "**单个**功能：连数据库、切换页面、登录"
+            ],
+            [
+              {
+                "en": "integration test level",
+                "zh": "集成"
+              },
+              "**两个页面之间**：登录页到菜单页"
+            ],
+            [
+              {
+                "en": "system test level",
+                "zh": "系统"
+              },
+              "一个**完整的用例**：注册、加医生、看医生资料"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "常见的栏：编号、用例、输入、预期结果、**通过标准、失败标准**。",
+              "en": "Usual columns: **test case ID, use case, input, expected result, pass criteria, fail criteria**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "同一个用例要写**有效**和**无效**两种输入：对的密码、错的密码各一条。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "发布测试",
+      "en": "release testing",
+      "pages": "69–70",
+      "gist": "测要给**开发团队以外**的人用的版本，目标是相信它**够好了**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Release testing",
+          "zh": "测试一个准备给外面使用的版本。",
+          "en": "It tests a **particular release** that is **intended for use outside the development team**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "主要目标：让**供应方**相信系统已经够好，可以用。",
+              "en": "The main goal is to **convince the supplier** that the system is **good enough for use**."
+            },
+            {
+              "zh": "要证明：有规定的**功能、性能、可靠性**，正常使用不会失效。",
+              "en": "It shows **functionality, performance** and **dependability** in **normal use**."
+            },
+            {
+              "zh": "通常是**黑盒**测试，只从**系统规格**来设计。",
+              "en": "It is usually **black-box**: tests come only from the **system specification**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "要说服的是 **supplier**（供应方），不是 customer。客户点头，那是 acceptance testing。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "发布测试和系统测试的区别",
+      "en": "release testing vs. system testing",
+      "pages": "71",
+      "gist": "发布测试是系统测试的**一种**，但**谁来做**、**为什么做**都不同。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "系统测试（开发团队做的）",
+            "发布测试"
+          ],
+          "rows": [
+            [
+              "谁来做",
+              {
+                "en": "the development team",
+                "zh": "开发团队"
+              },
+              {
+                "en": "a separate team",
+                "zh": "没参加开发的另一个团队"
+              }
+            ],
+            [
+              "为什么",
+              {
+                "en": "discover bugs",
+                "zh": "找 bug"
+              },
+              {
+                "en": "check that it meets the requirements",
+                "zh": "看符不符合需求"
+              }
+            ],
+            [
+              "属于",
+              {
+                "en": "defect testing",
+                "zh": "缺陷测试"
+              },
+              {
+                "en": "validation testing",
+                "zh": "确认测试"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "关键词 **separate team**：没有参加过开发的人来测，才看得清楚。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "发布测试的 3 种做法",
+      "en": "requirements-based and scenario testing",
+      "pages": "72–76",
+      "gist": "**按需求**测、**按场景**测、**测性能**（下一张卡）。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Requirements-based testing",
+              "name": "基于需求的测试",
+              "zh": "逐条看需求，每条写**一个或几个**测试。属于**确认**，不是找缺陷。",
+              "en": "**Examine each requirement** and develop tests for it. It is **validation**, not defect testing."
+            },
+            {
+              "term": "Scenario testing",
+              "name": "场景测试",
+              "zh": "编一个**典型的使用场景**，从里面写出测试用例。",
+              "en": "**Devise typical scenarios of use** and take test cases from them."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "场景是一个**故事**，讲系统可能怎么被用。要**真实**，让真正的用户有共鸣。",
+              "en": "A scenario is a **story** of use. It should be **realistic**, and real users should **relate to** it."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "护士 George 去病人家里：登录、下载病历到电脑、加密、查药的副作用、改病历、回来上传。一个故事就测到登录、下载上传、加密解密、排行程等 7 项。"
+        },
+        {
+          "type": "trap",
+          "text": "一个场景能**同时**测好几个功能，这正是它和“一条需求一个测试”的分别。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "性能测试和压力测试",
+      "en": "performance testing and stress testing",
+      "pages": "77",
+      "gist": "**性能**：慢慢加量，直到受不了。**压力**：故意**超载**，看它怎么坏。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Performance testing",
+              "name": "性能测试",
+              "zh": "做一连串测试，**负载一点点加**，直到性能**不能接受**。",
+              "en": "The **load is steadily increased** until performance is **unacceptable**."
+            },
+            {
+              "term": "Stress testing",
+              "name": "压力测试",
+              "zh": "性能测试的一种：**故意**超载，看**失效时的表现**。",
+              "en": "A form of performance testing: you **deliberately overload** the system and watch its **failure behaviour**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "测的是**整体才有的特性**，比如性能和可靠性。",
+              "en": "It tests **emergent properties** such as **performance and reliability**."
+            },
+            {
+              "zh": "测试要像**真实的使用情况**。",
+              "en": "Tests should reflect the **profile of use**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**steadily increased** → performance；**deliberately overloaded** → stress。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "用户测试",
+      "en": "user testing",
+      "pages": "78–79",
+      "gist": "用户或客户来试，给意见。前面测得再全，这一步**也少不了**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "User testing",
+          "zh": "用户或客户参加，提供输入和建议的测试阶段。",
+          "en": "**Users or customers** take part and give **input and advice**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "为什么少不了：**用户的工作环境**对可靠性、性能、易用性、健壮性影响很大。",
+              "en": "The **user's working environment** strongly affects **reliability, performance, usability** and **robustness**."
+            },
+            {
+              "zh": "这些影响在测试环境里**复制不出来**。",
+              "en": "These effects **cannot be replicated** in a **testing environment**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "理由是**环境不一样**，不是“开发者不会测试”。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "3 种用户测试",
+      "en": "alpha, beta, acceptance",
+      "pages": "80",
+      "gist": "**Alpha** 在开发者那里，**beta** 发给用户自己试，**验收**决定收不收。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Alpha testing",
+              "name": "alpha 测试",
+              "zh": "用户和开发团队**一起**，在**开发者那里**测。",
+              "en": "Users **work with the development team** at the **developer's site**."
+            },
+            {
+              "term": "Beta testing",
+              "name": "beta 测试",
+              "zh": "发一个版本给用户**自己试**，发现问题就告诉开发者。",
+              "en": "A **release is made available** to users, who **experiment** and **raise problems**."
+            },
+            {
+              "term": "Acceptance testing",
+              "name": "验收测试",
+              "zh": "客户决定系统**能不能收下**、装到自己的环境里。主要用于**定制系统**。",
+              "en": "**Customers decide** if the system can be **accepted and deployed**. It is mainly for **custom systems**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看地点和目的：**developer's site** → alpha；**自己试、报问题** → beta；**决定收不收** → acceptance。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "验收测试的 6 步",
+      "en": "acceptance testing stages",
+      "pages": "81",
+      "gist": "先定**标准**，最后**收下或拒绝**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Define acceptance criteria",
+              "zh": "定好验收标准"
+            },
+            {
+              "en": "Plan acceptance testing",
+              "zh": "计划验收测试"
+            },
+            {
+              "en": "Derive acceptance tests",
+              "zh": "写出验收测试"
+            },
+            {
+              "en": "Run acceptance tests",
+              "zh": "运行验收测试"
+            },
+            {
+              "en": "Negotiate test results",
+              "zh": "商量测试结果"
+            },
+            {
+              "en": "Accept or reject system",
+              "zh": "收下或拒绝系统"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "前 5 步的产出依次是：测试标准、测试计划、测试、测试结果、测试报告。",
+              "en": "The outputs are: **test criteria → test plan → tests → test results → testing report**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "运行完不是马上决定，中间有一步 **negotiate**（商量）：有些小问题双方可以同意先收下。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "整章的要点",
+      "en": "key points",
+      "pages": "82–83",
+      "gist": "简答题常考的 5 句话。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "测试只能证明**有错**，证明不了**没有剩下的错**。",
+              "en": "Testing shows that errors are **present**, never that **no faults remain**."
+            },
+            {
+              "zh": "开发测试由**开发团队**负责；交给客户之前，由**另一个团队**来测。",
+              "en": "Developers do **development testing**; a **separate team** tests before the release."
+            },
+            {
+              "zh": "要想办法把软件**弄坏**，靠**经验和准则**挑用例。",
+              "en": "Try to **“break” the software**, using **experience and guidelines**."
+            },
+            {
+              "zh": "尽量写**自动化测试**，每次改动都能重跑一遍。",
+              "en": "Write **automated tests** where you can, and run them after **every change**."
+            },
+            {
+              "zh": "验收测试决定软件**够不够好**，能不能在真实环境里用。",
+              "en": "Acceptance testing decides if the software is **good enough** for its **operational environment**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**automated** 的好处是：每次改了系统都能**再跑一遍**，不是“不用人写测试”。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "development testing",
+      "zh": "开发测试：开发团队自己做",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "unit testing",
+      "forms": [
+        "unit test"
+      ],
+      "zh": "单元测试：单独测一个单元",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "component testing",
+      "forms": [
+        "integration testing",
+        "integration test"
+      ],
+      "zh": "部件测试：测接口",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "system testing",
+      "forms": [
+        "system test"
+      ],
+      "zh": "系统测试：测整体和交互",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "isolation",
+      "zh": "隔离、单独",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "composite component",
+      "zh": "复合部件：几个对象组成"
+    },
+    {
+      "id": "t07",
+      "en": "component interface",
+      "zh": "部件的接口"
+    },
+    {
+      "id": "t08",
+      "en": "parameter interface",
+      "zh": "参数接口：直接传数据"
+    },
+    {
+      "id": "t09",
+      "en": "shared memory",
+      "zh": "共享内存",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "procedural interface",
+      "zh": "过程接口：调用一组过程"
+    },
+    {
+      "id": "t11",
+      "en": "message passing",
+      "zh": "消息传递",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "interface misuse",
+      "forms": [
+        "misuse"
+      ],
+      "zh": "误用接口：用错了",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "interface misunderstanding",
+      "forms": [
+        "misunderstanding"
+      ],
+      "zh": "误解接口：想错了",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "timing error",
+      "zh": "时间错误：速度对不上",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "null pointer",
+      "zh": "空指针"
+    },
+    {
+      "id": "t16",
+      "en": "emergent behaviour",
+      "forms": [
+        "emergent"
+      ],
+      "zh": "合起来才出现的行为"
+    },
+    {
+      "id": "t17",
+      "en": "emergent property",
+      "forms": [
+        "emergent properties"
+      ],
+      "zh": "合起来才有的特性"
+    },
+    {
+      "id": "t18",
+      "en": "compatible",
+      "zh": "合得来的、兼容的"
+    },
+    {
+      "id": "t19",
+      "en": "use-case testing",
+      "zh": "用例测试"
+    },
+    {
+      "id": "t20",
+      "en": "testing policy",
+      "forms": [
+        "testing policies"
+      ],
+      "zh": "测试政策：规定测到什么程度"
+    },
+    {
+      "id": "t21",
+      "en": "pass criteria",
+      "zh": "通过标准"
+    },
+    {
+      "id": "t22",
+      "en": "release testing",
+      "zh": "发布测试：测要交出去的版本",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "supplier",
+      "zh": "供应方",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "separate team",
+      "zh": "没参加开发的另一个团队",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "dependability",
+      "zh": "可靠可信的程度"
+    },
+    {
+      "id": "t26",
+      "en": "requirements-based testing",
+      "forms": [
+        "requirements-based"
+      ],
+      "zh": "基于需求的测试",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "scenario testing",
+      "zh": "场景测试：从故事写用例",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "performance testing",
+      "forms": [
+        "performance test"
+      ],
+      "zh": "性能测试：慢慢加负载",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "stress testing",
+      "forms": [
+        "stress"
+      ],
+      "zh": "压力测试：故意超载",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "load",
+      "zh": "负载：系统要处理的量"
+    },
+    {
+      "id": "t31",
+      "en": "overloaded",
+      "forms": [
+        "overload",
+        "overloads"
+      ],
+      "zh": "超载的"
+    },
+    {
+      "id": "t32",
+      "en": "profile of use",
+      "zh": "真实的使用情况"
+    },
+    {
+      "id": "t33",
+      "en": "user testing",
+      "zh": "用户测试",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "working environment",
+      "zh": "工作环境"
+    },
+    {
+      "id": "t35",
+      "en": "reliability",
+      "zh": "可靠性"
+    },
+    {
+      "id": "t36",
+      "en": "robustness",
+      "zh": "健壮性：遇到意外也撑得住"
+    },
+    {
+      "id": "t37",
+      "en": "alpha testing",
+      "forms": [
+        "alpha"
+      ],
+      "zh": "alpha 测试：在开发者那里测",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "beta testing",
+      "forms": [
+        "beta"
+      ],
+      "zh": "beta 测试：用户自己试",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "acceptance testing",
+      "zh": "验收测试：客户决定收不收",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "acceptance criteria",
+      "forms": [
+        "criteria"
+      ],
+      "zh": "验收标准",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "automated test",
+      "forms": [
+        "automated"
+      ],
+      "zh": "自动化测试"
+    },
+    {
+      "id": "t42",
+      "en": "operational environment",
+      "zh": "真正使用的环境"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "carry out",
+      "forms": [
+        "carries out",
+        "carried out"
+      ],
+      "zh": "做、执行"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "lab",
+      "zh": "实验室、测试环境"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "player",
+      "zh": "玩家"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "author",
+      "zh": "作者"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "approach",
+      "zh": "做法"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "prove",
+      "zh": "证明"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "force",
+      "forms": [
+        "forces"
+      ],
+      "zh": "逼、迫使"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "occur",
+      "zh": "发生"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "individual",
+      "zh": "单个的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "interrogate",
+      "zh": "查询、读出来看"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "average",
+      "zh": "平均的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "extreme",
+      "zh": "极端的"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "vary",
+      "zh": "改变"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "activation",
+      "zh": "启动"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "out-of-date",
+      "zh": "过时的"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "sorted",
+      "zh": "排好序的"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "display",
+      "zh": "显示"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "emergency",
+      "zh": "紧急情况"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "guideline",
+      "zh": "准则、建议"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "convince",
+      "zh": "说服、让人相信"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "competitor",
+      "zh": "竞争对手"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "derive",
+      "forms": [
+        "derived"
+      ],
+      "zh": "推出来、写出来"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "negotiate",
+      "forms": [
+        "negotiated"
+      ],
+      "zh": "商量"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "reject",
+      "zh": "拒绝、不收"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "deliberately",
+      "zh": "故意地"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "on purpose",
+      "zh": "故意"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "steadily",
+      "zh": "一点点稳定地"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "unacceptable",
+      "zh": "不能接受的"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "realistic",
+      "zh": "真实的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "typical",
+      "zh": "典型的"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "devise",
+      "zh": "想出、编出"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "replicate",
+      "forms": [
+        "replicated"
+      ],
+      "zh": "复制"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "advice",
+      "zh": "建议"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "experiment",
+      "zh": "试验、试着用"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "staff",
+      "zh": "员工"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "early version",
+      "zh": "早期版本"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "perfect",
+      "zh": "完美的"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "height",
+      "zh": "高"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "width",
+      "zh": "宽"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "policy",
+      "forms": [
+        "policies"
+      ],
+      "zh": "政策、规定"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "intended",
+      "zh": "打算用来……的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "What is the focus of component testing?",
+        "zh": "部件测试的重点是什么？"
+      },
+      "options": [
+        {
+          "en": "The functionality of single methods",
+          "zh": "单个方法的功能",
+          "why": "这是单元测试。"
+        },
+        {
+          "en": "The interfaces of the component",
+          "zh": "部件的接口",
+          "why": "对。"
+        },
+        {
+          "en": "The opinion of the customers",
+          "zh": "客户的意见",
+          "why": "这是用户测试。"
+        },
+        {
+          "en": "The interactions in the whole system",
+          "zh": "整个系统里的交互",
+          "why": "这是系统测试。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**unit → 功能**，**component → 接口**，**system → 交互**。",
+      "pages": "52, 56",
+      "topic": "开发测试的 3 级",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who carries out development testing?",
+            "zh": "谁来做开发测试？"
+          },
+          "options": [
+            {
+              "en": "The customers who ordered the system",
+              "zh": "订系统的客户",
+              "why": "客户做验收测试。"
+            },
+            {
+              "en": "A separate team from outside",
+              "zh": "外面的另一个团队",
+              "why": "这是发布测试。"
+            },
+            {
+              "en": "The development team",
+              "zh": "开发团队",
+              "why": "对。"
+            },
+            {
+              "en": "Volunteers who download the release",
+              "zh": "下载版本的志愿者",
+              "why": "像是 beta 测试。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**Development testing** = 开发团队自己做的所有测试。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "A developer tests one method alone, without connecting it to the other parts. Which level is this?",
+        "zh": "开发者单独测一个方法，不和别的部分连起来。这是哪一级？"
+      },
+      "options": [
+        {
+          "en": "Unit testing",
+          "zh": "单元测试",
+          "why": "对：in isolation。"
+        },
+        {
+          "en": "System testing",
+          "zh": "系统测试",
+          "why": "它测合起来的整体。"
+        },
+        {
+          "en": "Component testing",
+          "zh": "部件测试",
+          "why": "它把几个单元合在一起。"
+        },
+        {
+          "en": "Acceptance testing",
+          "zh": "验收测试",
+          "why": "它由客户来做。"
+        }
+      ],
+      "answer": 0,
+      "explain": "单独、隔离开（**in isolation**） → **unit testing**。",
+      "pages": "53",
+      "topic": "单元测试"
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "stem": {
+        "en": "Unit testing means testing individual components in ______.",
+        "zh": "单元测试就是把单个部件______开来测。"
+      },
+      "answers": [
+        "isolation"
+      ],
+      "max": 1,
+      "explain": "**in isolation** = 隔离开、单独。",
+      "pages": "53",
+      "topic": "单元测试"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "A tester has called every operation of a class and has set and read all its attributes. What is still missing for complete coverage?",
+        "zh": "测试员调用了一个类的每个操作，也设置、读取了所有属性。要测全，还缺什么？"
+      },
+      "options": [
+        {
+          "en": "Testing the menus of the whole system",
+          "zh": "测整个系统的菜单",
+          "why": "这是系统测试的政策。"
+        },
+        {
+          "en": "Asking the customer to accept the class",
+          "zh": "请客户验收这个类",
+          "why": "客户验收的是系统。"
+        },
+        {
+          "en": "Reviewing the project schedule",
+          "zh": "审查项目进度",
+          "why": "和测类没有关系。"
+        },
+        {
+          "en": "Exercising the object in all possible states",
+          "zh": "让对象进入所有可能的状态",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "测全一个类：**所有操作、所有属性、所有状态**。",
+      "pages": "54",
+      "topic": "类的测试",
+      "variants": [
+        {
+          "stem": {
+            "en": "A class calculates average = total / count. Which input is most likely to make it crash?",
+            "zh": "一个类计算 平均 = 总数 ÷ 个数。哪个输入最可能让它崩溃？"
+          },
+          "options": [
+            {
+              "en": "total = 0",
+              "zh": "总数 = 0",
+              "why": "0 除以别的数没有问题。"
+            },
+            {
+              "en": "count = 0",
+              "zh": "个数 = 0",
+              "why": "对：除以 0。"
+            },
+            {
+              "en": "count = 1",
+              "zh": "个数 = 1",
+              "why": "正常。"
+            },
+            {
+              "en": "total = 100",
+              "zh": "总数 = 100",
+              "why": "正常。"
+            }
+          ],
+          "answer": 1,
+          "explain": "做**除法**的程序，先试**分母是 0**。课件的例子是速度 = 距离 ÷ 时间，时间 = 0 就崩溃。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Two functions read and write the same block of memory. Which type of interface is this?",
+        "zh": "两个函数读写同一块内存。这是哪种接口？"
+      },
+      "options": [
+        {
+          "en": "Parameter interface",
+          "zh": "参数接口",
+          "why": "它直接传数据。"
+        },
+        {
+          "en": "Message passing interface",
+          "zh": "消息传递接口",
+          "why": "它发消息请求服务。"
+        },
+        {
+          "en": "Shared memory interface",
+          "zh": "共享内存接口",
+          "why": "对。"
+        },
+        {
+          "en": "Procedural interface",
+          "zh": "过程接口",
+          "why": "它调用一组过程。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**共用一块内存** → **shared memory interface**。",
+      "pages": "57",
+      "topic": "接口的种类",
+      "variants": [
+        {
+          "stem": {
+            "en": "One sub-system asks another for a service by sending it a request. Which type of interface is this?",
+            "zh": "一个子系统发请求，让另一个子系统提供服务。这是哪种接口？"
+          },
+          "options": [
+            {
+              "en": "Message passing interface",
+              "zh": "消息传递接口",
+              "why": "对：request services。"
+            },
+            {
+              "en": "Shared memory interface",
+              "zh": "共享内存接口",
+              "why": "没有共用内存。"
+            },
+            {
+              "en": "Parameter interface",
+              "zh": "参数接口",
+              "why": "它是方法之间直接传数据。"
+            },
+            {
+              "en": "Procedural interface",
+              "zh": "过程接口",
+              "why": "它是调用一组包好的过程。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**请求服务** → **message passing**。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "A component calls another one but passes the width and the height in the wrong order. Which interface error is this?",
+        "zh": "一个部件调用另一个，但把宽和高的顺序传反了。这是哪种接口错误？"
+      },
+      "options": [
+        {
+          "en": "Timing error",
+          "zh": "时间错误",
+          "why": "和速度没有关系。"
+        },
+        {
+          "en": "Interface misunderstanding",
+          "zh": "误解接口",
+          "why": "它是对行为的假设错了。"
+        },
+        {
+          "en": "Data corruption",
+          "zh": "数据损坏",
+          "why": "不是 3 种接口错误之一。"
+        },
+        {
+          "en": "Interface misuse",
+          "zh": "误用接口",
+          "why": "对：parameters in the wrong order。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**参数顺序错** → **misuse**（用错）。",
+      "trap": "misuse 和 misunderstanding 长得像。一个是**用**错，一个是**想**错。",
+      "pages": "58",
+      "topic": "接口错误",
+      "variants": [
+        {
+          "stem": {
+            "en": "A component thinks that a called service always returns a sorted list, but it does not. Which interface error is this?",
+            "zh": "一个部件以为被调用的服务总是返回排好序的列表，其实不是。这是哪种接口错误？"
+          },
+          "options": [
+            {
+              "en": "Interface misuse",
+              "zh": "误用接口",
+              "why": "它没有传错参数。"
+            },
+            {
+              "en": "Interface misunderstanding",
+              "zh": "误解接口",
+              "why": "对：对行为的假设错了。"
+            },
+            {
+              "en": "Timing error",
+              "zh": "时间错误",
+              "why": "和速度没有关系。"
+            },
+            {
+              "en": "Requirement defect",
+              "zh": "需求缺陷",
+              "why": "这不是接口错误。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**假设**错了 → **misunderstanding**。"
+        },
+        {
+          "stem": {
+            "en": "A display reads a price before the slower component has updated it, so the price is old. Which interface error is this?",
+            "zh": "显示部件读价格时，另一个比较慢的部件还没更新，所以价格是旧的。这是哪种接口错误？"
+          },
+          "options": [
+            {
+              "en": "Interface misunderstanding",
+              "zh": "误解接口",
+              "why": "它没有对行为想错。"
+            },
+            {
+              "en": "Interface misuse",
+              "zh": "误用接口",
+              "why": "它没有用错参数。"
+            },
+            {
+              "en": "Timing error",
+              "zh": "时间错误",
+              "why": "对：速度不同，拿到过时的信息。"
+            },
+            {
+              "en": "Null pointer error",
+              "zh": "空指针错误",
+              "why": "题目里没有指针。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**速度不同 + 过时的信息** → **timing error**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "Which guideline is suggested for testing interfaces in shared memory systems?",
+        "zh": "对共享内存系统的接口测试，建议怎么做？"
+      },
+      "options": [
+        {
+          "en": "Vary the order in which components start",
+          "zh": "改变部件启动的顺序",
+          "why": "对。"
+        },
+        {
+          "en": "Use only average parameter values",
+          "zh": "只用平均的参数值",
+          "why": "反了：要用极端值。"
+        },
+        {
+          "en": "Avoid tests that make a component fail",
+          "zh": "避免让部件失败的测试",
+          "why": "反了：就是要让它失败。"
+        },
+        {
+          "en": "Never pass a null pointer",
+          "zh": "永远不要传空指针",
+          "why": "反了：一定要试空指针。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**shared memory → 改变顺序**；**message passing → 压力测试**。",
+      "pages": "59",
+      "topic": "接口测试的建议"
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "What does the emergent behaviour of a system mean?",
+        "zh": "系统的 emergent behaviour 是什么意思？"
+      },
+      "options": [
+        {
+          "en": "How the system behaves in an emergency",
+          "zh": "系统在紧急情况下的表现",
+          "why": "按字面联想 emergency，错。"
+        },
+        {
+          "en": "How one method behaves on its own",
+          "zh": "一个方法单独的表现",
+          "why": "这是单元测试看的。"
+        },
+        {
+          "en": "Behaviour that appears when parts are combined",
+          "zh": "各部分合起来才出现的行为",
+          "why": "对。"
+        },
+        {
+          "en": "Behaviour that only the designer can see",
+          "zh": "只有设计者看得到的行为",
+          "why": "没有这种说法。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**emergent** = 合起来以后才冒出来的。系统测试就测这个。",
+      "trap": "emergent 和 emergency 长得像，意思不同。",
+      "pages": "60",
+      "topic": "系统测试"
+    },
+    {
+      "id": "q09",
+      "type": "gap",
+      "stem": {
+        "en": "System testing focuses on the ______ between components.",
+        "zh": "系统测试的重点是部件之间的______。"
+      },
+      "answers": [
+        "interactions",
+        "interaction"
+      ],
+      "max": 1,
+      "explain": "**system testing → interactions**；**component testing → interfaces**。",
+      "pages": "52, 60",
+      "topic": "系统测试"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Why are use cases a good basis for system testing?",
+        "zh": "为什么用例适合当系统测试的基础？"
+      },
+      "options": [
+        {
+          "en": "Each use case tests exactly one method",
+          "zh": "每个用例正好测一个方法",
+          "why": "反了：它涉及好几个部件。"
+        },
+        {
+          "en": "Each use case makes several components interact",
+          "zh": "每个用例都让好几个部件互相来往",
+          "why": "对：forces the interactions to occur。"
+        },
+        {
+          "en": "Use cases are written in a programming language",
+          "zh": "用例是用编程语言写的",
+          "why": "不是，用例是描述。"
+        },
+        {
+          "en": "Use cases remove the need for all sequence diagrams",
+          "zh": "有用例就不需要时序图",
+          "why": "反了：时序图写明测了哪些交互。"
+        }
+      ],
+      "answer": 1,
+      "explain": "一个用例会带动**好几个部件**，测它就逼着交互发生。",
+      "pages": "62",
+      "topic": "用例测试"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Why does a company define testing policies?",
+        "zh": "公司为什么要定测试政策？"
+      },
+      "options": [
+        {
+          "en": "Because static testing is too expensive",
+          "zh": "因为静态测试太贵",
+          "why": "课件没有这样说。"
+        },
+        {
+          "en": "Because customers refuse to test software",
+          "zh": "因为客户不肯测试软件",
+          "why": "没有关系。"
+        },
+        {
+          "en": "Because developers cannot write test cases",
+          "zh": "因为开发者不会写测试用例",
+          "why": "没有根据。"
+        },
+        {
+          "en": "Because exhaustive testing is impossible",
+          "zh": "因为穷举测试做不到",
+          "why": "对：所以要规定测到什么程度。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Exhaustive system testing is impossible**，所以用政策规定**覆盖到哪里**。",
+      "pages": "63",
+      "topic": "测试政策"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "A test case checks that data entered on one page appears correctly on the next page. At which level is it?",
+        "zh": "一个测试用例检查：在一页输入的数据，在下一页显示正确。它是哪一级的？"
+      },
+      "options": [
+        {
+          "en": "Integration test level",
+          "zh": "集成测试",
+          "why": "对：看两个页面之间。"
+        },
+        {
+          "en": "Unit test level",
+          "zh": "单元测试",
+          "why": "它只测单个功能。"
+        },
+        {
+          "en": "User test level",
+          "zh": "用户测试",
+          "why": "那由用户来做。"
+        },
+        {
+          "en": "Release test level",
+          "zh": "发布测试",
+          "why": "那由另一个团队测整个版本。"
+        }
+      ],
+      "answer": 0,
+      "explain": "课件的集成测试例子，都是**两个页面之间**，比如登录页到菜单页。",
+      "pages": "64–68",
+      "topic": "测试用例表"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Whom should release testing convince that the system is good enough?",
+        "zh": "发布测试要说服谁，系统已经够好了？"
+      },
+      "options": [
+        {
+          "en": "The competitors of the company",
+          "zh": "公司的竞争对手",
+          "why": "没有关系。"
+        },
+        {
+          "en": "The programmers who wrote it",
+          "zh": "写它的程序员",
+          "why": "他们只是开发的人。"
+        },
+        {
+          "en": "The supplier of the system",
+          "zh": "系统的供应方",
+          "why": "对。"
+        },
+        {
+          "en": "The authors of the UML tool",
+          "zh": "UML 工具的作者",
+          "why": "没有关系。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Release testing** 的主要目标：让**供应方（supplier）**相信系统够好，可以交出去。",
+      "pages": "70",
+      "topic": "发布测试",
+      "variants": [
+        {
+          "stem": {
+            "en": "Release tests are usually derived only from the system specification. What kind of testing is this?",
+            "zh": "发布测试通常只从系统规格来设计。这是哪种测试？"
+          },
+          "options": [
+            {
+              "en": "White-box testing",
+              "zh": "白盒测试",
+              "why": "它看代码结构。"
+            },
+            {
+              "en": "Black-box testing",
+              "zh": "黑盒测试",
+              "why": "对：只看规格。"
+            },
+            {
+              "en": "Static testing",
+              "zh": "静态测试",
+              "why": "发布测试要运行系统。"
+            },
+            {
+              "en": "Unit testing",
+              "zh": "单元测试",
+              "why": "它测单个部件。"
+            }
+          ],
+          "answer": 1,
+          "explain": "只看**规格** → **black-box**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "How does release testing differ from the system testing done by developers?",
+        "zh": "发布测试和开发者做的系统测试有什么不同？"
+      },
+      "options": [
+        {
+          "en": "It is done before unit testing begins",
+          "zh": "它在单元测试之前做",
+          "why": "反了：在后面。"
+        },
+        {
+          "en": "It looks at the source code structure",
+          "zh": "它看源代码结构",
+          "why": "它是黑盒，只看规格。"
+        },
+        {
+          "en": "It aims to find as many bugs as possible in the code",
+          "zh": "它想在代码里找出越多 bug 越好",
+          "why": "这是开发团队的系统测试。"
+        },
+        {
+          "en": "It is done by a team outside the development",
+          "zh": "由没参加开发的团队来做",
+          "why": "对：separate team。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**谁做**：另一个团队。**为什么做**：看符不符合需求（validation），不是找 bug（defect）。",
+      "pages": "71",
+      "topic": "发布测试和系统测试"
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "A tester writes a realistic story about a teacher who logs in, enters marks and prints a report, then takes test cases from it. Which approach is this?",
+        "zh": "测试员写了一个真实的故事：老师登录、输入分数、打印报告，再从里面写出测试用例。这是哪种做法？"
+      },
+      "options": [
+        {
+          "en": "Requirements-based testing",
+          "zh": "基于需求的测试",
+          "why": "它逐条看需求。"
+        },
+        {
+          "en": "Scenario testing",
+          "zh": "场景测试",
+          "why": "对：典型的使用故事。"
+        },
+        {
+          "en": "Stress testing",
+          "zh": "压力测试",
+          "why": "它故意让系统超载。"
+        },
+        {
+          "en": "Unit testing",
+          "zh": "单元测试",
+          "why": "它测单个部件。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**故事** + **真实** → **scenario testing**。",
+      "pages": "74–76",
+      "topic": "场景测试",
+      "variants": [
+        {
+          "stem": {
+            "en": "A tester goes through the requirements one by one and writes at least one test for each. Which approach is this?",
+            "zh": "测试员一条一条看需求，每条至少写一个测试。这是哪种做法？"
+          },
+          "options": [
+            {
+              "en": "Requirements-based testing",
+              "zh": "基于需求的测试",
+              "why": "对：examine each requirement。"
+            },
+            {
+              "en": "Scenario testing",
+              "zh": "场景测试",
+              "why": "它从故事出发。"
+            },
+            {
+              "en": "Performance testing",
+              "zh": "性能测试",
+              "why": "它慢慢加负载。"
+            },
+            {
+              "en": "Beta testing",
+              "zh": "beta 测试",
+              "why": "它发给用户自己试。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**逐条看需求** → **requirements-based**，属于 **validation**。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Engineers send ten times more traffic than planned to a website on purpose, to see how it fails. What is this called?",
+        "zh": "工程师故意给网站发计划量十倍的访问，看它怎么失效。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "Beta testing",
+          "zh": "beta 测试",
+          "why": "它发给用户自己试。"
+        },
+        {
+          "en": "Scenario testing",
+          "zh": "场景测试",
+          "why": "它从典型故事出发。"
+        },
+        {
+          "en": "Stress testing",
+          "zh": "压力测试",
+          "why": "对：deliberately overloaded。"
+        },
+        {
+          "en": "Inspection",
+          "zh": "审查",
+          "why": "审查不运行系统。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**故意超载**，看**失效时的表现** → **stress testing**。",
+      "pages": "77",
+      "topic": "性能和压力测试",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a performance test, how is the load usually changed?",
+            "zh": "性能测试里，负载通常怎么变？"
+          },
+          "options": [
+            {
+              "en": "It is kept at zero during the test",
+              "zh": "测试时一直是零",
+              "why": "没有负载就测不出性能。"
+            },
+            {
+              "en": "It is reduced step by step until nobody uses the system",
+              "zh": "一步一步减，直到没有人用",
+              "why": "方向反了。"
+            },
+            {
+              "en": "It is chosen by the customer after release",
+              "zh": "发布后由客户来选",
+              "why": "没有这种说法。"
+            },
+            {
+              "en": "It is increased step by step until it is too much",
+              "zh": "一步一步加，直到受不了",
+              "why": "对：steadily increased。"
+            }
+          ],
+          "answer": 3,
+          "explain": "**steadily increased**，直到性能**不能接受**。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "gap",
+      "stem": {
+        "en": "A test that deliberately overloads the system is called ______ testing.",
+        "zh": "故意让系统超载的测试，叫______测试。"
+      },
+      "answers": [
+        "stress"
+      ],
+      "max": 1,
+      "explain": "**stress testing** 是 performance testing 的一种。",
+      "pages": "77",
+      "topic": "性能和压力测试"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "Why is user testing needed even after full system and release testing?",
+        "zh": "系统测试和发布测试都做全了，为什么还要用户测试？"
+      },
+      "options": [
+        {
+          "en": "The user's real environment cannot be copied in a lab",
+          "zh": "用户的真实环境在测试环境里复制不出来",
+          "why": "对。"
+        },
+        {
+          "en": "Developers are not allowed to run their own software",
+          "zh": "开发者不可以运行自己的软件",
+          "why": "没有这种规定。"
+        },
+        {
+          "en": "Users can prove that no defects remain in the system",
+          "zh": "用户能证明系统没有剩下的缺陷",
+          "why": "测试证明不了没有错。"
+        },
+        {
+          "en": "Release testing never uses the real system specification",
+          "zh": "发布测试从不用真正的系统规格",
+          "why": "反了：它就是照规格来的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**工作环境**对可靠性、性能、易用性、健壮性影响很大，在测试环境里**复制不了**。",
+      "pages": "79",
+      "topic": "用户测试"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "A game company lets thousands of players download an early version and report problems from home. Which user testing is this?",
+        "zh": "一家游戏公司让几千个玩家下载早期版本，在家里报告问题。这是哪种用户测试？"
+      },
+      "options": [
+        {
+          "en": "Acceptance testing",
+          "zh": "验收测试",
+          "why": "它由客户决定收不收。"
+        },
+        {
+          "en": "Alpha testing",
+          "zh": "alpha 测试",
+          "why": "它在开发者那里做。"
+        },
+        {
+          "en": "Unit testing",
+          "zh": "单元测试",
+          "why": "它不是用户测试。"
+        },
+        {
+          "en": "Beta testing",
+          "zh": "beta 测试",
+          "why": "对：发出去让用户自己试。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**发给用户自己试、报问题** → **beta**。",
+      "pages": "80",
+      "topic": "3 种用户测试",
+      "variants": [
+        {
+          "stem": {
+            "en": "Selected users visit the developer's office and test the software together with the team. Which user testing is this?",
+            "zh": "选出来的用户到开发者的办公室，和团队一起测软件。这是哪种用户测试？"
+          },
+          "options": [
+            {
+              "en": "Beta testing",
+              "zh": "beta 测试",
+              "why": "它在用户自己那里试。"
+            },
+            {
+              "en": "Alpha testing",
+              "zh": "alpha 测试",
+              "why": "对：在开发者那里。"
+            },
+            {
+              "en": "Acceptance testing",
+              "zh": "验收测试",
+              "why": "这里没有说要决定收不收。"
+            },
+            {
+              "en": "Release testing",
+              "zh": "发布测试",
+              "why": "它由另一个测试团队做。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**developer's site** + **一起做** → **alpha**。"
+        },
+        {
+          "stem": {
+            "en": "A bank ordered a custom system. Its staff test it to decide whether to take it over. Which user testing is this?",
+            "zh": "一家银行订做了一个系统。银行员工来测，决定要不要接收。这是哪种用户测试？"
+          },
+          "options": [
+            {
+              "en": "Alpha testing",
+              "zh": "alpha 测试",
+              "why": "它的目的不是决定收不收。"
+            },
+            {
+              "en": "Stress testing",
+              "zh": "压力测试",
+              "why": "它不是用户测试。"
+            },
+            {
+              "en": "Acceptance testing",
+              "zh": "验收测试",
+              "why": "对：customers decide，多用于定制系统。"
+            },
+            {
+              "en": "Beta testing",
+              "zh": "beta 测试",
+              "why": "它让用户自己试、报问题。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**决定收不收** + **custom system** → **acceptance testing**。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "Which is the first stage of the acceptance testing process?",
+        "zh": "验收测试过程的第一步是什么？"
+      },
+      "options": [
+        {
+          "en": "Negotiate the test results",
+          "zh": "商量测试结果",
+          "why": "第 5 步。"
+        },
+        {
+          "en": "Define acceptance criteria",
+          "zh": "定好验收标准",
+          "why": "对。"
+        },
+        {
+          "en": "Run the acceptance tests",
+          "zh": "运行验收测试",
+          "why": "第 4 步。"
+        },
+        {
+          "en": "Accept or reject the system",
+          "zh": "收下或拒绝系统",
+          "why": "最后一步。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Define criteria → Plan → Derive → Run → Negotiate → Accept or reject**。",
+      "pages": "81",
+      "topic": "验收测试的步骤",
+      "variants": [
+        {
+          "stem": {
+            "en": "In acceptance testing, what happens between running the tests and the final decision?",
+            "zh": "验收测试里，运行测试以后、最后决定之前，做什么？"
+          },
+          "options": [
+            {
+              "en": "The criteria are defined",
+              "zh": "定标准",
+              "why": "这是第 1 步。"
+            },
+            {
+              "en": "The tests are derived",
+              "zh": "写出测试",
+              "why": "这是第 3 步。"
+            },
+            {
+              "en": "The testing is planned",
+              "zh": "计划测试",
+              "why": "这是第 2 步。"
+            },
+            {
+              "en": "The results are negotiated",
+              "zh": "商量结果",
+              "why": "对：第 5 步。"
+            }
+          ],
+          "answer": 3,
+          "explain": "运行完先**商量（negotiate）**，再决定收下还是拒绝。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "gap",
+      "stem": {
+        "en": "The first stage of acceptance testing is to define acceptance ______.",
+        "zh": "验收测试第一步：定好验收______。"
+      },
+      "answers": [
+        "criteria"
+      ],
+      "max": 1,
+      "explain": "**criteria** 是复数，单数是 criterion。",
+      "pages": "81",
+      "topic": "验收测试的步骤"
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "What is the main advantage of automated tests?",
+        "zh": "自动化测试的主要好处是什么？"
+      },
+      "options": [
+        {
+          "en": "They can prove that the software is perfect",
+          "zh": "能证明软件完美无缺",
+          "why": "测试证明不了没有错。"
+        },
+        {
+          "en": "They completely remove the need for user testing",
+          "zh": "有了它就完全不用用户测试",
+          "why": "用户测试一样少不了。"
+        },
+        {
+          "en": "They can be run again after every change",
+          "zh": "每次改动以后都能再跑一遍",
+          "why": "对。"
+        },
+        {
+          "en": "They are written by the customers themselves",
+          "zh": "由客户自己来写",
+          "why": "没有这种说法。"
+        }
+      ],
+      "answer": 2,
+      "explain": "测试写成程序，系统**每改一次**就能**重跑一遍**。",
+      "pages": "82–83",
+      "topic": "整章要点"
+    }
+  ]
+}
