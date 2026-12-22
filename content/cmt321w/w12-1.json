@@ -1,0 +1,3162 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "为什么需要数据仓库",
+      "en": "why data warehouses appeared",
+      "pages": "1–4",
+      "gist": "公司攒了很多**业务数据**，想拿来**支持决策**，可是业务系统当初不是为这个设计的。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "1970 年代起，公司用系统把业务流程**自动化**来取得竞争优势，业务数据库里的数据越积越多。",
+              "en": "From the 1970s, firms **automated their business processes** to win a **competitive advantage**, and data piled up in **operational databases**."
+            },
+            {
+              "zh": "现在公司想用这些数据**支持决策**，但业务系统从来不是为这件事设计的。",
+              "en": "Now firms want this data to **support decision-making**, but operational systems were **never designed** for that."
+            },
+            {
+              "zh": "一家公司有很多业务系统，对同一样东西的定义会**重叠**，有时还**互相矛盾**。",
+              "en": "A firm has many operational systems, and their definitions **overlap** or even **contradict** each other."
+            },
+            {
+              "zh": "**数据仓库**从多个业务数据源收数据，给用户一个**统一的视图**，用来支持决策。",
+              "en": "A **data warehouse** takes in data from **many operational sources** and shows users **one integrated view**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "缺的不是数据，数据早就攒了一堆。缺的是一个**专门为决策设计**、把各处数据合到一起的系统。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "数据仓库的定义",
+      "en": "Inmon's definition",
+      "pages": "5",
+      "gist": "**Inmon（1993）**：4 个特征的数据集合，用途是支持**管理层决策**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Data warehouse",
+          "zh": "一批数据的集合，有 4 个特征，用来支持管理层做决策。",
+          "en": "Inmon (1993) says it is a collection of data that helps **management** make decisions. The data is **integrated**, **subject-oriented**, **non-volatile** and **time-variant**."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Subject-oriented",
+              "name": "面向主题"
+            },
+            {
+              "term": "Integrated",
+              "name": "集成的"
+            },
+            {
+              "term": "Time-variant",
+              "name": "随时间变化的"
+            },
+            {
+              "term": "Non-volatile",
+              "name": "非易失的、不会被覆盖的"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "4 个词要一个不差地认得。选项常拿 **application-oriented**（面向应用）或 **volatile** 来换。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "面向主题、集成",
+      "en": "subject-oriented and integrated",
+      "pages": "6–7",
+      "gist": "**面向主题**：按客户、产品、销售来组织；**集成**：把不一致的数据弄一致。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Subject-oriented",
+              "name": "面向主题",
+              "zh": "围绕公司的**主要主题**组织（客户、产品、销售），不是围绕应用（开发票、管库存、卖产品）。",
+              "en": "It is arranged around **major subjects** such as customers, products and sales, not around **application areas** such as invoicing or stock control."
+            },
+            {
+              "term": "Integrated",
+              "name": "集成的",
+              "zh": "数据来自不同的源系统，常常**不一致**，要先弄一致，再给用户**统一的视图**。",
+              "en": "Data from different **source systems** is often **inconsistent**. It has to be made **consistent** so that users get a **unified view**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "主题：customers、products、sales。\n应用：customer invoicing（给客户开发票）、stock control（库存管理）、product sales（卖产品这个业务）。"
+        },
+        {
+          "type": "trap",
+          "text": "**sales** 是主题，**product sales** 在课件里算应用。看它是“一类东西”，还是“一项要做的业务”。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "随时间变化、非易失",
+      "en": "time-variant and non-volatile",
+      "pages": "8–9",
+      "gist": "**随时间变化**：数据都带着时间，是一张张**快照**；**非易失**：只**补充**，不替换。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Time-variant",
+              "name": "随时间变化的",
+              "zh": "数据只在**某个时间点或某段时间**里是准的；保存很久；像一连串**快照**。",
+              "en": "The data is valid only **at a point in time** or **over an interval**. It is kept for a long time, like a **series of snapshots**."
+            },
+            {
+              "term": "Non-volatile",
+              "name": "非易失的",
+              "zh": "平时**不实时更新**，而是定期从业务系统**刷新**。新数据是**补充**，不顶替旧数据。",
+              "en": "It is normally **not updated in real time**. It is **refreshed regularly**, and new data is a **supplement**, not a **replacement**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件补了一句：现在的趋势是往**实时**或**接近实时**的数据仓库走。"
+        },
+        {
+          "type": "trap",
+          "text": "time-variant 不是说“数据一直在被改”。旧数据留着不动，只是每份数据都**和时间绑在一起**。“不改旧的”是 non-volatile。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "三个好处",
+      "en": "benefits of data warehousing",
+      "pages": "10",
+      "gist": "好处 3 个：**投资回报高**、**竞争优势**、决策者**效率更高**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "High returns on investment",
+              "name": "投资回报可能很高",
+              "zh": "要投几万到几百万美元，但回报也可能很高。",
+              "en": "The cost runs from tens of thousands to millions of dollars, but the **return on investment (ROI)** can be high."
+            },
+            {
+              "term": "Competitive advantage",
+              "name": "竞争优势",
+              "zh": "看得到以前看不到的客户、趋势、需求信息。",
+              "en": "Managers can see facts about **customers, trends and demands**."
+            },
+            {
+              "term": "Increased productivity of decision-makers",
+              "name": "决策者效率提高",
+              "zh": "公司的**决策者**工作更有效率。",
+              "en": "The people who make **corporate decisions** become more **productive**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "IDC 1996 年的研究：数据仓库项目**三年**的平均投资回报率是 **401%**。"
+        },
+        {
+          "type": "trap",
+          "text": "提高的是**决策者**的效率，不是日常交易的处理速度。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "OLTP 和数据仓库（一）：数据",
+      "en": "OLTP systems versus data warehousing: the data",
+      "pages": "11",
+      "gist": "OLTP 管**眼前的业务**，数据是当前的、详细的；数据仓库管**分析**，数据是历史的。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "OLTP",
+            "数据仓库"
+          ],
+          "rows": [
+            [
+              "**Main purpose** 主要用途",
+              {
+                "en": "operational processing",
+                "zh": "支持日常业务处理"
+              },
+              {
+                "en": "analytical processing",
+                "zh": "支持分析处理"
+              }
+            ],
+            [
+              "**Data age** 数据新旧",
+              {
+                "en": "current",
+                "zh": "当前的"
+              },
+              {
+                "en": "historic",
+                "zh": "历史的，也开始加当前的"
+              }
+            ],
+            [
+              "**Data latency** 数据延迟",
+              {
+                "en": "real-time",
+                "zh": "实时"
+              },
+              {
+                "en": "depends on the cycle",
+                "zh": "看多久补一次数据（趋势是实时）"
+              }
+            ],
+            [
+              "**Data granularity** 数据粒度",
+              {
+                "en": "detailed",
+                "zh": "详细数据"
+              },
+              {
+                "en": "detailed + summarized",
+                "zh": "详细的，加上轻度、高度汇总的"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件标题写成了 (LTP)，是漏了字母，应该是 **OLTP**：Online Transaction Processing。"
+        },
+        {
+          "type": "trap",
+          "text": "粒度那一行：数据仓库**也有详细数据**，不是只有汇总数据。"
+        }
+      ]
+    },
+    {
+      "id": "n06b",
+      "title": "OLTP 和数据仓库（二）：怎么用",
+      "en": "OLTP systems versus data warehousing: the use",
+      "pages": "11",
+      "gist": "OLTP 的用法**可以预测**、人多、交易量大；数据仓库**不好预测**、人少、交易量小。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "OLTP",
+            "数据仓库"
+          ],
+          "rows": [
+            [
+              "**Data processing** 数据处理",
+              {
+                "en": "predictable; high throughput",
+                "zh": "增删改查有规律，交易吞吐量高"
+              },
+              {
+                "en": "less predictable; medium to low",
+                "zh": "查询不太有规律，吞吐量中到低"
+              }
+            ],
+            [
+              "**Reporting** 报表",
+              {
+                "en": "one-dimensional, static, fixed",
+                "zh": "一维、基本固定"
+              },
+              {
+                "en": "multidimensional, dynamic",
+                "zh": "多维、动态、预测不了"
+              }
+            ],
+            [
+              "**Users** 用户",
+              {
+                "en": "many operational users",
+                "zh": "很多业务人员"
+              },
+              {
+                "en": "fewer managerial users",
+                "zh": "较少的管理人员"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向词最容易看反：throughput **高**的是 OLTP；用户**多**的也是 OLTP。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "能回答什么查询",
+      "en": "queries and end-user access tools",
+      "pages": "12–14, 30",
+      "gist": "查询从**很简单**到**很复杂**都有，能问多复杂，要看用哪种**最终用户工具**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Reporting and querying",
+              "name": "报表和查询",
+              "zh": "传统的出报表、查数据。",
+              "en": "Traditional **reports** and **queries**."
+            },
+            {
+              "term": "Application development tools",
+              "name": "应用开发工具",
+              "zh": "第 30 页多列的一类，用来自己开发应用。",
+              "en": "Tools to **develop applications**."
+            },
+            {
+              "term": "OLAP",
+              "name": "联机分析处理",
+              "zh": "做多维的分析。",
+              "en": "**Online Analytical Processing** tools for complex analysis."
+            },
+            {
+              "term": "Data mining",
+              "name": "数据挖掘",
+              "zh": "在数据里找出规律。",
+              "en": "Tools that look for **patterns** in the data."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "简单：某地区某一季度的总收入是多少？\n复杂：每个分公司这个月的收入，和前 12 个月滚动的数字比怎么样？\n更复杂：各分公司的年收入，和它的销售人数有什么关系？"
+        },
+        {
+          "type": "trap",
+          "text": "第 12 页列 3 类（报表查询、OLAP、数据挖掘），第 30 页列 4 类，多了**应用开发**。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "数据仓库的问题（一）",
+      "en": "problems of data warehousing (1)",
+      "pages": "15–16",
+      "gist": "一共 **10 个**问题。前 5 个多半和**数据怎么来、怎么合**有关。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Underestimation of resources for ETL",
+              "name": "低估 ETL 要花的资源",
+              "zh": "开发者常低估抽取、转换、装载的时间，它可能占开发时间的**一大块**。",
+              "en": "Developers often **underestimate** the time for **ETL**, which can be a large part of the project."
+            },
+            {
+              "term": "Hidden problems with source systems",
+              "name": "源系统里藏着问题",
+              "zh": "比如有的字段允许空值，填得不全。要决定在仓库里修，还是去源系统修。",
+              "en": "For example, some fields **allow nulls**. The developer must choose **where to fix** it: the warehouse, the source, or both."
+            },
+            {
+              "term": "Required data not captured",
+              "name": "需要的数据没收集",
+              "zh": "要决定：改 OLTP 系统，还是另建一个系统来收。",
+              "en": "The firm must **modify the OLTP system** or **build a new one** to collect the missing data."
+            },
+            {
+              "term": "Increased end-user demands",
+              "name": "用户要求越来越多",
+              "zh": "买更好用的工具、多培训，能缓解**一部分**。",
+              "en": "Better **tools** and **training** can ease this **in part**."
+            },
+            {
+              "term": "Data homogenization",
+              "name": "数据同质化",
+              "zh": "设计者容易只看各应用数据的**相同**，忽略**不同**。",
+              "en": "The designer may stress the **similarities** and forget the **differences** between application areas."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**hidden problems** 是数据收了但有毛病；**not captured** 是压根没收。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "数据仓库的问题（二）",
+      "en": "problems of data warehousing (2)",
+      "pages": "17–19",
+      "gist": "后 5 个：**占资源**、**归谁管**、**难维护**、**工期长**、**难整合工具**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "High demand for resources",
+              "name": "很占资源",
+              "zh": "会用掉大量**磁盘空间**。",
+              "en": "It can need a lot of **disk space**."
+            },
+            {
+              "term": "Data ownership",
+              "name": "数据归谁",
+              "zh": "原来只有一个部门能看的**敏感数据**，现在别的部门也看得到。",
+              "en": "**Sensitive data** that one department kept to itself may become open to others."
+            },
+            {
+              "term": "High maintenance",
+              "name": "维护量大",
+              "zh": "业务流程或源系统一**重组**，仓库也得跟着改，才能和公司保持一致。",
+              "en": "When business processes or source systems are **reorganized**, the warehouse has to follow."
+            },
+            {
+              "term": "Long-duration projects",
+              "name": "项目时间长",
+              "zh": "要好几年，所以有的公司改建**数据集市**，只满足一个部门。",
+              "en": "It can take **years**, so some firms build **data marts** for one **department** instead."
+            },
+            {
+              "term": "Complexity of integration",
+              "name": "整合复杂",
+              "zh": "要花很多时间弄清各种仓库**工具**能不能合在一起用。",
+              "en": "It takes a lot of time to see how well the different **tools** fit together."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**complexity of integration** 说的是**工具**难整合，不是数据难整合。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "实时数据仓库",
+      "en": "real-time data warehouse",
+      "pages": "20",
+      "gist": "把**数据延迟**压短，让业务数据和仓库数据**更同步**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Real-time (RT) / near-real-time (NRT) data warehouse",
+              "name": "实时、接近实时的数据仓库",
+              "zh": "业务数据和仓库数据**同步得更紧**。",
+              "en": "Operational data and warehouse data are kept in **closer synchronization**."
+            },
+            {
+              "term": "Data latency",
+              "name": "数据延迟",
+              "zh": "从业务数据**产生**，到它**进仓库**，中间隔的时间。",
+              "en": "The **delay** between creating operational data and **including** it in the warehouse."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "数据延迟不是网络慢，也不是查询慢，是“数据产生 → 进仓库”这一段的时间差。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "实时数据仓库的 4 个难点",
+      "en": "problems of a real-time data warehouse",
+      "pages": "21",
+      "gist": "难点都来自一件事：数据**一直在变**，可是原来的做法假设它不变。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "RT / NRT ETL",
+              "name": "实时地做 ETL",
+              "zh": "要让抽取、转换、装载能实时或接近实时地做。",
+              "en": "**ETL** itself has to run in real time or close to it."
+            },
+            {
+              "term": "Modeling RT fact tables",
+              "name": "给实时事实表建模",
+              "zh": "要把**新数据和旧数据**合在一起。",
+              "en": "**New and old data** must be put together."
+            },
+            {
+              "term": "OLAP queries versus changing data",
+              "name": "OLAP 查询遇上变动的数据",
+              "zh": "OLAP 工具假设查的数据是**静态不变**的。",
+              "en": "OLAP tools **assume the data is static**."
+            },
+            {
+              "term": "Scalability and query contention",
+              "name": "可扩展性和查询争用",
+              "zh": "数据和用户更多；查询和更新**抢同一份数据**。",
+              "en": "There are more data and users, and **queries and updates compete** for the same source."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**假设数据不变**的是 OLAP 工具，不是实时数据仓库本身。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "典型架构",
+      "en": "a typical data warehouse architecture",
+      "pages": "22",
+      "gist": "数据从左走到右：数据源 → **ETL** → **仓库** → **查询管理器** → 用户工具。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Operational data sources, ODS",
+              "zh": "业务数据源和操作数据存储"
+            },
+            {
+              "en": "ETL Manager",
+              "zh": "抽取、转换、装载"
+            },
+            {
+              "en": "Warehouse Manager",
+              "zh": "管仓库里的数据"
+            },
+            {
+              "en": "Query Manager",
+              "zh": "管用户的查询"
+            },
+            {
+              "en": "End-user access tools",
+              "zh": "报表、OLAP、数据挖掘"
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Detailed data",
+              "name": "详细数据"
+            },
+            {
+              "term": "Lightly summarized data",
+              "name": "轻度汇总数据"
+            },
+            {
+              "term": "Highly summarized data",
+              "name": "高度汇总数据"
+            },
+            {
+              "term": "Metadata",
+              "name": "元数据"
+            },
+            {
+              "term": "Archive / backup data",
+              "name": "归档和备份数据，画在仓库外面"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "汇总的方向：detailed → lightly summarized → highly summarized，越往后越**粗**。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "两个 ODS，不是一回事",
+      "en": "operational data sources vs operational data store",
+      "pages": "23–24",
+      "gist": "课件里两样东西都缩写成 **ODS**：一个是**数据从哪来**，一个是**存数据的地方**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Operational data sources",
+              "name": "业务数据源",
+              "zh": "主要是 **OLTP 数据库**，也有个人数据库、电子表格、ERP 文件、网站使用日志。",
+              "en": "Mainly **OLTP databases**; also personal databases, **spreadsheets**, **ERP** files and **web usage logs**.",
+              "abbr": "ODS"
+            },
+            {
+              "term": "Operational data store",
+              "name": "操作数据存储",
+              "zh": "存**当前的、集成好的**业务数据，用来分析；也可以当数据进仓库前的**暂存区**。",
+              "en": "It keeps **current and integrated** operational data for analysis, and can be a **staging area** before the warehouse.",
+              "abbr": "ODS"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "操作数据存储的结构和供数方式常常和数据仓库一样。常在这种时候建：**旧的业务系统**满足不了报表需求。"
+        },
+        {
+          "type": "trap",
+          "text": "看最后一个词：**sources** 是来源，**store** 是存放的地方。store 里是**当前**数据，仓库里主要是**历史**数据。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "ETL 的三步",
+      "en": "extraction, transformation, loading",
+      "pages": "25, 31–32",
+      "gist": "**抽取**：从源头拿；**转换**：按规则改；**装载**：放进仓库，顺便查约束。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Extraction",
+              "name": "抽取",
+              "zh": "对准一个或多个数据源。通常是**内部**的，也可以是**外部**的，比如供应商或客户的系统。",
+              "en": "It targets one or more sources. They are usually **internal**, but can be **external**, such as a **supplier's** system."
+            },
+            {
+              "term": "Transformation",
+              "name": "转换",
+              "zh": "用一套**规则或函数**处理，决定数据以后怎么用来分析。",
+              "en": "It applies **rules or functions**, which decide how the data can be used for analysis."
+            },
+            {
+              "term": "Loading",
+              "name": "装载",
+              "zh": "数据进来时，可以启用数据库模式里的**约束**：唯一性、参照完整性、必填字段。",
+              "en": "As data comes in, **constraints** in the schema can be switched on: **uniqueness**, **referential integrity**, **mandatory fields**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "转换包括：求和（summation）、编码（encoding）、合并（merging）、拆分（splitting）、计算（calculation）、造**代理键**（surrogate key）。"
+        },
+        {
+          "type": "trap",
+          "text": "造**代理键**在 **transformation**；查**参照完整性**在 **loading**。这两样最容易放错步骤。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "仓库管理器做什么",
+      "en": "warehouse manager",
+      "pages": "26",
+      "gist": "**仓库管理器**管仓库里的**数据**：查一致性、合并、建索引、汇总、备份。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "分析数据，保证**一致**。",
+              "en": "It analyses the data to check that it is **consistent**."
+            },
+            {
+              "zh": "把临时存放的源数据**转换、合并**，放进仓库的表。",
+              "en": "It **transforms and merges** source data in **temporary storage** and puts it into the warehouse tables."
+            },
+            {
+              "zh": "在基本表上建**索引和视图**。",
+              "en": "It builds **indexes and views** on the **base tables**."
+            },
+            {
+              "zh": "需要时做**反规范化**和**汇总**。",
+              "en": "When needed, it makes **denormalizations** and **aggregations**."
+            },
+            {
+              "zh": "把数据**备份、归档**。",
+              "en": "It **backs up** and **archives** the data."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件第 26 页把一句话断成了两条：“……from temporary”和“Storage into……”。连起来是“从**临时存储**转换、合并，放进仓库表”。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "查询管理器和查询概况",
+      "en": "query manager and query profile",
+      "pages": "27–28",
+      "gist": "**查询管理器**管用户的**查询**：指到合适的表，排好执行时间。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Query manager",
+          "zh": "把查询指到合适的表，并安排什么时候执行。",
+          "en": "It sends each query to the **right tables** and **schedules** when it runs."
+        },
+        {
+          "type": "def",
+          "term": "Query profile",
+          "zh": "记录查询的特点：**频率**、**目标表**、**结果集大小**。可以按一个用户、一组用户或整个仓库来做。",
+          "en": "It records how queries behave: their **frequency**, **target tables** and **result size**. It can cover one user, a group, or the whole warehouse."
+        },
+        {
+          "type": "trap",
+          "text": "**两个管理器都可能**生成 query profile。用它决定建哪些索引、哪些汇总的，是**仓库管理器**。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "元数据",
+      "en": "metadata",
+      "pages": "29",
+      "gist": "元数据就是“**关于数据的数据**”，管不好它，仓库就没法真正集成。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "把各个数据源**对应**到仓库里的**共同视图**。",
+              "en": "It **maps** the data sources to one **common view** in the warehouse."
+            },
+            {
+              "zh": "让**汇总表**可以**自动**生成。",
+              "en": "It lets **summary tables** be produced **automatically**."
+            },
+            {
+              "zh": "把查询**指到**最合适的数据源。",
+              "en": "It **directs** a query to the best data source."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "元数据说明数据是什么、从哪来，本身不是业务数据，也不是汇总数据。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "ETL 工具多给的两样",
+      "en": "ETL tools",
+      "pages": "33",
+      "gist": "ETL 工具除了自动做三步，还能**看数据质量**、**管元数据**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Data profiling and quality control",
+              "name": "数据剖析和质量控制",
+              "zh": "告诉你源系统来的数据**有多少、质量怎么样**。",
+              "en": "It tells you about the **quantity and quality** of data from the source systems."
+            },
+            {
+              "term": "Metadata management",
+              "name": "元数据管理",
+              "zh": "看懂一个查询结果，有时要知道这份数据在 ETL 里**经历过什么**。答案在**元数据仓库**里。",
+              "en": "To understand a result, you may need the **history** of the data in ETL. The **metadata repository** has the answer."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "问“数据在 ETL 里被怎么处理过”，去查 **metadata repository**，不是 data profiling。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "对 DBMS 的要求（一）：装载、质量、查询",
+      "en": "requirements: load, quality, query",
+      "pages": "34",
+      "gist": "先记这 4 条：**装得快**、**装的时候做全**、**数据干净**、**查得快**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Load performance",
+              "name": "装载性能",
+              "zh": "按每小时**几亿行**或多少 **GB** 算，不应该有上限卡住业务。",
+              "en": "The speed is **hundreds of millions of rows**, or many gigabytes, **per hour**, with **no maximum limit** that holds the business back."
+            },
+            {
+              "term": "Load processing",
+              "name": "装载处理",
+              "zh": "装载时要做的步骤：转换、过滤、改格式、完整性检查、存储、建索引、更新元数据。",
+              "en": "The steps done while loading: **conversion, filtering, reformatting, integrity checks**, storage, **indexing** and metadata update."
+            },
+            {
+              "term": "Data quality management",
+              "name": "数据质量管理",
+              "zh": "源数据再“脏”、库再大，也要保证**局部一致、全局一致、参照完整**。",
+              "en": "**Local and global consistency** and **referential integrity** must hold, even with **“dirty” sources**."
+            },
+            {
+              "term": "Query performance",
+              "name": "查询性能",
+              "zh": "大而复杂的查询要在**合理时间**内做完，不能拖慢**即席分析**。",
+              "en": "Large, complex queries must finish in **reasonable time**, and **ad hoc** analysis must not be slowed."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "load **performance** 问“多快”，load **processing** 问“做哪些步骤”。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "对 DBMS 的要求（二）：能扩大",
+      "en": "requirements: scalability and networking",
+      "pages": "35",
+      "gist": "三条都是“能不能更大”：**数据更多**、**用户更多**、**仓库连仓库**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Highly scalable",
+              "name": "高度可扩展",
+              "zh": "数据库大小没有**架构上的限制**，从 TB 级到 PB 级；支持模块化、并行管理。",
+              "en": "The design puts **no limit** on the **database size**, from terabytes to petabytes."
+            },
+            {
+              "term": "Mass user scalability",
+              "name": "支持大量用户",
+              "zh": "几百甚至几千个用户**同时**用，查询速度还能接受。",
+              "en": "Hundreds or thousands of **concurrent users** still get acceptable speed."
+            },
+            {
+              "term": "Networked data warehouse",
+              "name": "联网的数据仓库",
+              "zh": "能在更大的**数据仓库网络**里一起工作。",
+              "en": "It can work together with **other data warehouses** in a network."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**highly scalable** 说的是**数据量**，**mass user** 说的是**用户数**。都有 scalable 这个词，要看后面讲什么在变多。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "对 DBMS 的要求（三）：管理和分析",
+      "en": "requirements: administration and analysis",
+      "pages": "36–37",
+      "gist": "剩下 4 条：**管理控制**、**内置多维**、**高级查询**、**并行 DBMS**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Warehouse administration",
+              "name": "仓库管理",
+              "zh": "设**资源上限**，把成本**算回给用户**，给查询排**优先级**，还能跟踪、调整工作负载。",
+              "en": "It sets **resource limits**, charges **costs back to users**, gives queries a **priority**, and tracks the **workload**."
+            },
+            {
+              "term": "Integrated dimensional analysis",
+              "name": "集成的多维分析",
+              "zh": "多维支持要**内置**在 DBMS 里，关系型 OLAP 工具才跑得最快。",
+              "en": "**Dimensional support** must be **built into** the DBMS, so **relational OLAP** tools run fastest."
+            },
+            {
+              "term": "Advanced query functionality",
+              "name": "高级查询功能",
+              "zh": "用户要做高级分析计算、顺序和比较分析，详细和汇总数据都要能一致地访问。",
+              "en": "Users need advanced **calculations**, **sequential and comparative** analysis, and access to **detailed and summarized** data."
+            },
+            {
+              "term": "Parallel DBMSs",
+              "name": "并行 DBMS",
+              "zh": "**多个节点**一起算**同一个问题**。三个特点：可扩展、可操作、可用。",
+              "en": "**Many nodes** work on **the same problem**. Key features: **scalability, operability, availability**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "并行 DBMS 是多个节点做**同一个**问题，不是每个节点各做各的。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "data warehouse",
+      "abbr": "DW",
+      "zh": "数据仓库：专门支持决策的数据集合"
+    },
+    {
+      "id": "t02",
+      "en": "data warehousing",
+      "zh": "建数据仓库、用数据仓库这整件事"
+    },
+    {
+      "id": "t03",
+      "en": "decision-making",
+      "forms": [
+        "decision making",
+        "decision-maker",
+        "decision maker"
+      ],
+      "zh": "做决策"
+    },
+    {
+      "id": "t04",
+      "en": "decision support",
+      "zh": "决策支持：帮人做决定"
+    },
+    {
+      "id": "t05",
+      "en": "operational system",
+      "zh": "业务系统：处理日常业务的系统"
+    },
+    {
+      "id": "t06",
+      "en": "competitive advantage",
+      "zh": "竞争优势：比对手强的地方"
+    },
+    {
+      "id": "t07",
+      "en": "subject-oriented",
+      "forms": [
+        "subject oriented"
+      ],
+      "zh": "面向主题的：围绕客户、产品、销售来组织"
+    },
+    {
+      "id": "t08",
+      "en": "application-oriented",
+      "forms": [
+        "application oriented"
+      ],
+      "zh": "面向应用的：围绕一项项业务程序来组织"
+    },
+    {
+      "id": "t09",
+      "en": "time-variant",
+      "forms": [
+        "time variant"
+      ],
+      "zh": "随时间变化的：数据都和某个时间绑在一起"
+    },
+    {
+      "id": "t10",
+      "en": "non-volatile",
+      "forms": [
+        "nonvolatile"
+      ],
+      "zh": "非易失的：旧数据留着，不被替换"
+    },
+    {
+      "id": "t11",
+      "en": "volatile",
+      "zh": "易失的：会消失、会被改掉的"
+    },
+    {
+      "id": "t12",
+      "en": "snapshot",
+      "zh": "快照：某一刻的样子"
+    },
+    {
+      "id": "t13",
+      "en": "source system",
+      "zh": "源系统：数据从那里拿来的系统"
+    },
+    {
+      "id": "t14",
+      "en": "return on investment",
+      "abbr": "ROI",
+      "zh": "投资回报率：赚回来的和投进去的比"
+    },
+    {
+      "id": "t15",
+      "en": "Online Transaction Processing",
+      "abbr": "OLTP",
+      "zh": "联机事务处理：处理每天的一笔笔业务"
+    },
+    {
+      "id": "t16",
+      "en": "Online Analytical Processing",
+      "abbr": "OLAP",
+      "zh": "联机分析处理：从多个角度分析数据"
+    },
+    {
+      "id": "t17",
+      "en": "data age",
+      "zh": "数据新旧：是当前的还是历史的"
+    },
+    {
+      "id": "t18",
+      "en": "data latency",
+      "zh": "数据延迟：数据产生到进仓库的时间差"
+    },
+    {
+      "id": "t19",
+      "en": "data granularity",
+      "zh": "数据粒度：数据有多细"
+    },
+    {
+      "id": "t20",
+      "en": "transaction throughput",
+      "forms": [
+        "throughput"
+      ],
+      "zh": "交易吞吐量：一段时间处理多少笔"
+    },
+    {
+      "id": "t21",
+      "en": "detailed data",
+      "zh": "详细数据：没汇总过的"
+    },
+    {
+      "id": "t22",
+      "en": "summarized data",
+      "forms": [
+        "lightly summarized",
+        "highly summarized",
+        "lightly summarized data",
+        "highly summarized data"
+      ],
+      "zh": "汇总数据"
+    },
+    {
+      "id": "t23",
+      "en": "multidimensional",
+      "zh": "多维的：可以从好几个角度看"
+    },
+    {
+      "id": "t24",
+      "en": "one-dimensional",
+      "zh": "一维的：只有一个角度"
+    },
+    {
+      "id": "t25",
+      "en": "end-user access tool",
+      "zh": "最终用户工具：用户拿来查仓库的工具"
+    },
+    {
+      "id": "t26",
+      "en": "data mining",
+      "zh": "数据挖掘：在大量数据里找规律"
+    },
+    {
+      "id": "t27",
+      "en": "extraction, transformation, and loading",
+      "abbr": "ETL",
+      "zh": "抽取、转换、装载：把数据搬进仓库的三步"
+    },
+    {
+      "id": "t28",
+      "en": "extraction",
+      "forms": [
+        "extract",
+        "extracting",
+        "extracted"
+      ],
+      "zh": "抽取：从源头把数据拿出来"
+    },
+    {
+      "id": "t29",
+      "en": "transformation",
+      "zh": "转换：按规则处理数据"
+    },
+    {
+      "id": "t30",
+      "en": "loading",
+      "zh": "装载：把数据放进仓库"
+    },
+    {
+      "id": "t31",
+      "en": "data homogenization",
+      "zh": "数据同质化：只看相同、忽略不同"
+    },
+    {
+      "id": "t32",
+      "en": "data ownership",
+      "zh": "数据归谁所有"
+    },
+    {
+      "id": "t33",
+      "en": "data mart",
+      "zh": "数据集市：只给一个部门用的小仓库"
+    },
+    {
+      "id": "t34",
+      "en": "real-time data warehouse",
+      "abbr": "RT",
+      "zh": "实时数据仓库"
+    },
+    {
+      "id": "t35",
+      "en": "near-real-time",
+      "abbr": "NRT",
+      "forms": [
+        "near real-time",
+        "near-real time"
+      ],
+      "zh": "接近实时的"
+    },
+    {
+      "id": "t36",
+      "en": "fact table",
+      "zh": "事实表：存业务数字的表"
+    },
+    {
+      "id": "t37",
+      "en": "query contention",
+      "zh": "查询争用：查询和更新抢同一份数据"
+    },
+    {
+      "id": "t38",
+      "en": "operational data source",
+      "abbr": "ODS",
+      "zh": "业务数据源：数据的来源"
+    },
+    {
+      "id": "t39",
+      "en": "operational data store",
+      "zh": "操作数据存储：存当前的、集成好的业务数据",
+      "note": "课件也缩写成 ODS，和 operational data source 同一个缩写"
+    },
+    {
+      "id": "t40",
+      "en": "Enterprise Resource Planning",
+      "abbr": "ERP",
+      "zh": "企业资源计划：管全公司业务的软件"
+    },
+    {
+      "id": "t41",
+      "en": "web usage log",
+      "zh": "网站使用日志"
+    },
+    {
+      "id": "t42",
+      "en": "staging area",
+      "zh": "暂存区：数据进仓库前临时放的地方"
+    },
+    {
+      "id": "t43",
+      "en": "legacy system",
+      "zh": "遗留系统：还在用的旧系统"
+    },
+    {
+      "id": "t44",
+      "en": "ETL Manager",
+      "zh": "ETL 管理器：管抽取、转换、装载"
+    },
+    {
+      "id": "t45",
+      "en": "Warehouse Manager",
+      "zh": "仓库管理器：管仓库里的数据"
+    },
+    {
+      "id": "t46",
+      "en": "Query Manager",
+      "zh": "查询管理器：管用户的查询"
+    },
+    {
+      "id": "t47",
+      "en": "Enterprise Data Warehouse",
+      "abbr": "EDW",
+      "zh": "企业级数据仓库：给整个公司用的"
+    },
+    {
+      "id": "t48",
+      "en": "base table",
+      "zh": "基本表：真正存着数据的表"
+    },
+    {
+      "id": "t49",
+      "en": "denormalization",
+      "zh": "反规范化：故意留重复，查起来更快"
+    },
+    {
+      "id": "t50",
+      "en": "query profile",
+      "zh": "查询概况：记录查询的频率、目标表、结果大小"
+    },
+    {
+      "id": "t51",
+      "en": "target table",
+      "zh": "目标表：查询要用的表"
+    },
+    {
+      "id": "t52",
+      "en": "metadata",
+      "zh": "元数据：关于数据的数据"
+    },
+    {
+      "id": "t53",
+      "en": "metadata repository",
+      "zh": "元数据仓库：存元数据的地方"
+    },
+    {
+      "id": "t54",
+      "en": "summary table",
+      "zh": "汇总表"
+    },
+    {
+      "id": "t55",
+      "en": "surrogate key",
+      "zh": "代理键：系统造的、没有业务含义的键"
+    },
+    {
+      "id": "t56",
+      "en": "mandatory field",
+      "zh": "必填字段"
+    },
+    {
+      "id": "t57",
+      "en": "data profiling",
+      "zh": "数据剖析：看源数据有多少、质量怎么样"
+    },
+    {
+      "id": "t58",
+      "en": "quality control",
+      "zh": "质量控制"
+    },
+    {
+      "id": "t59",
+      "en": "load performance",
+      "zh": "装载性能：装得多快"
+    },
+    {
+      "id": "t60",
+      "en": "load processing",
+      "zh": "装载处理：装载时要做的那些步骤"
+    },
+    {
+      "id": "t61",
+      "en": "data quality management",
+      "zh": "数据质量管理"
+    },
+    {
+      "id": "t62",
+      "en": "query performance",
+      "zh": "查询性能：查得多快"
+    },
+    {
+      "id": "t63",
+      "en": "mass user scalability",
+      "zh": "支持大量用户的能力"
+    },
+    {
+      "id": "t64",
+      "en": "networked data warehouse",
+      "zh": "联网的数据仓库：和别的仓库一起工作"
+    },
+    {
+      "id": "t65",
+      "en": "warehouse administration",
+      "zh": "仓库管理：资源、成本、优先级"
+    },
+    {
+      "id": "t66",
+      "en": "chargeback accounting",
+      "zh": "把成本算回给用户的记账办法"
+    },
+    {
+      "id": "t67",
+      "en": "dimensional analysis",
+      "zh": "多维分析"
+    },
+    {
+      "id": "t68",
+      "en": "relational OLAP",
+      "abbr": "ROLAP",
+      "zh": "关系型 OLAP：建在关系数据库上的 OLAP"
+    },
+    {
+      "id": "t69",
+      "en": "workload",
+      "zh": "工作负载：系统要处理的活"
+    },
+    {
+      "id": "t70",
+      "en": "operability",
+      "zh": "可操作性：好不好管、好不好用"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "contradict",
+      "forms": [
+        "contradictory",
+        "contradicts"
+      ],
+      "zh": "互相矛盾"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "accumulate",
+      "forms": [
+        "accumulation",
+        "accumulated"
+      ],
+      "zh": "积累"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "pile up",
+      "forms": [
+        "piled up"
+      ],
+      "zh": "堆积"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "archive",
+      "forms": [
+        "archiving"
+      ],
+      "zh": "归档；存旧数据的地方"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "automate",
+      "forms": [
+        "automated",
+        "automates",
+        "automating",
+        "automatically"
+      ],
+      "zh": "使自动化"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "supplement",
+      "zh": "补充"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "replacement",
+      "zh": "替换、替代品"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "refresh",
+      "forms": [
+        "refreshed"
+      ],
+      "zh": "刷新"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "interval",
+      "zh": "一段时间、间隔"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "trend",
+      "zh": "趋势"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "revenue",
+      "zh": "收入"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "invoice",
+      "forms": [
+        "invoicing"
+      ],
+      "zh": "发票；开发票"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "stock control",
+      "zh": "库存管理"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "figures",
+      "zh": "数字、数据"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "historic",
+      "forms": [
+        "historical"
+      ],
+      "zh": "历史的"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "static",
+      "zh": "静态的、不变的"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "dynamic",
+      "zh": "动态的"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "predictable",
+      "zh": "可以预测的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "managerial",
+      "zh": "管理人员的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "underestimate",
+      "forms": [
+        "underestimation"
+      ],
+      "zh": "低估"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "tempted",
+      "zh": "忍不住想要的"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "similarity",
+      "forms": [
+        "similarities"
+      ],
+      "zh": "相似之处"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "difference",
+      "zh": "不同之处"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "incomplete",
+      "zh": "不完整的"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "ownership",
+      "zh": "所有权"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "sensitive",
+      "zh": "敏感的"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "department",
+      "zh": "部门"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "reorganize",
+      "forms": [
+        "reorganized",
+        "reorganization"
+      ],
+      "zh": "重组"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "fit together",
+      "zh": "配得起来"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "assume",
+      "forms": [
+        "assumes"
+      ],
+      "zh": "假设"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "spreadsheet",
+      "zh": "电子表格"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "temporary",
+      "zh": "临时的"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "direct",
+      "forms": [
+        "directs",
+        "directing"
+      ],
+      "zh": "把……指引到"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "quantity",
+      "zh": "数量"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "mandatory",
+      "zh": "必须的"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "uniqueness",
+      "zh": "唯一性"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "summation",
+      "zh": "求和"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "filter",
+      "forms": [
+        "filtering",
+        "filters"
+      ],
+      "zh": "过滤"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "reformat",
+      "forms": [
+        "reformatting"
+      ],
+      "zh": "改格式"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "terabyte",
+      "zh": "TB：10 的 12 次方字节"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "petabyte",
+      "zh": "PB：10 的 15 次方字节"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "prioritization",
+      "zh": "排优先级"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "comparative",
+      "zh": "比较的"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "suitable",
+      "zh": "合适的"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "hold back",
+      "forms": [
+        "holds back"
+      ],
+      "zh": "拖住、限制"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "series",
+      "zh": "一系列"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "gap",
+      "zh": "间隔、差距"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "external",
+      "zh": "外部的"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "typical",
+      "zh": "典型的"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "consistent",
+      "zh": "一致的"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "unified",
+      "zh": "统一的"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "modify",
+      "zh": "修改"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "compete",
+      "zh": "竞争、抢"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "conversion",
+      "zh": "格式转换"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "sequential",
+      "zh": "按先后顺序的"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "concurrent",
+      "zh": "同时进行的"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "regularly",
+      "zh": "定期地"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Why did organizations need data warehouses when they already had large operational databases?",
+        "zh": "公司已经有很大的业务数据库了，为什么还需要数据仓库？"
+      },
+      "options": [
+        {
+          "en": "Operational databases did not hold enough data",
+          "zh": "业务数据库里的数据不够多",
+          "why": "正相反，数据越积越多。"
+        },
+        {
+          "en": "Operational systems were not designed for decision support",
+          "zh": "业务系统不是为支持决策设计的",
+          "why": "对。"
+        },
+        {
+          "en": "Operational systems could not automate business processes",
+          "zh": "业务系统不能把业务流程自动化",
+          "why": "自动化业务流程正是它们做的事。"
+        },
+        {
+          "en": "Operational databases could be used by only one customer",
+          "zh": "业务数据库只能给一个客户用",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 1,
+      "explain": "业务系统的任务是把日常业务**自动化**。数据攒多了以后，公司想用它**支持决策**，可是这些系统从来不是为这个设计的，所以才有数据仓库。",
+      "pages": "3–4",
+      "topic": "为什么需要数据仓库"
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "Different operational systems in one company define “customer” in different ways, and some definitions contradict each other. What does a data warehouse offer here?",
+        "zh": "一家公司里，不同的业务系统对“客户”的定义不一样，有的还互相矛盾。这时数据仓库能给什么？"
+      },
+      "options": [
+        {
+          "en": "A separate view of the data for each system",
+          "zh": "每个系统各有一个数据视图",
+          "why": "这样还是各说各的，矛盾还在。"
+        },
+        {
+          "en": "A faster way to enter new customer records",
+          "zh": "更快地录入新客户",
+          "why": "录入是业务系统的事。"
+        },
+        {
+          "en": "A single integrated view of the company's data",
+          "zh": "公司数据的一个统一视图",
+          "why": "对。"
+        },
+        {
+          "en": "A rule that customers may be defined only once a year",
+          "zh": "一年只能定义一次客户的规定",
+          "why": "编出来的。"
+        }
+      ],
+      "answer": 2,
+      "explain": "业务系统多，定义会**重叠**（overlapping）、**矛盾**（contradictory）。数据仓库把它们合起来，给用户**一个统一的视图**。",
+      "pages": "4",
+      "topic": "统一视图"
+    },
+    {
+      "id": "q03",
+      "stem": {
+        "en": "Which of the following is NOT one of the four characteristics in Inmon's definition of a data warehouse?",
+        "zh": "下面哪一个“不是” Inmon 定义里数据仓库的 4 个特征之一？"
+      },
+      "options": [
+        {
+          "en": "Time-variant",
+          "zh": "随时间变化",
+          "why": "是 4 个特征之一。"
+        },
+        {
+          "en": "Subject-oriented",
+          "zh": "面向主题",
+          "why": "是 4 个特征之一。"
+        },
+        {
+          "en": "Integrated",
+          "zh": "集成的",
+          "why": "是 4 个特征之一。"
+        },
+        {
+          "en": "Volatile",
+          "zh": "易失的",
+          "why": "对，它不是。定义里是 **non-volatile**，差一个 non。"
+        }
+      ],
+      "answer": 3,
+      "explain": "4 个特征：**subject-oriented、integrated、time-variant、non-volatile**。",
+      "trap": "少一个 **non-** 意思就反了。NOT 题先把 4 个词默出来，再去对选项。",
+      "pages": "5",
+      "topic": "数据仓库的定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "According to Inmon, what is the collection of data in a data warehouse meant to support?",
+            "zh": "按 Inmon 的说法，数据仓库里的数据集合是用来支持什么的？"
+          },
+          "options": [
+            {
+              "en": "The daily processing of transactions",
+              "zh": "每天的交易处理",
+              "why": "这是 OLTP 系统做的。"
+            },
+            {
+              "en": "The decision-making of management",
+              "zh": "管理层的决策",
+              "why": "对。"
+            },
+            {
+              "en": "The design of new application programs",
+              "zh": "新应用程序的设计",
+              "why": "定义里没有。"
+            },
+            {
+              "en": "The backup of operational databases",
+              "zh": "业务数据库的备份",
+              "why": "定义里没有。"
+            }
+          ],
+          "answer": 1,
+          "explain": "Inmon（1993）的定义最后落在用途上：支持**管理层的决策过程**。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "A warehouse stores its data under the headings “customers”, “products” and “sales”. Which characteristic does this show?",
+        "zh": "一个仓库按“客户”“产品”“销售”来存数据。这体现了哪个特征？"
+      },
+      "options": [
+        {
+          "en": "Subject-oriented",
+          "zh": "面向主题",
+          "why": "对：围绕公司的主要主题来组织。"
+        },
+        {
+          "en": "Integrated",
+          "zh": "集成的",
+          "why": "集成说的是把不同来源的数据弄一致。"
+        },
+        {
+          "en": "Time-variant",
+          "zh": "随时间变化",
+          "why": "题里没提到时间。"
+        },
+        {
+          "en": "Application-oriented",
+          "zh": "面向应用",
+          "why": "正好相反。面向应用是按开发票、管库存这种业务来分。"
+        }
+      ],
+      "answer": 0,
+      "explain": "customers、products、sales 是公司的**主要主题**（major subjects），所以是 **subject-oriented**。",
+      "trap": "“sales” 看着像一项业务，容易想成 application。课件里它就是主题的例子。",
+      "pages": "6",
+      "topic": "面向主题",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which way of organizing data is application-oriented, not subject-oriented?",
+            "zh": "哪种组织数据的方式是面向应用，不是面向主题？"
+          },
+          "options": [
+            {
+              "en": "By customer",
+              "zh": "按客户",
+              "why": "客户是主题。"
+            },
+            {
+              "en": "By product",
+              "zh": "按产品",
+              "why": "产品是主题。"
+            },
+            {
+              "en": "By stock control",
+              "zh": "按库存管理",
+              "why": "对：库存管理是一项应用。"
+            },
+            {
+              "en": "By sales",
+              "zh": "按销售",
+              "why": "课件把 sales 列为主题。"
+            }
+          ],
+          "answer": 2,
+          "explain": "课件举的**应用**：给客户开发票（customer invoicing）、**库存管理（stock control）**、卖产品（product sales）。**主题**：customers、products、sales。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "stem": {
+        "en": "Three source systems record dates in three different formats. Before users see the data, the warehouse puts all dates into one format. Which characteristic is this?",
+        "zh": "3 个源系统用 3 种格式记日期。给用户看之前，仓库把日期统一成一种格式。这是哪个特征？"
+      },
+      "options": [
+        {
+          "en": "Time-variant",
+          "zh": "随时间变化",
+          "why": "题里有“日期”，很容易按字面选它。可这里讲的是**统一格式**，不是数据跟着时间走。"
+        },
+        {
+          "en": "Non-volatile",
+          "zh": "非易失",
+          "why": "非易失是说新数据只补充、不替换。"
+        },
+        {
+          "en": "Subject-oriented",
+          "zh": "面向主题",
+          "why": "题里没讲按什么主题来分。"
+        },
+        {
+          "en": "Integrated",
+          "zh": "集成的",
+          "why": "对：把不一致的数据弄一致。"
+        }
+      ],
+      "answer": 3,
+      "explain": "来自不同源系统的数据常常不一致，要先**弄一致**，用户才能看到**统一的视图**：这是 **integrated**。",
+      "trap": "看到 date 就选 time，是按字面联想。要看这句话在说什么事。",
+      "pages": "7",
+      "topic": "集成"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "A warehouse keeps a picture of the sales figures at the end of every month for ten years. Which characteristic does this series of snapshots show?",
+        "zh": "一个仓库把每个月底的销售数字都留一份，留了十年。这一连串快照体现了哪个特征？"
+      },
+      "options": [
+        {
+          "en": "Non-volatile",
+          "zh": "非易失",
+          "why": "非易失强调不替换旧数据；题里的重点是**快照、每个时间点**。"
+        },
+        {
+          "en": "Time-variant",
+          "zh": "随时间变化",
+          "why": "对：数据和时间绑在一起，像一连串快照。"
+        },
+        {
+          "en": "Integrated",
+          "zh": "集成的",
+          "why": "没有讲多个来源。"
+        },
+        {
+          "en": "Real-time",
+          "zh": "实时",
+          "why": "实时不是 4 个特征之一。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**snapshots**（快照）、保存时间长、数据都带着时间，这三条都是 **time-variant**。",
+      "pages": "8",
+      "topic": "随时间变化"
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "What normally happens when new data arrives in a non-volatile data warehouse?",
+        "zh": "在非易失的数据仓库里，新数据来了，一般怎么处理？"
+      },
+      "options": [
+        {
+          "en": "It is added and the old data is kept",
+          "zh": "加进去，旧数据留着",
+          "why": "对：supplement，不是 replacement。"
+        },
+        {
+          "en": "It takes the place of the old data",
+          "zh": "顶替旧数据",
+          "why": "这就是 replacement，正好相反。"
+        },
+        {
+          "en": "It is kept only until the next refresh",
+          "zh": "只留到下次刷新",
+          "why": "旧数据会一直留着。"
+        },
+        {
+          "en": "It changes the old data in real time",
+          "zh": "实时改掉旧数据",
+          "why": "平时不实时更新。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Non-volatile**：定期从业务系统**刷新**，新数据是**补充**（supplement），不是**替换**（replacement）。",
+      "pages": "9",
+      "topic": "非易失",
+      "variants": [
+        {
+          "stem": {
+            "en": "How is data in a traditional data warehouse normally kept up to date?",
+            "zh": "传统的数据仓库一般怎么让数据保持新？"
+          },
+          "options": [
+            {
+              "en": "Users type in the changes every day",
+              "zh": "用户每天自己录入改动",
+              "why": "数据来自业务系统，不是用户录进来的。"
+            },
+            {
+              "en": "Every change is copied in real time",
+              "zh": "每个改动都实时复制过来",
+              "why": "这是**趋势**（实时数据仓库），不是一般做法。"
+            },
+            {
+              "en": "Old rows are deleted every month",
+              "zh": "每月删掉旧的行",
+              "why": "旧数据要留着。"
+            },
+            {
+              "en": "It is refreshed from operational systems regularly",
+              "zh": "定期从业务系统刷新",
+              "why": "对。"
+            }
+          ],
+          "answer": 3,
+          "explain": "一般**不实时更新**，而是**定期刷新**（refreshed on a regular basis）。实时或接近实时是新的趋势。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "stem": {
+        "en": "Which of the following is a benefit of data warehousing?",
+        "zh": "下面哪个是数据仓库的好处？"
+      },
+      "options": [
+        {
+          "en": "Lower use of disk space",
+          "zh": "少用磁盘空间",
+          "why": "反了：很占磁盘空间，是它的一个问题。"
+        },
+        {
+          "en": "Shorter development projects",
+          "zh": "开发项目更短",
+          "why": "反了：项目时间长是它的一个问题。"
+        },
+        {
+          "en": "More productive decision-makers",
+          "zh": "决策者效率更高",
+          "why": "对。"
+        },
+        {
+          "en": "Faster entry of customer orders",
+          "zh": "更快录入客户订单",
+          "why": "那是 OLTP 系统做的。"
+        }
+      ],
+      "answer": 2,
+      "explain": "3 个好处：**投资回报可能很高**、**竞争优势**、**公司决策者的效率提高**。",
+      "pages": "10",
+      "topic": "数据仓库的好处"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "Which statement describes an OLTP system, not a data warehouse?",
+        "zh": "哪一句说的是 OLTP 系统，不是数据仓库？"
+      },
+      "options": [
+        {
+          "en": "It mainly holds historic data",
+          "zh": "主要存历史数据",
+          "why": "数据仓库。OLTP 的数据是当前的。"
+        },
+        {
+          "en": "It has a high level of transaction throughput",
+          "zh": "交易吞吐量高",
+          "why": "对。"
+        },
+        {
+          "en": "It gives multidimensional, dynamic reports",
+          "zh": "出多维、动态的报表",
+          "why": "数据仓库。OLTP 的报表是一维、固定的。"
+        },
+        {
+          "en": "It serves a smaller number of managers",
+          "zh": "用户是较少的管理人员",
+          "why": "数据仓库。OLTP 的用户是大量业务人员。"
+        }
+      ],
+      "answer": 1,
+      "explain": "OLTP 支持**日常业务**：数据当前、增删改查有规律、**吞吐量高**、用户多。数据仓库的吞吐量是**中到低**。",
+      "pages": "11",
+      "topic": "OLTP 和数据仓库",
+      "variants": [
+        {
+          "stem": {
+            "en": "Compared with an OLTP system, a data warehouse usually has…",
+            "zh": "和 OLTP 系统比，数据仓库通常……"
+          },
+          "options": [
+            {
+              "en": "more users and higher throughput",
+              "zh": "用户更多，吞吐量更高",
+              "why": "两样都反了。"
+            },
+            {
+              "en": "more users and lower throughput",
+              "zh": "用户更多，吞吐量更低",
+              "why": "吞吐量对了，用户数反了。"
+            },
+            {
+              "en": "fewer users and higher throughput",
+              "zh": "用户更少，吞吐量更高",
+              "why": "用户数对了，吞吐量反了。"
+            },
+            {
+              "en": "fewer users and lower throughput",
+              "zh": "用户更少，吞吐量更低",
+              "why": "对。"
+            }
+          ],
+          "answer": 3,
+          "explain": "数据仓库服务**较少的管理人员**，交易吞吐量**中到低**。OLTP 正好相反。两个条件都要看。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "What level of detail does a data warehouse hold?",
+        "zh": "数据仓库里存的数据，详细到什么程度？"
+      },
+      "options": [
+        {
+          "en": "Detailed data and summarized data",
+          "zh": "详细数据和汇总数据",
+          "why": "对：详细的、轻度汇总的、高度汇总的都有。"
+        },
+        {
+          "en": "Highly summarized data only",
+          "zh": "只有高度汇总的数据",
+          "why": "仓库里也有详细数据。看到 only 要小心。"
+        },
+        {
+          "en": "Detailed data only",
+          "zh": "只有详细数据",
+          "why": "这是 OLTP 系统。"
+        },
+        {
+          "en": "Lightly summarized data only",
+          "zh": "只有轻度汇总的数据",
+          "why": "三种里只占一种。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Data granularity** 这一行：OLTP 只有详细数据；数据仓库有**详细、轻度汇总、高度汇总**三种。",
+      "trap": "很多人以为仓库里全是汇总数据。它**也有**详细数据。",
+      "pages": "11, 22",
+      "topic": "数据粒度"
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "en": "Reports from an OLTP system are best described as…",
+        "zh": "OLTP 系统的报表，最合适的说法是……"
+      },
+      "options": [
+        {
+          "en": "unpredictable and multidimensional",
+          "zh": "不可预测、多维",
+          "why": "这是数据仓库的报表。"
+        },
+        {
+          "en": "dynamic and one-dimensional",
+          "zh": "动态、一维",
+          "why": "一维对了，动态不对。"
+        },
+        {
+          "en": "predictable and one-dimensional",
+          "zh": "可预测、一维",
+          "why": "对，而且比较固定。"
+        },
+        {
+          "en": "static and multidimensional",
+          "zh": "固定、多维",
+          "why": "固定对了，多维不对。"
+        }
+      ],
+      "answer": 2,
+      "explain": "OLTP 报表：**可预测、一维、比较固定**。数据仓库报表：**不可预测、多维、动态**。",
+      "trap": "每个选项有两个词，要两个都对才行。",
+      "pages": "11",
+      "topic": "报表的区别"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "What decides how complex the queries to a data warehouse can be?",
+        "zh": "数据仓库能回答多复杂的查询，由什么决定？"
+      },
+      "options": [
+        {
+          "en": "The number of source systems",
+          "zh": "源系统的数量",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "The type of end-user access tools",
+          "zh": "最终用户工具的类型",
+          "why": "对。"
+        },
+        {
+          "en": "The age of the data in the warehouse",
+          "zh": "仓库里数据的新旧",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "The size of the ETL development team",
+          "zh": "ETL 开发团队的大小",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 1,
+      "explain": "查询可以很简单，也可以很复杂，**看用的是哪种最终用户工具**：报表查询、应用开发、OLAP、数据挖掘。",
+      "pages": "12–14, 30",
+      "topic": "查询和用户工具"
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "Which of these is an end-user access tool of a data warehouse?",
+        "zh": "下面哪个是数据仓库的最终用户工具？"
+      },
+      "options": [
+        {
+          "en": "ETL Manager",
+          "zh": "ETL 管理器",
+          "why": "它在数据进仓库那一头。"
+        },
+        {
+          "en": "Metadata repository",
+          "zh": "元数据仓库",
+          "why": "它存的是关于数据的说明。"
+        },
+        {
+          "en": "Staging area",
+          "zh": "暂存区",
+          "why": "数据进仓库前临时放的地方。"
+        },
+        {
+          "en": "Data mining tools",
+          "zh": "数据挖掘工具",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "最终用户工具 4 类：**报表和查询、应用开发、OLAP、数据挖掘**。",
+      "pages": "12, 30",
+      "topic": "最终用户工具"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "A property form lets staff leave some fields empty, so the source data is incomplete. Which data warehousing problem is this?",
+        "zh": "一张房产表单允许员工把一些字段留空，所以源数据不完整。这是数据仓库的哪个问题？"
+      },
+      "options": [
+        {
+          "en": "Required data not captured",
+          "zh": "需要的数据没收集",
+          "why": "容易选它。但这里系统**有**这个字段，只是允许空着，所以是源系统自己的毛病。"
+        },
+        {
+          "en": "Data homogenization",
+          "zh": "数据同质化",
+          "why": "同质化是只看相同、忽略不同。"
+        },
+        {
+          "en": "Hidden problems with source systems",
+          "zh": "源系统里藏着问题",
+          "why": "对：课件举的就是允许空值的例子。"
+        },
+        {
+          "en": "Data ownership",
+          "zh": "数据归谁",
+          "why": "这讲的是谁能看敏感数据。"
+        }
+      ],
+      "answer": 2,
+      "explain": "字段允许 **null**，员工填得不全，这是**源系统里藏着的问题**。开发者要决定：在仓库里修、在源系统里修，还是两边都修。",
+      "trap": "hidden problems = 收了，但有毛病；not captured = 源系统根本**没收**这种数据。",
+      "pages": "15–16",
+      "topic": "源系统的问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "The warehouse needs to know why customers cancel, but no OLTP system records it. What must the organization decide?",
+            "zh": "仓库需要知道客户为什么取消，可是没有一个 OLTP 系统记这个。公司要决定什么？"
+          },
+          "options": [
+            {
+              "en": "Whether to change the OLTP systems or build a new one for this data",
+              "zh": "改 OLTP 系统，还是为这份数据另建一个",
+              "why": "对：这是 required data not captured。"
+            },
+            {
+              "en": "Whether to fix the nulls in the warehouse or in the source systems, or both",
+              "zh": "空值在仓库里修、在源系统里修，还是两边都修",
+              "why": "这是 hidden problems 要做的决定。"
+            },
+            {
+              "en": "Whether to train the end-users or to buy tools that are easier to use",
+              "zh": "培训用户，还是买更好用的工具",
+              "why": "这是 increased end-user demands 的办法。"
+            },
+            {
+              "en": "Whether to build a data mart for one department before the whole warehouse",
+              "zh": "要不要先给一个部门建数据集市",
+              "why": "这是项目时间太长时的办法。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**Required data not captured**：要的数据没人收。办法二选一：**改 OLTP 系统**，或者**另建一个系统**专门收。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "A designer treats property sales and property renting as if their data were the same, and misses important differences. What is this problem called?",
+        "zh": "设计者把卖房和租房的数据当成一样的来处理，漏掉了重要的不同。这个问题叫什么？"
+      },
+      "options": [
+        {
+          "en": "Data integration",
+          "zh": "数据集成",
+          "why": "集成是把不一致的数据弄一致，是该做的事，不是毛病。"
+        },
+        {
+          "en": "Data homogenization",
+          "zh": "数据同质化",
+          "why": "对。"
+        },
+        {
+          "en": "Data ownership",
+          "zh": "数据归谁",
+          "why": "讲的是谁能看敏感数据。"
+        },
+        {
+          "en": "Data latency",
+          "zh": "数据延迟",
+          "why": "讲的是数据多久才进仓库。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Data homogenization**：设计者容易强调不同应用数据的**相似**（similarities），忽略**不同**（differences）。",
+      "trap": "homo- 是“相同”。和前面学过的 homogeneous（同构）同一个词根。",
+      "pages": "16",
+      "topic": "数据同质化"
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "en": "Sales figures that only the sales department could see are now open to other departments. Which problem is this?",
+        "zh": "原来只有销售部门能看的数字，现在别的部门也能看到。这是哪个问题？"
+      },
+      "options": [
+        {
+          "en": "High maintenance",
+          "zh": "维护量大",
+          "why": "维护说的是业务重组以后仓库要跟着改。"
+        },
+        {
+          "en": "High demand for resources",
+          "zh": "很占资源",
+          "why": "讲的是磁盘空间。"
+        },
+        {
+          "en": "Increased end-user demands",
+          "zh": "用户要求越来越多",
+          "why": "讲的是用户想要更多功能。"
+        },
+        {
+          "en": "Data ownership",
+          "zh": "数据归谁",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Data ownership**：原来由一个部门看和用的**敏感数据**，进了仓库以后可能让公司里其他人也看得到。",
+      "pages": "17",
+      "topic": "数据归谁"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "Building a full warehouse may take several years. What do some organizations build because of this?",
+        "zh": "建一个完整的仓库可能要好几年。因为这个，有的公司改建什么？"
+      },
+      "options": [
+        {
+          "en": "An operational data store",
+          "zh": "操作数据存储",
+          "why": "它是在旧系统满足不了报表时建的。"
+        },
+        {
+          "en": "A metadata repository",
+          "zh": "元数据仓库",
+          "why": "它是仓库的一部分，不能代替仓库。"
+        },
+        {
+          "en": "Data marts",
+          "zh": "数据集市",
+          "why": "对：只满足一个部门或一个业务领域。"
+        },
+        {
+          "en": "Parallel DBMSs",
+          "zh": "并行 DBMS",
+          "why": "它是为了查得快。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Long-duration projects**：工期长，所以有的公司先建**数据集市**（data mart），它只满足**一个部门或业务领域**的需求。",
+      "pages": "18",
+      "topic": "工期长和数据集市"
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "The problem “complexity of integration” is about combining…",
+        "zh": "“整合复杂”（complexity of integration）这个问题，说的是要把什么合到一起？"
+      },
+      "options": [
+        {
+          "en": "different data warehousing tools",
+          "zh": "不同的数据仓库工具",
+          "why": "对。"
+        },
+        {
+          "en": "data from different source systems",
+          "zh": "不同源系统的数据",
+          "why": "最容易选错：integration 让人想到集成数据。但课件这一条讲的是**工具**。"
+        },
+        {
+          "en": "different departments of the company",
+          "zh": "公司的不同部门",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "old and new versions of the data",
+          "zh": "新旧版本的数据",
+          "why": "合新旧数据是实时事实表的难点。"
+        }
+      ],
+      "answer": 0,
+      "explain": "公司要花很多时间弄清：各种**数据仓库工具**能不能合成一个整体的方案。",
+      "trap": "看到 integration 就想到 integrated data，是按字面联想。",
+      "pages": "19",
+      "topic": "整合复杂"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "An order is entered at 9:00 and reaches the warehouse at 23:00. What is this 14-hour gap called?",
+        "zh": "一张订单 9:00 录入，23:00 才进仓库。中间这 14 个小时叫什么？"
+      },
+      "options": [
+        {
+          "en": "Data granularity",
+          "zh": "数据粒度",
+          "why": "粒度是数据有多细。"
+        },
+        {
+          "en": "Data latency",
+          "zh": "数据延迟",
+          "why": "对。"
+        },
+        {
+          "en": "Query contention",
+          "zh": "查询争用",
+          "why": "争用是查询和更新抢同一份数据。"
+        },
+        {
+          "en": "Load performance",
+          "zh": "装载性能",
+          "why": "装载性能是每小时能装多少数据。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Data latency**：从业务数据**产生**到它**进仓库**的时间差。实时数据仓库就是想把它压短。",
+      "pages": "20",
+      "topic": "数据延迟"
+    },
+    {
+      "id": "q20",
+      "stem": {
+        "en": "Why do OLAP queries cause trouble in a real-time data warehouse?",
+        "zh": "为什么在实时数据仓库里，OLAP 查询会有麻烦？"
+      },
+      "options": [
+        {
+          "en": "OLAP tools can read only highly summarized data",
+          "zh": "OLAP 工具只能读高度汇总的数据",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "OLAP tools cannot be used by more than one user",
+          "zh": "OLAP 工具不能给一个以上的用户用",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "OLAP tools delete the old data after each query",
+          "zh": "OLAP 工具每次查完就删旧数据",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "OLAP tools assume that the data does not change",
+          "zh": "OLAP 工具假设数据不变",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "OLAP 工具**假设查的数据是静态的**（static）。实时仓库的数据一直在变，所以冲突。另外 3 个难点：实时 ETL、给实时事实表建模、可扩展性和查询争用。",
+      "pages": "21",
+      "topic": "实时数据仓库的难点",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a real-time warehouse, users run queries on a table while new data is being written to the same table. Which problem is this?",
+            "zh": "在实时仓库里，用户在查一张表，同时新数据也在往这张表里写。这是哪个问题？"
+          },
+          "options": [
+            {
+              "en": "Query contention",
+              "zh": "查询争用",
+              "why": "对：查询和更新抢同一份数据。"
+            },
+            {
+              "en": "Data homogenization",
+              "zh": "数据同质化",
+              "why": "那是设计时忽略不同。"
+            },
+            {
+              "en": "Data ownership",
+              "zh": "数据归谁",
+              "why": "那是谁能看的问题。"
+            },
+            {
+              "en": "Data profiling",
+              "zh": "数据剖析",
+              "why": "那是 ETL 工具的功能，不是难点。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**Query contention**：查询和更新**争同一个来源**的数据。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "In a typical data warehouse architecture, which part stands between the warehouse data and the end-user access tools?",
+        "zh": "在典型的数据仓库架构里，哪个部件在仓库数据和最终用户工具之间？"
+      },
+      "options": [
+        {
+          "en": "The ETL Manager",
+          "zh": "ETL 管理器",
+          "why": "它在**数据源**和仓库之间。"
+        },
+        {
+          "en": "The operational data store",
+          "zh": "操作数据存储",
+          "why": "它在数据源那一边。"
+        },
+        {
+          "en": "The Query Manager",
+          "zh": "查询管理器",
+          "why": "对。"
+        },
+        {
+          "en": "The archive data",
+          "zh": "归档数据",
+          "why": "它画在仓库外面，不在用户那一边。"
+        }
+      ],
+      "answer": 2,
+      "explain": "从左到右：数据源 → **ETL Manager** → **Warehouse Manager**（仓库里的数据）→ **Query Manager** → 最终用户工具。",
+      "pages": "22",
+      "topic": "数据仓库架构"
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "A store keeps current, integrated operational data, and can be a staging area before the data goes into the warehouse. What is it?",
+        "zh": "一个存储放着当前的、集成好的业务数据，也可以当数据进仓库前的暂存区。它是什么？"
+      },
+      "options": [
+        {
+          "en": "Operational data store",
+          "zh": "操作数据存储",
+          "why": "对。"
+        },
+        {
+          "en": "Operational data sources",
+          "zh": "业务数据源",
+          "why": "缩写也是 ODS，很容易混。sources 是数据的**来源**，数据还没集成。"
+        },
+        {
+          "en": "Data mart",
+          "zh": "数据集市",
+          "why": "数据集市给一个部门做分析用。"
+        },
+        {
+          "en": "Metadata repository",
+          "zh": "元数据仓库",
+          "why": "它存的是关于数据的数据。"
+        }
+      ],
+      "answer": 0,
+      "explain": "关键词：**current**、**integrated**、**staging area** → **operational data store**。",
+      "trap": "两个都缩写成 ODS。看 **store** 还是 **sources**。",
+      "pages": "23–24",
+      "topic": "两个 ODS",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is usually the MAIN source of data for a data warehouse?",
+            "zh": "下面哪个通常是数据仓库“最主要”的数据来源？"
+          },
+          "options": [
+            {
+              "en": "Personal databases",
+              "zh": "个人数据库",
+              "why": "也是来源，但不是主要的。"
+            },
+            {
+              "en": "Web usage log files",
+              "zh": "网站使用日志",
+              "why": "也是来源，但不是主要的。"
+            },
+            {
+              "en": "Spreadsheets",
+              "zh": "电子表格",
+              "why": "也是来源，但不是主要的。"
+            },
+            {
+              "en": "OLTP databases",
+              "zh": "OLTP 数据库",
+              "why": "对。"
+            }
+          ],
+          "answer": 3,
+          "explain": "业务数据源主要是 **OLTP 数据库**。个人数据库、电子表格、ERP 文件、网站日志是“也包括”的。题目问的是 MAIN。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "When is an operational data store often created?",
+        "zh": "操作数据存储常常在什么时候建？"
+      },
+      "options": [
+        {
+          "en": "When the company closes its data warehouse",
+          "zh": "公司关掉数据仓库的时候",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "When legacy systems cannot meet reporting needs",
+          "zh": "旧系统满足不了报表需求的时候",
+          "why": "对。"
+        },
+        {
+          "en": "When only one department needs data",
+          "zh": "只有一个部门需要数据的时候",
+          "why": "那是数据集市。"
+        },
+        {
+          "en": "When users want to see only historic data",
+          "zh": "用户只想看历史数据的时候",
+          "why": "操作数据存储放的是**当前**数据。"
+        }
+      ],
+      "answer": 1,
+      "explain": "旧的业务系统（**legacy operational systems**）满足不了**报表需求**时，常建一个 operational data store。",
+      "pages": "24",
+      "topic": "操作数据存储"
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "During which ETL step are surrogate keys created?",
+        "zh": "代理键是在 ETL 的哪一步造的？"
+      },
+      "options": [
+        {
+          "en": "Extraction",
+          "zh": "抽取",
+          "why": "抽取只是从源头把数据拿出来。"
+        },
+        {
+          "en": "Loading",
+          "zh": "装载",
+          "why": "装载时查唯一性、参照完整性，容易和造键混。"
+        },
+        {
+          "en": "Transformation",
+          "zh": "转换",
+          "why": "对。"
+        },
+        {
+          "en": "Profiling",
+          "zh": "剖析",
+          "why": "这是 ETL 工具看数据质量的功能，不是三步之一。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Transformation** 包括：求和、编码、合并、拆分、计算、**造代理键**。",
+      "pages": "32",
+      "topic": "ETL 的三步",
+      "variants": [
+        {
+          "stem": {
+            "en": "As data enters the warehouse, the system checks uniqueness and mandatory fields. Which ETL step is this?",
+            "zh": "数据进仓库时，系统检查唯一性和必填字段。这是 ETL 的哪一步？"
+          },
+          "options": [
+            {
+              "en": "Loading",
+              "zh": "装载",
+              "why": "对：这时可以启用模式里定义的约束。"
+            },
+            {
+              "en": "Transformation",
+              "zh": "转换",
+              "why": "转换是按规则改数据。"
+            },
+            {
+              "en": "Extraction",
+              "zh": "抽取",
+              "why": "抽取是从源头拿。"
+            },
+            {
+              "en": "Summation",
+              "zh": "求和",
+              "why": "这是转换里的一种操作。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**Loading** 时可以启用数据库模式里的约束：**唯一性、参照完整性、必填字段**，提高数据质量。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "A company reads data from its supplier's system for its warehouse. Which statement is correct?",
+        "zh": "一家公司为自己的仓库，从供应商的系统里读数据。哪句对？"
+      },
+      "options": [
+        {
+          "en": "This is not allowed, because all sources must be internal",
+          "zh": "这不行，数据源必须都是内部的",
+          "why": "normally internal 不等于 must be。"
+        },
+        {
+          "en": "This is extraction from an external source",
+          "zh": "这是从外部数据源抽取",
+          "why": "对。"
+        },
+        {
+          "en": "This is loading, because the data comes from outside",
+          "zh": "这是装载，因为数据是从外面来的",
+          "why": "装载是放进仓库，这里还在从源头拿。"
+        },
+        {
+          "en": "This is transformation, because two firms are involved",
+          "zh": "这是转换，因为有两家公司",
+          "why": "转换是按规则改数据。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Extraction** 的数据源通常是**内部**的，但也可以是**外部**的，比如供应商、客户的系统。",
+      "pages": "31",
+      "topic": "抽取"
+    },
+    {
+      "id": "q26",
+      "stem": {
+        "en": "Which task belongs to the Warehouse Manager?",
+        "zh": "哪件事归仓库管理器做？"
+      },
+      "options": [
+        {
+          "en": "Extracting data from the source systems",
+          "zh": "从源系统抽取数据",
+          "why": "这是 ETL Manager 的事。"
+        },
+        {
+          "en": "Directing user queries to the right tables",
+          "zh": "把用户查询指到合适的表",
+          "why": "这是 Query Manager 的事。"
+        },
+        {
+          "en": "Scheduling when user queries are run",
+          "zh": "安排用户查询什么时候执行",
+          "why": "这也是 Query Manager 的事。"
+        },
+        {
+          "en": "Creating indexes and views on base tables",
+          "zh": "在基本表上建索引和视图",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Warehouse Manager** 管**数据**：查一致性、转换合并、建索引和视图、反规范化、汇总、备份归档。**Query Manager** 管**查询**。",
+      "trap": "先问一句：这件事是对**数据**做的，还是对**查询**做的？",
+      "pages": "26–28",
+      "topic": "仓库管理器和查询管理器"
+    },
+    {
+      "id": "q27",
+      "stem": {
+        "en": "What is a query profile used for?",
+        "zh": "查询概况（query profile）用来做什么？"
+      },
+      "options": [
+        {
+          "en": "To decide who may see the sensitive data",
+          "zh": "决定谁能看敏感数据",
+          "why": "这是权限问题。"
+        },
+        {
+          "en": "To record how data was changed during ETL",
+          "zh": "记录数据在 ETL 里怎么被改过",
+          "why": "这在元数据仓库里。"
+        },
+        {
+          "en": "To decide which indexes and aggregations are suitable",
+          "zh": "决定哪些索引和汇总合适",
+          "why": "对。"
+        },
+        {
+          "en": "To move old data from the warehouse into the archive",
+          "zh": "把旧数据从仓库移到归档",
+          "why": "归档是仓库管理器的一项工作，和它没关系。"
+        }
+      ],
+      "answer": 2,
+      "explain": "query profile 记录查询的**频率、目标表、结果集大小**。仓库管理器用它来决定建哪些**索引**、做哪些**汇总**。",
+      "pages": "27–28",
+      "topic": "查询概况"
+    },
+    {
+      "id": "q28",
+      "stem": {
+        "en": "Which of the following is a use of metadata in a data warehouse?",
+        "zh": "下面哪个是元数据在数据仓库里的用途？"
+      },
+      "options": [
+        {
+          "en": "Holding the most detailed sales data",
+          "zh": "存最详细的销售数据",
+          "why": "那是业务数据本身。"
+        },
+        {
+          "en": "Sending a query to the best data source",
+          "zh": "把查询指到最合适的数据源",
+          "why": "对。"
+        },
+        {
+          "en": "Replacing the old data with new data",
+          "zh": "用新数据替换旧数据",
+          "why": "仓库里不替换旧数据。"
+        },
+        {
+          "en": "Giving more disk space to the warehouse",
+          "zh": "给仓库更多磁盘空间",
+          "why": "和元数据无关。"
+        }
+      ],
+      "answer": 1,
+      "explain": "元数据（data about data）3 个用途：把数据源**对应**到共同视图、**自动**生成汇总表、把查询**指到**合适的数据源。",
+      "pages": "29",
+      "topic": "元数据",
+      "variants": [
+        {
+          "stem": {
+            "en": "A manager sees a strange number and wants to know what happened to this data during ETL. Where is the answer?",
+            "zh": "经理看到一个奇怪的数字，想知道这份数据在 ETL 里经历过什么。答案在哪？"
+          },
+          "options": [
+            {
+              "en": "In the metadata repository",
+              "zh": "在元数据仓库里",
+              "why": "对：数据的历史记在这里。"
+            },
+            {
+              "en": "In the query profile",
+              "zh": "在查询概况里",
+              "why": "它记的是查询的特点。"
+            },
+            {
+              "en": "In the staging area",
+              "zh": "在暂存区里",
+              "why": "那里临时放数据。"
+            },
+            {
+              "en": "In the archive data",
+              "zh": "在归档数据里",
+              "why": "那里放旧数据的备份。"
+            }
+          ],
+          "answer": 0,
+          "explain": "要知道数据的**历史**（在 ETL 里发生过什么），去查 **metadata repository**。"
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "stem": {
+        "en": "Which ETL tool function tells you about the quantity and quality of the source data?",
+        "zh": "ETL 工具的哪个功能，告诉你源数据有多少、质量怎么样？"
+      },
+      "options": [
+        {
+          "en": "Metadata management",
+          "zh": "元数据管理",
+          "why": "它记的是数据的历史。"
+        },
+        {
+          "en": "Query prioritization",
+          "zh": "查询排优先级",
+          "why": "这是仓库管理（administration）的要求。"
+        },
+        {
+          "en": "Data warehousing",
+          "zh": "数据仓库",
+          "why": "这是整个大题目，不是一个功能。"
+        },
+        {
+          "en": "Data profiling",
+          "zh": "数据剖析",
+          "why": "对，和 quality control 写在一起。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Data profiling and quality control**：说明源系统来的数据**数量和质量**怎么样。",
+      "pages": "33",
+      "topic": "ETL 工具"
+    },
+    {
+      "id": "q30",
+      "stem": {
+        "en": "A warehouse DBMS must load hundreds of millions of rows per hour. Which requirement is this?",
+        "zh": "数据仓库的 DBMS 要每小时装进几亿行。这是哪条要求？"
+      },
+      "options": [
+        {
+          "en": "Load performance",
+          "zh": "装载性能",
+          "why": "对：说的是多快。"
+        },
+        {
+          "en": "Load processing",
+          "zh": "装载处理",
+          "why": "它说的是装载时要做哪些步骤（转换、过滤、建索引）。"
+        },
+        {
+          "en": "Query performance",
+          "zh": "查询性能",
+          "why": "它说的是查询多快。"
+        },
+        {
+          "en": "Mass user scalability",
+          "zh": "支持大量用户",
+          "why": "它说的是用户数。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Load performance** 用“每小时多少行、多少 GB”来量，而且不该有上限。",
+      "trap": "performance 是**多快**，processing 是**做什么**。",
+      "pages": "34",
+      "topic": "装载性能"
+    },
+    {
+      "id": "q31",
+      "stem": {
+        "en": "Filtering, reformatting, integrity checks and indexing are all examples of…",
+        "zh": "过滤、改格式、完整性检查、建索引，都属于……"
+      },
+      "options": [
+        {
+          "en": "query performance",
+          "zh": "查询性能",
+          "why": "讲的是大查询要在合理时间内做完。"
+        },
+        {
+          "en": "data quality management",
+          "zh": "数据质量管理",
+          "why": "完整性检查让人想到质量，但这一串步骤是装载时做的。"
+        },
+        {
+          "en": "load processing",
+          "zh": "装载处理",
+          "why": "对。"
+        },
+        {
+          "en": "warehouse administration",
+          "zh": "仓库管理",
+          "why": "讲的是资源上限、成本、优先级。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**Load processing**：转换、过滤、改格式、完整性检查、物理存储、建索引、更新元数据。",
+      "pages": "34",
+      "topic": "装载处理"
+    },
+    {
+      "id": "q32",
+      "stem": {
+        "en": "Two thousand people use the warehouse at the same time, and queries are still fast enough. Which requirement does the DBMS meet?",
+        "zh": "两千个人同时用仓库，查询还是够快。这个 DBMS 满足哪条要求？"
+      },
+      "options": [
+        {
+          "en": "Highly scalable",
+          "zh": "高度可扩展",
+          "why": "它说的是**数据库大小**，不是用户数。"
+        },
+        {
+          "en": "Mass user scalability",
+          "zh": "支持大量用户",
+          "why": "对。"
+        },
+        {
+          "en": "Networked data warehouse",
+          "zh": "联网的数据仓库",
+          "why": "它说的是仓库和仓库合作。"
+        },
+        {
+          "en": "Advanced query functionality",
+          "zh": "高级查询功能",
+          "why": "它说的是能做哪些分析。"
+        }
+      ],
+      "answer": 1,
+      "explain": "几百、几千个**并发用户**，查询速度还能接受 → **mass user scalability**。",
+      "trap": "变多的是**用户**还是**数据**？用户 → mass user；数据 → highly scalable。",
+      "pages": "35",
+      "topic": "可扩展性的两条要求"
+    },
+    {
+      "id": "q33",
+      "stem": {
+        "en": "The DBMS charges the cost of each query back to the department that ran it. Which requirement is this?",
+        "zh": "DBMS 把每个查询的成本算回给运行它的部门。这是哪条要求？"
+      },
+      "options": [
+        {
+          "en": "Data quality management",
+          "zh": "数据质量管理",
+          "why": "讲的是一致性和参照完整性。"
+        },
+        {
+          "en": "Integrated dimensional analysis",
+          "zh": "集成的多维分析",
+          "why": "讲的是内置多维支持。"
+        },
+        {
+          "en": "Load performance",
+          "zh": "装载性能",
+          "why": "讲的是装载多快。"
+        },
+        {
+          "en": "Warehouse administration",
+          "zh": "仓库管理",
+          "why": "对。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Warehouse administration**：资源上限、把成本算回给用户（**chargeback accounting**）、查询优先级、工作负载跟踪和调整。",
+      "pages": "36",
+      "topic": "仓库管理",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why must dimensional support be inside the warehouse DBMS itself?",
+            "zh": "为什么多维支持要做在数据仓库的 DBMS 里面？"
+          },
+          "options": [
+            {
+              "en": "To give relational OLAP tools the best performance",
+              "zh": "让关系型 OLAP 工具跑得最快",
+              "why": "对。"
+            },
+            {
+              "en": "To stop end-users from reading any detailed data",
+              "zh": "不让最终用户读详细数据",
+              "why": "反了：用户要能访问详细和汇总两种数据。"
+            },
+            {
+              "en": "To let the source systems share their disk space",
+              "zh": "让源系统共用磁盘空间",
+              "why": "课件没这么说。"
+            },
+            {
+              "en": "To reduce the number of users of the warehouse",
+              "zh": "减少仓库的用户数",
+              "why": "反了：要支持更多用户。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**Integrated dimensional analysis**：多维支持要**内置**在 DBMS 里，关系型 OLAP 工具才有最高的性能。"
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "stem": {
+        "en": "How does a parallel DBMS help with decision support?",
+        "zh": "并行 DBMS 怎么帮助支持决策？"
+      },
+      "options": [
+        {
+          "en": "Each node keeps a full copy of all the source systems",
+          "zh": "每个节点存一份完整的源系统",
+          "why": "课件没这么说。"
+        },
+        {
+          "en": "Each node serves one department with its own data",
+          "zh": "每个节点用自己的数据服务一个部门",
+          "why": "这更像几个数据集市。"
+        },
+        {
+          "en": "Many nodes work together on the same problem",
+          "zh": "多个节点一起做同一个问题",
+          "why": "对。"
+        },
+        {
+          "en": "One node checks the work of the other nodes",
+          "zh": "一个节点检查其他节点的工作",
+          "why": "课件没这么说。"
+        }
+      ],
+      "answer": 2,
+      "explain": "并行 DBMS：**多个节点**一起解**同一个**决策支持问题。主要特点是**可扩展、可操作、可用**（scalability, operability, availability）。",
+      "pages": "37",
+      "topic": "并行 DBMS"
+    }
+  ]
+}
