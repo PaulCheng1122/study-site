@@ -860,6 +860,7 @@
     {
       "id": "t01",
       "en": "organizational behavior",
+      "forms": ["OB"],
       "abbr": "OB",
       "zh": "组织行为学",
       "note": "研究个人、群体、结构对组织内行为的影响"
@@ -1017,6 +1018,7 @@
     {
       "id": "t27",
       "en": "evidence-based management",
+      "forms": ["EBM"],
       "abbr": "EBM",
       "zh": "循证管理",
       "note": "根据证据做管理决定"
@@ -1108,6 +1110,7 @@
       "en": "organizational citizenship behavior",
       "abbr": "OCB",
       "forms": [
+        "OCB",
         "citizenship behavior"
       ],
       "zh": "组织公民行为",

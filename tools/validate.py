@@ -87,6 +87,8 @@ def check_form(where, f, base=None, data=None):
         err(where, "缺 explain")
     if re.search(r"第\s*\d+\s*章|chapter\s*\d+", stem.get("en", "") + stem.get("zh", ""), re.I):
         warn(where, "题干里写了章节号，等于提示答案在哪一章")
+    if any("**" in str(s.get("zh", "")) for s in [stem, *(get("options") or [])]):
+        err(where, "题干和选项的中文不支持 **粗体**，页面会把星号原样显示；要强调就用“”")
     check_stimulus(where, get, data or {})
 
     if kind == "tfng":

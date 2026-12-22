@@ -785,6 +785,7 @@
       "en": "object-oriented data modelling",
       "abbr": "OODM",
       "forms": [
+        "OODM",
         "object-oriented data modeling"
       ],
       "zh": "面向对象数据建模"
@@ -794,6 +795,7 @@
       "en": "conceptual data modelling",
       "abbr": "CDM",
       "forms": [
+        "CDM",
         "conceptual data modeling"
       ],
       "zh": "概念数据建模"
@@ -824,6 +826,7 @@
     {
       "id": "t07",
       "en": "object identifier",
+      "forms": ["OID"],
       "abbr": "OID",
       "zh": "对象标识符：每个对象唯一的编号"
     },
@@ -850,6 +853,7 @@
       "en": "Enhanced Entity-Relationship",
       "abbr": "EER",
       "forms": [
+        "EER",
         "Enhanced Entity Relationship"
       ],
       "zh": "增强的实体—关系模型"
@@ -895,12 +899,14 @@
     {
       "id": "t19",
       "en": "user-defined type",
+      "forms": ["UDT"],
       "abbr": "UDT",
       "zh": "用户定义的类型"
     },
     {
       "id": "t20",
       "en": "user-defined function",
+      "forms": ["UDF"],
       "abbr": "UDF",
       "zh": "用户定义的函数"
     },
@@ -939,6 +945,7 @@
     {
       "id": "t26",
       "en": "ACID transaction",
+      "forms": ["ACID"],
       "abbr": "ACID",
       "zh": "满足原子性、一致性、隔离性、持久性的事务"
     },
@@ -1568,7 +1575,7 @@
       "id": "q10",
       "stem": {
         "en": "Which of these is NOT an object-oriented feature being added to ORDBMSs?",
-        "zh": "下面哪个**不是** ORDBMS 新加的面向对象特性？"
+        "zh": "下面哪个“不是” ORDBMS 新加的面向对象特性？"
       },
       "options": [
         {
@@ -1601,7 +1608,7 @@
       "id": "q11",
       "stem": {
         "en": "Which statement is true of ALL extended relational models?",
-        "zh": "下面哪一句，对**所有**扩展关系模型都成立？"
+        "zh": "下面哪一句，对“所有”扩展关系模型都成立？"
       },
       "options": [
         {
@@ -1923,7 +1930,7 @@
       "id": "q17",
       "stem": {
         "en": "Which feature does an OODBMS NOT support, while an ORDBMS supports it strongly?",
-        "zh": "哪个特性 OODBMS **不支持**，而 ORDBMS 支持得很强？"
+        "zh": "哪个特性 OODBMS “不支持”，而 ORDBMS 支持得很强？"
       },
       "options": [
         {
@@ -1987,7 +1994,7 @@
       "id": "q18",
       "stem": {
         "en": "Which feature is NOT supported by an ORDBMS?",
-        "zh": "哪个特性 ORDBMS **不支持**？"
+        "zh": "哪个特性 ORDBMS “不支持”？"
       },
       "options": [
         {
@@ -2020,7 +2027,7 @@
         {
           "stem": {
             "en": "In data sharing, which area has only LIMITED support in an OODBMS?",
-            "zh": "在数据共享方面，OODBMS 的哪一块只有**有限**支持？"
+            "zh": "在数据共享方面，OODBMS 的哪一块只有“有限”支持？"
           },
           "answer": 3,
           "options": [

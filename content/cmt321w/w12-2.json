@@ -1135,6 +1135,7 @@
     {
       "id": "t11",
       "en": "dimensional model",
+      "forms": ["DM"],
       "abbr": "DM",
       "zh": "维度模型"
     },

@@ -853,7 +853,7 @@
             {
               "term": "Applicability to advanced applications",
               "name": "适合高级应用",
-              "zh": "传统 DBMS 在 **CAD、CASE、OIS、多媒体**上不太成功，OODBMS 建模能力强，适合这些。",
+              "zh": "传统 DBMS 在 **CAD**（计算机辅助设计）、**CASE**（计算机辅助软件工程）、**OIS**（办公信息系统）、**多媒体**上不太成功；OODBMS 建模能力强，适合这些。",
               "en": "Traditional DBMSs did not do well in **CAD, CASE, OIS and multimedia**; OODBMSs suit these areas."
             },
             {
@@ -1191,6 +1191,7 @@
       "en": "application programming interface",
       "abbr": "API",
       "forms": [
+        "API",
         "APIs"
       ],
       "zh": "应用编程接口"
@@ -1198,6 +1199,7 @@
     {
       "id": "t37",
       "en": "data manipulation language",
+      "forms": ["DML"],
       "abbr": "DML",
       "zh": "数据操纵语言：查询和修改数据用的语言"
     },
@@ -1209,6 +1211,7 @@
     {
       "id": "t39",
       "en": "computer-aided design",
+      "forms": ["CAD"],
       "abbr": "CAD",
       "zh": "计算机辅助设计"
     },
@@ -1221,6 +1224,7 @@
     {
       "id": "t41",
       "en": "office information system",
+      "forms": ["OIS"],
       "abbr": "OIS",
       "zh": "办公信息系统"
     },
@@ -1232,6 +1236,7 @@
     {
       "id": "t43",
       "en": "Object Data Management Group",
+      "forms": ["ODMG"],
       "abbr": "ODMG",
       "zh": "对象数据管理组织"
     },
@@ -1244,6 +1249,7 @@
     {
       "id": "t45",
       "en": "object-relational DBMS",
+      "forms": ["ORDBMS"],
       "abbr": "ORDBMS",
       "zh": "对象关系数据库管理系统"
     },
@@ -1549,7 +1555,7 @@
       "id": "q01",
       "stem": {
         "en": "Relational DBMSs have trouble with three areas that OODBMSs must support. Which of the following is NOT one of them?",
-        "zh": "有三个方面是关系 DBMS 不好办、OODBMS 要支持的。下面哪一项**不是**其中之一？"
+        "zh": "有三个方面是关系 DBMS 不好办、OODBMS 要支持的。下面哪一项“不是”其中之一？"
       },
       "options": [
         {
@@ -2391,7 +2397,7 @@
       "id": "q18",
       "stem": {
         "en": "In which architecture does the client do most of the database processing?",
-        "zh": "哪种架构里，大部分数据库处理由**客户端**完成？"
+        "zh": "哪种架构里，大部分数据库处理由“客户端”完成？"
       },
       "options": [
         {
@@ -2423,7 +2429,7 @@
         {
           "stem": {
             "en": "Which architecture tries to share the processing between the client and the server?",
-            "zh": "哪种架构想把处理**分给**客户端和服务器两边？"
+            "zh": "哪种架构想把处理“分给”客户端和服务器两边？"
           },
           "answer": 0,
           "options": [
@@ -2548,7 +2554,7 @@
       "id": "q20",
       "stem": {
         "en": "In an object server architecture, which task belongs to the CLIENT?",
-        "zh": "在 object server 架构里，下面哪个任务归**客户端**？"
+        "zh": "在 object server 架构里，下面哪个任务归“客户端”？"
       },
       "options": [
         {
@@ -2581,7 +2587,7 @@
         {
           "stem": {
             "en": "In an object server architecture, which task belongs to the SERVER?",
-            "zh": "在 object server 架构里，下面哪个任务归**服务器**？"
+            "zh": "在 object server 架构里，下面哪个任务归“服务器”？"
           },
           "options": [
             {
@@ -3002,7 +3008,7 @@
       "id": "q29",
       "stem": {
         "en": "Which of these is NOT a disadvantage of OODBMSs?",
-        "zh": "下面哪一个**不是** OODBMS 的缺点？"
+        "zh": "下面哪一个“不是” OODBMS 的缺点？"
       },
       "options": [
         {
