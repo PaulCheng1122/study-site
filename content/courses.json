@@ -39,7 +39,22 @@
         }
       ]
     },
-    { "id": "cse241w", "code": "CSE241W", "zh": "软件工程", "chapters": [] },
+    {
+      "id": "cse241w",
+      "code": "CSE241W",
+      "zh": "软件工程",
+      "en": "Foundations of Software Engineering",
+      "exam": "Test 有选择题；期末全是简答题和大题",
+      "chapters": [
+        {
+          "id": "ch07-1",
+          "label": "第 7 章 ①",
+          "en": "Object-Oriented Design Using the UML",
+          "zh": "设计和实现、面向对象设计的 5 件事、设计模型、接口",
+          "source": "Lecture 7，第 1–28 页"
+        }
+      ]
+    },
     { "id": "cse342w", "code": "CSE342W", "zh": "可靠性与容错", "chapters": [] },
     {
       "id": "cmt321w",

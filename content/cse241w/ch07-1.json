@@ -1,0 +1,2526 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "设计和实现是什么",
+      "en": "design and implementation",
+      "pages": "1–3",
+      "gist": "这个阶段做出**能运行的**软件。**设计**找部件和关系，**实现**把设计写成程序。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Software design",
+              "name": "软件设计",
+              "zh": "有创造性的工作：按客户的需求，找出软件有哪些**部件**、它们是什么**关系**。",
+              "en": "A **creative activity**: you **identify software components and their relationships** from what the customer requires."
+            },
+            {
+              "term": "Implementation",
+              "name": "实现",
+              "zh": "把设计**变成程序**。",
+              "en": "It means **realizing the design as a program**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "这个阶段结束时，要有一个**能运行的软件系统**。",
+              "en": "At this stage an **executable software system** is developed."
+            },
+            {
+              "zh": "设计和实现总是**交错着做**，不是先全部设计完再写代码。",
+              "en": "The two activities are always **inter-leaved**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**inter-leaved** 是交错、穿插。选项说“设计全部做完才开始实现”，就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "自己做，还是买现成的",
+      "en": "build or buy, COTS",
+      "pages": "4",
+      "gist": "很多领域能买到**现成系统（COTS）**，改一改就能用，可能更便宜、更快。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Off-the-shelf system (COTS)",
+          "zh": "已经做好、拿来卖的系统，可以**调整**成符合用户需求的样子。",
+          "en": "You can **buy off-the-shelf systems (COTS)** and then **adapt and tailor** them to what the users need."
+        },
+        {
+          "type": "eg",
+          "text": "要做医院病历系统，可以直接买一套别的医院已经在用的软件。"
+        },
+        {
+          "type": "trap",
+          "text": "买现成的，**不等于不用设计**。设计的重点变成：怎么用它的**配置功能（configuration features）**来满足需求。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "面向对象设计：什么时候值得",
+      "en": "object-oriented design process",
+      "pages": "5–6",
+      "gist": "要做很多**系统模型**，很花工夫。**小系统**不一定划算，**大系统**很有用。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "系统",
+            "值不值得做很多模型",
+            "为什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "small systems",
+                "zh": "小系统"
+              },
+              {
+                "en": "may not be cost-effective",
+                "zh": "可能不划算"
+              },
+              "开发和维护模型都很花工夫"
+            ],
+            [
+              {
+                "en": "large systems",
+                "zh": "大系统"
+              },
+              {
+                "en": "worth the effort",
+                "zh": "值得"
+              },
+              "由**不同小组**开发，模型是重要的**沟通工具**"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "大系统由不同小组开发时，设计模型是重要的**沟通手段**。",
+              "en": "In **large systems**, where several groups work together, **design models** are an important **communication mechanism**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目问大系统为什么要设计模型，关键词是 **communication**（沟通），不是“省钱”或“跑得更快”。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "面向对象设计的 5 件事",
+      "en": "process stages",
+      "pages": "7",
+      "gist": "从外到内：**环境 → 架构 → 对象 → 模型 → 接口**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Define the context and modes of use",
+              "zh": "弄清系统的环境和用法"
+            },
+            {
+              "en": "Design the system architecture",
+              "zh": "设计系统架构"
+            },
+            {
+              "en": "Identify the principal system objects",
+              "zh": "找出主要对象"
+            },
+            {
+              "en": "Develop design models",
+              "zh": "做设计模型"
+            },
+            {
+              "en": "Specify object interfaces",
+              "zh": "定好对象的接口"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "每个组织的做法不同，这 5 件是**共同的活动**。课件用一个**野外气象站（wilderness weather station）**当例子，从头用到尾。"
+        },
+        {
+          "type": "trap",
+          "text": "写代码（coding）、测试（testing）不在这 5 件里。第 1 件是看**外面**，最后 1 件才是**接口**。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "为什么先看系统的环境",
+      "en": "system context and interactions",
+      "pages": "8",
+      "gist": "先弄清软件和**外部环境**的关系，再决定功能、结构和**边界**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "弄清关系，才能决定怎么提供功能、怎么**安排结构**来和环境通信。",
+              "en": "**Understanding the relationships** with the outside helps you decide **how to structure the system to communicate**."
+            },
+            {
+              "zh": "弄清环境，才能定出系统的**边界**。",
+              "en": "When you **understand the context**, you can **establish the boundaries** of the system."
+            },
+            {
+              "zh": "边界定了，才知道哪些功能自己做，哪些由**别的系统**做。",
+              "en": "The boundary tells you which features are yours and which belong to **other associated systems**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**boundary** 管的是“这个功能归谁”。题目问“哪些功能在系统里、哪些在别的系统里”，答的是边界。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "环境模型和交互模型",
+      "en": "context model and interaction model",
+      "pages": "9–10",
+      "gist": "**环境模型**：周围有哪些系统，是**结构**。**交互模型**：怎么来往，是**动态**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "System context model",
+              "name": "系统环境模型",
+              "zh": "**结构**模型：画出环境里的**其他系统**。",
+              "en": "A **structural** model. It **demonstrates the other systems in the environment**.",
+              "tag": "结构"
+            },
+            {
+              "term": "Interaction model",
+              "name": "交互模型",
+              "zh": "**动态**模型：画出系统在使用时**怎么和环境来往**。",
+              "en": "A **dynamic** model. It shows how the system in use **interacts with its environment**.",
+              "tag": "动态"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "气象站的环境图有 4 个系统：Control system、Weather information system、Satellite、Weather station。前三个各 **1** 个，气象站是 **1..n**（一个到很多个）。"
+        },
+        {
+          "type": "trap",
+          "text": "看词对词：**other systems** → context model → structural；**interacts、as it is used** → interaction model → dynamic。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "气象站的用例",
+      "en": "weather station use cases",
+      "pages": "11–12",
+      "gist": "用例图就是一种**交互模型**：两个**外部系统**当 actor，各连几个用例。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Weather information system",
+              "name": "气象信息系统",
+              "zh": "连 2 个用例：报告天气、报告状态。",
+              "en": "It uses **Report weather** and **Report status**."
+            },
+            {
+              "term": "Control system",
+              "name": "控制系统",
+              "zh": "连 5 个用例：重启、关机、重新配置、省电、远程控制。",
+              "en": "It uses **Restart, Shutdown, Reconfigure, Powersave** and **Remote control**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用例描述写成一张表，有 7 栏：系统、用例、参与者、描述、触发、响应、备注。",
+              "en": "A use case description has: **System, Use case, Actors, Description, Stimulus, Response, Comments**."
+            },
+            {
+              "zh": "例子：信息系统连上卫星来要数据，是**触发**；汇总好的数据发过去，是**响应**。",
+              "en": "The request for data is the **stimulus**; sending the summary is the **response**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**actor 不一定是人**，这里两个都是别的系统。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "架构设计",
+      "en": "architectural design",
+      "pages": "13–15",
+      "gist": "弄清交互以后，找出**主要部件**和它们的交互，再用**架构模式**来组织。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "找出主要部件和它们怎么交互。",
+              "en": "Find the **major components** and their **interactions**."
+            },
+            {
+              "zh": "用架构模式来组织，比如**分层**、**客户端–服务器**。",
+              "en": "Organize them with an **architectural pattern**, such as **layered** or **client-server**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "气象站有 6 个独立的**子系统**，都接在同一条 **Communication link** 上，靠**广播消息**通信：Fault manager、Configuration manager、Power manager、Communications、Data collection、Instruments。\n其中 Data collection 里面是：**Receiver → WeatherData → Transmitter**。"
+        },
+        {
+          "type": "trap",
+          "text": "子系统之间不是一对一直接连，而是往**公共线路**上**广播（broadcast）**，要用的自己听。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "找出对象类",
+      "en": "object class identification",
+      "pages": "16",
+      "gist": "找对象类**很难**，没有万能公式，要**反复做**好几遍。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "找对象是一个**迭代**的过程，第一次很难就找对。",
+              "en": "**Object identification is an iterative process**. The first attempt is rarely right."
+            },
+            {
+              "zh": "靠的是设计者的**技能、经验、领域知识**。",
+              "en": "It depends on the designer's **skill, experience** and **domain knowledge**."
+            },
+            {
+              "zh": "**没有**“万能公式”。",
+              "en": "There is **no magic formula**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**iterative** 是一遍一遍重复改进，不是“一次做完”。选项说有固定公式、一次就能找对，都错。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "找对象类的 4 种方法",
+      "en": "approaches to identification",
+      "pages": "17",
+      "gist": "从**语法**、**实物**、**行为**、**场景**四个方向去找。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Grammatical approach",
+              "name": "语法法",
+              "zh": "看系统的**自然语言描述**，从里面的词找对象。",
+              "en": "It works from a **natural language description** of the system."
+            },
+            {
+              "term": "Tangible things",
+              "name": "看得见的实物",
+              "zh": "从应用领域里**摸得着的东西**找。",
+              "en": "Look for **tangible things** in the **application domain**."
+            },
+            {
+              "term": "Behavioural approach",
+              "name": "行为法",
+              "zh": "看**谁参与了什么行为**。",
+              "en": "Look at **who takes part in which behaviour**."
+            },
+            {
+              "term": "Scenario-based analysis",
+              "name": "场景分析",
+              "zh": "逐个场景找出对象、**属性**和**方法**。",
+              "en": "For **each scenario**, find the objects, **attributes** and **methods**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题干给“一段文字描述，圈出名词” → **grammatical**；给“温度计、气压计” → **tangible things**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "气象站的对象类",
+      "en": "weather station object classes",
+      "pages": "18–19",
+      "gist": "例子用的是“**实物**”那种方法：从硬件和数据里找出 5 个类。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "类",
+            "是什么",
+            "有什么"
+          ],
+          "rows": [
+            [
+              "**WeatherStation**",
+              {
+                "en": "the basic interface to the environment",
+                "zh": "对外的基本接口"
+              },
+              "操作对应用例：reportWeather、shutdown……"
+            ],
+            [
+              "**WeatherData**",
+              {
+                "en": "the summarized data",
+                "zh": "仪器数据的汇总"
+              },
+              "collect、summarize"
+            ],
+            [
+              "**Ground thermometer**",
+              {
+                "en": "hardware object",
+                "zh": "地面温度计"
+              },
+              "temperature"
+            ],
+            [
+              "**Anemometer**",
+              {
+                "en": "hardware object",
+                "zh": "风速计"
+              },
+              "windSpeed、windDirection"
+            ],
+            [
+              "**Barometer**",
+              {
+                "en": "hardware object",
+                "zh": "气压计"
+              },
+              "pressure、height"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**WeatherStation** 管对外的接口，**WeatherData** 管装数据（**encapsulates**）。3 个仪器类才是“硬件”对象。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "设计模型分两种",
+      "en": "structural and dynamic models",
+      "pages": "20",
+      "gist": "**结构**模型看**静态**的样子，**动态**模型看对象之间的**交互**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Structural models",
+              "name": "结构模型",
+              "zh": "用对象类和关系，描述系统的**静态结构**。",
+              "en": "They describe the **static structure**: **object classes** and **relationships**.",
+              "tag": "静态"
+            },
+            {
+              "term": "Dynamic models",
+              "name": "动态模型",
+              "zh": "描述对象之间的**动态交互**。",
+              "en": "They describe the **dynamic interactions** between objects.",
+              "tag": "动态"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**类图**是结构模型；**时序图、状态图**是动态模型。判断办法：图里有没有“先后”和“变化”，有就是动态。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "设计模型的例子",
+      "en": "examples of design models",
+      "pages": "21",
+      "gist": "3 种主要的：**子系统**（分组）、**时序**（先后）、**状态机**（状态变化）。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Subsystem models",
+              "name": "子系统模型",
+              "zh": "把对象按**逻辑**分成一组一组。",
+              "en": "They show **logical groupings** of objects.",
+              "tag": "结构"
+            },
+            {
+              "term": "Sequence models",
+              "name": "时序模型",
+              "zh": "画出对象**交互的先后顺序**。",
+              "en": "They show the **order** in which objects **interact**.",
+              "tag": "动态"
+            },
+            {
+              "term": "State machine models",
+              "name": "状态机模型",
+              "zh": "画出一个对象遇到**事件**怎么**改变状态**。",
+              "en": "They show how one object **changes its state** when **events** happen.",
+              "tag": "动态"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "还有：用例模型、聚合模型、泛化模型。",
+              "en": "Others: **use-case models, aggregation models, generalisation models**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**sequence** 看**很多**对象之间的来往；**state machine** 看**一个**对象自己的变化。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "子系统模型用“包”来画",
+      "en": "subsystem models and packages",
+      "pages": "22",
+      "gist": "画出设计怎么分成**逻辑上相关**的几组对象，UML 里用 **package**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Package",
+          "zh": "UML 里把一组东西装在一起的符号（一个带小标签的框）。",
+          "en": "In the UML, a **package** is an **encapsulation construct** used to draw subsystem models."
+        },
+        {
+          "type": "trap",
+          "text": "这是**逻辑**模型（**logical model**）。系统里对象**实际**怎么摆，可以和图上不一样。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "时序图怎么读",
+      "en": "sequence models",
+      "pages": "23–24",
+      "gist": "**横着**是对象，**竖着**是时间，从上往下读。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "图里的东西",
+            "代表什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "objects across the top",
+                "zh": "顶上横排的框"
+              },
+              "参加交互的对象"
+            ],
+            [
+              {
+                "en": "the vertical direction",
+                "zh": "竖直方向"
+              },
+              "**时间**，从上到下"
+            ],
+            [
+              {
+                "en": "labelled arrows",
+                "zh": "带文字的箭头"
+              },
+              "**交互**；箭头样式不同，交互种类就不同"
+            ],
+            [
+              {
+                "en": "a thin rectangle on a lifeline",
+                "zh": "生命线上的细长方框"
+              },
+              "这段时间由这个对象**控制**"
+            ]
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "气象站收集数据：信息系统 → :SatComms → :WeatherStation → :Commslink → :WeatherData。请求一层层传进去，summarize 以后，报告再一层层传回来。"
+        },
+        {
+          "type": "trap",
+          "text": "**thin rectangle** 不是“对象存在的时间”，而是它正在**控制（controlling object）**的时间。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "状态图",
+      "en": "state diagrams",
+      "pages": "25–26",
+      "gist": "画对象收到不同的**服务请求**时怎么反应、触发哪些**状态转换**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "是系统或对象**运行时行为**的高层模型。",
+              "en": "It is a **high-level model** of **run-time behavior**."
+            },
+            {
+              "zh": "**不用**给每个对象都画。很多对象很简单，画了只是多出**没必要的细节**。",
+              "en": "Many objects are **simple**, so a state model would only add **unnecessary detail**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "气象站：一开始是 **Shutdown**。收到 restart() 就变成 **Running**；收到 reportWeather() 就去 **Summarizing**，汇总完去 **Transmitting**，发完再回到 Running。"
+        },
+        {
+          "type": "trap",
+          "text": "箭头上的字是**事件**（restart()），框里的字是**状态**（Running）。填图时别写反。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "定好对象的接口",
+      "en": "interface specification",
+      "pages": "27–28",
+      "gist": "接口先定好，各个对象和部件就能**同时（in parallel）**设计。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "接口定了，对象和其他部件可以**并行设计**。",
+              "en": "With interfaces fixed, objects and components can be **designed in parallel**."
+            },
+            {
+              "zh": "不要把接口的**表示方式**设计出来，要**藏在对象里面**。",
+              "en": "The **representation** should be **hidden** inside the object."
+            },
+            {
+              "zh": "一个对象可以有**好几个接口**，每个是看它的方法的一个**角度**。",
+              "en": "One object may have **several interfaces**, each a **viewpoint** on its methods."
+            },
+            {
+              "zh": "UML 用**类图**来写接口，也可以用 Java。",
+              "en": "The UML uses **class diagrams** for this; **Java** is possible too."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "气象站有两个接口：**Reporting**（天气报告、状态报告）和 **Remote Control**（开关仪器、收集数据、提供数据）。图上标着 «interface»。"
+        },
+        {
+          "type": "trap",
+          "text": "接口图中间没有**属性**：接口只写**操作**，属性属于内部的表示，要藏起来。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "software design",
+      "zh": "软件设计：找出部件和关系",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "implementation",
+      "zh": "实现：把设计变成程序",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "executable",
+      "zh": "能运行的",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "inter-leaved",
+      "forms": [
+        "interleaved"
+      ],
+      "zh": "交错进行的"
+    },
+    {
+      "id": "t05",
+      "en": "software component",
+      "forms": [
+        "component"
+      ],
+      "zh": "软件部件"
+    },
+    {
+      "id": "t06",
+      "en": "off-the-shelf system",
+      "abbr": "COTS",
+      "forms": [
+        "COTS",
+        "off-the-shelf"
+      ],
+      "zh": "现成系统：买来就能用、再调整",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "configuration feature",
+      "zh": "配置功能：不改代码就能调整的地方"
+    },
+    {
+      "id": "t08",
+      "en": "object-oriented design",
+      "forms": [
+        "object-oriented"
+      ],
+      "zh": "面向对象设计"
+    },
+    {
+      "id": "t09",
+      "en": "design model",
+      "zh": "设计模型：设计时画的图",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "communication mechanism",
+      "zh": "沟通手段",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "system context",
+      "zh": "系统的环境：周围有什么"
+    },
+    {
+      "id": "t12",
+      "en": "modes of use",
+      "zh": "使用方式"
+    },
+    {
+      "id": "t13",
+      "en": "system architecture",
+      "zh": "系统架构",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "object interface",
+      "zh": "对象的接口",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "system boundary",
+      "forms": [
+        "system boundaries",
+        "boundary",
+        "boundaries"
+      ],
+      "zh": "系统边界：哪些归自己做",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "context model",
+      "forms": [
+        "system context model"
+      ],
+      "zh": "环境模型：周围有哪些系统",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "interaction model",
+      "zh": "交互模型：怎么和环境来往",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "use case",
+      "forms": [
+        "use-case"
+      ],
+      "zh": "用例：系统能帮外面做的一件事"
+    },
+    {
+      "id": "t19",
+      "en": "actor",
+      "zh": "参与者：系统外面的人或系统"
+    },
+    {
+      "id": "t20",
+      "en": "stimulus",
+      "zh": "触发：引起用例的事"
+    },
+    {
+      "id": "t21",
+      "en": "response",
+      "zh": "响应：系统的反应"
+    },
+    {
+      "id": "t22",
+      "en": "architectural pattern",
+      "zh": "架构模式：组织部件的常用办法"
+    },
+    {
+      "id": "t23",
+      "en": "layered",
+      "zh": "分层的"
+    },
+    {
+      "id": "t24",
+      "en": "client-server",
+      "zh": "客户端–服务器"
+    },
+    {
+      "id": "t25",
+      "en": "subsystem",
+      "zh": "子系统",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "broadcast",
+      "forms": [
+        "broadcasting"
+      ],
+      "zh": "广播：发出去，谁要谁听"
+    },
+    {
+      "id": "t27",
+      "en": "object class",
+      "forms": [
+        "object classes"
+      ],
+      "zh": "对象类"
+    },
+    {
+      "id": "t28",
+      "en": "object identification",
+      "zh": "找出对象",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "iterative process",
+      "forms": [
+        "iterative"
+      ],
+      "zh": "迭代过程：反复做、反复改",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "domain knowledge",
+      "zh": "领域知识：对这一行的了解"
+    },
+    {
+      "id": "t31",
+      "en": "grammatical approach",
+      "zh": "语法法：从文字描述里找对象",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "tangible things",
+      "forms": [
+        "tangible"
+      ],
+      "zh": "看得见摸得着的东西",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "behavioural approach",
+      "forms": [
+        "behavioral approach",
+        "behavioural"
+      ],
+      "zh": "行为法：看谁参与什么行为",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "scenario-based analysis",
+      "zh": "场景分析：按场景找对象",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "structural model",
+      "forms": [
+        "structural"
+      ],
+      "zh": "结构模型：静态的样子",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "dynamic model",
+      "forms": [
+        "dynamic"
+      ],
+      "zh": "动态模型：对象之间的交互",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "static structure",
+      "zh": "静态结构"
+    },
+    {
+      "id": "t38",
+      "en": "subsystem model",
+      "zh": "子系统模型：对象怎么分组",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "sequence model",
+      "forms": [
+        "sequence diagram"
+      ],
+      "zh": "时序模型：交互的先后",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "state machine model",
+      "forms": [
+        "state machine"
+      ],
+      "zh": "状态机模型：对象怎么变状态",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "aggregation model",
+      "forms": [
+        "aggregation"
+      ],
+      "zh": "聚合模型：整体和部分"
+    },
+    {
+      "id": "t42",
+      "en": "generalisation model",
+      "forms": [
+        "generalization model",
+        "generalisation",
+        "generalization"
+      ],
+      "zh": "泛化模型：类之间的继承"
+    },
+    {
+      "id": "t43",
+      "en": "association model",
+      "zh": "关联模型：类之间的联系"
+    },
+    {
+      "id": "t44",
+      "en": "class model",
+      "forms": [
+        "class diagram"
+      ],
+      "zh": "类模型"
+    },
+    {
+      "id": "t45",
+      "en": "package",
+      "zh": "包：UML 里装一组东西的框"
+    },
+    {
+      "id": "t46",
+      "en": "encapsulation",
+      "forms": [
+        "encapsulate",
+        "encapsulates"
+      ],
+      "zh": "封装：装在一起、藏起里面"
+    },
+    {
+      "id": "t47",
+      "en": "logical model",
+      "zh": "逻辑模型：不等于实际怎么摆"
+    },
+    {
+      "id": "t48",
+      "en": "lifeline",
+      "zh": "生命线：时序图里对象下面的竖线"
+    },
+    {
+      "id": "t49",
+      "en": "controlling object",
+      "zh": "正在控制的对象"
+    },
+    {
+      "id": "t50",
+      "en": "state diagram",
+      "zh": "状态图"
+    },
+    {
+      "id": "t51",
+      "en": "state transition",
+      "forms": [
+        "transition"
+      ],
+      "zh": "状态转换"
+    },
+    {
+      "id": "t52",
+      "en": "run-time behavior",
+      "forms": [
+        "run-time"
+      ],
+      "zh": "运行时的行为"
+    },
+    {
+      "id": "t53",
+      "en": "interface specification",
+      "zh": "接口说明"
+    },
+    {
+      "id": "t54",
+      "en": "validation",
+      "zh": "确认：做的是不是客户要的",
+      "spell": true
+    },
+    {
+      "id": "t55",
+      "en": "software evolution",
+      "forms": [
+        "evolution"
+      ],
+      "zh": "软件演化：用起来以后不断地改",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "acceptance test",
+      "zh": "验收测试：客户来决定收不收"
+    },
+    {
+      "id": "t57",
+      "en": "representation",
+      "zh": "表示方式：里面的数据怎么放"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "algorithm",
+      "zh": "算法"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "repair",
+      "forms": [
+        "repairing"
+      ],
+      "zh": "修理"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "generate",
+      "forms": [
+        "generated"
+      ],
+      "zh": "生成"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "vertical",
+      "zh": "竖直的"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "direction",
+      "zh": "方向"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "property",
+      "zh": "属性、性质"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "module",
+      "zh": "模块"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "monitor",
+      "zh": "监视器；监视"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "realize",
+      "forms": [
+        "realizing"
+      ],
+      "zh": "把……变成现实"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "creative",
+      "zh": "有创造性的"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "adapt",
+      "forms": [
+        "adapts",
+        "adapted"
+      ],
+      "zh": "改一改，让它适合"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "tailor",
+      "zh": "按需要改做"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "conventional",
+      "zh": "普通的、传统的"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "cost-effective",
+      "zh": "划算的"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "effort",
+      "zh": "工夫、力气"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "principal",
+      "zh": "主要的"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "wilderness",
+      "zh": "野外"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "weather station",
+      "zh": "气象站"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "associated",
+      "zh": "相关联的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "demonstrate",
+      "forms": [
+        "demonstrates"
+      ],
+      "zh": "展示出来"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "exchange",
+      "forms": [
+        "exchanges"
+      ],
+      "zh": "互相传"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "satellite",
+      "zh": "卫星"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "sensor",
+      "zh": "传感器"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "reconfigure",
+      "zh": "重新配置"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "infrastructure",
+      "zh": "基础设施"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "receiver",
+      "zh": "接收器"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "transmitter",
+      "zh": "发送器"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "magic formula",
+      "zh": "万能公式"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "rarely",
+      "zh": "很少"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "thermometer",
+      "zh": "温度计"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "anemometer",
+      "zh": "风速计"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "barometer",
+      "zh": "气压计"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "summarized",
+      "forms": [
+        "summarize"
+      ],
+      "zh": "汇总过的"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "coherent",
+      "zh": "内部连贯的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "grouping",
+      "zh": "分组"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "horizontally",
+      "zh": "水平地"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "vertically",
+      "zh": "竖直地"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "rectangle",
+      "zh": "长方形"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "unnecessary",
+      "zh": "没必要的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "relatively",
+      "zh": "比较、相对"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "in parallel",
+      "zh": "同时、并行"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "viewpoint",
+      "zh": "看的角度"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "hide",
+      "forms": [
+        "hidden"
+      ],
+      "zh": "藏起来"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "attribute",
+      "zh": "属性"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "scenario",
+      "zh": "场景"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "passenger",
+      "zh": "乘客"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "ward",
+      "zh": "病房"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "clinic",
+      "zh": "诊所"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "ready-made",
+      "zh": "现成的"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "participant",
+      "zh": "参与的人"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "construct",
+      "zh": "构件、符号"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "arrow",
+      "zh": "箭头"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stem": {
+        "en": "Which sentence describes software implementation?",
+        "zh": "哪一句说的是软件实现？"
+      },
+      "options": [
+        {
+          "en": "Identifying components and how they are related",
+          "zh": "找出部件和它们的关系",
+          "why": "这是 design（设计）。"
+        },
+        {
+          "en": "Realizing the design as a program",
+          "zh": "把设计变成程序",
+          "why": "对：realizing the design as a program。"
+        },
+        {
+          "en": "Finding out what the customer requires",
+          "zh": "弄清客户需要什么",
+          "why": "这是需求工程，在设计之前。"
+        },
+        {
+          "en": "Checking that the program meets its specification",
+          "zh": "检查程序符不符合规格",
+          "why": "这是测试和验证。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**Design** 找部件和关系，**implementation** 把设计变成程序。",
+      "pages": "3",
+      "topic": "设计和实现",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team lists the parts of a new app and decides how they relate to each other. What is the team doing?",
+            "zh": "一个团队列出新应用有哪些部分，再决定它们之间的关系。他们在做什么？"
+          },
+          "options": [
+            {
+              "en": "Software design",
+              "zh": "软件设计",
+              "why": "对：identify components and their relationships。"
+            },
+            {
+              "en": "Software implementation",
+              "zh": "软件实现",
+              "why": "还没有写程序。"
+            },
+            {
+              "en": "Software evolution",
+              "zh": "软件演化",
+              "why": "系统还没做出来，谈不上演化。"
+            },
+            {
+              "en": "Software validation",
+              "zh": "软件确认",
+              "why": "没有在检查对不对。"
+            }
+          ],
+          "answer": 0,
+          "explain": "找**部件和关系**就是 **design**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": {
+        "en": "How are design activities and implementation activities related?",
+        "zh": "设计活动和实现活动是什么关系？"
+      },
+      "options": [
+        {
+          "en": "Implementation starts only after the whole design is finished",
+          "zh": "整个设计做完，实现才开始",
+          "why": "太绝对。课件说两者总是交错。"
+        },
+        {
+          "en": "Design is done only when implementation has failed",
+          "zh": "实现失败了才做设计",
+          "why": "没有这种说法。"
+        },
+        {
+          "en": "They are always inter-leaved",
+          "zh": "它们总是交错进行",
+          "why": "对：invariably inter-leaved。"
+        },
+        {
+          "en": "They are done by two separate companies",
+          "zh": "由两家不同的公司来做",
+          "why": "课件没有这样说。"
+        }
+      ],
+      "answer": 2,
+      "explain": "课件说设计和实现**总是交错**（inter-leaved）。章末总结又说了一遍。",
+      "pages": "3, 61",
+      "topic": "设计和实现"
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "stem": {
+        "en": "Design and implementation is the stage where an ______ software system is developed.",
+        "zh": "设计和实现这个阶段，要开发出一个______的软件系统。（能运行的）"
+      },
+      "answers": [
+        "executable"
+      ],
+      "max": 1,
+      "explain": "**executable** = 能运行的。这个阶段的结果是能跑的系统，不是一份文档。",
+      "pages": "3",
+      "topic": "设计和实现"
+    },
+    {
+      "id": "q04",
+      "stem": {
+        "en": "A clinic buys a ready-made booking system and adapts it to its own needs. What does the design work mainly deal with now?",
+        "zh": "一家诊所买了现成的预约系统，再改成适合自己的。这时设计主要在处理什么？"
+      },
+      "options": [
+        {
+          "en": "Writing every module again in a conventional language",
+          "zh": "用普通编程语言把每个模块重写一遍",
+          "why": "那就是自己从头做，不是买现成的。"
+        },
+        {
+          "en": "Choosing algorithms for the inside of the system",
+          "zh": "给系统内部挑算法",
+          "why": "现成系统的内部已经做好了。"
+        },
+        {
+          "en": "Nothing, because a bought system needs no design",
+          "zh": "什么都不用做，买来的系统不用设计",
+          "why": "陷阱：设计还在，只是重点变了。"
+        },
+        {
+          "en": "How to use its configuration features",
+          "zh": "怎么用它的配置功能",
+          "why": "对：靠 configuration features 来满足需求。"
+        }
+      ],
+      "answer": 3,
+      "explain": "买 **COTS** 以后，设计的重点变成**怎么用配置功能**来满足系统需求。",
+      "trap": "“买来就不用设计”听着顺，但课件说的是设计**换了重点**。",
+      "pages": "4",
+      "topic": "COTS"
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "stem": {
+        "en": "A ready-made system that you can buy and adapt is called an off-the-______ system.",
+        "zh": "可以买来再调整的现成系统，叫 off-the-______ system。"
+      },
+      "answers": [
+        "shelf"
+      ],
+      "max": 1,
+      "explain": "**off-the-shelf** 字面意思是“从货架上直接拿”，缩写 **COTS**。",
+      "pages": "4",
+      "topic": "COTS"
+    },
+    {
+      "id": "q06",
+      "stem": {
+        "en": "Four groups in different cities are building one large system. Why should they make design models?",
+        "zh": "4 个小组在不同城市一起做一个大系统。为什么应该做设计模型？"
+      },
+      "options": [
+        {
+          "en": "Design models help the groups to communicate",
+          "zh": "设计模型能帮小组之间沟通",
+          "why": "对：important communication mechanism。"
+        },
+        {
+          "en": "Design models cost no effort to maintain",
+          "zh": "设计模型维护起来不花工夫",
+          "why": "反了：开发和维护模型都很花工夫。"
+        },
+        {
+          "en": "Design models make the final program run faster",
+          "zh": "设计模型让最后的程序跑得更快",
+          "why": "模型不影响运行速度。"
+        },
+        {
+          "en": "Design models remove the need for testing",
+          "zh": "有设计模型就不用测试",
+          "why": "没有这种说法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**大系统、不同小组**开发时，设计模型是重要的**沟通手段**（communication mechanism）。",
+      "pages": "6",
+      "topic": "面向对象设计",
+      "variants": [
+        {
+          "stem": {
+            "en": "For which kind of project may a full set of design models NOT be cost-effective?",
+            "zh": "哪种项目做全套设计模型可能不划算？"
+          },
+          "options": [
+            {
+              "en": "A large system built by several groups",
+              "zh": "几个小组做的大系统",
+              "why": "这种正好最需要。"
+            },
+            {
+              "en": "A small system built by one team",
+              "zh": "一个团队做的小系统",
+              "why": "对：小系统可能不值得。"
+            },
+            {
+              "en": "A system with many users in many countries",
+              "zh": "很多国家都有用户的系统",
+              "why": "题目看的是系统大小和开发小组。"
+            },
+            {
+              "en": "A system that must run for many years",
+              "zh": "要运行很多年的系统",
+              "why": "课件没有拿这个来判断。"
+            }
+          ],
+          "answer": 1,
+          "explain": "做模型和维护模型都**很花工夫**，对**小系统**可能不划算。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "stem": {
+        "en": "Which of these is NOT a common activity in object-oriented design processes?",
+        "zh": "哪一项不是面向对象设计过程的共同活动？"
+      },
+      "options": [
+        {
+          "en": "Designing the system architecture",
+          "zh": "设计系统架构",
+          "why": "是，第 2 件。"
+        },
+        {
+          "en": "Specifying object interfaces",
+          "zh": "定好对象的接口",
+          "why": "是，第 5 件。"
+        },
+        {
+          "en": "Running acceptance tests with users",
+          "zh": "和用户一起做验收测试",
+          "why": "对，它不是：这是测试。"
+        },
+        {
+          "en": "Identifying the principal system objects",
+          "zh": "找出主要的系统对象",
+          "why": "是，第 3 件。"
+        }
+      ],
+      "answer": 2,
+      "explain": "5 件事：**环境和用法 → 架构 → 主要对象 → 设计模型 → 接口**。",
+      "trap": "NOT 题：先把认得的 3 件去掉，剩下的就是答案。",
+      "pages": "7",
+      "topic": "设计的 5 件事",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which activity comes first in the object-oriented design process described in the course?",
+            "zh": "课上讲的面向对象设计过程，第一件事是什么？"
+          },
+          "options": [
+            {
+              "en": "Specify the interfaces of the objects",
+              "zh": "定好对象的接口",
+              "why": "这是最后一件。"
+            },
+            {
+              "en": "Develop the design models",
+              "zh": "做设计模型",
+              "why": "这是第 4 件。"
+            },
+            {
+              "en": "Identify the main objects of the system",
+              "zh": "找出系统的主要对象",
+              "why": "这是第 3 件。"
+            },
+            {
+              "en": "Define the context and the modes of use",
+              "zh": "弄清环境和用法",
+              "why": "对：先看外面。"
+            }
+          ],
+          "answer": 3,
+          "explain": "从外到内：先弄清**环境和用法**，最后才定**接口**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "gap",
+      "stem": {
+        "en": "The last common activity in object-oriented design is to specify object ______.",
+        "zh": "面向对象设计的最后一件共同活动：定好对象的______。"
+      },
+      "answers": [
+        "interfaces",
+        "interface"
+      ],
+      "max": 1,
+      "explain": "5 件事的最后一件：**Specify object interfaces**。",
+      "pages": "7",
+      "topic": "设计的 5 件事"
+    },
+    {
+      "id": "q09",
+      "stem": {
+        "en": "Designers must decide whether payment is handled by their own system or by the bank's system. What are they setting?",
+        "zh": "设计者要决定：付款由自己的系统处理，还是由银行的系统处理。他们在定什么？"
+      },
+      "options": [
+        {
+          "en": "The object classes",
+          "zh": "对象类",
+          "why": "对象类是系统里面的东西，后面才找。"
+        },
+        {
+          "en": "The system boundaries",
+          "zh": "系统的边界",
+          "why": "对：边界决定功能归谁。"
+        },
+        {
+          "en": "The design patterns",
+          "zh": "设计模式",
+          "why": "设计模式是可以重复用的解法。"
+        },
+        {
+          "en": "The state transitions",
+          "zh": "状态转换",
+          "why": "它说的是一个对象怎么变状态。"
+        }
+      ],
+      "answer": 1,
+      "explain": "弄清环境，就能**定出边界**：哪些功能自己做，哪些归别的系统。",
+      "pages": "8",
+      "topic": "系统环境和边界"
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "en": "Which model is structural and shows the other systems around the system being developed?",
+        "zh": "哪种模型是结构模型，画出正在开发的系统周围有哪些其他系统？"
+      },
+      "options": [
+        {
+          "en": "Interaction model",
+          "zh": "交互模型",
+          "why": "它是动态的，画怎么来往。"
+        },
+        {
+          "en": "State machine model",
+          "zh": "状态机模型",
+          "why": "它是动态的，画一个对象的状态。"
+        },
+        {
+          "en": "Sequence model",
+          "zh": "时序模型",
+          "why": "它是动态的，画交互的先后。"
+        },
+        {
+          "en": "System context model",
+          "zh": "系统环境模型",
+          "why": "对：structural + other systems。"
+        }
+      ],
+      "answer": 3,
+      "explain": "**Context model** = 结构 + 周围的其他系统。**Interaction model** = 动态 + 怎么来往。",
+      "trap": "题目有两个条件：**结构** + **周围的系统**，两个都要对上。",
+      "pages": "9–10",
+      "topic": "环境模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "A diagram shows how a ticket machine exchanges messages with the bank while a passenger is using it. Which model is this?",
+            "zh": "一张图画出：乘客使用售票机时，售票机怎么和银行互相发消息。这是哪种模型？"
+          },
+          "options": [
+            {
+              "en": "Interaction model",
+              "zh": "交互模型",
+              "why": "对：使用时怎么和环境来往，是动态的。"
+            },
+            {
+              "en": "System context model",
+              "zh": "系统环境模型",
+              "why": "它只画有哪些系统，不画来往的过程。"
+            },
+            {
+              "en": "Subsystem model",
+              "zh": "子系统模型",
+              "why": "它画的是对象怎么分组。"
+            },
+            {
+              "en": "Generalisation model",
+              "zh": "泛化模型",
+              "why": "它画的是类之间的继承。"
+            }
+          ],
+          "answer": 0,
+          "explain": "“使用时怎么来往” → **interaction model**，动态。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "gap",
+      "stem": {
+        "en": "An interaction model is a ______ model, because it shows what happens while the system is being used.",
+        "zh": "交互模型是一种______模型，因为它画的是系统在使用时发生的事。"
+      },
+      "answers": [
+        "dynamic"
+      ],
+      "max": 1,
+      "explain": "**context model** 是 structural，**interaction model** 是 **dynamic**。",
+      "pages": "9",
+      "topic": "交互模型"
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "en": "In the weather station use case diagram, what are the two actors?",
+        "zh": "气象站的用例图里，两个 actor 是什么？"
+      },
+      "options": [
+        {
+          "en": "Two people who repair the station",
+          "zh": "两个修气象站的人",
+          "why": "图里没有人。actor 不一定是人。"
+        },
+        {
+          "en": "Two sensors inside the station",
+          "zh": "气象站里面的两个传感器",
+          "why": "在系统里面的东西不是 actor。"
+        },
+        {
+          "en": "Two other systems outside the station",
+          "zh": "气象站外面的另外两个系统",
+          "why": "对：气象信息系统、控制系统。"
+        },
+        {
+          "en": "Two use cases that start other use cases",
+          "zh": "两个启动其他用例的用例",
+          "why": "用例是椭圆，不是 actor。"
+        }
+      ],
+      "answer": 2,
+      "explain": "两个 actor 是 **Weather information system** 和 **Control system**，都是**外部系统**。",
+      "trap": "看到 actor 就想成人，是按字面联想。",
+      "pages": "11",
+      "topic": "用例图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which use case is linked to the control system, not to the weather information system?",
+            "zh": "哪个用例连的是控制系统，不是气象信息系统？"
+          },
+          "options": [
+            {
+              "en": "Report weather",
+              "zh": "报告天气",
+              "why": "连气象信息系统。"
+            },
+            {
+              "en": "Shutdown",
+              "zh": "关机",
+              "why": "对：控制系统管重启、关机、重新配置、省电、远程控制。"
+            },
+            {
+              "en": "Report status",
+              "zh": "报告状态",
+              "why": "连气象信息系统。"
+            },
+            {
+              "en": "Both report use cases",
+              "zh": "两个报告用例都是",
+              "why": "两个都连气象信息系统。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**信息系统**要**报告**（天气、状态）；**控制系统**做**控制**（重启、关机等 5 个）。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "en": "In a use case description, the weather information system asks the station to send its data. Which field records this?",
+        "zh": "用例描述里，“气象信息系统要求气象站发送数据”写在哪一栏？"
+      },
+      "options": [
+        {
+          "en": "Stimulus",
+          "zh": "触发",
+          "why": "对：是什么引起这个用例。"
+        },
+        {
+          "en": "Response",
+          "zh": "响应",
+          "why": "响应是系统做出的反应：把汇总数据发过去。"
+        },
+        {
+          "en": "Comments",
+          "zh": "备注",
+          "why": "备注写补充说明，比如每小时报告一次。"
+        },
+        {
+          "en": "Actors",
+          "zh": "参与者",
+          "why": "这里只写谁参加，不写发生什么。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Stimulus** 是触发，**Response** 是系统的反应。",
+      "pages": "12",
+      "topic": "用例描述"
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "en": "How do the subsystems of the weather station communicate?",
+        "zh": "气象站的子系统怎么通信？"
+      },
+      "options": [
+        {
+          "en": "Each subsystem has a private link to every other one",
+          "zh": "每个子系统都有专线连到别的每一个",
+          "why": "图里只有一条公共线路。"
+        },
+        {
+          "en": "They write their data to a shared file every hour",
+          "zh": "每小时把数据写进一个共享文件",
+          "why": "课件没有这样说。"
+        },
+        {
+          "en": "They broadcast messages on a common infrastructure",
+          "zh": "在公共线路上广播消息",
+          "why": "对：图里那条 Communication link。"
+        },
+        {
+          "en": "They call each other through the satellite",
+          "zh": "通过卫星互相调用",
+          "why": "卫星是外部系统。"
+        }
+      ],
+      "answer": 2,
+      "explain": "子系统是**独立**的，往**公共线路**上**广播消息**。",
+      "pages": "13–15",
+      "topic": "架构设计",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the data collection subsystem, which object stands between the receiver and the transmitter?",
+            "zh": "在数据收集子系统里，接收器和发送器中间是哪个对象？"
+          },
+          "options": [
+            {
+              "en": "PowerManager",
+              "zh": "电源管理",
+              "why": "它是另一个子系统。"
+            },
+            {
+              "en": "Satellite",
+              "zh": "卫星",
+              "why": "它是外部系统。"
+            },
+            {
+              "en": "Barometer",
+              "zh": "气压计",
+              "why": "它是仪器类。"
+            },
+            {
+              "en": "WeatherData",
+              "zh": "气象数据",
+              "why": "对：Receiver → WeatherData → Transmitter。"
+            }
+          ],
+          "answer": 3,
+          "explain": "**Receiver → WeatherData → Transmitter**：收进来，存好，再发出去。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "en": "Which statement about identifying object classes is correct?",
+        "zh": "关于找对象类，哪个说法对？"
+      },
+      "options": [
+        {
+          "en": "A fixed formula gives the right classes every time",
+          "zh": "有固定公式，每次都给出正确的类",
+          "why": "反了：没有 magic formula。"
+        },
+        {
+          "en": "It is an iterative process",
+          "zh": "它是一个迭代的过程",
+          "why": "对：要反复做，第一次很难就对。"
+        },
+        {
+          "en": "It is usually the easiest part of the design",
+          "zh": "它通常是设计里最容易的部分",
+          "why": "反了：常常是难的部分。"
+        },
+        {
+          "en": "It needs no knowledge of the application domain",
+          "zh": "它不需要懂应用领域",
+          "why": "反了：要靠领域知识。"
+        }
+      ],
+      "answer": 1,
+      "explain": "找对象是**迭代**的，靠**技能、经验、领域知识**，没有万能公式。",
+      "pages": "16",
+      "topic": "找对象类"
+    },
+    {
+      "id": "q16",
+      "type": "gap",
+      "stem": {
+        "en": "Object identification is an ______ process: you repeat it, because the first result is rarely right.",
+        "zh": "找对象是一个______的过程：要重复做，因为第一次的结果很少是对的。"
+      },
+      "answers": [
+        "iterative"
+      ],
+      "max": 1,
+      "explain": "**iterative** = 迭代、一遍遍重复改进。",
+      "pages": "16",
+      "topic": "找对象类"
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "en": "A designer reads the written description of a library system and marks the words that could become objects. Which approach is this?",
+        "zh": "设计者读图书馆系统的文字描述，标出可以变成对象的词。这是哪种方法？"
+      },
+      "options": [
+        {
+          "en": "Behavioural approach",
+          "zh": "行为法",
+          "why": "它看谁参与了什么行为。"
+        },
+        {
+          "en": "Scenario-based analysis",
+          "zh": "场景分析",
+          "why": "它一个场景一个场景地分析。"
+        },
+        {
+          "en": "Tangible things approach",
+          "zh": "实物法",
+          "why": "它从看得见的东西出发。"
+        },
+        {
+          "en": "Grammatical approach",
+          "zh": "语法法",
+          "why": "对：用自然语言描述。"
+        }
+      ],
+      "answer": 3,
+      "explain": "从**自然语言描述**里找 → **grammatical approach**。",
+      "pages": "17",
+      "topic": "找对象类的方法",
+      "variants": [
+        {
+          "stem": {
+            "en": "To find objects for a hospital system, a designer starts from real items such as beds, monitors and wards. Which approach is this?",
+            "zh": "设计者给医院系统找对象，从床、监护仪、病房这些真实的东西开始。这是哪种方法？"
+          },
+          "options": [
+            {
+              "en": "Identification based on tangible things",
+              "zh": "从实物出发",
+              "why": "对：床和监护仪都摸得着。"
+            },
+            {
+              "en": "Grammatical approach",
+              "zh": "语法法",
+              "why": "它要有一段文字描述来分析。"
+            },
+            {
+              "en": "Behavioural approach",
+              "zh": "行为法",
+              "why": "这里没有讲行为。"
+            },
+            {
+              "en": "Scenario-based analysis",
+              "zh": "场景分析",
+              "why": "这里没有一个个场景。"
+            }
+          ],
+          "answer": 0,
+          "explain": "看得见、摸得着的东西 → **tangible things**。"
+        },
+        {
+          "stem": {
+            "en": "A designer looks at who takes part in which behaviour, and turns the participants into objects. Which approach is this?",
+            "zh": "设计者看谁参与了什么行为，把参与者变成对象。这是哪种方法？"
+          },
+          "options": [
+            {
+              "en": "Grammatical approach",
+              "zh": "语法法",
+              "why": "它分析文字描述。"
+            },
+            {
+              "en": "Behavioural approach",
+              "zh": "行为法",
+              "why": "对：看谁参与什么行为。"
+            },
+            {
+              "en": "Tangible things approach",
+              "zh": "实物法",
+              "why": "它从实物出发。"
+            },
+            {
+              "en": "Scenario-based analysis",
+              "zh": "场景分析",
+              "why": "它按场景找对象、属性、方法。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**谁参与什么行为** → **behavioural approach**。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "en": "Which weather station class encapsulates the summarized data from the instruments?",
+        "zh": "气象站的哪个类把仪器的汇总数据装在里面？"
+      },
+      "options": [
+        {
+          "en": "WeatherStation",
+          "zh": "气象站",
+          "why": "它是对外的基本接口，不是装数据的。"
+        },
+        {
+          "en": "Anemometer",
+          "zh": "风速计",
+          "why": "它是一个硬件对象，只有风速和风向。"
+        },
+        {
+          "en": "WeatherData",
+          "zh": "气象数据",
+          "why": "对：装汇总后的数据。"
+        },
+        {
+          "en": "Barometer",
+          "zh": "气压计",
+          "why": "它是一个硬件对象，只有气压和高度。"
+        }
+      ],
+      "answer": 2,
+      "explain": "**WeatherData** 装数据，**WeatherStation** 对外，3 个仪器类是**硬件**对象。",
+      "pages": "18–19",
+      "topic": "气象站的对象类"
+    },
+    {
+      "id": "q19",
+      "stem": {
+        "en": "Which pair is matched correctly?",
+        "zh": "哪一对配得对？"
+      },
+      "options": [
+        {
+          "en": "Structural model – static structure of the system",
+          "zh": "结构模型 – 系统的静态结构",
+          "why": "对：对象类和关系。"
+        },
+        {
+          "en": "Structural model – order of the messages",
+          "zh": "结构模型 – 消息的先后",
+          "why": "消息的先后是动态的。"
+        },
+        {
+          "en": "Dynamic model – classes and their relationships",
+          "zh": "动态模型 – 类和它们的关系",
+          "why": "类和关系是静态结构。"
+        },
+        {
+          "en": "Dynamic model – how objects are grouped into packages",
+          "zh": "动态模型 – 对象怎么分成包",
+          "why": "分组是结构，不是动态。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Structural = static structure**，**dynamic = interactions**。",
+      "trap": "structural 配 **static**，两个 s 开头，好记。",
+      "pages": "20",
+      "topic": "两种设计模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is a dynamic model?",
+            "zh": "下面哪个是动态模型？"
+          },
+          "options": [
+            {
+              "en": "Class model",
+              "zh": "类模型",
+              "why": "结构模型。"
+            },
+            {
+              "en": "Generalization model",
+              "zh": "泛化模型",
+              "why": "结构模型。"
+            },
+            {
+              "en": "Association model",
+              "zh": "关联模型",
+              "why": "结构模型。"
+            },
+            {
+              "en": "Sequence model",
+              "zh": "时序模型",
+              "why": "对：有先后，是动态的。"
+            }
+          ],
+          "answer": 3,
+          "explain": "章末总结：类、泛化、关联是**静态**；**时序、状态机**是**动态**。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "gap",
+      "stem": {
+        "en": "The two kinds of design models are structural models and ______ models.",
+        "zh": "设计模型有两种：结构模型和______模型。"
+      },
+      "answers": [
+        "dynamic"
+      ],
+      "max": 1,
+      "explain": "**Structural models** 和 **dynamic models**。",
+      "pages": "20",
+      "topic": "两种设计模型"
+    },
+    {
+      "id": "q21",
+      "stem": {
+        "en": "You want to show how one order object moves from Paid to Shipped when events happen. Which model fits best?",
+        "zh": "你想画出：发生事件时，一个订单对象怎么从“已付款”变成“已发货”。哪种模型最合适？"
+      },
+      "options": [
+        {
+          "en": "Subsystem model",
+          "zh": "子系统模型",
+          "why": "它画对象怎么分组。"
+        },
+        {
+          "en": "State machine model",
+          "zh": "状态机模型",
+          "why": "对：一个对象遇到事件改变状态。"
+        },
+        {
+          "en": "Sequence model",
+          "zh": "时序模型",
+          "why": "它画很多对象之间的来往先后。"
+        },
+        {
+          "en": "Aggregation model",
+          "zh": "聚合模型",
+          "why": "它画整体和部分。"
+        }
+      ],
+      "answer": 1,
+      "explain": "**一个对象** + **事件** + **状态变化** → **state machine model**。",
+      "pages": "21, 25",
+      "topic": "设计模型的例子",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which model shows logical groupings of objects into coherent subsystems?",
+            "zh": "哪种模型画出对象按逻辑分成一个个子系统？"
+          },
+          "options": [
+            {
+              "en": "State machine model",
+              "zh": "状态机模型",
+              "why": "它画状态变化。"
+            },
+            {
+              "en": "Sequence model",
+              "zh": "时序模型",
+              "why": "它画交互的先后。"
+            },
+            {
+              "en": "Subsystem model",
+              "zh": "子系统模型",
+              "why": "对：logical groupings。"
+            },
+            {
+              "en": "Use-case model",
+              "zh": "用例模型",
+              "why": "它画参与者和用例。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**logical groupings** → **subsystem model**。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "stem": {
+        "en": "Which UML construct is used to draw subsystem models?",
+        "zh": "画子系统模型用 UML 的哪种东西？"
+      },
+      "options": [
+        {
+          "en": "Lifelines",
+          "zh": "生命线",
+          "why": "时序图里的。"
+        },
+        {
+          "en": "Actors",
+          "zh": "参与者",
+          "why": "用例图里的。"
+        },
+        {
+          "en": "Transitions",
+          "zh": "转换",
+          "why": "状态图里的。"
+        },
+        {
+          "en": "Packages",
+          "zh": "包",
+          "why": "对：一种封装用的东西。"
+        }
+      ],
+      "answer": 3,
+      "explain": "子系统用 **package** 画。它是**逻辑**模型，实际怎么摆可以不同。",
+      "pages": "22",
+      "topic": "子系统模型"
+    },
+    {
+      "id": "q23",
+      "stem": {
+        "en": "In a sequence diagram, how is time shown?",
+        "zh": "时序图里，时间怎么表示？"
+      },
+      "options": [
+        {
+          "en": "Vertically, from top to bottom",
+          "zh": "竖直方向，从上到下",
+          "why": "对：模型从上往下读。"
+        },
+        {
+          "en": "Horizontally, from left to right",
+          "zh": "水平方向，从左到右",
+          "why": "横着排的是对象。"
+        },
+        {
+          "en": "By the length of each arrow",
+          "zh": "用每个箭头的长短",
+          "why": "箭头代表交互，长短没有意义。"
+        },
+        {
+          "en": "By numbers on the lifelines",
+          "zh": "用生命线上的数字",
+          "why": "图里没有这种规定。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**横排是对象，竖直是时间**，从上往下读。",
+      "pages": "23–24",
+      "topic": "时序图",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does a thin rectangle on an object's lifeline mean?",
+            "zh": "对象生命线上的细长方框是什么意思？"
+          },
+          "options": [
+            {
+              "en": "The object has been deleted from the system",
+              "zh": "对象已经从系统里删掉了",
+              "why": "不是这个意思。"
+            },
+            {
+              "en": "The object is waiting for the user to log in",
+              "zh": "对象在等用户登录",
+              "why": "不是这个意思。"
+            },
+            {
+              "en": "The object is the controlling object at that time",
+              "zh": "那段时间由这个对象控制",
+              "why": "对：controlling object。"
+            },
+            {
+              "en": "The object sends messages to itself only",
+              "zh": "对象只给自己发消息",
+              "why": "不是这个意思。"
+            }
+          ],
+          "answer": 2,
+          "explain": "**thin rectangle** = 这段时间它是**控制对象**。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": {
+        "en": "Do all objects in a system need a state diagram?",
+        "zh": "系统里的每个对象都要画状态图吗？"
+      },
+      "options": [
+        {
+          "en": "Yes, because every object responds to events",
+          "zh": "要，因为每个对象都会对事件有反应",
+          "why": "听着有理，但课件说通常不用。"
+        },
+        {
+          "en": "Yes, because the code is generated from it",
+          "zh": "要，因为代码是由它生成的",
+          "why": "课件没有这样说。"
+        },
+        {
+          "en": "No, because state diagrams show only hardware",
+          "zh": "不用，因为状态图只画硬件",
+          "why": "状态图画的是对象的行为，不限硬件。"
+        },
+        {
+          "en": "No, because many objects are relatively simple",
+          "zh": "不用，因为很多对象比较简单",
+          "why": "对：画了只是多出没必要的细节。"
+        }
+      ],
+      "answer": 3,
+      "explain": "很多对象**比较简单**，画状态图只会加上**没必要的细节**。",
+      "pages": "25–26",
+      "topic": "状态图",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the weather station state diagram, the station is in the Shutdown state. Which event moves it to Running?",
+            "zh": "气象站的状态图里，它在 Shutdown 状态。哪个事件让它变成 Running？"
+          },
+          "options": [
+            {
+              "en": "reportWeather()",
+              "zh": "报告天气",
+              "why": "它让 Running 去 Summarizing。"
+            },
+            {
+              "en": "restart()",
+              "zh": "重启",
+              "why": "对：Shutdown → Running。"
+            },
+            {
+              "en": "remoteControl()",
+              "zh": "远程控制",
+              "why": "它让 Running 去 Controlled。"
+            },
+            {
+              "en": "shutdown()",
+              "zh": "关机",
+              "why": "方向反了：Running → Shutdown。"
+            }
+          ],
+          "answer": 1,
+          "explain": "**restart()**：Shutdown → Running；**shutdown()** 正好相反。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "stem": {
+        "en": "Why should object interfaces be specified early?",
+        "zh": "为什么要早点定好对象的接口？"
+      },
+      "options": [
+        {
+          "en": "So that users can change the source code",
+          "zh": "这样用户可以改源代码",
+          "why": "和接口没有关系。"
+        },
+        {
+          "en": "So that objects can be designed in parallel",
+          "zh": "这样各个对象可以同时设计",
+          "why": "对：designed in parallel。"
+        },
+        {
+          "en": "So that each object has only one interface",
+          "zh": "这样每个对象只有一个接口",
+          "why": "错：一个对象可以有好几个接口。"
+        },
+        {
+          "en": "So that the data representation is visible to all",
+          "zh": "这样数据的表示方式大家都看得到",
+          "why": "反了：表示方式要藏起来。"
+        }
+      ],
+      "answer": 1,
+      "explain": "接口先定好，对象和部件就能**并行**设计。表示方式要**藏在对象里**。",
+      "pages": "27–28",
+      "topic": "接口",
+      "variants": [
+        {
+          "stem": {
+            "en": "What should designers do with the representation of an interface?",
+            "zh": "设计者应该怎么处理接口的表示方式？"
+          },
+          "options": [
+            {
+              "en": "Hide it in the object itself",
+              "zh": "藏在对象自己里面",
+              "why": "对：别人只看得到操作。"
+            },
+            {
+              "en": "Publish it in the user manual",
+              "zh": "写进用户手册公开",
+              "why": "反了，应该藏起来。"
+            },
+            {
+              "en": "Copy it into every other object",
+              "zh": "抄进每个别的对象",
+              "why": "这样一改就要到处改。"
+            },
+            {
+              "en": "Draw it as a sequence diagram",
+              "zh": "画成时序图",
+              "why": "UML 用类图来写接口。"
+            }
+          ],
+          "answer": 0,
+          "explain": "表示方式要**藏在对象里面**（information hiding 的想法）。"
+        }
+      ]
+    }
+  ]
+}
