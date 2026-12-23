@@ -10,7 +10,7 @@ import { allCourses, titleBar } from '../nav.js';
 export default async function home(root) {
   crumbs([]);
   const list = await allCourses();
-  // 讲解卡标了必会 / 应会的课才有“今天这一轮”。现在只有一门；以后多了，这里先拿第一门，到时候再定怎么选
+  // 讲解卡标了必会 / 应会的课才有“今天这一轮”。首页放哪一门看目录里的 today，allCourses() 已经把它排在最前
   const c = list.find(x => x.points.length);
   if (!c) { location.replace('#/courses'); return; }
 

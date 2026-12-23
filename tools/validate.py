@@ -318,6 +318,8 @@ def main():
         return report()
     courses = index.get("courses", [])
     unique_ids("courses.json", courses)
+    if index.get("today") not in [c.get("id") for c in courses if c.get("chapters")]:
+        err("courses.json", f"today（首页放哪门课）写的是 {index.get('today')}，没有这门课，或者它还没有内容")
     print(f"{'课程':<10}{'章':<8}{'讲解':>6}{'词':>6}{'题':>6}")
     for c in courses:
         need_text(f"courses.json {c.get('id')}", c, "code", "zh")

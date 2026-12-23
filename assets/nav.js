@@ -2,7 +2,7 @@
 // 只放：今天、错题本、背词、每一门课。数字只写今天要做的，不写“还差多少”。
 
 import { h, put, icon } from './dom.js';
-import { courses, course } from './content.js';
+import { courses, course, todayCourse } from './content.js';
 import { flipTheme, theme } from './look.js';
 import * as store from './store.js';
 import * as plan from './plan.js';
@@ -18,10 +18,13 @@ export function courseStats(c) {
   };
 }
 
-// 有“今天这一轮”的那门课排最前，还没有内容的排最后
+// 首页放的那门课（目录里的 today）排最前，再是别的有“今天这一轮”的课，还没有内容的排最后。
+// 首页和左边栏的“今天”都取第一门
 export async function allCourses() {
   const list = await Promise.all((await courses()).map(c => course(c.id)));
-  return list.sort((a, b) => !!b.points.length - !!a.points.length || !a.chapters.length - !b.chapters.length);
+  const today = await todayCourse();
+  const rank = c => (c.points.length ? (c.id === today ? 0 : 1) : c.chapters.length ? 2 : 3);
+  return list.sort((a, b) => rank(a) - rank(b));
 }
 
 // 明暗开关：太阳、月亮，滑块停在现在用的那一边。状态由 look.js 的 applyLook() 统一换，在设置里改了，这里也跟着变

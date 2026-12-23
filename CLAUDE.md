@@ -91,6 +91,8 @@ tools/validate.py       内容检查（会叫 check_scenes.mjs 查图，要装 n
   "chapters": [ { "id": "ch01", "no": 1, "en": "What Is Organizational Behavior?", "zh": "什么是组织行为学", "source": "课件 42 页" } ] }
 ```
 
+文件最开头的 `"today": "cmt321w"` 决定首页“今天”放哪门课。好几门课都标了 `level` 时，只看这一个字段；换课就改它，别靠调课程的先后。
+
 一周（一章）分成几份的课，另写 `groups`：`{ "name": "第 10 周", "zh": "分布式事务、加锁、死锁", "en": "…", "pic": "w10-1/n10" }`，`name` 要和 `label` 去掉 ①② 以后一样，`pic` 是这一周用哪张会动的图当封面，可以不写。
 
 `chapters` 里每一项对应一个文件 `content/<课程 id>/<章 id>.json`。不按"章"分的课用 `"label": "第 9 周"` 代替 `no`。

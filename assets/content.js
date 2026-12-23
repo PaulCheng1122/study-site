@@ -36,6 +36,8 @@ const getJSON = path => once(files, path, () => load(path));
 export async function courses() {
   return (await getJSON('content/courses.json')).courses;
 }
+// 首页“今天”放哪门课，由目录开头的 today 决定
+export const todayCourse = async () => (await getJSON('content/courses.json')).today;
 
 export function course(id) {
   return once(built, id, () => make(id)).then(c => {
