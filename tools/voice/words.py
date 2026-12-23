@@ -30,8 +30,8 @@ AS_WORD = {'OLAP': 'oh-lap', 'ROLAP': 'roh-lap', 'MOLAP': 'moh-lap', 'WOLAP': 'w
 
 # 这几个照原样写就能念对，拆开反而不对（API 拆开以后 A 会念成“呃”）
 AS_IS = {'API', 'SQL', 'DBMS', 'CPU', 'WFG', 'BSD', 'GNU', 'EC'}
-# 词表里是动词，结尾要念 -ate，不念 -it
-WHOLE = {'coordinate': 'coordinayt', 'moderate': 'moderayt'}
+# 词表里是动词：结尾要念 -ate，不念 -it；重音在后面，不在前面
+WHOLE = {'coordinate': 'coordinayt', 'moderate': 'moderayt', 'increase': 'inkrease', 'insert': 'insurt'}
 
 
 def spoken(t):

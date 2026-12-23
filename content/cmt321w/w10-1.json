@@ -921,6 +921,9 @@
     {
       "id": "t38",
       "en": "timeout",
+      "forms": [
+        "time out"
+      ],
       "zh": "超时",
       "note": "等到规定的时间还没结果"
     },
@@ -1098,6 +1101,10 @@
       "id": "w25",
       "kind": "word",
       "en": "delay",
+      "forms": [
+        "delayed",
+        "delaying"
+      ],
       "zh": "延迟"
     },
     {
@@ -1160,6 +1167,244 @@
       "kind": "word",
       "en": "decentralized manner",
       "zh": "分散的方式"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "avoid",
+      "forms": [
+        "avoided",
+        "avoiding"
+      ],
+      "zh": "避开、不让出现"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "bring",
+      "forms": [
+        "brought",
+        "bringing"
+      ],
+      "zh": "带来、拿来"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "check",
+      "forms": [
+        "checked",
+        "checking"
+      ],
+      "zh": "检查"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "get over",
+      "forms": [
+        "gets over",
+        "got over",
+        "getting over"
+      ],
+      "zh": "克服（困难）"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "go ahead",
+      "forms": [
+        "goes ahead",
+        "went ahead",
+        "going ahead"
+      ],
+      "zh": "继续做下去"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "hand",
+      "forms": [
+        "handed",
+        "handing"
+      ],
+      "zh": "递给、交给"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "introduce",
+      "forms": [
+        "introduced",
+        "introducing",
+        "introduction"
+      ],
+      "zh": "引进、开始使用"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "maximize",
+      "forms": [
+        "maximized",
+        "maximise",
+        "maximised",
+        "maximizing"
+      ],
+      "zh": "做到最大"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "miss",
+      "forms": [
+        "missed",
+        "missing"
+      ],
+      "zh": "漏掉",
+      "note": "missing 是“缺少的”"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "move",
+      "forms": [
+        "moved",
+        "moving"
+      ],
+      "zh": "移动、搬"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "occur",
+      "forms": [
+        "occurred",
+        "occurring"
+      ],
+      "zh": "发生、出现（比 happen 正式）"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "in order to",
+      "zh": "为了"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "permit",
+      "forms": [
+        "permitted",
+        "permitting"
+      ],
+      "zh": "准许"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "pick",
+      "forms": [
+        "picked",
+        "picking"
+      ],
+      "zh": "挑出来"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "receive",
+      "forms": [
+        "received",
+        "receiving"
+      ],
+      "zh": "收到"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "reduce",
+      "forms": [
+        "reduced",
+        "reducing",
+        "reduction"
+      ],
+      "zh": "减少、降低"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "schedule",
+      "forms": [
+        "scheduled",
+        "scheduling"
+      ],
+      "zh": "安排时间；调度表：事务里各步操作的先后"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "send",
+      "forms": [
+        "sent",
+        "sending"
+      ],
+      "zh": "发送"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "trace",
+      "forms": [
+        "traced",
+        "tracing"
+      ],
+      "zh": "痕迹；追踪"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "travel",
+      "forms": [
+        "travelled",
+        "travelling",
+        "traveled",
+        "traveling"
+      ],
+      "zh": "（消息、数据）传过去"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "treat",
+      "forms": [
+        "treated",
+        "treating"
+      ],
+      "zh": "对待、当成"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "in place of",
+      "zh": "代替、不用……而用"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "structured",
+      "zh": "按一定结构安排好的"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "find out",
+      "forms": [
+        "finds out",
+        "found out",
+        "finding out"
+      ],
+      "zh": "查清楚"
     }
   ],
   "questions": [

@@ -1117,7 +1117,9 @@
       "en": "roll back",
       "forms": [
         "rolled back",
-        "rollback"
+        "rollback",
+        "rolls back",
+        "rolling back"
       ],
       "zh": "回滚",
       "note": "把事务做过的修改撤销掉"
@@ -1216,6 +1218,9 @@
       "id": "w12",
       "kind": "word",
       "en": "dependence",
+      "forms": [
+        "dependent"
+      ],
       "zh": "依赖"
     },
     {
@@ -1250,6 +1255,10 @@
       "id": "w17",
       "kind": "word",
       "en": "distinguish",
+      "forms": [
+        "distinguished",
+        "distinguishing"
+      ],
       "zh": "分清、区分"
     },
     {
@@ -1325,7 +1334,9 @@
       "en": "detect",
       "forms": [
         "detects",
-        "detected"
+        "detected",
+        "detecting",
+        "detection"
       ],
       "zh": "查出、发现"
     },
@@ -1365,6 +1376,126 @@
       "kind": "word",
       "en": "arbitrary",
       "zh": "任意的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "believe",
+      "forms": [
+        "believed",
+        "believing"
+      ],
+      "zh": "相信、认为"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "catch",
+      "forms": [
+        "caught",
+        "catching"
+      ],
+      "zh": "抓住、发现"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "cover",
+      "forms": [
+        "covered",
+        "covering"
+      ],
+      "zh": "管到、包括进来"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "denote",
+      "forms": [
+        "denoted",
+        "denoting"
+      ],
+      "zh": "（用符号）表示"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "develop",
+      "forms": [
+        "developed",
+        "developing",
+        "development"
+      ],
+      "zh": "开发、发展",
+      "note": "名词 development：开发"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "optimize",
+      "forms": [
+        "optimise",
+        "optimized",
+        "optimised",
+        "optimizing",
+        "optimising",
+        "optimisation",
+        "optimization"
+      ],
+      "zh": "优化：找更快更省的做法"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "plan",
+      "forms": [
+        "planned",
+        "planning"
+      ],
+      "zh": "计划、打算"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "redraw",
+      "forms": [
+        "redrew",
+        "redrawn",
+        "redrawing"
+      ],
+      "zh": "重新画"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "suppose",
+      "forms": [
+        "supposed",
+        "supposing"
+      ],
+      "zh": "假如（举例子时用）"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "take up",
+      "forms": [
+        "takes up",
+        "took up",
+        "taking up"
+      ],
+      "zh": "占（地方）"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "carry",
+      "forms": [
+        "carries",
+        "carried",
+        "carrying"
+      ],
+      "zh": "带着"
     }
   ],
   "questions": [

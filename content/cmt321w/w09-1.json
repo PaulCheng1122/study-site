@@ -699,6 +699,9 @@
     {
       "id": "t04",
       "en": "fragmentation",
+      "forms": [
+        "fragmenting"
+      ],
       "zh": "分片",
       "note": "把关系切成片段这件事"
     },
@@ -723,7 +726,8 @@
       "en": "allocation",
       "forms": [
         "allocated",
-        "allocate"
+        "allocate",
+        "allocating"
       ],
       "zh": "分配",
       "note": "决定片段放到哪个站点"
@@ -1088,6 +1092,10 @@
       "id": "w24",
       "kind": "word",
       "en": "implement",
+      "forms": [
+        "implemented",
+        "implementing"
+      ],
       "zh": "实现、做出来"
     },
     {
@@ -1153,7 +1161,9 @@
       "kind": "word",
       "en": "query",
       "forms": [
-        "queries"
+        "queries",
+        "queried",
+        "querying"
       ],
       "zh": "查询"
     },
@@ -1193,7 +1203,9 @@
       "kind": "word",
       "en": "supplied",
       "forms": [
-        "supply"
+        "supply",
+        "supplies",
+        "supplying"
       ],
       "zh": "提供、供应"
     },
@@ -1238,7 +1250,9 @@
       "kind": "word",
       "en": "copy",
       "forms": [
-        "copies"
+        "copies",
+        "copied",
+        "copying"
       ],
       "zh": "一份拷贝"
     },
@@ -1253,9 +1267,719 @@
       "kind": "word",
       "en": "integrate",
       "forms": [
-        "integrated"
+        "integrated",
+        "integrating"
       ],
       "zh": "把几样东西合到一起"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "split",
+      "forms": [
+        "splitting"
+      ],
+      "zh": "拆开、分成几份"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "divide",
+      "forms": [
+        "divided",
+        "dividing",
+        "division"
+      ],
+      "zh": "分成几块",
+      "note": "divide A into B：把 A 分成 B"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "hold",
+      "forms": [
+        "held",
+        "holding"
+      ],
+      "zh": "存着、拿着；占着（锁）",
+      "note": "说规则 hold，是“成立”的意思"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "access",
+      "forms": [
+        "accessed",
+        "accessing"
+      ],
+      "zh": "访问：去读或者去改数据"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "exist",
+      "forms": [
+        "existed",
+        "existing",
+        "existence"
+      ],
+      "zh": "存在、有",
+      "note": "existing 是“现有的”"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "share",
+      "forms": [
+        "shared",
+        "sharing"
+      ],
+      "zh": "共用、分享"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "reach",
+      "forms": [
+        "reached",
+        "reaching"
+      ],
+      "zh": "到达、够得着"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "handle",
+      "forms": [
+        "handled",
+        "handling"
+      ],
+      "zh": "处理、管（一件事）"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "hide",
+      "forms": [
+        "hid",
+        "hidden",
+        "hiding"
+      ],
+      "zh": "藏起来、不让看见"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "add",
+      "forms": [
+        "added",
+        "adding"
+      ],
+      "zh": "加上、添加"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "allow",
+      "forms": [
+        "allowed",
+        "allowing"
+      ],
+      "zh": "允许、让……可以"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "become",
+      "forms": [
+        "became",
+        "becoming"
+      ],
+      "zh": "变成、成为"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "build",
+      "forms": [
+        "built",
+        "building"
+      ],
+      "zh": "建、造"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "carry out",
+      "forms": [
+        "carries out",
+        "carried out",
+        "carrying out"
+      ],
+      "zh": "执行、做（一件事）"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "change",
+      "forms": [
+        "changed",
+        "changing"
+      ],
+      "zh": "改变、变化"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "choose",
+      "forms": [
+        "chose",
+        "chosen",
+        "choosing"
+      ],
+      "zh": "选、选择"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "combine",
+      "forms": [
+        "combined",
+        "combining",
+        "combination"
+      ],
+      "zh": "结合在一起",
+      "note": "名词 combination：组合"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "communicate",
+      "forms": [
+        "communicated",
+        "communicating",
+        "communication"
+      ],
+      "zh": "通信、互相传消息",
+      "note": "名词 communication：通信"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "complete",
+      "forms": [
+        "completed",
+        "completing"
+      ],
+      "zh": "完整的；做完"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "connect",
+      "forms": [
+        "connected",
+        "connecting",
+        "connection"
+      ],
+      "zh": "连上、接通"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "control",
+      "forms": [
+        "controlled",
+        "controlling"
+      ],
+      "zh": "控制"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "create",
+      "forms": [
+        "created",
+        "creating",
+        "creation"
+      ],
+      "zh": "创建、造出来"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "decide",
+      "forms": [
+        "decided",
+        "deciding",
+        "decision"
+      ],
+      "zh": "决定",
+      "note": "名词 decision：决定、决策"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "describe",
+      "forms": [
+        "described",
+        "describing"
+      ],
+      "zh": "描述、说明"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "design",
+      "forms": [
+        "designed",
+        "designing"
+      ],
+      "zh": "设计"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "distribute",
+      "forms": [
+        "distributed",
+        "distributing",
+        "distribution"
+      ],
+      "zh": "分散放到各处",
+      "note": "distributed 是“分布式的”，名词 distribution：分布"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "encourage",
+      "forms": [
+        "encouraged",
+        "encouraging"
+      ],
+      "zh": "鼓励、推动"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "fail",
+      "forms": [
+        "failed",
+        "failing",
+        "failure"
+      ],
+      "zh": "失败、出故障",
+      "note": "名词 failure：故障、失败"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "fit",
+      "forms": [
+        "fitted",
+        "fitting"
+      ],
+      "zh": "合得上、正合适"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "grow",
+      "forms": [
+        "grew",
+        "grown",
+        "growing",
+        "growth"
+      ],
+      "zh": "增长、变大",
+      "note": "名词 growth：增长"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "improve",
+      "forms": [
+        "improved",
+        "improving",
+        "improvement"
+      ],
+      "zh": "改进、变得更好"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "join",
+      "forms": [
+        "joined",
+        "joining"
+      ],
+      "zh": "加入；把两张表连起来"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "keep",
+      "forms": [
+        "kept",
+        "keeping"
+      ],
+      "zh": "留着、保存；一直……"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "keep up with",
+      "forms": [
+        "keeps up with",
+        "kept up with",
+        "keeping up with",
+        "keep up"
+      ],
+      "zh": "跟得上"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "let",
+      "forms": [
+        "letting"
+      ],
+      "zh": "让"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "link",
+      "forms": [
+        "linked",
+        "linking"
+      ],
+      "zh": "把……连起来；连线"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "list",
+      "forms": [
+        "listed",
+        "listing"
+      ],
+      "zh": "列出来；清单"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "locate",
+      "forms": [
+        "located",
+        "locating",
+        "location"
+      ],
+      "zh": "位于、在（某地）",
+      "note": "名词 location：位置、地点"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "lose",
+      "forms": [
+        "lost",
+        "losing",
+        "loss"
+      ],
+      "zh": "丢失、失去",
+      "note": "名词 loss：丢失、损失"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "manage",
+      "forms": [
+        "managed",
+        "managing",
+        "management"
+      ],
+      "zh": "管理",
+      "note": "名词 management：管理、管理层"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "meet",
+      "forms": [
+        "met",
+        "meeting"
+      ],
+      "zh": "满足、达到（要求）"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "pass",
+      "forms": [
+        "passed",
+        "passing"
+      ],
+      "zh": "传给；经过、超过"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "perform",
+      "forms": [
+        "performed",
+        "performing",
+        "performance"
+      ],
+      "zh": "做、执行；表现怎么样",
+      "note": "名词 performance：性能，跑得快不快"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "place",
+      "forms": [
+        "placed",
+        "placing"
+      ],
+      "zh": "放、摆在；地方"
+    },
+    {
+      "id": "w94",
+      "kind": "word",
+      "en": "process",
+      "forms": [
+        "processed",
+        "processing"
+      ],
+      "zh": "处理；过程"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "push",
+      "forms": [
+        "pushed",
+        "pushing"
+      ],
+      "zh": "推、逼着"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "reflect",
+      "forms": [
+        "reflected",
+        "reflecting"
+      ],
+      "zh": "反映、体现"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "refuse",
+      "forms": [
+        "refused",
+        "refusing"
+      ],
+      "zh": "拒绝、不肯"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "relate",
+      "forms": [
+        "related",
+        "relating"
+      ],
+      "zh": "有关联",
+      "note": "related 是“相关的”"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "remain",
+      "forms": [
+        "remained",
+        "remaining"
+      ],
+      "zh": "还留着、仍然是",
+      "note": "remaining 是“剩下的”；remaining competitive：保持竞争力"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "remove",
+      "forms": [
+        "removed",
+        "removing",
+        "removal"
+      ],
+      "zh": "去掉、移走"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "replace",
+      "forms": [
+        "replaced",
+        "replacing"
+      ],
+      "zh": "代替、换掉"
+    },
+    {
+      "id": "w102",
+      "kind": "word",
+      "en": "report",
+      "forms": [
+        "reported",
+        "reporting"
+      ],
+      "zh": "报告、报表；做报表"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "request",
+      "forms": [
+        "requested",
+        "requesting"
+      ],
+      "zh": "请求、要（数据）"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "run",
+      "forms": [
+        "ran",
+        "running"
+      ],
+      "zh": "运行"
+    },
+    {
+      "id": "w105",
+      "kind": "word",
+      "en": "save",
+      "forms": [
+        "saved",
+        "saving"
+      ],
+      "zh": "省下；存起来"
+    },
+    {
+      "id": "w106",
+      "kind": "word",
+      "en": "separate",
+      "forms": [
+        "separated",
+        "separating",
+        "separately"
+      ],
+      "zh": "分开的、各自的；分开"
+    },
+    {
+      "id": "w107",
+      "kind": "word",
+      "en": "show",
+      "forms": [
+        "showed",
+        "shown",
+        "showing"
+      ],
+      "zh": "显示、说明"
+    },
+    {
+      "id": "w108",
+      "kind": "word",
+      "en": "sit",
+      "forms": [
+        "sat",
+        "sitting"
+      ],
+      "zh": "放在、待在（某处）"
+    },
+    {
+      "id": "w109",
+      "kind": "word",
+      "en": "slow",
+      "forms": [
+        "slowed",
+        "slowing"
+      ],
+      "zh": "慢的；拖慢"
+    },
+    {
+      "id": "w110",
+      "kind": "word",
+      "en": "spread",
+      "forms": [
+        "spreading"
+      ],
+      "zh": "散开、散布在"
+    },
+    {
+      "id": "w111",
+      "kind": "word",
+      "en": "stay",
+      "forms": [
+        "stayed",
+        "staying"
+      ],
+      "zh": "待着不变、保持"
+    },
+    {
+      "id": "w112",
+      "kind": "word",
+      "en": "store",
+      "forms": [
+        "stored",
+        "storing",
+        "storage"
+      ],
+      "zh": "存放、保存",
+      "note": "名词 storage：存储"
+    },
+    {
+      "id": "w113",
+      "kind": "word",
+      "en": "take part",
+      "forms": [
+        "takes part",
+        "took part",
+        "taking part"
+      ],
+      "zh": "参加"
+    },
+    {
+      "id": "w114",
+      "kind": "word",
+      "en": "turn",
+      "forms": [
+        "turned",
+        "turning"
+      ],
+      "zh": "变成",
+      "note": "turn A into B：把 A 变成 B"
+    },
+    {
+      "id": "w115",
+      "kind": "word",
+      "en": "cost",
+      "forms": [
+        "costing"
+      ],
+      "zh": "花（钱）；成本"
+    },
+    {
+      "id": "w116",
+      "kind": "word",
+      "en": "secure",
+      "forms": [
+        "secured",
+        "securing"
+      ],
+      "zh": "安全的；保护好"
     }
   ],
   "questions": [

@@ -916,6 +916,10 @@
       "id": "w22",
       "kind": "word",
       "en": "agree",
+      "forms": [
+        "agreed",
+        "agreeing"
+      ],
       "zh": "一致；同意"
     },
     {
@@ -977,6 +981,27 @@
         "adapts"
       ],
       "zh": "调整、适应"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "go against",
+      "forms": [
+        "goes against",
+        "went against",
+        "going against"
+      ],
+      "zh": "违背、和……相反"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "notice",
+      "forms": [
+        "noticed",
+        "noticing"
+      ],
+      "zh": "注意到、察觉"
     }
   ],
   "questions": [

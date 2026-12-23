@@ -1352,7 +1352,8 @@
       "en": "normalized",
       "forms": [
         "normalize",
-        "normalizes"
+        "normalizes",
+        "normalization"
       ],
       "zh": "规范化的：拆开，不留重复"
     },
@@ -1615,7 +1616,8 @@
       "kind": "word",
       "en": "examine",
       "forms": [
-        "examined"
+        "examined",
+        "examining"
       ],
       "zh": "仔细看"
     },
@@ -1746,6 +1748,65 @@
       "kind": "word",
       "en": "analytics",
       "zh": "数据分析"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "add up",
+      "forms": [
+        "adds up",
+        "added up",
+        "adding up"
+      ],
+      "zh": "加起来（算总数）"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "owns",
+      "forms": [
+        "owned",
+        "owning"
+      ],
+      "zh": "拥有",
+      "note": "own 当动词用"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "prepare",
+      "forms": [
+        "prepared",
+        "preparing"
+      ],
+      "zh": "准备好"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "round out",
+      "forms": [
+        "rounds out",
+        "rounded out",
+        "rounding out"
+      ],
+      "zh": "补完整"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "speed up",
+      "forms": [
+        "speeds up",
+        "speeding up"
+      ],
+      "zh": "加快"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "subject matter",
+      "zh": "讲的内容、主题"
     }
   ],
   "questions": [

@@ -1588,7 +1588,9 @@
       "kind": "word",
       "en": "assume",
       "forms": [
-        "assumes"
+        "assumes",
+        "assumed",
+        "assuming"
       ],
       "zh": "假设"
     },
@@ -1736,12 +1738,23 @@
       "id": "w52",
       "kind": "word",
       "en": "modify",
+      "forms": [
+        "modified",
+        "modifies",
+        "modifying",
+        "modification"
+      ],
       "zh": "修改"
     },
     {
       "id": "w53",
       "kind": "word",
       "en": "compete",
+      "forms": [
+        "competed",
+        "competing",
+        "competition"
+      ],
       "zh": "竞争、抢"
     },
     {
@@ -1767,6 +1780,174 @@
       "kind": "word",
       "en": "regularly",
       "zh": "定期地"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "arrive",
+      "forms": [
+        "arrived",
+        "arriving"
+      ],
+      "zh": "到、送到"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "back up",
+      "forms": [
+        "backs up",
+        "backed up",
+        "backing up",
+        "backup"
+      ],
+      "zh": "备份"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "behave",
+      "forms": [
+        "behaved",
+        "behaving"
+      ],
+      "zh": "表现、运作"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "calculate",
+      "forms": [
+        "calculated",
+        "calculating",
+        "calculation"
+      ],
+      "zh": "算、计算出来",
+      "note": "名词 calculation：计算"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "charge",
+      "forms": [
+        "charged",
+        "charging"
+      ],
+      "zh": "收费、算到……账上"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "demand",
+      "forms": [
+        "demanded",
+        "demanding"
+      ],
+      "zh": "需求；要求得到"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "limit",
+      "forms": [
+        "limiting"
+      ],
+      "zh": "限制、设上限"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "load",
+      "forms": [
+        "loaded"
+      ],
+      "zh": "把数据装进去"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "organize",
+      "forms": [
+        "organized",
+        "organised",
+        "organise",
+        "organizing",
+        "organising"
+      ],
+      "zh": "组织、安排好"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "rent",
+      "forms": [
+        "rented",
+        "renting"
+      ],
+      "zh": "租、出租"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "stress",
+      "forms": [
+        "stressed",
+        "stressing"
+      ],
+      "zh": "强调"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "summarize",
+      "forms": [
+        "summarise",
+        "summarized",
+        "summarised",
+        "summarizing"
+      ],
+      "zh": "归纳、汇总成简短的"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "switch",
+      "forms": [
+        "switched",
+        "switching"
+      ],
+      "zh": "切换",
+      "note": "switch on：打开"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "train",
+      "forms": [
+        "trained",
+        "training"
+      ],
+      "zh": "培训"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "picture",
+      "forms": [
+        "pictured",
+        "picturing"
+      ],
+      "zh": "想象出样子；画面"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "understand",
+      "forms": [
+        "understood",
+        "understanding"
+      ],
+      "zh": "看懂、明白"
     }
   ],
   "questions": [

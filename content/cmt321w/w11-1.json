@@ -685,7 +685,8 @@
       "id": "t07",
       "en": "index",
       "forms": [
-        "indexes"
+        "indexes",
+        "indexing"
       ],
       "zh": "索引",
       "note": "帮助快速找到数据的结构"
@@ -721,6 +722,10 @@
     {
       "id": "t12",
       "en": "encapsulation",
+      "forms": [
+        "encapsulate",
+        "encapsulated"
+      ],
       "zh": "封装",
       "note": "把状态和行为包在对象里，外面只看接口"
     },
@@ -1087,6 +1092,108 @@
         "libraries"
       ],
       "zh": "库（现成的代码集合）"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "capture",
+      "forms": [
+        "captured",
+        "capturing"
+      ],
+      "zh": "抓下来、记录下来"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "draw",
+      "forms": [
+        "drew",
+        "drawn",
+        "drawing"
+      ],
+      "zh": "画；取出来",
+      "note": "drawn from A：从 A 里取来的；draw no distinction：不作区分"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "outlive",
+      "forms": [
+        "outlived",
+        "outliving"
+      ],
+      "zh": "比……活得久"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "play",
+      "forms": [
+        "played",
+        "playing"
+      ],
+      "zh": "起（作用）",
+      "note": "play a role：起作用"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "put together",
+      "forms": [
+        "puts together",
+        "putting together"
+      ],
+      "zh": "拼到一起"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "return",
+      "forms": [
+        "returned",
+        "returning"
+      ],
+      "zh": "返回、交回"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "satisfy",
+      "forms": [
+        "satisfied",
+        "satisfies",
+        "satisfying"
+      ],
+      "zh": "满足（条件）"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "serve",
+      "forms": [
+        "served",
+        "serving"
+      ],
+      "zh": "为……服务；当作",
+      "note": "serve as A：当作 A 用"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "support",
+      "forms": [
+        "supported",
+        "supporting"
+      ],
+      "zh": "支持"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "viewed",
+      "zh": "被看作",
+      "note": "be viewed as A：被看作 A"
     }
   ],
   "questions": [

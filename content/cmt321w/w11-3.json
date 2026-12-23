@@ -1143,6 +1143,55 @@
       "kind": "word",
       "en": "limited",
       "zh": "有限的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "give up",
+      "forms": [
+        "gives up",
+        "gave up",
+        "given up",
+        "giving up"
+      ],
+      "zh": "放弃"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "search",
+      "forms": [
+        "searched",
+        "searching"
+      ],
+      "zh": "搜索、查找"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "shrink",
+      "forms": [
+        "shrank",
+        "shrunk",
+        "shrinking"
+      ],
+      "zh": "缩小"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "transform",
+      "forms": [
+        "transformed",
+        "transforming"
+      ],
+      "zh": "变成另一种样子"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "given",
+      "zh": "指定的、给定的；被给"
     }
   ],
   "questions": [

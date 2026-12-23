@@ -862,7 +862,8 @@
       "en": "propagate",
       "forms": [
         "propagated",
-        "propagation"
+        "propagation",
+        "propagating"
       ],
       "zh": "传播（把更新传到各个副本）"
     },
@@ -970,6 +971,10 @@
       "id": "w08",
       "kind": "word",
       "en": "prefix",
+      "forms": [
+        "prefixed",
+        "prefixing"
+      ],
       "zh": "前缀；在前面加上"
     },
     {
@@ -1093,6 +1098,246 @@
       "kind": "word",
       "en": "licence",
       "zh": "许可证、授权"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "apply",
+      "forms": [
+        "applied",
+        "applies",
+        "applying"
+      ],
+      "zh": "用上、套用；适用"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "delete",
+      "forms": [
+        "deleted",
+        "deleting",
+        "deletion"
+      ],
+      "zh": "删除"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "depend",
+      "forms": [
+        "depended",
+        "depending"
+      ],
+      "zh": "取决于、靠",
+      "note": "depend on A：取决于 A"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "ensure",
+      "forms": [
+        "ensured",
+        "ensuring"
+      ],
+      "zh": "确保"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "enter",
+      "forms": [
+        "entered",
+        "entering"
+      ],
+      "zh": "输入；进入"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "execute",
+      "forms": [
+        "executed",
+        "executing",
+        "execution"
+      ],
+      "zh": "执行",
+      "note": "名词 execution：执行"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "fix",
+      "forms": [
+        "fixed",
+        "fixing"
+      ],
+      "zh": "修好、弄对",
+      "note": "fixed 也指“固定不变的”"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "happen",
+      "forms": [
+        "happened",
+        "happening"
+      ],
+      "zh": "发生"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "lock",
+      "forms": [
+        "locked"
+      ],
+      "zh": "锁；加锁"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "make up",
+      "forms": [
+        "makes up",
+        "made up",
+        "making up"
+      ],
+      "zh": "组成、合起来就是"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "mention",
+      "forms": [
+        "mentioned",
+        "mentioning"
+      ],
+      "zh": "提到"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "offer",
+      "forms": [
+        "offered",
+        "offering"
+      ],
+      "zh": "提供（给人选、给人用）"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "order",
+      "forms": [
+        "ordered",
+        "ordering"
+      ],
+      "zh": "顺序；订单；排好顺序"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "prevent",
+      "forms": [
+        "prevented",
+        "preventing"
+      ],
+      "zh": "防止、不让发生"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "put right",
+      "forms": [
+        "puts right",
+        "putting right"
+      ],
+      "zh": "改正过来"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "select",
+      "forms": [
+        "selected",
+        "selecting"
+      ],
+      "zh": "选出来、挑选"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "undo",
+      "forms": [
+        "undid",
+        "undone",
+        "undoing",
+        "undoes"
+      ],
+      "zh": "撤销、当没做过"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "vary",
+      "forms": [
+        "varied",
+        "varies",
+        "varying"
+      ],
+      "zh": "有高有低、各不相同"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "work out",
+      "forms": [
+        "works out",
+        "worked out",
+        "working out"
+      ],
+      "zh": "算出来、想出来"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "accept",
+      "forms": [
+        "accepted",
+        "accepting"
+      ],
+      "zh": "接受、认可"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "succeed",
+      "forms": [
+        "succeeded",
+        "succeeding"
+      ],
+      "zh": "成功"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "finish",
+      "forms": [
+        "finished",
+        "finishing"
+      ],
+      "zh": "做完、结束"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "count",
+      "forms": [
+        "counted",
+        "counting"
+      ],
+      "zh": "数一数有几个"
     }
   ],
   "questions": [

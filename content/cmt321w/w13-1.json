@@ -976,7 +976,21 @@
       "id": "w21",
       "kind": "word",
       "en": "compute",
+      "forms": [
+        "computed",
+        "computing"
+      ],
       "zh": "计算"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "aggregate",
+      "forms": [
+        "aggregated",
+        "aggregating"
+      ],
+      "zh": "把很多条数据合起来算"
     }
   ],
   "questions": [

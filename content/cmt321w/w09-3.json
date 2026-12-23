@@ -1273,6 +1273,10 @@
       "id": "w11",
       "kind": "word",
       "en": "overlap",
+      "forms": [
+        "overlapping",
+        "overlapped"
+      ],
       "zh": "重叠"
     },
     {
@@ -1414,6 +1418,326 @@
         "reference"
       ],
       "zh": "被访问、被引用"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "appear",
+      "forms": [
+        "appeared",
+        "appearing"
+      ],
+      "zh": "出现"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "contain",
+      "forms": [
+        "contained",
+        "containing"
+      ],
+      "zh": "里面有、包含"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "analyze",
+      "forms": [
+        "analyse",
+        "analysed",
+        "analyzed",
+        "analysing",
+        "analyzing",
+        "analysis"
+      ],
+      "zh": "分析",
+      "note": "名词 analysis：分析"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "base",
+      "forms": [
+        "based",
+        "basing"
+      ],
+      "zh": "以……为基础；基础的",
+      "note": "based on A：以 A 为基础、根据 A"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "break",
+      "forms": [
+        "broke",
+        "broken",
+        "breaking"
+      ],
+      "zh": "打断、弄坏；违反（规则）"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "cause",
+      "forms": [
+        "caused",
+        "causing"
+      ],
+      "zh": "引起；原因"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "collect",
+      "forms": [
+        "collected",
+        "collecting",
+        "collection"
+      ],
+      "zh": "收集",
+      "note": "名词 collection：一堆、一组"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "compare",
+      "forms": [
+        "compared",
+        "comparing",
+        "comparison"
+      ],
+      "zh": "比较、对比",
+      "note": "名词 comparison：比较"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "cut",
+      "forms": [
+        "cutting"
+      ],
+      "zh": "削减；切"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "make sure",
+      "forms": [
+        "makes sure",
+        "made sure",
+        "making sure"
+      ],
+      "zh": "保证、一定做到"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "express",
+      "forms": [
+        "expressed",
+        "expressing",
+        "expression"
+      ],
+      "zh": "表达、写出来",
+      "note": "名词 expression：表达式"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "fall",
+      "forms": [
+        "fell",
+        "fallen",
+        "falling"
+      ],
+      "zh": "下降、掉下来"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "follow",
+      "forms": [
+        "followed"
+      ],
+      "zh": "跟着、接在后面；遵守"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "leave",
+      "forms": [
+        "left",
+        "leaving"
+      ],
+      "zh": "留下；让它一直是某个样子",
+      "note": "is left A：结果停在 A 的状态"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "match",
+      "forms": [
+        "matched",
+        "matching"
+      ],
+      "zh": "对得上"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "matter",
+      "forms": [
+        "mattered"
+      ],
+      "zh": "要紧、有影响"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "mix",
+      "forms": [
+        "mixed",
+        "mixing"
+      ],
+      "zh": "混在一起"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "produce",
+      "forms": [
+        "produced",
+        "producing"
+      ],
+      "zh": "做出来、产生"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "raise",
+      "forms": [
+        "raised",
+        "raising"
+      ],
+      "zh": "提高、抬高"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "refer",
+      "forms": [
+        "referred",
+        "referring"
+      ],
+      "zh": "指的是；引用、用到",
+      "note": "refer to A：指 A、用到 A"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "repeat",
+      "forms": [
+        "repeated",
+        "repeating"
+      ],
+      "zh": "重复"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "result",
+      "forms": [
+        "resulted",
+        "resulting"
+      ],
+      "zh": "结果；导致",
+      "note": "resulting 是“得出来的”"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "show up",
+      "forms": [
+        "shows up",
+        "showed up",
+        "showing up"
+      ],
+      "zh": "露面、出现在里面"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "take",
+      "forms": [
+        "took",
+        "taken",
+        "taking"
+      ],
+      "zh": "拿、取；接收；花（时间）",
+      "note": "take a query：接收一个查询"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "target",
+      "forms": [
+        "targeted",
+        "targeting"
+      ],
+      "zh": "目标；针对"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "update",
+      "forms": [
+        "updated",
+        "updating"
+      ],
+      "zh": "更新"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "weigh",
+      "forms": [
+        "weighed",
+        "weighing"
+      ],
+      "zh": "权衡、比较轻重"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "record",
+      "forms": [
+        "recorded",
+        "recording"
+      ],
+      "zh": "记下来；一条记录"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "rate",
+      "forms": [
+        "rated",
+        "rating"
+      ],
+      "zh": "评高低、打分"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "underused",
+      "zh": "没用足、闲着的"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "balanced",
+      "zh": "平均的、不偏向一边的"
     }
   ],
   "questions": [

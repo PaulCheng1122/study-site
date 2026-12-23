@@ -785,7 +785,8 @@
       "en": "convert",
       "forms": [
         "converts",
-        "converted"
+        "converted",
+        "converting"
       ],
       "zh": "转换"
     },
@@ -820,7 +821,225 @@
       "id": "w20",
       "kind": "word",
       "en": "stand for",
+      "forms": [
+        "stands for",
+        "stood for",
+        "standing for"
+      ],
       "zh": "代表"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "define",
+      "forms": [
+        "defined",
+        "defining",
+        "definition"
+      ],
+      "zh": "给出定义、规定清楚",
+      "note": "名词 definition：定义"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "extend",
+      "forms": [
+        "extended",
+        "extending",
+        "extensible"
+      ],
+      "zh": "扩展、延长",
+      "note": "extended 是“扩展过的”，extensible 是“可以扩展的”"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "belong",
+      "forms": [
+        "belonged",
+        "belonging"
+      ],
+      "zh": "属于",
+      "note": "belong to A：属于 A"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "require",
+      "forms": [
+        "required",
+        "requiring"
+      ],
+      "zh": "需要、必须有"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "aim",
+      "forms": [
+        "aimed",
+        "aiming"
+      ],
+      "zh": "目标是、想做到"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "arise",
+      "forms": [
+        "arose",
+        "arisen",
+        "arising"
+      ],
+      "zh": "冒出来（多指问题）"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "consider",
+      "forms": [
+        "considered",
+        "considering"
+      ],
+      "zh": "考虑、看作"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "deal with",
+      "forms": [
+        "deals with",
+        "dealt with",
+        "dealing with"
+      ],
+      "zh": "对付、处理好"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "differ",
+      "forms": [
+        "differed",
+        "differing"
+      ],
+      "zh": "不一样、有差别"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "expect",
+      "forms": [
+        "expected",
+        "expecting"
+      ],
+      "zh": "预计、期待"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "form",
+      "forms": [
+        "formed",
+        "forming"
+      ],
+      "zh": "组成；形式、表格"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "include",
+      "forms": [
+        "included",
+        "including"
+      ],
+      "zh": "包括、算在里面"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "increase",
+      "forms": [
+        "increased",
+        "increasing"
+      ],
+      "zh": "增加、提高"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "model",
+      "forms": [
+        "modelled",
+        "modeled",
+        "modelling",
+        "modeling"
+      ],
+      "zh": "模型；建模"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "provide",
+      "forms": [
+        "provided",
+        "providing"
+      ],
+      "zh": "提供"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "recover",
+      "forms": [
+        "recovered",
+        "recovering",
+        "recovery"
+      ],
+      "zh": "恢复（出故障以后）",
+      "note": "名词 recovery：恢复"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "set",
+      "forms": [
+        "setting"
+      ],
+      "zh": "一组；设成"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "solve",
+      "forms": [
+        "solved",
+        "solving",
+        "solution"
+      ],
+      "zh": "解决（难题）",
+      "note": "名词 solution：解决办法"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "present",
+      "forms": [
+        "presented",
+        "presenting"
+      ],
+      "zh": "给出、展示；存在的",
+      "note": "A failure is present：出了故障"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "mean",
+      "forms": [
+        "meant",
+        "meaning"
+      ],
+      "zh": "意思是、说明"
     }
   ],
   "questions": [

@@ -1358,7 +1358,8 @@
       "en": "derive",
       "forms": [
         "derives",
-        "deriving"
+        "deriving",
+        "derived"
       ],
       "zh": "派生：从已有的造出新的"
     },
@@ -1573,6 +1574,130 @@
       "kind": "word",
       "en": "engineering",
       "zh": "工程"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "bind",
+      "forms": [
+        "bound",
+        "binding"
+      ],
+      "zh": "绑到一起"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "compile",
+      "forms": [
+        "compiled",
+        "compiling"
+      ],
+      "zh": "编译：把代码翻成机器能运行的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "edit",
+      "forms": [
+        "edited",
+        "editing"
+      ],
+      "zh": "编辑、改动"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "insert",
+      "forms": [
+        "inserted",
+        "inserting",
+        "insertion"
+      ],
+      "zh": "插入"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "insist",
+      "forms": [
+        "insisted",
+        "insisting"
+      ],
+      "zh": "坚持要",
+      "note": "insist on A：一定要 A"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "install",
+      "forms": [
+        "installed",
+        "installing",
+        "installation"
+      ],
+      "zh": "安装"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "log",
+      "forms": [
+        "logged",
+        "logging"
+      ],
+      "zh": "日志；记日志"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "resolve",
+      "forms": [
+        "resolved",
+        "resolving"
+      ],
+      "zh": "解决（冲突、问题）"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "stand",
+      "forms": [
+        "stood",
+        "standing"
+      ],
+      "zh": "处在（某个位置）；站"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "tie",
+      "forms": [
+        "tied",
+        "tying"
+      ],
+      "zh": "绑在一起、紧密相关"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "validate",
+      "forms": [
+        "validated",
+        "validating",
+        "validation"
+      ],
+      "zh": "检查有没有效"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "win",
+      "forms": [
+        "won",
+        "winning"
+      ],
+      "zh": "赢得"
     }
   ],
   "questions": [
