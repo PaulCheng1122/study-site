@@ -56,7 +56,8 @@
         {
           "name": "第 8 章",
           "zh": "软件测试",
-          "en": "Software testing"
+          "en": "Software testing",
+          "pic": "ch08-1/n08"
         },
         {
           "name": "第 9 章",
@@ -101,14 +102,16 @@
           "label": "第 8 章 ①",
           "en": "Software Testing: Fundamentals and Test Design Techniques",
           "zh": "测试的目的、error / defect / failure、静态和动态、黑盒和白盒、等价类划分",
-          "source": "Lecture 8，第 1–50 页"
+          "source": "Lecture 8，第 1–50 页",
+          "scenes": true
         },
         {
           "id": "ch08-2",
           "label": "第 8 章 ②",
           "en": "Development Testing, Release Testing and User Testing",
           "zh": "单元 / 部件 / 系统测试、接口错误、发布测试、alpha / beta / 验收测试",
-          "source": "Lecture 8，第 51–83 页"
+          "source": "Lecture 8，第 51–83 页",
+          "scenes": true
         },
         {
           "id": "ch09-1",

@@ -12,7 +12,7 @@ const funnel = (tone = i => STAGE[i][2]) => ({
   ...each('n', seq(5), i => text(188, 45 + i * 48, `第 ${i + 1} 件`, tone(i) === 'dim' ? 'dim' : '', BIG)), ...each('e', seq(5), i => text(188, 64 + i * 48, STAGE[i][1], tone(i))),
 });
 export const n04 = {
-  cover: [5, '6 26 348 246'],
+  cover: [5, '-88 26 360 246'],
   frames: [
     { say: '第 1 件，先看[a:外面]：谁会用它，旁边有哪些系统。', en: 'define the [a:context] and **modes of use**', draw: { sys: box(116, 104, 128, 84, '点餐系统'), q: label(180, 156, '？', 'dim', BIG), u: disc(44, 146, 30, 'Aina', 'a'), k: tile(276, 62, 76, 40, '厨房', 'a', W), b: tile(276, 190, 76, 40, '银行', 'a', W), l0: arrow(78, 146, 112, 146, 'a'), l1: line(248, 124, 276, 96, 'a'), l2: line(248, 168, 276, 196, 'a') } },
     { say: '第 2 件，走进里面：系统分成哪[l:几大块]。', en: 'design the [l:system architecture]', draw: { ...sys(), ...parts('l') } },
