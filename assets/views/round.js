@@ -85,7 +85,7 @@ export default async function round(root, [cid], query) {
   }
 
   const inDays = key => { const n = store.point(key).due - store.today(); return n <= 1 ? '明天' : ` ${n} 天后`; };
-  const whole = (p, name = '打开这张卡') => h('details', { class: 'toc' }, h('summary', null, name), h('div', { class: 'peek' }, sheetOf(p.note, { gloss: c.gloss, once: new Set() })));
+  const whole = (p, name = '打开这张卡') => h('details', { class: 'toc' }, h('summary', null, name), h('div', { class: 'peek' }, sheetOf(p.note, { gloss: c.gloss })));
   const onEnter = fn => () => {
     const f = e => { if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey && !e.isComposing && !e.target.closest('button, a, summary, .g, .trow, textarea, input')) { e.preventDefault(); fn(); } };
     document.addEventListener('keydown', f);
@@ -136,7 +136,7 @@ export default async function round(root, [cid], query) {
       ], show.listen);
       return;
     }
-    const list = oneByOne(sheetOf(p.note, { gloss: c.gloss, once: new Set() }), { label: '看懂了，收起来', go: next });
+    const list = oneByOne(sheetOf(p.note, { gloss: c.gloss }), { label: '看懂了，收起来', go: next });
     screen([head(s), said(g, f), list.top, list.ctl], list.listen);
   }
 
@@ -172,7 +172,7 @@ export default async function round(root, [cid], query) {
     const top = head(s);
     forward();
     const then = st.steps[st.i]?.k;
-    const opt = { gloss: c.gloss, once: new Set() };
+    const opt = { gloss: c.gloss };
     screen([
       top,
       h('div', { class: 'stack-l' },

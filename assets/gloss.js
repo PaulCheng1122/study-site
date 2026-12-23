@@ -27,28 +27,27 @@ function lookup(g, text) {
 }
 
 // 把一段文字变成 DOM：**粗体**，再把词表里的词包成可点的 span。
-// gloss：课程的词表索引（不传就不标词）；kinds：只标哪几类词，比如考试模式作答前只标 ['word']；
-// once：传同一个 Set 进来，同一个词只在第一次出现时标（讲解页用，免得满屏虚线）。
-export function rich(text, { gloss = null, kinds = null, once = null } = {}) {
+// gloss：课程的词表索引（不传就不标词）；kinds：只标哪几类词，比如考试模式作答前只标 ['word']。
+// 同一个词每次出现都标：只标第一次的话，看着像有的能点、有的坏了。
+export function rich(text, { gloss = null, kinds = null } = {}) {
   const frag = document.createDocumentFragment();
   if (text == null) return frag;
   for (const part of String(text).split(/(\*\*[^*]+\*\*)/)) {
     if (!part) continue;
     const bold = part.length > 4 && part.startsWith('**') && part.endsWith('**');
     const into = bold ? frag.appendChild(document.createElement('strong')) : frag;
-    mark(into, bold ? part.slice(2, -2) : part, gloss, kinds, once);
+    mark(into, bold ? part.slice(2, -2) : part, gloss, kinds);
   }
   return frag;
 }
 
-function mark(node, text, g, kinds, once) {
+function mark(node, text, g, kinds) {
   if (!g) { node.append(text); return; }
   let last = 0;
   g.re.lastIndex = 0;
   for (let m; (m = g.re.exec(text));) {
     const v = lookup(g, m[0]);
     if (!v || (kinds && !kinds.includes(v.kind))) continue;
-    if (once) { if (once.has(v.key)) continue; once.add(v.key); }
     if (m.index > last) node.append(text.slice(last, m.index));
     node.append(h('span', { class: `g g-${v.kind}`, 'data-g': v.key, tabindex: '0', role: 'button' }, m[0]));
     last = m.index + m[0].length;

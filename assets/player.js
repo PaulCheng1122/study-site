@@ -14,7 +14,7 @@ const words = (s, opt) => s.split(/(\*\*.+?\*\*|\[\w+:.+?\])/).filter(Boolean).m
 const plain = s => s.replace(/\*\*/g, '').replace(/\[\w+:(.+?)\]/g, '$1');
 
 // 一步的两行字
-const saying = (f, gloss) => [h('div', null, words(f.say)), f.en ? h('div', { class: 'en' }, words(f.en, { gloss, once: new Set() })) : null];
+const saying = (f, gloss) => [h('div', null, words(f.say)), f.en ? h('div', { class: 'en' }, words(f.en, { gloss })) : null];
 
 // 不动的一张：第 i 步。part：只看画布的哪一块
 export function still(sc, i, part) {
@@ -83,7 +83,7 @@ export function player(sc, { title, en, gloss, done, first = null, side = () => 
   go(0);
   return {
     top: h('div', { class: 'show' },
-      h('div', { class: 'show-top' }, h('div', null, h('h1', null, title), en ? h('div', { class: 'en' }, en) : null), h('div', { class: 'show-ctl' }, where, autoBtn)),
+      h('div', { class: 'show-top' }, h('div', null, h('h1', null, title), en ? h('div', { class: 'en' }, rich(en, { gloss })) : null), h('div', { class: 'show-ctl' }, where, autoBtn)),
       h('div', { class: 'segs' }, segs),
       st.svg, say),
     ctl,

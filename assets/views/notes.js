@@ -50,7 +50,7 @@ export default async function notes(root, [cid, chid], query) {
     const last = i === ch.notes.length - 1;
     store.setPlace(place, n.id);
     history.replaceState(null, '', `#/c/${cid}/notes/${chid}?n=${n.id}`); // 刷新、收藏都回到这一张；不触发重新渲染
-    const opt = { gloss: c.gloss, once: new Set() };
+    const opt = { gloss: c.gloss };
 
     const sheet = sheetOf(n, opt, chapterLabel(ch));
     sheet.classList.toggle('hide-zh', hideZh);
@@ -108,7 +108,7 @@ export function sheetOf(n, opt, fallback = '') {
   return h('article', { class: 'sheet' },
     h('div', { class: 'sheet-meta' }, [n.pages ? `课件第 ${n.pages} 页` : fallback, LEVEL[n.level]].filter(Boolean).join(' · ')),
     h('h1', null, n.title),
-    n.en ? h('div', { class: 'sheet-en en' }, n.en) : null,
+    n.en ? h('div', { class: 'sheet-en en' }, rich(n.en, opt)) : null,
     n.gist ? h('p', { class: 'gist rich' }, rich(n.gist, opt)) : null,
     h('div', { class: 'blocks' }, (n.blocks || []).map(b => block(b, opt))));
 }
@@ -129,9 +129,9 @@ function block(b, opt) {
     case 'groups': return terms(b.groups, opt);
     case 'flow': return h('div', { class: 'flow' }, b.steps.flatMap((s, j) => [
       j ? h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→') : null,
-      h('div', { class: 'step' }, h('span', { class: 'en' }, s.en), s.zh ? h('span', { class: 'zh' }, s.zh) : null)]));
+      h('div', { class: 'step' }, h('span', { class: 'en' }, rich(s.en, opt)), s.zh ? h('span', { class: 'zh' }, s.zh) : null)]));
     case 'table': return h('div', { class: 'tbl-wrap' }, h('table', { class: b.head.length > 3 ? 'wide' : null },
-      h('thead', null, h('tr', null, b.head.map(x => h('th', null, x)))),
+      h('thead', null, h('tr', null, b.head.map(x => h('th', null, rich(x, opt))))),
       h('tbody', null, b.rows.map(r => h('tr', null, r.map(x => h('td', null, cell(x, opt))))))));
     case 'trap': return callout('is-trap', '陷阱', b.text, opt);
     case 'eg': return callout('is-eg', '例子', b.text, opt);
@@ -147,7 +147,7 @@ const callout = (kind, label, text, opt) => h('div', { class: `callout ${kind}` 
 // 表格的格子：字符串；{en, zh}（一个术语）；或者数组（一格里竖着排几项）
 function cell(x, opt) {
   if (Array.isArray(x)) return h('div', { class: 'cell-lines' }, x.map(y => h('div', null, cell(y, opt))));
-  if (x && typeof x === 'object') return [h('span', { class: 'en cell-term' }, x.en), x.zh ? h('span', { class: 'zh cell-zh' }, x.zh) : null];
+  if (x && typeof x === 'object') return [h('span', { class: 'en cell-term' }, rich(x.en, opt)), x.zh ? h('span', { class: 'zh cell-zh' }, x.zh) : null];
   return h('span', { class: 'rich' }, rich(x, opt));
 }
 
@@ -159,7 +159,7 @@ function terms(groups, opt) {
     const rows = h('div', { class: 'trows' }, g.items.map(it => row(it, opt, toggles)));
     if (!g.en && !g.zh) return rows;
     return h('section', { class: 'tgroup' },
-      h('h3', { class: 'tgroup-h' }, g.en ? h('span', { class: 'en' }, g.en) : null, g.zh ? h('span', { class: 'tgroup-zh' }, g.zh) : null),
+      h('h3', { class: 'tgroup-h' }, g.en ? h('span', { class: 'en' }, rich(g.en, opt)) : null, g.zh ? h('span', { class: 'tgroup-zh' }, g.zh) : null),
       rows);
   });
   let open = false;
@@ -176,7 +176,7 @@ function terms(groups, opt) {
 function row(it, opt, toggles) {
   const keys = [...String(it.en || '').matchAll(/\*\*([^*]+)\*\*/g)].map(m => m[1]).slice(0, 3);
   const more = it.en
-    ? h('div', { class: 'trow-more', hidden: true }, h('div', { class: 'line-en en rich' }, rich(it.en, { ...opt, once: new Set() })), sayButton(it.term))
+    ? h('div', { class: 'trow-more', hidden: true }, h('div', { class: 'line-en en rich' }, rich(it.en, opt)), sayButton(it.term))
     : null;
   const simple = !it.zh && !it.en; // 只有名字的行（比如一串标题），排得更紧一点
   const el = h('div', { class: `trow${more ? ' can' : ''}${simple ? ' simple' : ''}` },
