@@ -2,6 +2,9 @@
   "notes": [
     {
       "id": "n01",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "同构的 DDBMS 是什么意思？好在哪？", "zh": "所有站点用**同一种 DBMS 产品**。好设计、好管理，也容易一步一步扩大。", "keys": [{"zh": "同构的", "en": "homogeneous"}]},
       "title": "同构的 DDBMS",
       "en": "homogeneous DDBMS",
       "pages": "1–3",
@@ -34,6 +37,9 @@
     },
     {
       "id": "n02",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "异构的 DDBMS 是什么意思？一般什么情况下会出现？", "zh": "各站点用**不同的 DBMS 产品**，所以要翻译。一般是各站点**先建好了自己的数据库**，后来才想整合。", "keys": [{"zh": "异构的", "en": "heterogeneous"}, {"zh": "翻译", "en": "translation", "alt": ["translations"]}]},
       "title": "异构的 DDBMS",
       "en": "heterogeneous DDBMS",
       "pages": "4",
@@ -66,6 +72,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "翻译什么，用什么翻译：gateway",
       "en": "translation · gateways",
       "pages": "5",
@@ -102,6 +109,7 @@
     },
     {
       "id": "n04",
+      "level": "extra",
       "title": "开放的数据库访问和互操作",
       "en": "open database access and interoperability",
       "pages": "6–7",
@@ -155,6 +163,7 @@
     },
     {
       "id": "n05",
+      "level": "should",
       "title": "DDBMS 多出来的 6 项功能",
       "en": "functions of a DDBMS",
       "pages": "8",
@@ -203,6 +212,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "DDBMS 的参考架构：有哪些模式",
       "en": "reference architecture for a DDBMS",
       "pages": "9–10",
@@ -258,6 +268,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "全局概念模式（GCS）",
       "en": "global conceptual schema",
       "pages": "11",
@@ -296,6 +307,7 @@
     },
     {
       "id": "n08",
+      "level": "should",
       "title": "分片模式、分配模式、本地模式",
       "en": "fragmentation schema · allocation schema · local schemas",
       "pages": "12",
@@ -338,6 +350,9 @@
     },
     {
       "id": "n09",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "DDBMS 有 4 个组成部件，各管什么？", "zh": "**本地 DBMS**：管本站点的数据。**数据通信部件**：让站点之间能通信。**全局系统目录**：记着数据怎么分布。**DDBMS 部件**：整个系统的控制单元。", "keys": [{"zh": "数据通信", "en": "data communication", "alt": ["data communications"]}, {"zh": "全局系统目录", "en": "global system catalog", "alt": ["global system catalogue"]}]},
       "title": "DDBMS 的 4 个组成部件",
       "en": "components of a DDBMS",
       "pages": "13–14",
@@ -384,6 +399,7 @@
     },
     {
       "id": "n10",
+      "level": "should",
       "title": "LDBMS 部件",
       "en": "local DBMS component",
       "pages": "15",
@@ -418,6 +434,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "DC、GSC、DDBMS 三个部件",
       "en": "DC · GSC · DDBMS components",
       "pages": "16–18",
@@ -809,6 +826,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "A bank runs the same DBMS product at every one of its sites. What kind of DDBMS is this?",
         "zh": "一家银行在它的每一个站点都运行同一种 DBMS 产品。这是哪种 DDBMS？"
@@ -841,6 +859,7 @@
       "topic": "homogeneous 和 heterogeneous",
       "variants": [
         {
+          "note": "n02",
           "stem": {
             "en": "After two companies join together, one site runs a relational DBMS from one vendor and another site runs an object-oriented DBMS from a different vendor. What kind of DDBMS is this?",
             "zh": "两家公司合并以后，一个站点运行某厂商的关系型 DBMS，另一个站点运行另一家厂商的面向对象 DBMS。这是哪种 DDBMS？"
@@ -852,6 +871,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "Under what circumstances does a heterogeneous DDBMS usually arise?",
         "zh": "异构的 DDBMS 通常在什么情况下出现？"
@@ -885,6 +905,7 @@
     },
     {
       "id": "q03",
+      "note": "n01",
       "stem": {
         "en": "Which of the following is NOT a characteristic of a homogeneous DDBMS?",
         "zh": "下面哪一项不是同构 DDBMS 的特点？"
@@ -918,6 +939,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "In a heterogeneous relational system, what does a gateway do?",
         "zh": "在异构的关系型系统里，网关（gateway）做什么？"
@@ -951,6 +973,7 @@
     },
     {
       "id": "q05",
+      "note": "n03",
       "stem": {
         "en": "Two sites both have an attribute called price. At one site it includes tax; at the other it does not. Which problem of heterogeneous systems is this?",
         "zh": "两个站点都有一个叫 price 的属性。一个站点的 price 含税，另一个不含税。这是异构系统的哪个问题？"
@@ -984,6 +1007,7 @@
     },
     {
       "id": "q06",
+      "note": "n04",
       "stem": {
         "en": "Which specification lets client applications be written without knowing which vendor's DBMS they access?",
         "zh": "哪一项规范让写客户端应用时不用知道访问的是哪家厂商的 DBMS？"
@@ -1027,6 +1051,7 @@
     },
     {
       "id": "q07",
+      "note": "n04",
       "stem": {
         "en": "What is the goal of the open database access and interoperability work?",
         "zh": "开放的数据库访问和互操作这项工作的目标是什么？"
@@ -1060,6 +1085,7 @@
     },
     {
       "id": "q08",
+      "note": "n04",
       "stem": {
         "en": "The Database Interoperability (DBIOP) Consortium is working on version 3 of which standard?",
         "zh": "数据库互操作联盟（DBIOP Consortium）在做哪个标准的第 3 版？"
@@ -1093,6 +1119,7 @@
     },
     {
       "id": "q09",
+      "note": "n05",
       "stem": {
         "en": "A DDBMS must cope with the failure of a site or of a communication link. Which of its extra functions is this?",
         "zh": "DDBMS 必须应付站点故障或通信线路故障。这是它多出来的哪一项功能？"
@@ -1144,6 +1171,7 @@
     },
     {
       "id": "q10",
+      "note": "n05",
       "stem": {
         "en": "Which of the following is NOT one of the extra functions expected of a DDBMS?",
         "zh": "下面哪一项不是 DDBMS 被期望多出来的功能？"
@@ -1177,6 +1205,7 @@
     },
     {
       "id": "q11",
+      "note": "n06",
       "stem": {
         "en": "Which of the following is NOT part of the reference architecture for a DDBMS?",
         "zh": "下面哪一项不在 DDBMS 的参考架构里？"
@@ -1211,6 +1240,7 @@
     },
     {
       "id": "q12",
+      "note": "n08",
       "stem": {
         "en": "Which schema describes how the data is to be logically partitioned?",
         "zh": "哪个模式描述数据在逻辑上怎么划分？"
@@ -1263,6 +1293,7 @@
     },
     {
       "id": "q13",
+      "note": "n07",
       "stem": {
         "en": "Which statement about the global conceptual schema (GCS) is correct?",
         "zh": "关于全局概念模式（GCS），下面哪一句是对的？"
@@ -1296,6 +1327,7 @@
     },
     {
       "id": "q14",
+      "note": "n07",
       "stem": {
         "en": "Which pairing is correct?",
         "zh": "下面哪一组配对是正确的？"
@@ -1330,6 +1362,7 @@
     },
     {
       "id": "q15",
+      "note": "n09",
       "stem": {
         "en": "Which of the following is NOT one of the four major components of a DDBMS?",
         "zh": "下面哪一项不是 DDBMS 的四个主要部件之一？"
@@ -1363,6 +1396,7 @@
     },
     {
       "id": "q16",
+      "note": "n09",
       "stem": {
         "en": "Which component of a DDBMS is the software that lets all the sites communicate and holds information about sites and links?",
         "zh": "DDBMS 的哪个部件是让所有站点能互相通信的软件，并且存着站点和线路的信息？"
@@ -1422,6 +1456,7 @@
     },
     {
       "id": "q17",
+      "note": "n11",
       "stem": {
         "en": "How can the global system catalog (GSC) itself be stored?",
         "zh": "全局系统目录（GSC）自己可以怎么存放？"
@@ -1456,6 +1491,7 @@
     },
     {
       "id": "q18",
+      "note": "n10",
       "stem": {
         "en": "In a homogeneous system, what is true of the LDBMS component?",
         "zh": "在同构系统里，关于 LDBMS 部件，下面哪一句是对的？"

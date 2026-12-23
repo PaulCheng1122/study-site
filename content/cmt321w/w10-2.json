@@ -2,6 +2,7 @@
   "notes": [
     {
       "id": "n01",
+      "level": "extra",
       "title": "WFG 的例子：3 个事务、3 个站点",
       "en": "wait-for graph (WFG) example",
       "pages": "1–3",
@@ -61,6 +62,7 @@
     },
     {
       "id": "n02",
+      "level": "extra",
       "title": "每个站点自己的 WFG：都没有环",
       "en": "local WFGs",
       "pages": "4",
@@ -140,6 +142,9 @@
     },
     {
       "id": "n03",
+      "level": "must",
+      "basis": "定义",
+      "recall": {"ask": "每个站点自己的等待图都没有环，能说没有死锁吗？", "zh": "不能。要把所有本地的图**合起来**，变成全局等待图，再看有没有环。有环就是死锁。", "keys": [{"zh": "死锁", "en": "deadlock"}, {"zh": "合起来，并集", "en": "union"}]},
       "title": "合起来就有环：要看 global WFG",
       "en": "global WFG",
       "pages": "5–6",
@@ -195,6 +200,7 @@
     },
     {
       "id": "n04",
+      "level": "should",
       "title": "集中式检测：一个站点当 DDC",
       "en": "centralized deadlock detection",
       "pages": "7–8",
@@ -244,6 +250,7 @@
     },
     {
       "id": "n05",
+      "level": "should",
       "title": "层次式检测：本地 WFG 交给上一层",
       "en": "hierarchical deadlock detection",
       "pages": "9–11",
@@ -307,6 +314,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "层次式的优点和缺点",
       "en": "hierarchical: advantages and disadvantages",
       "pages": "12",
@@ -337,6 +345,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "分布式检测：外部节点 T_ext",
       "en": "distributed deadlock detection",
       "pages": "13",
@@ -369,6 +378,7 @@
     },
     {
       "id": "n08",
+      "level": "extra",
       "title": "加了 T_ext 以后，三个站点的图",
       "en": "local WFGs with the external node",
       "pages": "14",
@@ -424,6 +434,7 @@
     },
     {
       "id": "n09",
+      "level": "should",
       "title": "两条判断规则：环里有没有 T_ext",
       "en": "a cycle with or without T_ext",
       "pages": "15",
@@ -474,6 +485,7 @@
     },
     {
       "id": "n10",
+      "level": "extra",
       "title": "一步一步传图、合并，直到看出死锁",
       "en": "merging the local WFGs",
       "pages": "16–17",
@@ -529,6 +541,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "三种检测方案放在一张表里",
       "en": "centralized · hierarchical · distributed",
       "pages": "6–15",
@@ -580,6 +593,7 @@
     },
     {
       "id": "n12",
+      "level": "should",
       "title": "分布式时间戳：目标和站点标识",
       "en": "distributed timestamping",
       "pages": "18",
@@ -614,6 +628,7 @@
     },
     {
       "id": "n13",
+      "level": "extra",
       "title": "站点之间怎么对表",
       "en": "synchronizing timestamps",
       "pages": "19",
@@ -661,6 +676,9 @@
     },
     {
       "id": "n14",
+      "level": "must",
+      "basis": "往年 · 列表",
+      "recall": {"ask": "分布式系统特有的故障有哪 4 种？", "zh": "**丢消息**、**通信线路坏**、**站点坏**、**网络分割**。丢消息交给数据通信部件处理。", "keys": [{"zh": "网络分割", "en": "network partitioning"}, {"zh": "丢消息", "en": "loss of a message", "alt": ["loss of message", "message loss"]}]},
       "title": "分布式系统特有的 4 种故障",
       "en": "four types of failure",
       "pages": "20",
@@ -708,6 +726,7 @@
     },
     {
       "id": "n15",
+      "level": "should",
       "title": "网络分割：分不清是线路坏还是站点坏",
       "en": "network partitioning",
       "pages": "21",
@@ -744,6 +763,7 @@
     },
     {
       "id": "n16",
+      "level": "should",
       "title": "查询优化的前两层：分解、数据本地化",
       "en": "query decomposition · data localisation",
       "pages": "22",
@@ -780,6 +800,7 @@
     },
     {
       "id": "n17",
+      "level": "should",
       "title": "查询优化的后两层：全局优化、本地优化",
       "en": "global optimisation · local optimisation",
       "pages": "23",
@@ -812,6 +833,9 @@
     },
     {
       "id": "n18",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "分布式查询优化有 4 层，按顺序说一遍。哪一层在各个本地站点做？", "zh": "查询分解 → 数据本地化 → 全局优化 → 本地优化。只有**最后一层**在本地站点做，前三层都在控制站点。", "keys": [{"zh": "查询分解", "en": "query decomposition"}, {"zh": "全局优化", "en": "global optimisation", "alt": ["global optimization"]}]},
       "title": "4 层放在一起看",
       "en": "four layers of distributed query optimization",
       "pages": "22–24",
@@ -1346,6 +1370,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n03",
       "stem": {
         "en": "Each of three sites has built its own local WFG, and none of the three graphs contains a cycle. What can be concluded?",
         "zh": "三个站点各自建了本地等待图，三张图里都没有环。能得出什么结论？"
@@ -1380,6 +1405,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "In a wait-for graph there is an edge from T3 to T1. What does this edge mean?",
         "zh": "等待图里有一条从 T3 指向 T1 的边。这条边是什么意思？"
@@ -1414,6 +1440,7 @@
     },
     {
       "id": "q03",
+      "note": "n03",
       "stem": {
         "en": "The local WFGs are: S1 has T3 → T1, S2 has T1 → T2, and S3 has T2 → T3. What does the global WFG show?",
         "zh": "三个本地等待图是：S1 有 T3 → T1，S2 有 T1 → T2，S3 有 T2 → T3。全局等待图显示什么？"
@@ -1447,6 +1474,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "How is the global WFG defined?",
         "zh": "全局等待图是怎么定义的？"
@@ -1481,6 +1509,7 @@
     },
     {
       "id": "q05",
+      "note": "n04",
       "stem": {
         "en": "In which deadlock detection scheme is a single site appointed to construct and maintain the global WFG?",
         "zh": "在哪一种死锁检测方案里，指定一个站点来建立并维护全局等待图？"
@@ -1513,6 +1542,7 @@
       "topic": "三种死锁检测方案",
       "variants": [
         {
+          "note": "n05",
           "stem": {
             "en": "In which deadlock detection scheme does every site pass its own WFG up to a detection site on the level above?",
             "zh": "在哪一种死锁检测方案里，每个站点把本地等待图发给它上一层的死锁检测站点？"
@@ -1521,6 +1551,7 @@
           "explain": "**上一层**（above it in the hierarchy）是层次式的标志。"
         },
         {
+          "note": "n07",
           "stem": {
             "en": "Which deadlock detection scheme adds an external node to each local WFG to stand for an agent at a remote site?",
             "zh": "哪一种死锁检测方案在每个本地等待图里加一个外部节点，来代表远程站点上的代理？"
@@ -1532,6 +1563,7 @@
     },
     {
       "id": "q06",
+      "note": "n04",
       "stem": {
         "en": "Under centralized deadlock detection, how does a lock manager keep the amount of data it sends to the DDC small?",
         "zh": "在集中式死锁检测下，锁管理器怎样让发给 DDC 的数据量保持得小？"
@@ -1565,6 +1597,7 @@
     },
     {
       "id": "q07",
+      "note": "n04",
       "stem": {
         "en": "The DDC finds two cycles in the global WFG. What must it do?",
         "zh": "DDC 在全局等待图里发现两个环。它必须怎么做？"
@@ -1598,6 +1631,7 @@
     },
     {
       "id": "q08",
+      "note": "n04",
       "stem": {
         "en": "Which pair correctly gives the advantage and the disadvantage of centralized deadlock detection?",
         "zh": "下面哪一组正确地说出了集中式死锁检测的优点和缺点？"
@@ -1632,6 +1666,7 @@
     },
     {
       "id": "q09",
+      "note": "n05",
       "stem": {
         "en": "In the hierarchical scheme with eight sites, a deadlock involves only the adjacent sites S3 and S4. Which node detects it?",
         "zh": "在有八个站点的层次式方案里，一个死锁只涉及相邻的站点 S3 和 S4。哪个节点查出它？"
@@ -1697,6 +1732,7 @@
     },
     {
       "id": "q10",
+      "note": "n06",
       "stem": {
         "en": "Which of the following is NOT an advantage of hierarchical deadlock detection?",
         "zh": "下面哪一项不是层次式死锁检测的优点？"
@@ -1731,6 +1767,7 @@
     },
     {
       "id": "q11",
+      "note": "n07",
       "stem": {
         "en": "In Obermarck's method, what does the external node in a local WFG stand for?",
         "zh": "在 Obermarck 的方法里，本地等待图里的外部节点代表什么？"
@@ -1764,6 +1801,7 @@
     },
     {
       "id": "q12",
+      "note": "n08",
       "stem": {
         "en": "Transaction T1 at site S1 creates an agent at site S2. What is added to the local WFG at S1?",
         "zh": "站点 S1 上的事务 T1 在站点 S2 建了一个代理。S1 的本地等待图里要加什么？"
@@ -1798,6 +1836,7 @@
     },
     {
       "id": "q13",
+      "note": "n09",
       "stem": {
         "en": "One site's WFG has a cycle in which the external node does not appear. What does this mean?",
         "zh": "一个本地等待图里有一个不经过外部节点的环。这说明什么？"
@@ -1842,6 +1881,7 @@
     },
     {
       "id": "q14",
+      "note": "n10",
       "stem": {
         "en": "At S1 the local WFG has a cycle through the external node, and in it T1 is waiting for an agent at site S2. Where is this local WFG transmitted?",
         "zh": "S1 的本地等待图里有一个经过外部节点的环，其中 T1 在等站点 S2 上的代理。这张本地等待图要传到哪里？"
@@ -1875,6 +1915,7 @@
     },
     {
       "id": "q15",
+      "note": "n10",
       "stem": {
         "en": "After merging at S3, the graph contains the chain T3 → T1 → T2 → T3 between two external nodes. What is the conclusion?",
         "zh": "在 S3 合并以后，图里两个外部节点之间有一条链 T3 → T1 → T2 → T3。结论是什么？"
@@ -1908,6 +1949,7 @@
     },
     {
       "id": "q16",
+      "note": "n12",
       "stem": {
         "en": "What is the objective of distributed timestamping?",
         "zh": "分布式时间戳的目标是什么？"
@@ -1942,6 +1984,7 @@
     },
     {
       "id": "q17",
+      "note": "n12",
       "stem": {
         "en": "Why is the site identifier placed in the least significant position of a timestamp?",
         "zh": "为什么把站点标识放在时间戳的最低有效位？"
@@ -1975,6 +2018,7 @@
     },
     {
       "id": "q18",
+      "note": "n13",
       "stem": {
         "en": "A site whose timestamp is 40 receives a message that carries the timestamp 55. What does the site do?",
         "zh": "一个站点自己的时间戳是 40，它收到一条带着时间戳 55 的消息。这个站点怎么做？"
@@ -2008,6 +2052,7 @@
     },
     {
       "id": "q19",
+      "note": "n14",
       "stem": {
         "en": "Which of the following is NOT one of the four types of failure that are particular to distributed systems?",
         "zh": "下面哪一项不属于分布式系统特有的四种故障？"
@@ -2042,6 +2087,7 @@
     },
     {
       "id": "q20",
+      "note": "n14",
       "stem": {
         "en": "Which type of failure is assumed to be handled transparently by the Data Communication components?",
         "zh": "哪一种故障被假定由数据通信部件透明地处理？"
@@ -2076,6 +2122,7 @@
     },
     {
       "id": "q21",
+      "note": "n15",
       "stem": {
         "en": "Communication failures leave the sites in two groups. Sites inside a group can reach each other, but no site can reach a site in the other group. What is this called?",
         "zh": "通信故障把站点分成了两组。同一组里的站点互相连得上，但任何站点都连不上另一组的站点。这叫什么？"
@@ -2109,6 +2156,7 @@
     },
     {
       "id": "q22",
+      "note": "n18",
       "stem": {
         "en": "Which sequence gives the four layers of distributed query optimization in the correct order?",
         "zh": "下面哪一个顺序正确地排出了分布式查询优化的四层？"
@@ -2142,6 +2190,7 @@
     },
     {
       "id": "q23",
+      "note": "n18",
       "stem": {
         "en": "Which layer uses statistical information to find a near-optimal execution plan?",
         "zh": "哪一层用统计信息来找一个接近最优的执行计划？"
@@ -2193,6 +2242,7 @@
     },
     {
       "id": "q24",
+      "note": "n18",
       "stem": {
         "en": "Which layer of distributed query optimization is NOT run at the control site?",
         "zh": "分布式查询优化的哪一层不在控制站点运行？"
@@ -2227,6 +2277,7 @@
     },
     {
       "id": "q25",
+      "note": "n01",
       "stem": {
         "en": "In the lock tables used with wait-for graphs, what does write_lock(T2, y2) denote?",
         "zh": "在配合等待图使用的加锁表里，write_lock(T2, y2) 表示什么？"

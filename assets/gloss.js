@@ -1,6 +1,7 @@
 // 点词看中文：把正文里出现的词表词（课程术语 term、普通英语难词 word）标出来，点一下弹出中文和读音。
 
-import { h, speakerIcon, put } from './dom.js';
+import { h, icon, put } from './dom.js';
+import { say } from './voice.js';
 import * as store from './store.js';
 
 const registry = new Map(); // 词的 key → 词条
@@ -55,17 +56,9 @@ function mark(node, text, g, kinds, once) {
   if (last < text.length) node.append(text.slice(last));
 }
 
-// ---- 读音（用浏览器自带的朗读，不联网、不用装东西） ----
-export function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  u.rate = 0.85;
-  speechSynthesis.speak(u);
-}
+// ---- 读音 ----
 export function sayButton(text) {
-  return h('button', { type: 'button', class: 'say', 'aria-label': `读一遍 ${text}`, title: '读一遍', onclick: e => { e.stopPropagation(); speak(text); } }, speakerIcon());
+  return h('button', { type: 'button', class: 'say', 'aria-label': `读一遍 ${text}`, title: '读一遍', onclick: e => { e.stopPropagation(); say(text); } }, icon('sound', 18));
 }
 
 // ---- 弹出的词义卡 ----
@@ -76,6 +69,33 @@ export function closePop() {
   if (anchor) anchor.classList.remove('on');
   anchor = null;
   pop.hidden = true;
+  if (pop.parentNode !== document.body) document.body.append(pop); // 排在题目里的，收回来
+  pop.classList.remove('inline');
+}
+
+// 词义框放哪。题目里的词：右边有空就放右边；没空（手机）就排在这一句、这一项的下面，把后面的推开。都是为了不盖住题目
+function place(el) {
+  const q = el.closest('.q');
+  if (!pop.isConnected) document.body.append(pop); // 上次排在题目里，那一页已经换掉了
+  const r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = Math.max(12, Math.min(r.left + r.width / 2 - pw / 2, innerWidth - pw - 12));
+  let top = r.bottom + 8;
+  if (top + ph > innerHeight - 8 && r.top - ph - 8 > 8) top = r.top - ph - 8;
+  if (q) {
+    let edge = 0;
+    for (const x of q.querySelectorAll('.stem, .stem-zh, .opt .en, .opt .zh, .why')) { const t = document.createRange(); t.selectNodeContents(x); edge = Math.max(edge, t.getBoundingClientRect().right); }
+    if (edge + 18 + pw < innerWidth - 12) { left = edge + 18; top = Math.max(8, Math.min(r.top - 14, innerHeight - ph - 8)); }
+    else {
+      const stem = el.closest('.stem'), zh = stem?.nextElementSibling;
+      const at = stem ? (zh?.matches('.stem-zh') ? zh : stem) : el.closest('.opt') || el.closest('.explain > *') || el.parentElement;
+      pop.classList.add('inline');
+      at.after(pop);
+      pop.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+  }
+  pop.style.left = `${left}px`;
+  pop.style.top = `${top}px`;
 }
 
 function openPop(el) {
@@ -92,12 +112,7 @@ function openPop(el) {
     h('div', { class: 'pop-foot' }, h('span', { class: 'tag' }, v.kind === 'word' ? '英语词' : '课程术语'), weak),
   );
   pop.hidden = false;
-  const r = el.getBoundingClientRect();
-  const pw = pop.offsetWidth, ph = pop.offsetHeight;
-  const left = Math.max(12, Math.min(r.left + r.width / 2 - pw / 2, innerWidth - pw - 12));
-  const below = r.bottom + 8;
-  pop.style.left = `${left}px`;
-  pop.style.top = `${below + ph > innerHeight - 8 && r.top - ph - 8 > 8 ? r.top - ph - 8 : below}px`;
+  place(el);
   document.dispatchEvent(new CustomEvent('gloss', { detail: v }));
 }
 
@@ -110,6 +125,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closePop();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('g')) { e.preventDefault(); e.stopPropagation(); openPop(e.target); }
 }, true);
-addEventListener('scroll', () => { if (!pop.hidden) closePop(); }, { passive: true });
-addEventListener('resize', closePop);
+const floating = () => !pop.hidden && !pop.classList.contains('inline'); // 排在题目里的跟着一起滚，不用关
+addEventListener('scroll', () => { if (floating()) closePop(); }, { passive: true });
+let wide = innerWidth;
+addEventListener('resize', () => { if (floating() || innerWidth !== wide) closePop(); wide = innerWidth; }); // 手机一滚动，地址栏收起来也算改大小
 addEventListener('hashchange', closePop);

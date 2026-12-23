@@ -2,6 +2,7 @@
   "notes": [
     {
       "id": "n01",
+      "level": "should",
       "title": "OLAP、数据挖掘和商业智能",
       "en": "OLAP, data mining and BI",
       "pages": "1–4",
@@ -32,6 +33,7 @@
     },
     {
       "id": "n02",
+      "level": "should",
       "title": "会问“为什么”的才是 OLAP",
       "en": "who, what and why",
       "pages": "4–6",
@@ -66,6 +68,9 @@
     },
     {
       "id": "n03",
+      "level": "must",
+      "basis": "定义",
+      "recall": {"ask": "OLAP 是对什么样的数据，做什么？", "zh": "对大量**多维**数据做综合、分析、合并。看的是**汇总过**的数据，能回答“为什么”。", "keys": [{"zh": "多维的", "en": "multidimensional"}, {"zh": "汇总过的", "en": "aggregated"}]},
       "title": "OLAP 的定义",
       "en": "definition of OLAP",
       "pages": "7",
@@ -98,6 +103,7 @@
     },
     {
       "id": "n04",
+      "level": "extra",
       "title": "OLAP 用在哪些部门",
       "en": "OLAP applications",
       "pages": "8",
@@ -148,6 +154,7 @@
     },
     {
       "id": "n05",
+      "level": "extra",
       "title": "OLAP 应用要做到什么",
       "en": "what OLAP applications need",
       "pages": "9",
@@ -178,6 +185,9 @@
     },
     {
       "id": "n06",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "OLAP 的三个关键特性是什么？", "zh": "**多维视图**、**复杂计算**、**时间智能**。", "keys": [{"zh": "时间智能", "en": "time intelligence"}, {"zh": "复杂计算", "en": "complex calculations", "alt": ["complex calculation"]}]},
       "title": "三个关键特性",
       "en": "three key features",
       "pages": "10",
@@ -218,6 +228,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "特性一：多维视图",
       "en": "multidimensional view of data",
       "pages": "11–13",
@@ -252,6 +263,7 @@
     },
     {
       "id": "n08",
+      "level": "extra",
       "title": "特性二：复杂计算",
       "en": "support for complex calculations",
       "pages": "14",
@@ -282,6 +294,7 @@
     },
     {
       "id": "n09",
+      "level": "should",
       "title": "特性三：时间智能",
       "en": "time intelligence",
       "pages": "15",
@@ -316,6 +329,7 @@
     },
     {
       "id": "n10",
+      "level": "should",
       "title": "同一份数据的三种样子",
       "en": "table, matrix and cube",
       "pages": "16–18",
@@ -352,6 +366,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "立方体的一个格子",
       "en": "cells of a data cube",
       "pages": "19",
@@ -375,6 +390,9 @@
     },
     {
       "id": "n12",
+      "level": "must",
+      "basis": "往年",
+      "recall": {"ask": "四维的数据立方体画不出来，那怎么看它？", "zh": "看成**一系列三维立方体**：第四个维度的每个值，对应一个三维立方体。", "keys": [{"zh": "四维的", "en": "four-dimensional"}]},
       "title": "四维怎么画",
       "en": "a four-dimensional cube",
       "pages": "20",
@@ -401,6 +419,7 @@
     },
     {
       "id": "n13",
+      "level": "should",
       "title": "立方体的格",
       "en": "lattice of cuboids",
       "pages": "21–22",
@@ -470,6 +489,7 @@
     },
     {
       "id": "n14",
+      "level": "should",
       "title": "维度层次",
       "en": "dimensional hierarchy",
       "pages": "23–24",
@@ -518,6 +538,9 @@
     },
     {
       "id": "n15",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "上卷和下钻，各往哪个方向走？", "zh": "**上卷**：越看越粗，比如城市 → 国家。**下钻**：越看越细，比如季度 → 月。减少一个维度也是上卷，加一个维度也是下钻。", "keys": [{"zh": "上卷", "en": "roll-up"}, {"zh": "下钻", "en": "drill-down"}]},
       "title": "上卷和下钻",
       "en": "roll-up and drill-down",
       "pages": "25–27",
@@ -552,6 +575,9 @@
     },
     {
       "id": "n16",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "切片和切块差在哪？旋转呢？", "zh": "**切片**只在**一个**维度上选。**切块**在**两个或更多**维度上选。**旋转**是换个方向看，数据不变。", "keys": [{"zh": "切片", "en": "slice", "alt": ["slicing"]}, {"zh": "切块", "en": "dice", "alt": ["dicing"]}]},
       "title": "切片、切块、旋转",
       "en": "slice, dice and pivot",
       "pages": "28–30",
@@ -956,6 +982,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "Why are OLAP and data mining described as complementary technologies?",
         "zh": "为什么说 OLAP 和数据挖掘是互补的技术？"
@@ -989,6 +1016,7 @@
     },
     {
       "id": "q02",
+      "note": "n01",
       "stem": {
         "en": "A data warehouse used together with OLAP and data mining tools is called…",
         "zh": "数据仓库和 OLAP、数据挖掘工具一起用，合称……"
@@ -1022,6 +1050,7 @@
     },
     {
       "id": "q03",
+      "note": "n02",
       "stem": {
         "en": "Which question needs OLAP, not just a general-purpose query tool?",
         "zh": "哪个问题需要 OLAP，光用通用查询工具不够？"
@@ -1055,6 +1084,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "OLAP gives quick access to information by using a multidimensional view of what kind of data?",
         "zh": "OLAP 用哪种数据的多维视图，让人快速拿到信息？"
@@ -1088,6 +1118,7 @@
     },
     {
       "id": "q05",
+      "note": "n04",
       "stem": {
         "en": "Defect analysis is an OLAP application in which functional area?",
         "zh": "缺陷分析是哪个部门的 OLAP 应用？"
@@ -1153,6 +1184,7 @@
     },
     {
       "id": "q06",
+      "note": "n05",
       "stem": {
         "en": "Why must the data model of an OLAP application be flexible?",
         "zh": "为什么 OLAP 应用的数据模型一定要灵活？"
@@ -1186,6 +1218,7 @@
     },
     {
       "id": "q07",
+      "note": "n06",
       "stem": {
         "en": "Which of the following is NOT one of the three key features that all OLAP applications need?",
         "zh": "下面哪一个“不是”所有 OLAP 应用都要有的三个关键特性之一？"
@@ -1219,6 +1252,7 @@
     },
     {
       "id": "q08",
+      "note": "n07",
       "stem": {
         "en": "How should the database design behind a multidimensional view treat the dimensions?",
         "zh": "支撑多维视图的数据库设计，应该怎么对待各个维度？"
@@ -1252,6 +1286,7 @@
     },
     {
       "id": "q09",
+      "note": "n07",
       "stem": {
         "en": "What should an OLAP system hide from its users as much as possible?",
         "zh": "OLAP 系统应该尽量把什么藏起来，不让用户看到？"
@@ -1285,6 +1320,7 @@
     },
     {
       "id": "q10",
+      "note": "n08",
       "stem": {
         "en": "The way OLAP software performs calculations should be clear and nonprocedural. What does nonprocedural mean here?",
         "zh": "OLAP 软件做计算的方式要清楚、非过程式。这里的非过程式是什么意思？"
@@ -1318,6 +1354,7 @@
     },
     {
       "id": "q11",
+      "note": "n09",
       "stem": {
         "en": "A manager compares sales in this May with sales in May last year. Which OLAP feature is used?",
         "zh": "经理把今年五月的销售和去年五月的比。用到了 OLAP 的哪个特性？"
@@ -1383,6 +1420,7 @@
     },
     {
       "id": "q12",
+      "note": "n10",
       "stem": {
         "en": "Sales revenue is stored by city and by quarter. Which representation fits this data most naturally?",
         "zh": "销售收入按城市和季度来存。哪种表示最适合这份数据？"
@@ -1449,6 +1487,7 @@
     },
     {
       "id": "q13",
+      "note": "n11",
       "stem": {
         "en": "What does one cell of a data cube contain?",
         "zh": "数据立方体的一个格子里放什么？"
@@ -1482,6 +1521,7 @@
     },
     {
       "id": "q14",
+      "note": "n12",
       "stem": {
         "en": "In OLAP, how many dimensions can a data cube have?",
         "zh": "在 OLAP 里，数据立方体可以有几个维度？"
@@ -1515,6 +1555,7 @@
     },
     {
       "id": "q15",
+      "note": "n13",
       "stem": {
         "en": "In a lattice of cuboids for four dimensions, which cuboid holds the most detailed data?",
         "zh": "四个维度的立方体格里，哪个 cuboid 的数据最详细？"
@@ -1581,6 +1622,7 @@
     },
     {
       "id": "q16",
+      "note": "n13",
       "stem": {
         "en": "What is a cuboid in a lattice of cuboids?",
         "zh": "在立方体的格里，cuboid 是什么？"
@@ -1614,6 +1656,7 @@
     },
     {
       "id": "q17",
+      "note": "n14",
       "stem": {
         "en": "Which statement about dimensional hierarchies is correct?",
         "zh": "关于维度层次，哪句对？"
@@ -1680,6 +1723,7 @@
     },
     {
       "id": "q18",
+      "note": "n15",
       "stem": {
         "en": "A user changes the view from sales per city to sales per country. Which operation is this?",
         "zh": "用户把“每个城市的销售”换成“每个国家的销售”。这是哪种操作？"
@@ -1745,6 +1789,7 @@
     },
     {
       "id": "q19",
+      "note": "n15",
       "stem": {
         "en": "Sales are shown per quarter. The user wants to see them per month. Which operation is needed?",
         "zh": "销售按季度显示。用户想看每个月的。要用哪种操作？"
@@ -1779,6 +1824,7 @@
     },
     {
       "id": "q20",
+      "note": "n16",
       "stem": {
         "en": "From a cube of location, time and item, a user keeps only the data for quarter Q1. Which operation is this?",
         "zh": "从位置、时间、商品的立方体里，用户只留 Q1 季度的数据。这是哪种操作？"
@@ -1844,6 +1890,7 @@
     },
     {
       "id": "q21",
+      "note": "n16",
       "stem": {
         "en": "Which operation gives another view of the same data by rotating it?",
         "zh": "哪种操作把数据转个方向，换一种看法，数据还是同一份？"

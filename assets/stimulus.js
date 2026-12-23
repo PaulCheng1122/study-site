@@ -1,8 +1,9 @@
 // 题目带的材料：阅读文章（passage），或者一段录音（audio）。
-// 录音不是录好的文件，是让浏览器把录音稿读出来（speechSynthesis）：不用联网、不用存音频。
-// 声音不如真人，只能练基本功（听数字、拼写、日期）；真题的口音和语速它替代不了。
+// 录音是电脑合成的，一句一个文件，放在 audio/（怎么录见 CLAUDE.md）。
+// 只能练基本功（听数字、拼写、日期）；真题的口音和语速它替代不了。
 
 import { h, seg } from './dom.js';
+import { talk, hush } from './voice.js';
 import { rich } from './gloss.js';
 
 const LETTERS = 'ABCDEFGHIJKL';
@@ -31,63 +32,21 @@ export function passagePane(p, { opt, at } = {}) {
   return { pane, target };
 }
 
-// ---- 朗读 ----
-// 优先用系统自带的好声音；两个说话人尽量用两个不同的声音，找不到就用音调区分。
-const GOOD = ['Daniel', 'Karen', 'Samantha', 'Moira', 'Tessa', 'Serena', 'Kate', 'Oliver', 'Rishi', 'Alex',
-  'Microsoft Sonia', 'Microsoft Ryan', 'Microsoft Libby', 'Microsoft Hazel', 'Microsoft George', 'Microsoft Susan', 'Microsoft Zira', 'Microsoft David', 'Microsoft Mark',
-  'Google UK English Female', 'Google UK English Male', 'Google US English'];
-
-function pickVoices() {
-  const all = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang));
-  const rank = v => { const i = GOOD.findIndex(n => v.name.startsWith(n)); return i < 0 ? 999 : i; };
-  const good = all.filter(v => rank(v) < 999).sort((a, b) => (b.localService - a.localService) || (rank(a) - rank(b)));
-  return good.length ? good : all.slice(0, 1);
-}
-
-export function stopSpeaking() {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-}
-
-// lines: [{ who, text }]。返回 false 表示这个浏览器不能朗读。
-export function speakLines(lines, rate = 1, ondone) {
-  if (!('speechSynthesis' in window)) return false;
-  const busy = speechSynthesis.speaking || speechSynthesis.pending;
-  stopSpeaking();
-  const voices = pickVoices();
-  const people = [...new Set(lines.map(l => l.who || ''))];
-  let started = false; // 有的浏览器（比如内嵌的预览窗口）假装读完了，其实没出声
-  const go = () => lines.forEach((l, n) => {
-    const u = new SpeechSynthesisUtterance(l.text);
-    const k = people.indexOf(l.who || '');
-    const v = voices.length ? voices[k % voices.length] : null;
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
-    if (voices.length < 2 && people.length > 1) u.pitch = k % 2 ? 1.3 : 0.9;
-    u.rate = 0.95 * rate;
-    u.onstart = () => { started = true; };
-    if (n === lines.length - 1 && ondone) u.onend = u.onerror = () => ondone(started);
-    speechSynthesis.speak(u);
-  });
-  // 正在读的时候重播：有的浏览器刚 cancel 完马上 speak 会丢掉第一句，所以等一下
-  if (busy) setTimeout(go, 150); else go();
-  return true;
-}
-
 // at: { line: 第几句（从 0 数）, text: 那一句里的原话 }；revealed：答完才显示录音稿
 export function audioPane(a, { opt, at, revealed = false, onplay } = {}) {
   let rate = 1, plays = 0;
   const count = h('span', { class: 'muted small' });
   const play = h('button', { type: 'button', class: 'btn primary', onclick: () => {
-    const ok = speakLines(a.lines, rate, heard => {
+    talk(a, rate, heard => {
       play.textContent = '再听一遍';
-      if (!heard) count.textContent = '没有读出声音。这个窗口不支持朗读，用 Chrome 或 Safari 打开网站再试。';
+      if (!heard) count.textContent = '没放出声音，换 Chrome 或 Safari 打开网站再试。';
     });
-    if (!ok) { count.textContent = '这个浏览器不支持朗读，换 Chrome 或 Safari 试试。'; return; }
     plays++;
     play.textContent = '正在播放…';
     count.textContent = `播放了 ${plays} 次`;
     if (onplay) onplay(plays);
   } }, '播放录音');
-  const stop = h('button', { type: 'button', class: 'btn ghost', onclick: () => { stopSpeaking(); play.textContent = plays ? '再听一遍' : '播放录音'; } }, '停');
+  const stop = h('button', { type: 'button', class: 'btn ghost', onclick: () => { hush(); play.textContent = plays ? '再听一遍' : '播放录音'; } }, '停');
 
   let target = null;
   const script = revealed

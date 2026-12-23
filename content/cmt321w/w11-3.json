@@ -2,6 +2,9 @@
   "notes": [
     {
       "id": "n01",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "面向对象建模（OODM）比概念建模（CDM）多了什么？", "zh": "多了**行为**。OODM 把状态和行为都包进对象，CDM 只管状态。**消息**和**封装**，在 CDM 里找不到对应的概念。", "keys": [{"zh": "封装", "en": "encapsulation"}, {"zh": "消息", "en": "message", "alt": ["messages"]}]},
       "title": "面向对象建模和概念建模的区别",
       "en": "OODM vs CDM",
       "pages": "1–3",
@@ -96,6 +99,7 @@
     },
     {
       "id": "n02",
+      "level": "should",
       "title": "对象之间的关系怎么存",
       "en": "relationships and reference attributes",
       "pages": "4–6",
@@ -165,6 +169,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "OODB 里的参照完整性",
       "en": "referential integrity in an OODB",
       "pages": "7",
@@ -188,6 +193,7 @@
     },
     {
       "id": "n04",
+      "level": "extra",
       "title": "保持参照完整性的 3 种办法",
       "en": "techniques for referential integrity",
       "pages": "8–9",
@@ -228,6 +234,7 @@
     },
     {
       "id": "n05",
+      "level": "extra",
       "title": "行为设计：EER 不够用",
       "en": "behavioral design",
       "pages": "10",
@@ -275,6 +282,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "三类方法",
       "en": "types of methods",
       "pages": "11–12",
@@ -315,6 +323,7 @@
     },
     {
       "id": "n07",
+      "level": "extra",
       "title": "市场情况",
       "en": "market share",
       "pages": "13",
@@ -349,6 +358,7 @@
     },
     {
       "id": "n08",
+      "level": "extra",
       "title": "RDBMS 厂商的回应：扩展关系模型",
       "en": "the vendors' answer",
       "pages": "14",
@@ -379,6 +389,7 @@
     },
     {
       "id": "n09",
+      "level": "should",
       "title": "ORDBMS 加了哪 7 个面向对象特性",
       "en": "OO features in ORDBMSs",
       "pages": "15",
@@ -425,6 +436,7 @@
     },
     {
       "id": "n10",
+      "level": "extra",
       "title": "没有统一的扩展关系模型",
       "en": "no single extended relational model",
       "pages": "16",
@@ -455,6 +467,9 @@
     },
     {
       "id": "n11",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "数据很复杂的时候，什么情况用 OODBMS，什么情况用 ORDBMS？", "zh": "看**要不要复杂查询**。不怎么查询（比如 CAD 软件）用 OODBMS；要复杂查询，用 ORDBMS。", "keys": [{"zh": "复杂数据", "en": "complex data"}, {"zh": "复杂查询", "en": "complex querying", "alt": ["complex queries", "complex query"]}]},
       "title": "Stonebraker 的四象限",
       "en": "Stonebraker's view",
       "pages": "17–18",
@@ -504,6 +519,7 @@
     },
     {
       "id": "n12",
+      "level": "should",
       "title": "ORDBMS 的优点",
       "en": "advantages of ORDBMSs",
       "pages": "19",
@@ -538,6 +554,7 @@
     },
     {
       "id": "n13",
+      "level": "should",
       "title": "ORDBMS 的缺点",
       "en": "disadvantages of ORDBMSs",
       "pages": "20",
@@ -583,6 +600,9 @@
     },
     {
       "id": "n14",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "数据建模上，ORDBMS 靠什么实现对象标识和封装？OODBMS 呢？", "zh": "ORDBMS：对象标识靠 **REF 类型**，封装和复杂对象靠 **UDT**。OODBMS 大多直接支持，不过查询时封装会被打破。", "keys": [{"zh": "对象标识", "en": "object identity"}, {"zh": "封装", "en": "encapsulation"}]},
       "title": "比较（1）：数据建模",
       "en": "data modelling comparison",
       "pages": "21",
@@ -654,6 +674,9 @@
     },
     {
       "id": "n15",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "数据访问上，ORDBMS 和 OODBMS 各强在哪？", "zh": "ORDBMS 强在**临时查询**和**完整性约束**。OODBMS 强在**导航**，而且不支持完整性约束。", "keys": [{"zh": "导航", "en": "navigation"}, {"zh": "完整性约束", "en": "integrity constraints", "alt": ["integrity constraint"]}]},
       "title": "比较（2）：数据访问",
       "en": "data access comparison",
       "pages": "22",
@@ -725,6 +748,9 @@
     },
     {
       "id": "n16",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "数据共享上，哪一样 ORDBMS 不支持？其他几样谁更强？", "zh": "ORDBMS 不支持**高级事务模型**。其他几样（ACID 事务、恢复、安全和视图）都是 ORDBMS 更强。", "keys": [{"zh": "高级事务模型", "en": "advanced transaction models", "alt": ["advanced transaction model"]}, {"zh": "恢复", "en": "recovery"}]},
       "title": "比较（3）：数据共享",
       "en": "data sharing comparison",
       "pages": "23–24",
@@ -1122,6 +1148,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "What is the main difference between object-oriented data modelling (OODM) and conceptual data modelling (CDM)?",
         "zh": "面向对象数据建模（OODM）和概念数据建模（CDM）的主要区别是什么？"
@@ -1186,6 +1213,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "One branch has many sales staff, and each member of staff works at one branch. How is this relationship stored in an object-oriented database?",
         "zh": "一个分店有很多销售员工，每个员工只在一个分店工作。面向对象数据库里怎么存这个关系？"
@@ -1250,6 +1278,7 @@
     },
     {
       "id": "q03",
+      "note": "n03",
       "stem": {
         "en": "What does referential integrity require in an object-oriented database?",
         "zh": "在面向对象数据库里，参照完整性要求什么？"
@@ -1283,6 +1312,7 @@
     },
     {
       "id": "q04",
+      "note": "n04",
       "stem": {
         "en": "Which OODBMS does not let users delete objects, and uses garbage collection instead?",
         "zh": "哪个 OODBMS 不让用户删对象，而是用垃圾回收？"
@@ -1347,6 +1377,7 @@
     },
     {
       "id": "q05",
+      "note": "n05",
       "stem": {
         "en": "Why is the EER approach alone not enough to design an object-oriented database?",
         "zh": "为什么光用 EER 方法，不能完成面向对象数据库的设计？"
@@ -1380,6 +1411,7 @@
     },
     {
       "id": "q06",
+      "note": "n05",
       "stem": {
         "en": "A method can only be used inside its own class, and other objects cannot see it. What is it called?",
         "zh": "一个方法只能在自己的类里用，其他对象看不见。它叫什么？"
@@ -1413,6 +1445,7 @@
     },
     {
       "id": "q07",
+      "note": "n06",
       "stem": {
         "en": "The method getAge takes someone's date of birth, works out the age, and returns it. Which type of method is it?",
         "zh": "方法 getAge 用出生日期算出一个人的年龄，再返回。它是哪类方法？"
@@ -1507,6 +1540,7 @@
     },
     {
       "id": "q08",
+      "note": "n07",
       "stem": {
         "en": "What do some analysts expect of the OODBMS market?",
         "zh": "有些分析师对 OODBMS 市场怎么看？"
@@ -1540,6 +1574,7 @@
     },
     {
       "id": "q09",
+      "note": "n08",
       "stem": {
         "en": "How do RDBMS vendors plan to deal with the needs of advanced applications?",
         "zh": "RDBMS 厂商打算怎么应对高级应用的需要？"
@@ -1573,6 +1608,7 @@
     },
     {
       "id": "q10",
+      "note": "n09",
       "stem": {
         "en": "Which of these is NOT an object-oriented feature being added to ORDBMSs?",
         "zh": "下面哪个“不是” ORDBMS 新加的面向对象特性？"
@@ -1606,6 +1642,7 @@
     },
     {
       "id": "q11",
+      "note": "n10",
       "stem": {
         "en": "Which statement is true of ALL extended relational models?",
         "zh": "下面哪一句，对“所有”扩展关系模型都成立？"
@@ -1640,6 +1677,7 @@
     },
     {
       "id": "q12",
+      "note": "n11",
       "stem": {
         "en": "A CAD package works with very complex drawings, but users almost never query the data. According to Stonebraker, which system fits best?",
         "zh": "一个 CAD 软件处理很复杂的图，但用户几乎不查询这些数据。按 Stonebraker 的看法，哪种系统最合适？"
@@ -1734,6 +1772,7 @@
     },
     {
       "id": "q13",
+      "note": "n12",
       "stem": {
         "en": "Why does an ORDBMS help with reuse and sharing?",
         "zh": "为什么 ORDBMS 有利于重用和共享？"
@@ -1798,6 +1837,7 @@
     },
     {
       "id": "q14",
+      "note": "n13",
       "stem": {
         "en": "Which complaint about ORDBMSs comes from supporters of the relational approach?",
         "zh": "支持关系方法的人，对 ORDBMS 有什么不满？"
@@ -1831,6 +1871,7 @@
     },
     {
       "id": "q15",
+      "note": "n14",
       "stem": {
         "en": "In an ORDBMS, how is object identity supported?",
         "zh": "ORDBMS 怎么支持对象标识？"
@@ -1895,6 +1936,7 @@
     },
     {
       "id": "q16",
+      "note": "n14",
       "stem": {
         "en": "Which feature is supported by an OODBMS but broken when queries run?",
         "zh": "OODBMS 支持哪个特性，但在查询时会被打破？"
@@ -1928,6 +1970,7 @@
     },
     {
       "id": "q17",
+      "note": "n15",
       "stem": {
         "en": "Which feature does an OODBMS NOT support, while an ORDBMS supports it strongly?",
         "zh": "哪个特性 OODBMS “不支持”，而 ORDBMS 支持得很强？"
@@ -1992,6 +2035,7 @@
     },
     {
       "id": "q18",
+      "note": "n16",
       "stem": {
         "en": "Which feature is NOT supported by an ORDBMS?",
         "zh": "哪个特性 ORDBMS “不支持”？"

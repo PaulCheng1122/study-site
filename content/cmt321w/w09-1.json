@@ -2,6 +2,7 @@
   "notes": [
     {
       "id": "n01",
+      "level": "extra",
       "title": "为什么会有分布式数据库",
       "en": "from centralized to distributed",
       "pages": "1–3",
@@ -36,6 +37,9 @@
     },
     {
       "id": "n02",
+      "level": "must",
+      "basis": "定义",
+      "recall": {"ask": "“分布式数据库”和“分布式 DBMS”差在哪？", "zh": "**分布式数据库**是数据：逻辑上相关，放在网络上的不同地方。**分布式 DBMS** 是管这些数据的软件，让用户感觉不到数据是分开的。", "keys": [{"zh": "逻辑上相互关联的", "en": "logically interrelated"}, {"zh": "物理上分布的", "en": "physically distributed"}]},
       "title": "两个定义：分布式数据库、DDBMS",
       "en": "distributed database · distributed DBMS",
       "pages": "4",
@@ -61,6 +65,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "DDBMS 怎么运作",
       "en": "fragments · sites · applications",
       "pages": "5",
@@ -95,6 +100,7 @@
     },
     {
       "id": "n04",
+      "level": "should",
       "title": "DDBMS 的 8 个特征（上）：数据",
       "en": "characteristics of a DDBMS",
       "pages": "6",
@@ -129,6 +135,7 @@
     },
     {
       "id": "n04b",
+      "level": "should",
       "title": "DDBMS 的 8 个特征（下）：站点",
       "en": "characteristics of a DDBMS",
       "pages": "6–7",
@@ -167,6 +174,7 @@
     },
     {
       "id": "n05",
+      "level": "should",
       "title": "透明性：让分布式看起来像集中式",
       "en": "transparency",
       "pages": "8",
@@ -199,6 +207,9 @@
     },
     {
       "id": "n06",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "数据只放在总部一台服务器，各地分店通过网络来查。这叫什么？为什么不算分布式数据库？", "zh": "叫**分布式处理**。数据库还是集中的一个，只是通过网络去访问。数据没有分开放，就不算分布式数据库。", "keys": [{"zh": "分布式处理", "en": "distributed processing"}, {"zh": "集中式的", "en": "centralized", "alt": ["centralised"]}]},
       "title": "分布式处理不等于分布式数据库",
       "en": "distributed processing",
       "pages": "9",
@@ -244,6 +255,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "并行 DBMS",
       "en": "parallel DBMS",
       "pages": "10",
@@ -276,6 +288,7 @@
     },
     {
       "id": "n08",
+      "level": "should",
       "title": "并行 DBMS 的三种架构",
       "en": "shared memory · shared disk · shared nothing",
       "pages": "11–13",
@@ -348,6 +361,7 @@
     },
     {
       "id": "n08b",
+      "level": "extra",
       "title": "Shared nothing 像 DDBMS，但不是",
       "en": "shared nothing vs. DDBMS",
       "pages": "13",
@@ -378,6 +392,9 @@
     },
     {
       "id": "n09",
+      "level": "must",
+      "basis": "往年 · 列表",
+      "recall": {"ask": "“可用性”和“可靠性”都是 DDBMS 的优点，差在哪？同一张卡上另外 3 个优点呢？", "zh": "**可用性**：一个站点坏了，整个**系统**还能用。**可靠性**：数据有**副本**，坏了一处，**数据**还拿得到。另外 3 个：贴合组织结构、更好共享又有本地自治、性能更好。", "keys": [{"zh": "可用性", "en": "availability"}, {"zh": "可靠性", "en": "reliability"}]},
       "title": "DDBMS 的优点（上）：5 个",
       "en": "advantages of DDBMSs",
       "pages": "14",
@@ -426,6 +443,9 @@
     },
     {
       "id": "n09b",
+      "level": "must",
+      "basis": "往年 · 列表",
+      "recall": {"ask": "DDBMS 的后 4 个优点，合上还说得出几个？", "zh": "**省钱**、**模块式增长**（加一个新站点，别的照常）、**整合**不同厂商的软件、**保持竞争力**。", "keys": [{"zh": "模块式增长", "en": "modular growth"}, {"zh": "整合", "en": "integration"}]},
       "title": "DDBMS 的优点（下）：4 个",
       "en": "advantages of DDBMSs",
       "pages": "15",
@@ -468,6 +488,9 @@
     },
     {
       "id": "n10",
+      "level": "must",
+      "basis": "往年 · 列表",
+      "recall": {"ask": "DDBMS 有 7 个缺点，合上还说得出几个？", "zh": "**复杂**、**成本高**、**数据库设计更复杂**；**安全**、**完整性**更难管；**缺标准**、**缺经验**。", "keys": [{"zh": "复杂", "en": "complexity"}, {"zh": "缺少标准", "en": "lack of standards"}]},
       "title": "DDBMS 的缺点：7 个",
       "en": "disadvantages of DDBMSs",
       "pages": "16–17",
@@ -543,6 +566,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "优缺点放在一张表里",
       "en": "advantages vs. disadvantages",
       "pages": "18–19",
@@ -1237,6 +1261,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n02",
       "stem": {
         "en": "Which statement describes a distributed database, as opposed to a distributed DBMS?",
         "zh": "下面哪一句说的是分布式数据库（distributed database），而不是分布式数据库管理系统（distributed DBMS）？"
@@ -1280,6 +1305,7 @@
     },
     {
       "id": "q02",
+      "note": "n06",
       "stem": {
         "en": "A company keeps its only database on one server at head office. Staff in five branch offices query it over the company network. What is this an example of?",
         "zh": "一家公司唯一的数据库放在总部的一台服务器上。五个分公司的员工通过公司网络去查询它。这是什么的例子？"
@@ -1346,6 +1372,7 @@
     },
     {
       "id": "q03",
+      "note": "n04b",
       "stem": {
         "en": "Three shops each run their own database and DBMS. No application in any shop ever uses data from another shop. Why is this NOT a distributed DBMS?",
         "zh": "三家店各自运行自己的数据库和 DBMS。任何一家店的应用都从不使用别的店的数据。为什么这不算分布式数据库管理系统？"
@@ -1379,6 +1406,7 @@
     },
     {
       "id": "q04",
+      "note": "n04",
       "stem": {
         "en": "Which of the following is NOT a characteristic of a DDBMS?",
         "zh": "下面哪一项不是 DDBMS 的特征？"
@@ -1413,6 +1441,7 @@
     },
     {
       "id": "q05",
+      "note": "n04b",
       "stem": {
         "en": "Which statement about the sites in a DDBMS is correct?",
         "zh": "关于 DDBMS 里的站点，下面哪一句是对的？"
@@ -1447,6 +1476,7 @@
     },
     {
       "id": "q06",
+      "note": "n05",
       "stem": {
         "en": "What is the objective of transparency in a DDBMS?",
         "zh": "DDBMS 里透明性（transparency）的目标是什么？"
@@ -1513,6 +1543,7 @@
     },
     {
       "id": "q07",
+      "note": "n07",
       "stem": {
         "en": "Why would an organization replace a single-processor DBMS with a parallel DBMS?",
         "zh": "一个组织为什么会把单处理器的 DBMS 换成并行 DBMS？"
@@ -1546,6 +1577,7 @@
     },
     {
       "id": "q08",
+      "note": "n08",
       "stem": {
         "en": "In which parallel architecture does the interconnection network become a bottleneck once the number of processors passes a certain point?",
         "zh": "在哪一种并行架构里，处理器的数量超过某个点以后，互连网络会成为瓶颈？"
@@ -1579,6 +1611,7 @@
     },
     {
       "id": "q09",
+      "note": "n08",
       "stem": {
         "en": "Which pairing of architecture and description is correct?",
         "zh": "下面哪一组“架构—描述”的配对是正确的？"
@@ -1613,6 +1646,7 @@
     },
     {
       "id": "q10",
+      "note": "n08",
       "stem": {
         "en": "Massively parallel processing (MPP) is another name for which architecture?",
         "zh": "大规模并行处理（MPP）是哪一种架构的另一个名字？"
@@ -1662,6 +1696,7 @@
     },
     {
       "id": "q11",
+      "note": "n08",
       "stem": {
         "en": "An application is inherently centralized and needs high availability and performance. Its designers want to remove the shared-memory bottleneck without physically partitioning the data. Which architecture fits best?",
         "zh": "一个应用本质上是集中式的，又需要高可用性和高性能。设计者想去掉共享内存的瓶颈，但不想把数据在物理上分开。哪一种架构最合适？"
@@ -1696,6 +1731,7 @@
     },
     {
       "id": "q12",
+      "note": "n08b",
       "stem": {
         "en": "A shared nothing parallel DBMS looks like a DDBMS. Which statement describes a real difference between the two?",
         "zh": "无共享（shared nothing）的并行 DBMS 看起来像 DDBMS。下面哪一句说出了两者真正的区别？"
@@ -1730,6 +1766,7 @@
     },
     {
       "id": "q13",
+      "note": "n08",
       "stem": {
         "en": "Under what condition is a shared nothing architecture optimal?",
         "zh": "无共享（shared nothing）架构在什么条件下才是最优的？"
@@ -1763,6 +1800,7 @@
     },
     {
       "id": "q14",
+      "note": "n09",
       "stem": {
         "en": "The communication link to one site fails, but users at all the other sites keep working as usual. Which advantage of a DDBMS does this show?",
         "zh": "通往某一个站点的通信线路断了，但其他所有站点的用户照常工作。这体现了 DDBMS 的哪一个优点？"
@@ -1829,6 +1867,7 @@
     },
     {
       "id": "q15",
+      "note": "n09b",
       "stem": {
         "en": "A supermarket chain opens a new branch and adds it to the network as a new site. The existing sites keep running without any change. Which advantage is this?",
         "zh": "一家连锁超市开了一家新分店，把它作为新站点加进网络。原有的站点照常运行，不用做任何改动。这是哪一个优点？"
@@ -1863,6 +1902,7 @@
     },
     {
       "id": "q16",
+      "note": "n09b",
       "stem": {
         "en": "A company builds its distributed system from software components supplied by several different vendors, chosen to fit its own needs. Which advantage of DDBMSs makes this possible?",
         "zh": "一家公司用好几家不同厂商提供的软件部件来搭它的分布式系统，这些部件是按它自己的需要挑的。DDBMS 的哪一个优点让这件事成为可能？"
@@ -1896,6 +1936,7 @@
     },
     {
       "id": "q17",
+      "note": "n11",
       "stem": {
         "en": "Which of the following is NOT listed as an advantage of DDBMSs?",
         "zh": "下面哪一项没有被列为 DDBMS 的优点？"
@@ -1963,6 +2004,7 @@
     },
     {
       "id": "q18",
+      "note": "n10",
       "stem": {
         "en": "Procurement and maintenance cost more than for a centralized system, and a communication network has to be paid for as well. Which item does this describe?",
         "zh": "采购和维护的花费比集中式系统高，另外还要为通信网络花钱。这说的是哪一项？"
@@ -1995,6 +2037,7 @@
       "topic": "Economics 和 Cost",
       "variants": [
         {
+          "note": "n09b",
           "stem": {
             "en": "Building a system out of smaller computers costs less, and processing locally at each site saves money. Which item does this describe?",
             "zh": "用小计算机搭系统花钱更少，在每个站点本地处理也省钱。这说的是哪一项？"
@@ -2028,6 +2071,7 @@
     },
     {
       "id": "q19",
+      "note": "n10",
       "stem": {
         "en": "A designer must decide how to fragment the data, where to allocate each fragment, and whether to replicate it. Which disadvantage of DDBMSs does this describe?",
         "zh": "设计者必须决定数据怎么分片、每个片段分配到哪里、要不要复制。这说的是 DDBMS 的哪一个缺点？"
@@ -2062,6 +2106,7 @@
     },
     {
       "id": "q20",
+      "note": "n10",
       "stem": {
         "en": "Different DDBMS products cannot easily talk to each other because there are no agreed communication and data access protocols. Which disadvantage is this?",
         "zh": "不同的 DDBMS 产品之间很难互通，因为没有公认的通信协议和数据访问协议。这是哪一个缺点？"
@@ -2095,6 +2140,7 @@
     },
     {
       "id": "q21",
+      "note": "n01",
       "stem": {
         "en": "Database systems integrate an organization's operational data and control access to it. What drawback of this approach pushed organizations toward distributed databases?",
         "zh": "数据库系统把一个组织的业务数据整合起来，并控制对它的访问。这种做法的什么缺点，推动各组织走向分布式数据库？"
@@ -2128,6 +2174,7 @@
     },
     {
       "id": "q22",
+      "note": "n03",
       "stem": {
         "en": "What gives each site in a DDBMS some degree of local autonomy?",
         "zh": "是什么让 DDBMS 里的每个站点有一定程度的本地自治？"

@@ -2,6 +2,7 @@
   "notes": [
     {
       "id": "n01",
+      "level": "extra",
       "title": "先认三个词：relation、attribute、tuple",
       "en": "terminologies",
       "pages": "1–3",
@@ -39,6 +40,9 @@
     },
     {
       "id": "n02",
+      "level": "must",
+      "basis": "往年 · 定义",
+      "recall": {"ask": "分片、分配、复制，各决定什么？", "zh": "**分片**：表怎么切。**分配**：片段放到哪个站点。**复制**：存几份副本。", "keys": [{"zh": "分片", "en": "fragmentation"}, {"zh": "分配", "en": "allocation"}]},
       "title": "分片、分配、复制",
       "en": "fragmentation · allocation · replication",
       "pages": "4–6",
@@ -88,6 +92,7 @@
     },
     {
       "id": "n03",
+      "level": "extra",
       "title": "设计要用的两类信息",
       "en": "quantitative and qualitative information",
       "pages": "7",
@@ -148,6 +153,7 @@
     },
     {
       "id": "n04",
+      "level": "should",
       "title": "为什么要分片和分配：5 个目标",
       "en": "reasons for fragmentation and allocation",
       "pages": "8–9",
@@ -196,6 +202,9 @@
     },
     {
       "id": "n05",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "集中式和分片式，数据各是怎么放的？哪个通信成本最高？", "zh": "**集中式**：全放在一个站点，通信成本最高。**分片式**：切成互不重叠的片段，每个片段只放一个站点，没有副本。", "keys": [{"zh": "集中式", "en": "centralized", "alt": ["centralised"]}, {"zh": "分片式", "en": "fragmented"}]},
       "title": "4 种分配策略（上）：集中式、分片式",
       "en": "centralized · fragmented",
       "pages": "10–11",
@@ -262,6 +271,9 @@
     },
     {
       "id": "n05b",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "完全复制和选择性复制差在哪？最常用的是哪个？", "zh": "**完全复制**：每个站点一份完整的。读最快，但存储最贵，更新的通信成本也高。**选择性复制**：常用的才复制。因为灵活，它**最常用**。", "keys": [{"zh": "完全复制", "en": "complete replication"}, {"zh": "选择性复制", "en": "selective replication"}]},
       "title": "4 种分配策略（下）：完全复制、选择性复制",
       "en": "complete replication · selective replication",
       "pages": "12–13",
@@ -327,6 +339,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "4 种策略的对照表",
       "en": "comparison of allocation strategies",
       "pages": "14",
@@ -401,6 +414,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "分片的优点和缺点",
       "en": "advantages and disadvantages of fragmentation",
       "pages": "15–16",
@@ -467,6 +481,9 @@
     },
     {
       "id": "n08",
+      "level": "must",
+      "basis": "往年 · 列表",
+      "recall": {"ask": "分片要守 3 条规则，是哪 3 条？", "zh": "**完备性**：不丢数据。**可重构性**：拼得回去。**不相交性**：不重复，只有垂直分片的主键例外。", "keys": [{"zh": "完备性（不丢）", "en": "completeness"}, {"zh": "不相交性（不重复）", "en": "disjointness"}]},
       "title": "分片对不对：3 条规则",
       "en": "correctness of fragmentation",
       "pages": "17",
@@ -503,6 +520,7 @@
     },
     {
       "id": "n09",
+      "level": "should",
       "title": "分片有哪几种",
       "en": "types of fragmentation",
       "pages": "18–19",
@@ -545,6 +563,9 @@
     },
     {
       "id": "n10",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "水平分片切的是行还是列？用哪个运算来定义？", "zh": "切的是**行**（元组）。用**选择**运算 σ 加一个条件来定义。", "keys": [{"zh": "选择（运算）", "en": "selection"}, {"zh": "行，元组", "en": "tuples", "alt": ["tuple"]}]},
       "title": "水平分片：用 Selection 定义",
       "en": "horizontal fragmentation",
       "pages": "20",
@@ -579,6 +600,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "水平分片的例子：按房产类型切",
       "en": "horizontal fragmentation example",
       "pages": "21–23",
@@ -633,6 +655,7 @@
     },
     {
       "id": "n12",
+      "level": "extra",
       "title": "水平分片怎么选条件：最小谓词集",
       "en": "minimal predicates: complete and relevant",
       "pages": "24–26",
@@ -673,6 +696,9 @@
     },
     {
       "id": "n13",
+      "level": "must",
+      "basis": "往年 · 对照",
+      "recall": {"ask": "垂直分片切的是行还是列？用哪个运算来定义？", "zh": "切的是**列**（属性）。用**投影**运算 π 来定义。", "keys": [{"zh": "投影（运算）", "en": "projection"}, {"zh": "列，属性", "en": "attributes", "alt": ["attribute"]}]},
       "title": "垂直分片：用 Projection 定义",
       "en": "vertical fragmentation",
       "pages": "27",
@@ -703,6 +729,9 @@
     },
     {
       "id": "n14",
+      "level": "must",
+      "basis": "往年",
+      "recall": {"ask": "一张表竖着切成两半，为什么两边都要留主键？用什么运算拼回去？", "zh": "没有主键就拼不回去。用**自然连接**拼回去。主键两边都有，不算违反“不重复”那条规则。", "keys": [{"zh": "主键", "en": "primary key"}, {"zh": "自然连接", "en": "natural join"}]},
       "title": "垂直分片的例子：工资部门和人事部门",
       "en": "vertical fragmentation example",
       "pages": "28–30",
@@ -757,6 +786,7 @@
     },
     {
       "id": "n15",
+      "level": "should",
       "title": "混合分片",
       "en": "mixed fragmentation",
       "pages": "31–34",
@@ -830,6 +860,7 @@
     },
     {
       "id": "n16",
+      "level": "should",
       "title": "派生水平分片：用 Semijoin 定义",
       "en": "derived horizontal fragmentation",
       "pages": "35–37",
@@ -868,6 +899,7 @@
     },
     {
       "id": "n17",
+      "level": "should",
       "title": "4 种分片放在一张表里",
       "en": "fragmentation types compared",
       "pages": "20–37",
@@ -1387,6 +1419,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n02",
       "stem": {
         "en": "A fragment keeps every column of the original relation but only some of its rows. What kind of fragment is it?",
         "zh": "一个片段保留了原关系的每一列，但只有其中一部分行。它是哪种片段？"
@@ -1431,6 +1464,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "What does the 80/20 rule say about allocating fragments?",
         "zh": "关于片段的分配，80/20 规则说的是什么？"
@@ -1465,6 +1499,7 @@
     },
     {
       "id": "q03",
+      "note": "n03",
       "stem": {
         "en": "Which of the following is quantitative information used in distributed database design?",
         "zh": "下面哪一项是分布式数据库设计用到的定量（quantitative）信息？"
@@ -1530,6 +1565,7 @@
     },
     {
       "id": "q04",
+      "note": "n04",
       "stem": {
         "en": "A designer stores the Penang sales fragment at the Penang site because that is where it is used most. Which design objective is this?",
         "zh": "设计者把槟城的销售片段存在槟城站点，因为那里用它用得最多。这是哪一个设计目标？"
@@ -1563,6 +1599,7 @@
     },
     {
       "id": "q05",
+      "note": "n04",
       "stem": {
         "en": "Keeping a copy of a fragment at every site that uses it makes retrieval cheap. What is the drawback for communication costs?",
         "zh": "在每个使用某片段的站点都放一份副本，取数据就便宜了。对通信成本来说，坏处是什么？"
@@ -1596,6 +1633,7 @@
     },
     {
       "id": "q06",
+      "note": "n05",
       "stem": {
         "en": "A company keeps a single database and DBMS at one site, and users all over the network access it. Which allocation strategy is this?",
         "zh": "一家公司把唯一的数据库和 DBMS 放在一个站点，网络各处的用户都来访问它。这是哪种分配策略？"
@@ -1636,6 +1674,7 @@
           "explain": "片段**互不重叠**、每个只放**一个站点**、没有副本：**Fragmented**（也叫 partitioned）。"
         },
         {
+          "note": "n05b",
           "stem": {
             "en": "Every site holds a full copy of the whole database. Which allocation strategy is this?",
             "zh": "每个站点都有一份完整的数据库副本。这是哪种分配策略？"
@@ -1644,6 +1683,7 @@
           "explain": "每个站点一份**完整**副本：**Complete replication**。"
         },
         {
+          "note": "n05b",
           "stem": {
             "en": "Some data is fragmented, some frequently used data is replicated, and some is kept at a central site. Which allocation strategy is this?",
             "zh": "有些数据分片存放，有些常用数据被复制，有些留在一个中心站点。这是哪种分配策略？"
@@ -1655,6 +1695,7 @@
     },
     {
       "id": "q07",
+      "note": "n06",
       "stem": {
         "en": "Which allocation strategy has the highest storage cost?",
         "zh": "哪种分配策略的存储成本最高？"
@@ -1720,6 +1761,7 @@
     },
     {
       "id": "q08",
+      "note": "n05b",
       "stem": {
         "en": "For the complete replication strategy, which statement about communication cost is correct?",
         "zh": "对于完全复制策略，下面哪一句关于通信成本的说法是对的？"
@@ -1754,6 +1796,7 @@
     },
     {
       "id": "q09",
+      "note": "n05b",
       "stem": {
         "en": "Which allocation strategy is the most commonly used, and why?",
         "zh": "哪种分配策略最常用？为什么？"
@@ -1787,6 +1830,7 @@
     },
     {
       "id": "q10",
+      "note": "n05",
       "stem": {
         "en": "In the fragmented strategy, how are reliability and availability rated?",
         "zh": "在分片式策略里，可靠性和可用性是怎么评的？"
@@ -1821,6 +1865,7 @@
     },
     {
       "id": "q11",
+      "note": "n05",
       "stem": {
         "en": "Which statement about the centralized allocation strategy is NOT true?",
         "zh": "关于集中式分配策略，下面哪一句不对？"
@@ -1855,6 +1900,7 @@
     },
     {
       "id": "q12",
+      "note": "n07",
       "stem": {
         "en": "Which of the following is NOT an advantage of fragmentation?",
         "zh": "下面哪一项不是分片的优点？"
@@ -1888,6 +1934,7 @@
     },
     {
       "id": "q13",
+      "note": "n07",
       "stem": {
         "en": "A site stores only the fragment its local applications need, so users there cannot reach data they have no right to see. Which advantage of fragmentation is this?",
         "zh": "一个站点只存本地应用需要的片段，所以那里的用户接触不到他们无权看的数据。这是分片的哪个优点？"
@@ -1932,6 +1979,7 @@
     },
     {
       "id": "q14",
+      "note": "n07",
       "stem": {
         "en": "A monthly report needs data from five fragments stored at five different sites, and it runs slowly. Which disadvantage of fragmentation does this show?",
         "zh": "一份月度报表要用到存在五个不同站点的五个片段的数据，跑得很慢。这体现了分片的哪个缺点？"
@@ -1965,6 +2013,7 @@
     },
     {
       "id": "q15",
+      "note": "n08",
       "stem": {
         "en": "Which correctness rule makes sure that no data is lost when a relation is fragmented?",
         "zh": "哪一条正确性规则保证关系被分片时不丢数据？"
@@ -2016,6 +2065,7 @@
     },
     {
       "id": "q16",
+      "note": "n08",
       "stem": {
         "en": "Which kind of fragmentation is the exception to the disjointness rule, and why?",
         "zh": "哪一种分片是不相交性规则的例外？为什么？"
@@ -2049,6 +2099,7 @@
     },
     {
       "id": "q17",
+      "note": "n10",
       "stem": {
         "en": "Which relational algebra operation is used to define a horizontal fragment?",
         "zh": "用哪个关系代数运算来定义水平片段？"
@@ -2082,6 +2133,7 @@
       "topic": "定义分片的运算",
       "variants": [
         {
+          "note": "n13",
           "stem": {
             "en": "Which relational algebra operation is used to define a vertical fragment?",
             "zh": "用哪个关系代数运算来定义垂直片段？"
@@ -2112,6 +2164,7 @@
           "explain": "垂直片段用 **Projection π** 定义，用 Natural join 重构。"
         },
         {
+          "note": "n16",
           "stem": {
             "en": "Which relational algebra operation is used to define a derived horizontal fragment?",
             "zh": "用哪个关系代数运算来定义派生水平片段？"
@@ -2123,6 +2176,7 @@
     },
     {
       "id": "q18",
+      "note": "n11",
       "stem": {
         "en": "A relation was split into horizontal fragments. Which operation rebuilds the original relation?",
         "zh": "一个关系被切成了几个水平片段。用哪个运算把原关系拼回来？"
@@ -2155,6 +2209,7 @@
       "topic": "重构分片的运算",
       "variants": [
         {
+          "note": "n14",
           "stem": {
             "en": "A relation was split into vertical fragments. Which operation rebuilds the original relation?",
             "zh": "一个关系被切成了几个垂直片段。用哪个运算把原关系拼回来？"
@@ -2166,6 +2221,7 @@
     },
     {
       "id": "q19",
+      "note": "n14",
       "stem": {
         "en": "Employee(empNo, name, dept, salary, taxCode) is split into E1(empNo, name, dept) and E2(empNo, salary, taxCode). Why does empNo appear in both fragments?",
         "zh": "Employee(empNo, name, dept, salary, taxCode) 被切成 E1(empNo, name, dept) 和 E2(empNo, salary, taxCode)。为什么 empNo 在两个片段里都出现？"
@@ -2199,6 +2255,7 @@
     },
     {
       "id": "q20",
+      "note": "n10",
       "stem": {
         "en": "Customer is divided into Customer_PG = σ city = 'Penang' (Customer) and Customer_KL = σ city = 'KL' (Customer). What kind of fragmentation is this?",
         "zh": "Customer 被分成 Customer_PG = σ city = 'Penang' (Customer) 和 Customer_KL = σ city = 'KL' (Customer)。这是哪种分片？"
@@ -2232,6 +2289,7 @@
     },
     {
       "id": "q21",
+      "note": "n15",
       "stem": {
         "en": "Staff is first split by projection into S1 and S2, and then S2 is split by selection on branchNo into S21, S22 and S23. What kind of fragmentation is this?",
         "zh": "Staff 先用投影切成 S1 和 S2，然后 S2 再按 branchNo 用选择切成 S21、S22、S23。这是哪种分片？"
@@ -2297,6 +2355,7 @@
     },
     {
       "id": "q22",
+      "note": "n16",
       "stem": {
         "en": "In derived horizontal fragmentation, which relation is called the child?",
         "zh": "在派生水平分片里，哪个关系叫 child（子关系）？"
@@ -2331,6 +2390,7 @@
     },
     {
       "id": "q23",
+      "note": "n16",
       "stem": {
         "en": "Staff has been horizontally fragmented by branch. The designer now wants each property record to be stored with the fragment of the staff member who manages it. Which technique fits?",
         "zh": "Staff 已经按分行做了水平分片。设计者现在想让每条房产记录，和管理它的那位员工所在的片段存在一起。哪种技术合适？"
@@ -2364,6 +2424,7 @@
     },
     {
       "id": "q24",
+      "note": "n12",
       "stem": {
         "en": "In the horizontal fragmentation strategy, when is a set of predicates complete?",
         "zh": "在水平分片策略里，一组谓词什么时候算是完备的（complete）？"
@@ -2398,6 +2459,7 @@
     },
     {
       "id": "q25",
+      "note": "n12",
       "stem": {
         "en": "Transactions T1 and T2 always retrieve customers by city. Why is balance > 5000 a poor predicate for fragmenting the customer table for them?",
         "zh": "事务 T1 和 T2 总是按城市取客户。对它们来说，为什么 balance > 5000 不是一个切 customer 表的好谓词？"
@@ -2431,6 +2493,7 @@
     },
     {
       "id": "q26",
+      "note": "n11",
       "stem": {
         "en": "PropertyForRent is fragmented into P1 (type = 'House') and P2 (type = 'Flat'). A new property of type 'Shop' is then added to the relation. Which correctness rule is now broken?",
         "zh": "PropertyForRent 被分成 P1（type = 'House'）和 P2（type = 'Flat'）。后来关系里加进了一套类型为 'Shop' 的房产。现在哪条正确性规则被违反了？"
@@ -2464,6 +2527,7 @@
     },
     {
       "id": "q27",
+      "note": "n09",
       "stem": {
         "en": "Derived fragmentation is a special case of which type of fragmentation?",
         "zh": "派生分片是哪一种分片的特例？"
@@ -2497,6 +2561,7 @@
     },
     {
       "id": "q28",
+      "note": "n13",
       "stem": {
         "en": "Which kind of fragmentation groups together the attributes of a relation that the important transactions use jointly?",
         "zh": "哪一种分片把一个关系里被重要事务一起使用的属性归在一起？"

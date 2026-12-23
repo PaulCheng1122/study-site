@@ -35,7 +35,7 @@
           "label": "听力 1",
           "en": "Joining an evening course",
           "zh": "电话报名：听写姓名、号码、日期、价钱",
-          "source": "录音由浏览器朗读"
+          "source": "录音由电脑合成"
         }
       ]
     },
@@ -45,6 +45,18 @@
       "zh": "软件工程",
       "en": "Foundations of Software Engineering",
       "exam": "Test 有选择题；期末全是简答题和大题",
+      "groups": [
+        {
+          "name": "第 7 章",
+          "zh": "设计和实现",
+          "en": "Design and implementation"
+        },
+        {
+          "name": "第 8 章",
+          "zh": "软件测试",
+          "en": "Software testing"
+        }
+      ],
       "chapters": [
         {
           "id": "ch07-1",
@@ -76,104 +88,154 @@
         }
       ]
     },
-    { "id": "cse342w", "code": "CSE342W", "zh": "可靠性与容错", "chapters": [] },
+    {
+      "id": "cse342w",
+      "code": "CSE342W",
+      "zh": "可靠性与容错",
+      "chapters": []
+    },
     {
       "id": "cmt321w",
       "code": "CMT321W",
       "zh": "数据库",
       "en": "Management and Engineering of Databases",
       "exam": "Test 2 全是选择题；期末是大题加选择题",
+      "groups": [
+        {
+          "name": "第 9 周",
+          "zh": "分布式数据库",
+          "en": "Distributed databases",
+          "pic": "w09-3/n05b"
+        },
+        {
+          "name": "第 10 周",
+          "zh": "分布式事务、加锁、死锁",
+          "en": "Distributed transactions, locking, deadlock",
+          "pic": "w10-1/n10"
+        },
+        {
+          "name": "第 11 周",
+          "zh": "面向对象数据库",
+          "en": "Object-oriented databases",
+          "pic": "w11-2/n12"
+        },
+        {
+          "name": "第 12 周",
+          "zh": "数据仓库",
+          "en": "Data warehousing",
+          "pic": "w12-2/n14"
+        },
+        {
+          "name": "第 13 周",
+          "zh": "OLAP",
+          "en": "Online analytical processing",
+          "pic": "w13-1/n16"
+        }
+      ],
       "chapters": [
         {
           "id": "w09-1",
           "label": "第 9 周 ①",
           "en": "Distributed DBMS: Concepts, Advantages and Disadvantages",
           "zh": "分布式数据库：概念、并行数据库、优缺点",
-          "source": "Topic 1 Part 1，19 页"
+          "source": "Topic 1 Part 1，19 页",
+          "scenes": true
         },
         {
           "id": "w09-2",
           "label": "第 9 周 ②",
           "en": "Homogeneous and Heterogeneous DDBMSs, Functions and Architecture",
           "zh": "同构和异构、多出来的功能、参考架构、4 个部件",
-          "source": "Topic 1 Part 2，18 页"
+          "source": "Topic 1 Part 2，18 页",
+          "scenes": true
         },
         {
           "id": "w09-3",
           "label": "第 9 周 ③",
           "en": "Distributed Database Design: Fragmentation, Allocation, Replication",
           "zh": "分布式数据库设计：分片、分配、复制",
-          "source": "Topic 1 Part 3，第 1–37 页"
+          "source": "Topic 1 Part 3，第 1–37 页",
+          "scenes": true
         },
         {
           "id": "w09-4",
           "label": "第 9 周 ④",
           "en": "Transparencies in a DDBMS",
           "zh": "透明性：分布、事务、性能、DBMS 四大类",
-          "source": "Topic 1 Part 3，第 38–62 页"
+          "source": "Topic 1 Part 3，第 38–62 页",
+          "scenes": true
         },
         {
           "id": "w10-1",
           "label": "第 10 周 ①",
           "en": "Distributed Transaction Management and Concurrency Control",
           "zh": "分布式事务管理、并发控制、4 种加锁协议",
-          "source": "Topic 1 Part 4，21 页"
+          "source": "Topic 1 Part 4，21 页",
+          "scenes": true
         },
         {
           "id": "w10-2",
           "label": "第 10 周 ②",
           "en": "Distributed Deadlock, Timestamping, Recovery and Query Optimization",
           "zh": "分布式死锁检测、时间戳、故障恢复、查询优化",
-          "source": "Topic 1 Part 5，24 页"
+          "source": "Topic 1 Part 5，24 页",
+          "scenes": true
         },
         {
           "id": "w11-1",
           "label": "第 11 周 ①",
           "en": "Introduction to OODBMSs",
           "zh": "面向对象数据库入门：几家定义、函数数据模型、阻抗失配",
-          "source": "Topic 2 Part 1，第 1–21 页"
+          "source": "Topic 2 Part 1，第 1–21 页",
+          "scenes": true
         },
         {
           "id": "w11-2",
           "label": "第 11 周 ②",
           "en": "Issues, Architecture, and Pros and Cons of OODBMSs",
           "zh": "OODBMS 的 3 个问题、架构、方法存在哪、优缺点",
-          "source": "Topic 2 Part 1，第 22–51 页"
+          "source": "Topic 2 Part 1，第 22–51 页",
+          "scenes": true
         },
         {
           "id": "w11-3",
           "label": "第 11 周 ③",
           "en": "OODB Design and Object-Relational DBMSs",
           "zh": "面向对象数据库设计、对象关系数据库（ORDBMS）",
-          "source": "Topic 2 Part 2，24 页"
+          "source": "Topic 2 Part 2，24 页",
+          "scenes": true
         },
         {
           "id": "w12-1",
           "label": "第 12 周 ①",
           "en": "Data Warehousing: Concepts, Architecture, ETL and DBMS Requirements",
           "zh": "数据仓库：定义、好处和问题、架构、ETL、对 DBMS 的要求",
-          "source": "Topic 3，第 1–37 页"
+          "source": "Topic 3，第 1–37 页",
+          "scenes": true
         },
         {
           "id": "w12-2",
           "label": "第 12 周 ②",
           "en": "Data Marts, Kimball and Inmon, and Dimensional Modeling",
           "zh": "数据集市、Kimball 和 Inmon、星型和雪花模式、维度建模四步",
-          "source": "Topic 3，第 38–77 页"
+          "source": "Topic 3，第 38–77 页",
+          "scenes": true
         },
         {
           "id": "w13-1",
           "label": "第 13 周 ①",
           "en": "OLAP: Concepts, Data Cubes and Analytical Operations",
           "zh": "OLAP：定义、三个关键特性、数据立方体、上卷下钻切片切块",
-          "source": "Topic 4，第 1–30 页"
+          "source": "Topic 4，第 1–30 页",
+          "scenes": true
         },
         {
           "id": "w13-2",
           "label": "第 13 周 ②",
           "en": "OLAP Tools: Codd's Rules and OLAP Servers",
           "zh": "OLAP 工具：Codd 的 12 条规则、MOLAP、ROLAP、HOLAP、DOLAP",
-          "source": "Topic 4，第 31–52 页"
+          "source": "Topic 4，第 31–52 页",
+          "scenes": true
         }
       ]
     }

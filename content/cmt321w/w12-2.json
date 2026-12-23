@@ -2,6 +2,9 @@
   "notes": [
     {
       "id": "n01",
+      "level": "must",
+      "basis": "定义",
+      "recall": {"ask": "数据集市和数据仓库，差在哪？", "zh": "差在**范围**。数据集市只装公司数据的一个**子集**，给一个部门或一个业务流程做分析。", "keys": [{"zh": "数据集市", "en": "data mart"}, {"zh": "子集", "en": "subset"}]},
       "title": "数据集市是什么",
       "en": "data mart",
       "pages": "38",
@@ -25,6 +28,7 @@
     },
     {
       "id": "n02",
+      "level": "should",
       "title": "为什么建数据集市（一）：用起来好",
       "en": "reasons for data marts: use",
       "pages": "39",
@@ -59,6 +63,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "为什么建数据集市（二）：建起来易",
       "en": "reasons for data marts: building",
       "pages": "40",
@@ -89,6 +94,7 @@
     },
     {
       "id": "n04",
+      "level": "extra",
       "title": "设计数据仓库，从哪开始",
       "en": "where to start",
       "pages": "41–42",
@@ -123,6 +129,7 @@
     },
     {
       "id": "n05",
+      "level": "should",
       "title": "需求怎么来：访谈两种人",
       "en": "interviews: top-down and bottom-up",
       "pages": "43–44",
@@ -157,6 +164,9 @@
     },
     {
       "id": "n06",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "Inmon 和 Kimball，各从哪里开始建？各有什么缺点？", "zh": "**Inmon** 先建大的、统一的，缺点是项目太大。**Kimball** 先建小的，再合起来，缺点是最后难统一。", "keys": [{"zh": "（全公司）一致的视图", "en": "consistent view"}, {"zh": "规模缩小的", "en": "scaled-down"}]},
       "title": "两大方法：Inmon 和 Kimball",
       "en": "two development methodologies",
       "pages": "45–46",
@@ -202,6 +212,7 @@
     },
     {
       "id": "n07",
+      "level": "extra",
       "title": "Kimball 从哪一步开始",
       "en": "Kimball's starting point",
       "pages": "47",
@@ -245,6 +256,7 @@
     },
     {
       "id": "n08",
+      "level": "should",
       "title": "总线矩阵",
       "en": "Data Warehouse Bus Matrix",
       "pages": "48–49",
@@ -304,6 +316,7 @@
     },
     {
       "id": "n09",
+      "level": "should",
       "title": "Kimball 怎么往下做",
       "en": "how the lifecycle works",
       "pages": "50–51",
@@ -353,6 +366,7 @@
     },
     {
       "id": "n10",
+      "level": "extra",
       "title": "生命周期图",
       "en": "the lifecycle diagram",
       "pages": "52",
@@ -442,6 +456,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "维度建模：两种表",
       "en": "dimensionality modeling",
       "pages": "53",
@@ -478,6 +493,7 @@
     },
     {
       "id": "n12",
+      "level": "should",
       "title": "星型模式和代理键",
       "en": "star schema and surrogate keys",
       "pages": "54",
@@ -514,6 +530,7 @@
     },
     {
       "id": "n13",
+      "level": "extra",
       "title": "例子：DreamHome 卖房的星型模式",
       "en": "an example star schema",
       "pages": "55",
@@ -550,6 +567,9 @@
     },
     {
       "id": "n14",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "事实表和维度表，各放什么？哪个大？", "zh": "**事实表**放能相加的**数字**，在中间，非常大，当只读。**维度表**放**描述文字**，围在四周，比较小，用来做查询条件。", "keys": [{"zh": "事实表", "en": "fact table"}, {"zh": "维度表", "en": "dimension table", "alt": ["dimensional table"]}]},
       "title": "事实表和维度表对照",
       "en": "fact tables versus dimension tables",
       "pages": "56–57",
@@ -617,6 +637,7 @@
     },
     {
       "id": "n15",
+      "level": "extra",
       "title": "ROLLUP：小计和总计",
       "en": "the ROLLUP operator",
       "pages": "58–59",
@@ -644,6 +665,9 @@
     },
     {
       "id": "n16",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "星型、雪花、星雪，三种模式差在哪？", "zh": "看**维度表**有没有规范化。没有：**星型**。有：**雪花**。有的规范化、有的不：**星雪**。三种的事实表都在中间。", "keys": [{"zh": "星型模式", "en": "star schema"}, {"zh": "雪花模式", "en": "snowflake schema"}]},
       "title": "星型、雪花、星雪",
       "en": "star, snowflake and starflake",
       "pages": "60–61",
@@ -684,6 +708,9 @@
     },
     {
       "id": "n17",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "维度建模的第一阶段有 4 步，按顺序说一遍。", "zh": "选**业务流程** → 定**粒度** → 选**维度** → 定**事实**。", "keys": [{"zh": "粒度", "en": "grain"}, {"zh": "业务流程", "en": "business process"}]},
       "title": "维度建模：两个阶段、四步",
       "en": "two phases and four steps",
       "pages": "62–63",
@@ -739,6 +766,7 @@
     },
     {
       "id": "n18",
+      "level": "extra",
       "title": "第 1 步：选业务流程",
       "en": "step 1: select business process",
       "pages": "64–66",
@@ -779,6 +807,7 @@
     },
     {
       "id": "n19",
+      "level": "should",
       "title": "第 2 步：定粒度",
       "en": "step 2: declare grain",
       "pages": "67",
@@ -815,6 +844,7 @@
     },
     {
       "id": "n20",
+      "level": "should",
       "title": "第 3 步：选维度",
       "en": "step 3: choose dimensions",
       "pages": "68–69",
@@ -851,6 +881,7 @@
     },
     {
       "id": "n21",
+      "level": "should",
       "title": "第 4 步：定事实",
       "en": "step 4: identify facts",
       "pages": "70–71",
@@ -900,6 +931,7 @@
     },
     {
       "id": "n22",
+      "level": "extra",
       "title": "第二阶段：把维度表写完整",
       "en": "phase 2: rounding out the dimension tables",
       "pages": "72",
@@ -926,6 +958,7 @@
     },
     {
       "id": "n23",
+      "level": "should",
       "title": "缓慢变化的维度",
       "en": "duration and slowly changing dimensions",
       "pages": "73–74",
@@ -966,6 +999,7 @@
     },
     {
       "id": "n24",
+      "level": "should",
       "title": "事实星座",
       "en": "fact constellation",
       "pages": "75",
@@ -1002,6 +1036,7 @@
     },
     {
       "id": "n25",
+      "level": "extra",
       "title": "建仓库时要管的 8 件事",
       "en": "development issues",
       "pages": "76–77",
@@ -1716,6 +1751,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "The sales department wants its own small database, with only the company data it needs for analysis. What should be built?",
         "zh": "销售部门想要一个自己的小数据库，里面只放它做分析要用的公司数据。应该建什么？"
@@ -1781,6 +1817,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "Why do end-users usually get faster answers from a data mart than from an enterprise data warehouse?",
         "zh": "为什么最终用户从数据集市得到答案，通常比从企业级数据仓库快？"
@@ -1814,6 +1851,7 @@
     },
     {
       "id": "q03",
+      "note": "n03",
       "stem": {
         "en": "Compared with an enterprise data warehouse, which statement about a data mart is NOT true?",
         "zh": "和企业级数据仓库比，关于数据集市，哪句“不对”？"
@@ -1848,6 +1886,7 @@
     },
     {
       "id": "q04",
+      "note": "n04",
       "stem": {
         "en": "Many enterprises start with data marts. What is their ultimate goal?",
         "zh": "很多企业先建数据集市。它们的最终目标是什么？"
@@ -1881,6 +1920,7 @@
     },
     {
       "id": "q05",
+      "note": "n05",
       "stem": {
         "en": "Interviews with marketing, finance and sales users give the designer which view of the data warehouse?",
         "zh": "访谈市场、财务、销售的用户，让设计者得到数据仓库的哪种视图？"
@@ -1947,6 +1987,7 @@
     },
     {
       "id": "q06",
+      "note": "n11",
       "stem": {
         "en": "Which technique is used to describe the database component of a data warehouse?",
         "zh": "用什么技术来描述数据仓库的数据库部分？"
@@ -1980,6 +2021,7 @@
     },
     {
       "id": "q07",
+      "note": "n06",
       "stem": {
         "en": "What is the main advantage of Inmon's Corporate Information Factory?",
         "zh": "Inmon 的 Corporate Information Factory 主要优点是什么？"
@@ -2045,6 +2087,7 @@
     },
     {
       "id": "q08",
+      "note": "n06",
       "stem": {
         "en": "A company has little time and a small budget. It wants to show useful results soon. Which approach suits it better?",
         "zh": "一家公司时间少、预算小，想早点拿出有用的成果。哪种方法更适合？"
@@ -2079,6 +2122,7 @@
     },
     {
       "id": "q09",
+      "note": "n07",
       "stem": {
         "en": "In Kimball's lifecycle, which document results from identifying the information requirements and business processes?",
         "zh": "在 Kimball 的生命周期里，找出信息需求和业务流程以后，得到哪份文件？"
@@ -2112,6 +2156,7 @@
     },
     {
       "id": "q10",
+      "note": "n08",
       "stem": {
         "en": "What do the rows and columns of a Data Warehouse Bus Matrix show?",
         "zh": "数据仓库总线矩阵的行和列各是什么？"
@@ -2177,6 +2222,7 @@
     },
     {
       "id": "q11",
+      "note": "n09",
       "stem": {
         "en": "Kimball's approach is described as incremental and iterative. What does this mean in practice?",
         "zh": "Kimball 的方法是增量、迭代的。实际上是什么意思？"
@@ -2210,6 +2256,7 @@
     },
     {
       "id": "q12",
+      "note": "n10",
       "stem": {
         "en": "Which are the three tracks of Kimball's lifecycle?",
         "zh": "Kimball 生命周期的三条线是哪三条？"
@@ -2243,6 +2290,7 @@
     },
     {
       "id": "q13",
+      "note": "n10",
       "stem": {
         "en": "Dimensional modeling, physical design and ETL design belong to which track?",
         "zh": "维度建模、物理设计、ETL 设计，属于哪条线？"
@@ -2277,6 +2325,7 @@
     },
     {
       "id": "q14",
+      "note": "n14",
       "stem": {
         "en": "Which description fits a fact table in a dimensional model?",
         "zh": "哪个说法符合维度模型里的事实表？"
@@ -2311,6 +2360,7 @@
     },
     {
       "id": "q15",
+      "note": "n11",
       "stem": {
         "en": "A dimensional model has 5 dimension tables. How many parts from these tables does the fact table's composite key contain?",
         "zh": "一个维度模型有 5 张维度表。事实表的复合主键里，有几个部分来自这些表？"
@@ -2344,6 +2394,7 @@
     },
     {
       "id": "q16",
+      "note": "n12",
       "stem": {
         "en": "Why are natural keys replaced with surrogate keys in a star schema?",
         "zh": "在星型模式里，为什么把自然键换成代理键？"
@@ -2409,6 +2460,7 @@
     },
     {
       "id": "q17",
+      "note": "n13",
       "stem": {
         "en": "Which column belongs in the fact table PropertySale, not in a dimension table?",
         "zh": "哪一列应该在事实表 PropertySale 里，不在维度表里？"
@@ -2442,6 +2494,7 @@
     },
     {
       "id": "q18",
+      "note": "n14",
       "stem": {
         "en": "Why should fact data be treated as read-only?",
         "zh": "为什么事实数据要当成只读的？"
@@ -2475,6 +2528,7 @@
     },
     {
       "id": "q19",
+      "note": "n14",
       "stem": {
         "en": "In a data warehouse query, what are dimension attributes mainly used for?",
         "zh": "在数据仓库的查询里，维度属性主要用来做什么？"
@@ -2508,6 +2562,7 @@
     },
     {
       "id": "q20",
+      "note": "n15",
       "stem": {
         "en": "Which operator is used with GROUP BY to produce subtotals and grand totals?",
         "zh": "哪个运算符和 GROUP BY 一起用，产生小计和总计？"
@@ -2541,6 +2596,7 @@
     },
     {
       "id": "q21",
+      "note": "n16",
       "stem": {
         "en": "A designer splits the Branch dimension into the tables Branch, City and Region. The fact table stays in the center. Which schema is this?",
         "zh": "设计者把 Branch 维度拆成 Branch、City、Region 三张表。事实表还在中间。这是哪种模式？"
@@ -2606,6 +2662,7 @@
     },
     {
       "id": "q22",
+      "note": "n14",
       "stem": {
         "en": "How does a star schema speed up queries?",
         "zh": "星型模式怎么让查询变快？"
@@ -2639,6 +2696,7 @@
     },
     {
       "id": "q23",
+      "note": "n17",
       "stem": {
         "en": "What is the correct order of the four steps in Phase 1 of dimensional modeling?",
         "zh": "维度建模第一阶段的四步，正确顺序是什么？"
@@ -2705,6 +2763,7 @@
     },
     {
       "id": "q24",
+      "note": "n22",
       "stem": {
         "en": "What is done in Phase 2 of dimensional modeling?",
         "zh": "维度建模的第二阶段做什么？"
@@ -2738,6 +2797,7 @@
     },
     {
       "id": "q25",
+      "note": "n18",
       "stem": {
         "en": "Which data mart should be built first?",
         "zh": "应该先建哪个数据集市？"
@@ -2771,6 +2831,7 @@
     },
     {
       "id": "q26",
+      "note": "n19",
       "stem": {
         "en": "“One row represents one sale of one property.” Which design step does this sentence belong to?",
         "zh": "“一行代表一套房的一次销售。”这句话属于哪个设计步骤？"
@@ -2836,6 +2897,7 @@
     },
     {
       "id": "q27",
+      "note": "n20",
       "stem": {
         "en": "Two data marts both use the same Time dimension. What is a dimension like this called?",
         "zh": "两个数据集市都用同一个 Time 维度。这样的维度叫什么？"
@@ -2901,6 +2963,7 @@
     },
     {
       "id": "q28",
+      "note": "n20",
       "stem": {
         "en": "PropertySale and Advert share the dimensions Time, PropertyForSale, Branch and Promotion. Which dimension is NOT conformed?",
         "zh": "PropertySale 和 Advert 共用 Time、PropertyForSale、Branch、Promotion 这几个维度。哪个“不是”一致性维度？"
@@ -2934,6 +2997,7 @@
     },
     {
       "id": "q29",
+      "note": "n21",
       "stem": {
         "en": "Each row of a fact table is one sale. Which of these facts can be used in it?",
         "zh": "事实表的每一行是一次销售。下面哪个事实可以放进去？"
@@ -2968,6 +3032,7 @@
     },
     {
       "id": "q30",
+      "note": "n21",
       "stem": {
         "en": "After the facts have been selected, why is each one examined again?",
         "zh": "事实选好以后，为什么每个还要再看一遍？"
@@ -3001,6 +3066,7 @@
     },
     {
       "id": "q31",
+      "note": "n23",
       "stem": {
         "en": "A customer moved from Penang to Kuala Lumpur this year. To which city should last year's sales be linked?",
         "zh": "一位客户今年从槟城搬到吉隆坡。去年的销售应该连到哪个城市？"
@@ -3066,6 +3132,7 @@
     },
     {
       "id": "q32",
+      "note": "n23",
       "stem": {
         "en": "In data warehouse design, what does “duration” measure?",
         "zh": "在数据仓库设计里，duration 衡量的是什么？"
@@ -3100,6 +3167,7 @@
     },
     {
       "id": "q33",
+      "note": "n24",
       "stem": {
         "en": "A dimensional model has two fact tables that share conformed dimension tables. What is it called?",
         "zh": "一个维度模型有两张事实表，共用一致性维度表。它叫什么？"
@@ -3134,6 +3202,7 @@
     },
     {
       "id": "q34",
+      "note": "n25",
       "stem": {
         "en": "Which data warehouse development issue is about people, not technology?",
         "zh": "数据仓库的开发问题里，哪个和人有关，不是技术问题？"
@@ -3167,6 +3236,7 @@
     },
     {
       "id": "q35",
+      "note": "n25",
       "stem": {
         "en": "A manager asks where a figure came from and how it was changed on the way. Which data characteristic is this?",
         "zh": "经理问一个数字从哪来、一路上怎么变的。这是数据的哪个特点？"

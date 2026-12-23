@@ -2,6 +2,7 @@
   "notes": [
     {
       "id": "n01",
+      "level": "should",
       "title": "Codd 的 12 条规则（一）：1–3",
       "en": "Codd's rules for OLAP tools, 1 to 3",
       "pages": "31",
@@ -38,6 +39,7 @@
     },
     {
       "id": "n02",
+      "level": "should",
       "title": "Codd 的 12 条规则（二）：4–6",
       "en": "Codd's rules, 4 to 6",
       "pages": "32",
@@ -74,6 +76,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "Codd 的 12 条规则（三）：7–9",
       "en": "Codd's rules, 7 to 9",
       "pages": "33",
@@ -110,6 +113,7 @@
     },
     {
       "id": "n04",
+      "level": "should",
       "title": "Codd 的 12 条规则（四）：10–12",
       "en": "Codd's rules, 10 to 12",
       "pages": "34",
@@ -150,6 +154,7 @@
     },
     {
       "id": "n05",
+      "level": "extra",
       "title": "其他人补充的 4 条",
       "en": "other proposals for OLAP tools",
       "pages": "35",
@@ -184,6 +189,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "OLAP 服务器的难题：全算好放不下",
       "en": "OLAP server implementation issues",
       "pages": "36",
@@ -224,6 +230,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "另外两个办法：压缩、分开存",
       "en": "compression, dense and sparse data",
       "pages": "37",
@@ -258,6 +265,7 @@
     },
     {
       "id": "n08",
+      "level": "should",
       "title": "OLAP 服务器分 4 类",
       "en": "categories of OLAP servers",
       "pages": "38",
@@ -313,6 +321,9 @@
     },
     {
       "id": "n09",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "MOLAP 的数据放在哪？为什么查得快？", "zh": "放在**多维数据库**，用专门的数据结构。数据按预计的用法**提前汇总**好，所以快；没预料到的查询就难。", "keys": [{"zh": "专门的（数据结构）", "en": "specialised", "alt": ["specialized"]}, {"zh": "提前汇总好的", "en": "aggregated"}]},
       "title": "MOLAP：多维 OLAP",
       "en": "MOLAP",
       "pages": "39–40",
@@ -349,6 +360,9 @@
     },
     {
       "id": "n10",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "ROLAP 的数据放在哪？靠什么做出多维视图？", "zh": "数据留在**关系数据库**里，靠一个**元数据层**做出多维视图。它是长得最快的一类。", "keys": [{"zh": "关系数据库管理系统的缩写", "en": "RDBMS"}, {"zh": "元数据层", "en": "metadata layer"}]},
       "title": "ROLAP：关系 OLAP",
       "en": "ROLAP",
       "pages": "41–42",
@@ -385,6 +399,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "ROLAP 的问题",
       "en": "ROLAP development issues",
       "pages": "43",
@@ -415,6 +430,9 @@
     },
     {
       "id": "n12",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "HOLAP 为什么叫“混合”？", "zh": "两条路都能走：直接查**关系数据库**，或者经过中间的 **MOLAP 服务器**。选好的数据做成立方体，送到桌面。", "keys": [{"zh": "混合的", "en": "hybrid"}, {"zh": "中间的（服务器）", "en": "intermediate"}]},
       "title": "HOLAP：混合 OLAP",
       "en": "HOLAP",
       "pages": "44–45",
@@ -445,6 +463,7 @@
     },
     {
       "id": "n13",
+      "level": "should",
       "title": "HOLAP 的问题",
       "en": "HOLAP development issues",
       "pages": "46",
@@ -475,6 +494,9 @@
     },
     {
       "id": "n14",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "DOLAP 的数据放在哪？谁来算？", "zh": "放在**客户端**的文件里，由用户自己的电脑来算。管理通常在中央服务器。", "keys": [{"zh": "客户端", "en": "client"}, {"zh": "磁盘", "en": "disk"}]},
       "title": "DOLAP：桌面 OLAP",
       "en": "DOLAP",
       "pages": "47–48",
@@ -505,6 +527,7 @@
     },
     {
       "id": "n15",
+      "level": "extra",
       "title": "DOLAP 的问题",
       "en": "DOLAP development issues",
       "pages": "49",
@@ -535,6 +558,7 @@
     },
     {
       "id": "n16",
+      "level": "extra",
       "title": "WOLAP 和移动 OLAP",
       "en": "WOLAP and mobile OLAP",
       "pages": "50–52",
@@ -958,6 +982,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "Users do not need to know that the OLAP tool reads data from very different source systems. Which of Codd's rules is this?",
         "zh": "用户不需要知道 OLAP 工具从很不一样的源系统读数据。这是 Codd 的哪条规则？"
@@ -1024,6 +1049,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "The number of dimensions doubles, but users do not notice that reports are slower. Which rule is met?",
         "zh": "维度的数量翻了一倍，用户却没觉得报表变慢。满足了哪条规则？"
@@ -1057,6 +1083,7 @@
     },
     {
       "id": "q03",
+      "note": "n02",
       "stem": {
         "en": "What does Codd's rule of “generic dimensionality” require?",
         "zh": "Codd 的“通用维度”这条规则要求什么？"
@@ -1090,6 +1117,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "Which rule says that nulls must be stored efficiently, without hurting accuracy or speed?",
         "zh": "哪条规则说空值要存得省，而且不影响准确和速度？"
@@ -1155,6 +1183,7 @@
     },
     {
       "id": "q05",
+      "note": "n04",
       "stem": {
         "en": "A user drags a cell of the cube to drill down into it. Which of Codd's rules does this show?",
         "zh": "用户拖动立方体的一个格子来下钻。这体现了 Codd 的哪条规则？"
@@ -1188,6 +1217,7 @@
     },
     {
       "id": "q06",
+      "note": "n05",
       "stem": {
         "en": "Which of the following is NOT one of Codd's twelve rules for OLAP tools?",
         "zh": "下面哪一个“不是” Codd 的 12 条 OLAP 工具规则之一？"
@@ -1221,6 +1251,7 @@
     },
     {
       "id": "q07",
+      "note": "n06",
       "stem": {
         "en": "Why does an OLAP server not precompute every possible cuboid?",
         "zh": "OLAP 服务器为什么不把所有可能的 cuboid 都提前算好？"
@@ -1286,6 +1317,7 @@
     },
     {
       "id": "q08",
+      "note": "n07",
       "stem": {
         "en": "In a data cube, 90% of the cells are empty. What is this data called?",
         "zh": "一个数据立方体里，90% 的格子是空的。这种数据叫什么？"
@@ -1351,6 +1383,7 @@
     },
     {
       "id": "q09",
+      "note": "n08",
       "stem": {
         "en": "On what basis are OLAP servers divided into MOLAP, ROLAP, HOLAP and DOLAP?",
         "zh": "OLAP 服务器分成 MOLAP、ROLAP、HOLAP、DOLAP，依据是什么？"
@@ -1384,6 +1417,7 @@
     },
     {
       "id": "q10",
+      "note": "n09",
       "stem": {
         "en": "Which type of OLAP server uses specialised data structures and a multidimensional DBMS?",
         "zh": "哪种 OLAP 服务器用专门的数据结构和多维 DBMS？"
@@ -1417,6 +1451,7 @@
     },
     {
       "id": "q11",
+      "note": "n09",
       "stem": {
         "en": "Why is analysis limited in a MOLAP system?",
         "zh": "为什么 MOLAP 系统的分析会受限？"
@@ -1450,6 +1485,7 @@
     },
     {
       "id": "q12",
+      "note": "n10",
       "stem": {
         "en": "Which is the fastest-growing style of OLAP technology?",
         "zh": "哪种 OLAP 技术长得最快？"
@@ -1483,6 +1519,7 @@
     },
     {
       "id": "q13",
+      "note": "n10",
       "stem": {
         "en": "How does ROLAP avoid building a static multidimensional data structure?",
         "zh": "ROLAP 怎么做到不用建固定的多维数据结构？"
@@ -1548,6 +1585,7 @@
     },
     {
       "id": "q14",
+      "note": "n11",
       "stem": {
         "en": "What is the performance problem of ROLAP?",
         "zh": "ROLAP 的性能问题是什么？"
@@ -1581,6 +1619,7 @@
     },
     {
       "id": "q15",
+      "note": "n11",
       "stem": {
         "en": "What does middleware do in a ROLAP system?",
         "zh": "在 ROLAP 系统里，中间件做什么？"
@@ -1614,6 +1653,7 @@
     },
     {
       "id": "q16",
+      "note": "n12",
       "stem": {
         "en": "A tool can query the RDBMS directly or go through an intermediate MOLAP server. Which type is it?",
         "zh": "一个工具可以直接查 RDBMS，也可以经过中间的 MOLAP 服务器。它是哪种？"
@@ -1647,6 +1687,7 @@
     },
     {
       "id": "q17",
+      "note": "n13",
       "stem": {
         "en": "Every manager builds a custom data cube, and their numbers do not agree. This is a known issue of which type?",
         "zh": "每个经理都自己建数据立方体，数字互相对不上。这是哪种类型已知的问题？"
@@ -1680,6 +1721,7 @@
     },
     {
       "id": "q18",
+      "note": "n14",
       "stem": {
         "en": "Where is the OLAP data kept in DOLAP?",
         "zh": "在 DOLAP 里，OLAP 数据放在哪？"
@@ -1745,6 +1787,7 @@
     },
     {
       "id": "q19",
+      "note": "n15",
       "stem": {
         "en": "Which current trend goes against the idea of DOLAP?",
         "zh": "现在的哪个趋势，和 DOLAP 的想法相反？"
@@ -1778,6 +1821,7 @@
     },
     {
       "id": "q20",
+      "note": "n16",
       "stem": {
         "en": "What is the main benefit of Web-based OLAP on the client side?",
         "zh": "基于 Web 的 OLAP，在客户端这边主要的好处是什么？"
@@ -1843,6 +1887,7 @@
     },
     {
       "id": "q21",
+      "note": "n16",
       "stem": {
         "en": "A sales manager checks OLAP reports on a phone while travelling. Which type is this?",
         "zh": "一位销售经理出差时，在手机上看 OLAP 报表。这是哪种？"

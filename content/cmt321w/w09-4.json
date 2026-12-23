@@ -2,6 +2,9 @@
   "notes": [
     {
       "id": "n01",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "DDBMS 的透明性分哪 4 大类？", "zh": "**分布**透明性、**事务**透明性、**性能**透明性、**DBMS** 透明性。没有“安全透明性”。", "keys": [{"zh": "透明性", "en": "transparency"}, {"zh": "分布透明性", "en": "distribution transparency"}]},
       "title": "透明性分 4 大类",
       "en": "transparencies in a DDBMS",
       "pages": "38",
@@ -57,6 +60,7 @@
     },
     {
       "id": "n02",
+      "level": "should",
       "title": "分布透明性：有哪几层",
       "en": "distribution transparency",
       "pages": "39–41",
@@ -113,6 +117,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "分片透明性：最高的一层",
       "en": "fragmentation transparency",
       "pages": "42",
@@ -147,6 +152,7 @@
     },
     {
       "id": "n04",
+      "level": "should",
       "title": "位置透明性：中间的一层",
       "en": "location transparency",
       "pages": "43–44",
@@ -185,6 +191,7 @@
     },
     {
       "id": "n05",
+      "level": "extra",
       "title": "复制透明性",
       "en": "replication transparency",
       "pages": "45",
@@ -211,6 +218,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "本地映射透明性：最低的一层",
       "en": "local mapping transparency",
       "pages": "46–47",
@@ -249,6 +257,9 @@
     },
     {
       "id": "n07",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "分布透明性有三层。哪层最高、哪层最低？用户在 SQL 里各要写什么？", "zh": "最高是**分片透明性**：只写原来的表名。中间是**位置透明性**：要写片段名。最低是**本地映射透明性**：片段名和站点都要写。", "keys": [{"zh": "分片透明性（最高）", "en": "fragmentation transparency"}, {"zh": "位置透明性（中间）", "en": "location transparency"}]},
       "title": "三层放在一起比",
       "en": "three levels compared",
       "pages": "42–47",
@@ -304,6 +315,7 @@
     },
     {
       "id": "n08",
+      "level": "extra",
       "title": "命名透明性：名字要全局唯一",
       "en": "naming transparency",
       "pages": "48",
@@ -355,6 +367,7 @@
     },
     {
       "id": "n09",
+      "level": "extra",
       "title": "命名的另外两个办法：加前缀、用别名",
       "en": "site prefix · aliases",
       "pages": "49–50",
@@ -393,6 +406,7 @@
     },
     {
       "id": "n10",
+      "level": "should",
       "title": "事务透明性",
       "en": "transaction transparency",
       "pages": "51–52",
@@ -440,6 +454,7 @@
     },
     {
       "id": "n11",
+      "level": "should",
       "title": "并发透明性",
       "en": "concurrency transparency",
       "pages": "53–54",
@@ -489,6 +504,7 @@
     },
     {
       "id": "n12",
+      "level": "should",
       "title": "更新怎么传到各个副本：3 种做法",
       "en": "propagating updates to replicas",
       "pages": "55",
@@ -525,6 +541,7 @@
     },
     {
       "id": "n13",
+      "level": "should",
       "title": "故障透明性",
       "en": "failure transparency",
       "pages": "56–57",
@@ -563,6 +580,7 @@
     },
     {
       "id": "n14",
+      "level": "extra",
       "title": "例子：一个提交了，一个回滚了",
       "en": "why atomicity matters",
       "pages": "58",
@@ -614,6 +632,7 @@
     },
     {
       "id": "n15",
+      "level": "should",
       "title": "性能透明性和 DQP",
       "en": "performance transparency",
       "pages": "59–60",
@@ -687,6 +706,7 @@
     },
     {
       "id": "n16",
+      "level": "should",
       "title": "DBMS 透明性",
       "en": "DBMS transparency",
       "pages": "61–62",
@@ -1078,6 +1098,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "A DDBMS has four main types of transparency. Which of the following is NOT one of them?",
         "zh": "下面哪一项不是 DDBMS 四大类透明性之一？"
@@ -1112,6 +1133,7 @@
     },
     {
       "id": "q02",
+      "note": "n01",
       "stem": {
         "en": "Which statement about transparency in a DDBMS is correct?",
         "zh": "关于 DDBMS 的透明性，下面哪一句是对的？"
@@ -1146,6 +1168,7 @@
     },
     {
       "id": "q03",
+      "note": "n07",
       "stem": {
         "en": "The Customer relation is fragmented and stored at three sites. A user simply writes: SELECT name FROM Customer WHERE city = 'Ipoh'; Which level of distribution transparency does the system provide?",
         "zh": "Customer 关系被分片，存在三个站点。用户只需要写：SELECT name FROM Customer WHERE city = 'Ipoh'; 系统提供的是哪一层分布透明性？"
@@ -1241,6 +1264,7 @@
     },
     {
       "id": "q04",
+      "note": "n07",
       "stem": {
         "en": "Which is the highest level of distribution transparency?",
         "zh": "分布透明性里最高的一层是哪一个？"
@@ -1292,6 +1316,7 @@
     },
     {
       "id": "q05",
+      "note": "n04",
       "stem": {
         "en": "With location transparency, what does the user have to know?",
         "zh": "在位置透明性下，用户需要知道什么？"
@@ -1326,6 +1351,7 @@
     },
     {
       "id": "q06",
+      "note": "n06",
       "stem": {
         "en": "Why is a system that offers only local mapping transparency unlikely to be acceptable to end-users?",
         "zh": "为什么只提供本地映射透明性的系统，终端用户不太可能接受？"
@@ -1359,6 +1385,7 @@
     },
     {
       "id": "q07",
+      "note": "n05",
       "stem": {
         "en": "Which statement about replication transparency is correct?",
         "zh": "关于复制透明性，下面哪一句是对的？"
@@ -1393,6 +1420,7 @@
     },
     {
       "id": "q08",
+      "note": "n08",
       "stem": {
         "en": "Which of the following is NOT a problem of using a central name server for naming transparency?",
         "zh": "用中心名字服务器来实现命名透明性，下面哪一项不是它的问题？"
@@ -1427,6 +1455,7 @@
     },
     {
       "id": "q09",
+      "note": "n09",
       "stem": {
         "en": "What does the object name S1.BRANCH.F3.C2 refer to?",
         "zh": "对象名 S1.BRANCH.F3.C2 指的是什么？"
@@ -1460,6 +1489,7 @@
     },
     {
       "id": "q10",
+      "note": "n09",
       "stem": {
         "en": "Prefixing each object name with the identifier of the site that created it makes names unique. What is the drawback of this approach?",
         "zh": "在每个对象名前面加上创建它的站点的标识，能让名字唯一。这个办法的缺点是什么？"
@@ -1525,6 +1555,7 @@
     },
     {
       "id": "q11",
+      "note": "n10",
       "stem": {
         "en": "A distributed transaction has to access data at three different sites. Into how many sub-transactions is it divided?",
         "zh": "一个分布式事务要访问三个不同站点的数据。它被拆成几个子事务？"
@@ -1558,6 +1589,7 @@
     },
     {
       "id": "q12",
+      "note": "n11",
       "stem": {
         "en": "Which two aspects make up transaction transparency?",
         "zh": "事务透明性由哪两个方面组成？"
@@ -1591,6 +1623,7 @@
     },
     {
       "id": "q13",
+      "note": "n11",
       "stem": {
         "en": "Why does replication make concurrency control more complex in a DDBMS?",
         "zh": "为什么复制让 DDBMS 的并发控制更复杂？"
@@ -1624,6 +1657,7 @@
     },
     {
       "id": "q14",
+      "note": "n12",
       "stem": {
         "en": "An update is propagated to all copies as part of the original transaction. One site that holds a copy cannot be reached. What happens?",
         "zh": "一个更新作为原事务的一部分被传到所有副本。有一个存着副本的站点连不上。会怎么样？"
@@ -1690,6 +1724,7 @@
     },
     {
       "id": "q15",
+      "note": "n13",
       "stem": {
         "en": "For failure transparency, which two properties of a global transaction must the DDBMS ensure?",
         "zh": "为了故障透明性，DDBMS 必须保证全局事务的哪两个性质？"
@@ -1723,6 +1758,7 @@
     },
     {
       "id": "q16",
+      "note": "n13",
       "stem": {
         "en": "For a global transaction, what does atomicity mean?",
         "zh": "对一个全局事务来说，原子性是什么意思？"
@@ -1756,6 +1792,7 @@
     },
     {
       "id": "q17",
+      "note": "n14",
       "stem": {
         "en": "A global transaction updates data at S1 and S2. The sub-transaction at S1 commits, but the one at S2 cannot commit and rolls back. Why can the database not simply be put right by undoing the work at S1?",
         "zh": "一个全局事务更新 S1 和 S2 的数据。S1 的子事务提交了，S2 的提交不了并回滚。为什么不能简单地把 S1 做的撤销掉来纠正？"
@@ -1789,6 +1826,7 @@
     },
     {
       "id": "q18",
+      "note": "n15",
       "stem": {
         "en": "What does the Distributed Query Processor (DQP) do?",
         "zh": "分布式查询处理器（DQP）是做什么的？"
@@ -1822,6 +1860,7 @@
     },
     {
       "id": "q19",
+      "note": "n15",
       "stem": {
         "en": "Which of the following is NOT one of the decisions the DQP has to make?",
         "zh": "下面哪一项不是 DQP 要做的决定？"
@@ -1855,6 +1894,7 @@
     },
     {
       "id": "q20",
+      "note": "n15",
       "stem": {
         "en": "Which of the following is NOT listed as a cost of a distributed request?",
         "zh": "下面哪一项没有被列为分布式请求的成本？"
@@ -1888,6 +1928,7 @@
     },
     {
       "id": "q21",
+      "note": "n16",
       "stem": {
         "en": "To which kind of DDBMS does DBMS transparency apply?",
         "zh": "DBMS 透明性适用于哪种 DDBMS？"
@@ -1953,6 +1994,7 @@
     },
     {
       "id": "q22",
+      "note": "n15",
       "stem": {
         "en": "A DDBMS answers requests as fast as a centralized DBMS would, without any slowdown caused by its distributed architecture. Which type of transparency is this?",
         "zh": "一个 DDBMS 回应请求的速度和集中式 DBMS 一样，没有因为分布式架构而变慢。这是哪一类透明性？"
@@ -1986,6 +2028,7 @@
     },
     {
       "id": "q23",
+      "note": "n02",
       "stem": {
         "en": "With distribution transparency, how does the user perceive the database?",
         "zh": "有了分布透明性，用户把数据库看成什么？"

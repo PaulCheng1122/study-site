@@ -7,13 +7,20 @@
 """
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+from voice.words import missing as missing_audio  # tools/voice/words.py
 
 ROOT = Path(__file__).resolve().parent.parent / "content"
 BLOCKS = {"p", "def", "list", "terms", "groups", "flow", "table", "trap", "eg", "note"}
 # 一张讲解卡最多放多少东西。超了就提醒拆卡：卡一挤，人就读不进去。
 MAX_BLOCKS, MAX_ROWS, MAX_NAME_ROWS, MAX_LIST, MAX_GIST = 4, 6, 10, 5, 60
+# 讲解卡分三级：必会 / 应会 / 有空再看。标了级的课才有“今天这一轮”
+LEVELS = {"must": "必会", "should": "应会", "extra": "有空再看"}
 errors, warns = [], []
 
 
@@ -132,11 +139,69 @@ def check_form(where, f, base=None, data=None):
     return lens[ans] == max(lens) and lens.count(max(lens)) == 1
 
 
+def check_points(where, notes, questions):
+    """“今天这一轮”要用的字段：卡的 level / basis / recall，题的 note（属于哪张卡）。
+    一章里要么都标，要么都不标。返回 {级别: 张数, "none": 没有题的卡数}，没标的章返回 {}。"""
+    if not any("level" in n for n in notes) and not any("note" in q for q in questions):
+        return {}
+    ids = {n.get("id") for n in notes}
+    forms = dict.fromkeys(ids, 0)
+    for q in questions:
+        w = f"{where} 题 {q.get('id')}"
+        if "note" not in q:
+            err(w, "缺 note：这道题考的是哪张讲解卡（写卡的 id）")
+        for k, f in enumerate([q, *q.get("variants", [])]):
+            ref = f.get("note", q.get("note"))
+            if ref in ids:
+                forms[ref] += 1
+            elif ref is not None:
+                err(w + (f" 问法{k}" if k else ""), f"note 写的是 {ref!r}，这一章没有这张卡")
+
+    count = dict.fromkeys([*LEVELS, "none"], 0)
+    for n in notes:
+        w = f"{where} 讲解 {n.get('id')}"
+        level = n.get("level")
+        if level not in LEVELS:
+            err(w, f"level 只能是 {'、'.join(LEVELS)}，现在是 {level!r}（一章里要标就全标）")
+            continue
+        count[level] += 1
+        if not forms[n["id"]]:
+            count["none"] += 1
+            if level == "must":
+                err(w, "必会的卡一道题都没有，没法考")
+        if level == "must":
+            need_text(w, n, "basis")
+            if "recall" not in n:
+                err(w, "必会的卡要有 recall：合上以后问什么、参考说法、要打出来的英文关键词")
+        if "recall" in n:
+            check_recall(w, n)
+    return count
+
+
+def check_recall(where, note):
+    r = note["recall"]
+    need_text(f"{where} recall", r, "ask", "zh")
+    keys = r.get("keys")
+    if not isinstance(keys, list) or not 1 <= len(keys) <= 2:
+        err(where, "recall.keys 要有 1–2 个英文关键词")
+        return
+    if "**" in r.get("ask", "") + "".join(str(k.get("zh", "")) for k in keys):
+        err(where, "recall 的 ask 和关键词的中文不支持 **粗体**")
+    flat = lambda s: re.sub(r"[\s*-]+", " ", str(s)).lower()
+    card = flat(json.dumps([note.get(k) for k in ("title", "en", "gist", "blocks")], ensure_ascii=False))
+    for k in keys:
+        need_text(f"{where} recall 关键词", k, "zh", "en")
+        if flat(k.get("en", "")) not in card:
+            err(where, f"recall 要打的 {k.get('en')!r} 在卡上找不到，用户没地方学")
+        if flat(k.get("en", "")) in flat(r.get("ask", "")):
+            warn(where, f"问题里已经写着 {k.get('en')!r}，等于把答案给出来了")
+
+
 def check_chapter(cid, ch):
     where = f"{cid}/{ch['id']}"
     data = load(ROOT / cid / f"{ch['id']}.json")
     if data is None:
-        return 0, 0, 0, []
+        return 0, 0, 0, [], {}
     notes, vocab, questions = data.get("notes", []), data.get("vocab", []), data.get("questions", [])
     passages, audios = data.get("passages", []), data.get("audios", [])
     for name, items in (("notes", notes), ("vocab", vocab), ("questions", questions), ("passages", passages), ("audios", audios)):
@@ -226,7 +291,25 @@ def check_chapter(cid, ch):
             r = check_form(f"{w} 问法{k}", var, q, data)
             if r is not None:
                 longest.append(r)
-    return len(notes), len(vocab), len(questions), longest
+    return len(notes), len(vocab), len(questions), longest, check_points(where, notes, questions)
+
+
+def check_scenes():
+    """会动的图是 js 写的，交给 node 查。没装 node 就跳过。"""
+    if not shutil.which("node"):
+        print("没装 node，会动的图没查")
+        return
+    run = subprocess.run(["node", str(ROOT.parent / "tools" / "check_scenes.mjs")], capture_output=True, text=True)
+    if run.returncode:
+        err("会动的图", "检查脚本自己出错了：" + run.stderr.strip()[-600:])
+    for line in run.stdout.splitlines():
+        kind, _, msg = line.partition("  ")
+        if kind == "错误":
+            errors.append(msg)
+        elif kind == "提醒":
+            warns.append(msg)
+        else:
+            print(line)
 
 
 def main():
@@ -240,11 +323,13 @@ def main():
         need_text(f"courses.json {c.get('id')}", c, "code", "zh")
         chapters = c.get("chapters", [])
         unique_ids(f"courses.json {c.get('id')} chapters", chapters)
-        longest, zh_seen = [], {}
+        longest, zh_seen, points = [], {}, {}
         for ch in chapters:
             need_text(f"courses.json {c['id']}/{ch.get('id')}", ch, "en", "zh")
-            n, v, q, lg = check_chapter(c["id"], ch)
+            n, v, q, lg, pts = check_chapter(c["id"], ch)
             longest += lg
+            for k, x in pts.items():
+                points[k] = points.get(k, 0) + x
             print(f"{c['code']:<12}{ch['id']:<9}{n:>6}{v:>7}{q:>7}")
             data = load(ROOT / c["id"] / f"{ch['id']}.json") or {}
             for item in data.get("vocab", []):
@@ -254,8 +339,17 @@ def main():
                 zh_seen[zh] = f"{ch['id']}/{item.get('id')}"
         if not chapters:
             print(f"{c['code']:<12}（还没有内容）")
+        if points:
+            print("            " + "，".join(f"{zh} {points[k]}" for k, zh in LEVELS.items()) + f"；{points['none']} 张卡没有题，不进“今天这一轮”")
+            total = sum(points[k] for k in LEVELS)
+            if points["must"] > total / 3:
+                warn(c["id"], f"{total} 张卡里有 {points['must']} 张必会，超过三分之一。必会太多等于没挑")
         if len(longest) >= 8 and sum(longest) / len(longest) > 0.4:
             warn(c["id"], f"{len(longest)} 道题里有 {sum(longest)} 道的正确答案是最长的选项（超过四成）。没把握的人会挑最长的，别让这招管用")
+    check_scenes()
+    lack = missing_audio()
+    if lack:
+        warn("录音", f"还有 {len(lack)} 段英文没录音，会用机器声顶上（比如 {lack[0]['id']}）。怎么录见 CLAUDE.md 的“录音”一节")
     report()
 
 

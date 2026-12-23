@@ -2,27 +2,32 @@
 //
 // 旧版是三栏小字、英文句子当主角、十几张卡连成一长页，读起来挤，看了记不住。现在的规矩（别改回去）：
 // - 一屏只讲一件事：开头一句话说清这张卡讲什么，下面最多三四块。
-// - 中文是主角，英文跟在下面；考试要认的关键词标金色。
+// - 中文是主角，英文跟在下面；考试要认的关键词加粗。
 // - 术语一行一个：英文术语、中文名、一句中文、英文关键词。完整的英文说明点开才看。
 // - 页面上少画框、少划线：同一个词一张卡只标一次虚线。
+// - 画了图的卡：图在最上面，一步一句；文字收在下面，点开才看。上一步 / 下一步走完图，接着就是上一张 / 下一张。
 
-import { h, crumbs, empty, put } from '../dom.js';
-import { course as loadCourse, chapterLabel } from '../content.js';
+import { h, crumbs, empty, put, icon } from '../dom.js';
+import { course as loadCourse, chapterLabel, scenesOf } from '../content.js';
 import * as store from '../store.js';
 import { rich, sayButton, closePop } from '../gloss.js';
+import { LEVEL } from '../plan.js';
+import { player } from '../player.js';
 
 export default async function notes(root, [cid, chid], query) {
   const c = await loadCourse(cid);
   const ch = c.chapters.find(x => x.id === chid);
   if (!ch) throw new Error(`没有这一章：${chid}`);
-  crumbs([[c.code, `#/c/${cid}`], [chapterLabel(ch)]]);
+  crumbs([[c.zh, `#/c/${cid}`], [chapterLabel(ch)]]);
   if (!ch.notes.length) { root.append(empty('这一章还没有讲解', '')); return; }
 
-  root.classList.add('lesson');
   const place = `${cid}/${chid}`;
   const want = query.get('n') || store.place(place); // 没指定就回到上次看到的那张
   let i = Math.max(0, ch.notes.findIndex(n => n.id === want));
   let hideZh = false;
+  let openText = false; // 有图的卡，文字版开着还是收着：换一张也保持
+  let off = null;
+  const pics = await scenesOf(c, ch.notes.map(n => n.key));
 
   const go = j => {
     if (j < 0 || j >= ch.notes.length || j === i) return;
@@ -35,11 +40,11 @@ export default async function notes(root, [cid, chid], query) {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
   };
-  document.addEventListener('keydown', onKey);
   show();
-  return () => document.removeEventListener('keydown', onKey);
+  return () => { if (off) off(); };
 
   function show() {
+    if (off) { off(); off = null; }
     closePop();
     const n = ch.notes[i];
     const last = i === ch.notes.length - 1;
@@ -47,46 +52,65 @@ export default async function notes(root, [cid, chid], query) {
     history.replaceState(null, '', `#/c/${cid}/notes/${chid}?n=${n.id}`); // 刷新、收藏都回到这一张；不触发重新渲染
     const opt = { gloss: c.gloss, once: new Set() };
 
-    const sheet = h('article', { class: `sheet${hideZh ? ' hide-zh' : ''}` },
-      h('div', { class: 'sheet-meta' }, n.pages ? `课件第 ${n.pages} 页` : chapterLabel(ch)),
-      h('h1', null, n.title),
-      n.en ? h('div', { class: 'sheet-en en' }, n.en) : null,
-      n.gist ? h('p', { class: 'gist rich' }, rich(n.gist, opt)) : null,
-      h('div', { class: 'blocks' }, (n.blocks || []).map(b => block(b, opt))));
+    const sheet = sheetOf(n, opt, chapterLabel(ch));
+    sheet.classList.toggle('hide-zh', hideZh);
     sheet.addEventListener('click', e => {
       const zh = e.target.closest('.zh');
       if (zh && hideZh && !e.target.closest('.g')) zh.classList.add('shown');
     });
 
-    const hide = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(hideZh), onclick: () => {
+    const hide = h('button', { type: 'button', class: 'link', 'aria-pressed': String(hideZh), onclick: () => {
       hideZh = !hideZh;
+      hide.textContent = hideZh ? '显示中文' : '遮住中文，考自己';
       sheet.classList.toggle('hide-zh', hideZh);
       hide.setAttribute('aria-pressed', String(hideZh));
       if (!hideZh) sheet.querySelectorAll('.zh.shown').forEach(el => el.classList.remove('shown'));
-    } }, '遮住中文，考自己');
+    } }, hideZh ? '显示中文' : '遮住中文，考自己');
+
+    const goOn = !last
+      ? { label: '下一张', go: () => go(i + 1) }
+      : ch.questions.length
+        ? { label: '看完了，去做题', go: () => { location.hash = `#/c/${cid}/quiz?ch=${ch.id}`; } }
+        : { label: '看完了，回课程页', go: () => { location.hash = `#/c/${cid}`; } };
+    const top = right => h('div', { class: 'lesson-top' }, h('span', null, `${chapterLabel(ch)}　第 ${i + 1}/${ch.notes.length} 张`), right);
+    const list = h('details', { class: 'toc' },
+      h('summary', null, `这一章的 ${ch.notes.length} 张卡`),
+      h('ol', null, ch.notes.map((x, j) => h('li', null,
+        h('button', { type: 'button', class: `link${j === i ? ' here' : ''}`, onclick: () => go(j) }, x.title)))));
+
+    const sc = pics.get(n.key);
+    if (sc) {
+      const p = player(sc, {
+        title: n.title, en: n.en, gloss: c.gloss, done: goOn, first: i ? () => go(i - 1) : null,
+        side: end => (end || last ? null : h('button', { type: 'button', class: 'btn ghost', onclick: () => go(i + 1) }, '跳过这张')),
+      });
+      const words = h('details', { class: 'toc', open: openText }, h('summary', null, '看文字版'), h('div', { class: 'peek' }, h('p', { class: 'peek-top' }, hide), sheet));
+      words.addEventListener('toggle', () => { openText = words.open; });
+      put(root, top(), p.top, p.ctl, words, list);
+      off = p.listen();
+      return;
+    }
 
     put(root,
-      h('div', { class: 'lesson-top' },
-        h('div', { class: 'steps' }, ch.notes.map((x, j) => h('button', {
-          type: 'button', class: `step-dot${j === i ? ' on' : j < i ? ' done' : ''}`,
-          title: x.title, 'aria-label': `第 ${j + 1} 张：${x.title}`, onclick: () => go(j),
-        }))),
-        h('span', { class: 'count' }, `${i + 1} / ${ch.notes.length}`),
-        hide),
+      top(hide),
       sheet,
-      h('div', { class: 'lesson-nav' },
-        h('button', { type: 'button', class: 'btn ghost', disabled: i === 0, onclick: () => go(i - 1) }, '上一张'),
-        !last
-          ? h('button', { type: 'button', class: 'btn primary', onclick: () => go(i + 1) }, `下一张：${ch.notes[i + 1].title}`)
-          : ch.questions.length
-            ? h('a', { class: 'btn primary', href: `#/c/${cid}/quiz?ch=${ch.id}` }, `讲解看完了，做这一章的题（${ch.questions.length}）`)
-            : h('a', { class: 'btn primary', href: `#/c/${cid}` }, '讲解看完了，回课程页')),
-      h('details', { class: 'toc' },
-        h('summary', null, `这一章的 ${ch.notes.length} 张卡`),
-        h('ol', null, ch.notes.map((x, j) => h('li', null,
-          h('button', { type: 'button', class: `link${j === i ? ' here' : ''}`, onclick: () => go(j) }, x.title))))),
-    );
+      h('div', { class: 'qfoot' },
+        h('button', { type: 'button', class: 'btn primary', onclick: goOn.go }, goOn.label),
+        i ? h('button', { type: 'button', class: 'btn', onclick: () => go(i - 1) }, '上一张') : null),
+      list);
+    document.addEventListener('keydown', onKey);
+    off = () => document.removeEventListener('keydown', onKey);
   }
+}
+
+// 一张卡的正文（“今天这一轮”也用）。fallback：没写页码时左上角显示什么
+export function sheetOf(n, opt, fallback = '') {
+  return h('article', { class: 'sheet' },
+    h('div', { class: 'sheet-meta' }, [n.pages ? `课件第 ${n.pages} 页` : fallback, LEVEL[n.level]].filter(Boolean).join(' · ')),
+    h('h1', null, n.title),
+    n.en ? h('div', { class: 'sheet-en en' }, n.en) : null,
+    n.gist ? h('p', { class: 'gist rich' }, rich(n.gist, opt)) : null,
+    h('div', { class: 'blocks' }, (n.blocks || []).map(b => block(b, opt))));
 }
 
 // ---------- 一张卡里的各种块，写法见 CLAUDE.md 的"讲解"一节 ----------
@@ -160,9 +184,9 @@ function row(it, opt, toggles) {
     h('div', { class: 'trow-body' },
       it.name || it.tag ? h('div', { class: 'trow-name' }, it.name ? h('span', { class: 'zh' }, it.name) : null, it.tag ? h('span', { class: 'tag' }, it.tag) : null) : null,
       it.zh ? h('div', { class: 'trow-zh zh rich' }, rich(it.zh, opt)) : null,
-      keys.length ? h('div', { class: 'trow-keys en' }, keys.join(' · ')) : null,
+      keys.length ? h('div', { class: 'trow-keys en' }, keys.map(k => h('span', null, h('span', { class: 'kw' }, k)))) : null,
       more),
-    more ? h('span', { class: 'chev', 'aria-hidden': 'true' }) : null);
+    more ? h('span', { class: 'chev', 'aria-hidden': 'true' }, icon('next', 18)) : null);
   if (!more) return el;
 
   const toggle = to => {

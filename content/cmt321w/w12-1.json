@@ -2,6 +2,7 @@
   "notes": [
     {
       "id": "n01",
+      "level": "extra",
       "title": "为什么需要数据仓库",
       "en": "why data warehouses appeared",
       "pages": "1–4",
@@ -36,6 +37,9 @@
     },
     {
       "id": "n02",
+      "level": "must",
+      "basis": "定义 · 列表",
+      "recall": {"ask": "数据仓库的定义里有 4 个特征，是哪 4 个？用来做什么？", "zh": "**面向主题**、**集成**、**随时间变化**、**非易失**。用来支持管理层做决策。", "keys": [{"zh": "面向主题的", "en": "subject-oriented"}, {"zh": "非易失的", "en": "non-volatile"}]},
       "title": "数据仓库的定义",
       "en": "Inmon's definition",
       "pages": "5",
@@ -76,6 +80,9 @@
     },
     {
       "id": "n03",
+      "level": "must",
+      "basis": "定义",
+      "recall": {"ask": "“面向主题”和“集成”，各是什么意思？", "zh": "**面向主题**：按客户、产品、销售这类主题来组织，不按业务应用。**集成**：不同来源的数据先弄一致，再给用户统一的视图。", "keys": [{"zh": "集成的", "en": "integrated"}, {"zh": "面向主题的", "en": "subject-oriented"}]},
       "title": "面向主题、集成",
       "en": "subject-oriented and integrated",
       "pages": "6–7",
@@ -110,6 +117,9 @@
     },
     {
       "id": "n04",
+      "level": "must",
+      "basis": "定义",
+      "recall": {"ask": "“随时间变化”和“非易失”，各是什么意思？", "zh": "**随时间变化**：每份数据都带着时间，像一张张快照。**非易失**：新数据是补充，不顶替旧数据。", "keys": [{"zh": "随时间变化的", "en": "time-variant"}, {"zh": "非易失的", "en": "non-volatile"}]},
       "title": "随时间变化、非易失",
       "en": "time-variant and non-volatile",
       "pages": "8–9",
@@ -144,6 +154,7 @@
     },
     {
       "id": "n05",
+      "level": "should",
       "title": "三个好处",
       "en": "benefits of data warehousing",
       "pages": "10",
@@ -184,6 +195,9 @@
     },
     {
       "id": "n06",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "OLTP 和数据仓库，用途和数据的新旧差在哪？", "zh": "OLTP 处理**日常业务**，数据是**当前**的、详细的。数据仓库做**分析**，数据是**历史**的，详细的和汇总的都有。", "keys": [{"zh": "当前的", "en": "current"}, {"zh": "历史的", "en": "historic", "alt": ["historical"]}]},
       "title": "OLTP 和数据仓库（一）：数据",
       "en": "OLTP systems versus data warehousing: the data",
       "pages": "11",
@@ -255,6 +269,9 @@
     },
     {
       "id": "n06b",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "OLTP 和数据仓库，哪个吞吐量高？哪个用户多？", "zh": "两样都是 **OLTP**：交易吞吐量高，业务人员多，用法可以预测。数据仓库给管理人员用，人少，查询不好预测。", "keys": [{"zh": "吞吐量", "en": "throughput"}, {"zh": "可以预测的", "en": "predictable"}]},
       "title": "OLTP 和数据仓库（二）：怎么用",
       "en": "OLTP systems versus data warehousing: the use",
       "pages": "11",
@@ -311,6 +328,7 @@
     },
     {
       "id": "n07",
+      "level": "extra",
       "title": "能回答什么查询",
       "en": "queries and end-user access tools",
       "pages": "12–14, 30",
@@ -357,6 +375,7 @@
     },
     {
       "id": "n08",
+      "level": "should",
       "title": "数据仓库的问题（一）",
       "en": "problems of data warehousing (1)",
       "pages": "15–16",
@@ -405,6 +424,7 @@
     },
     {
       "id": "n09",
+      "level": "should",
       "title": "数据仓库的问题（二）",
       "en": "problems of data warehousing (2)",
       "pages": "17–19",
@@ -453,6 +473,7 @@
     },
     {
       "id": "n10",
+      "level": "should",
       "title": "实时数据仓库",
       "en": "real-time data warehouse",
       "pages": "20",
@@ -483,6 +504,7 @@
     },
     {
       "id": "n11",
+      "level": "extra",
       "title": "实时数据仓库的 4 个难点",
       "en": "problems of a real-time data warehouse",
       "pages": "21",
@@ -525,6 +547,7 @@
     },
     {
       "id": "n12",
+      "level": "should",
       "title": "典型架构",
       "en": "a typical data warehouse architecture",
       "pages": "22",
@@ -588,6 +611,7 @@
     },
     {
       "id": "n13",
+      "level": "should",
       "title": "两个 ODS，不是一回事",
       "en": "operational data sources vs operational data store",
       "pages": "23–24",
@@ -624,6 +648,9 @@
     },
     {
       "id": "n14",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "ETL 是哪三步？造代理键、查约束，各在哪一步？", "zh": "**抽取 → 转换 → 装载**。造代理键在**转换**，查唯一性、参照完整性这类约束在**装载**。", "keys": [{"zh": "抽取", "en": "extraction"}, {"zh": "转换", "en": "transformation"}]},
       "title": "ETL 的三步",
       "en": "extraction, transformation, loading",
       "pages": "25, 31–32",
@@ -664,6 +691,7 @@
     },
     {
       "id": "n15",
+      "level": "should",
       "title": "仓库管理器做什么",
       "en": "warehouse manager",
       "pages": "26",
@@ -702,6 +730,7 @@
     },
     {
       "id": "n16",
+      "level": "should",
       "title": "查询管理器和查询概况",
       "en": "query manager and query profile",
       "pages": "27–28",
@@ -727,6 +756,7 @@
     },
     {
       "id": "n17",
+      "level": "should",
       "title": "元数据",
       "en": "metadata",
       "pages": "29",
@@ -757,6 +787,7 @@
     },
     {
       "id": "n18",
+      "level": "extra",
       "title": "ETL 工具多给的两样",
       "en": "ETL tools",
       "pages": "33",
@@ -787,6 +818,7 @@
     },
     {
       "id": "n19",
+      "level": "should",
       "title": "对 DBMS 的要求（一）：装载、质量、查询",
       "en": "requirements: load, quality, query",
       "pages": "34",
@@ -829,6 +861,7 @@
     },
     {
       "id": "n20",
+      "level": "extra",
       "title": "对 DBMS 的要求（二）：能扩大",
       "en": "requirements: scalability and networking",
       "pages": "35",
@@ -865,6 +898,7 @@
     },
     {
       "id": "n21",
+      "level": "extra",
       "title": "对 DBMS 的要求（三）：管理和分析",
       "en": "requirements: administration and analysis",
       "pages": "36–37",
@@ -1738,6 +1772,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "Why did organizations need data warehouses when they already had large operational databases?",
         "zh": "公司已经有很大的业务数据库了，为什么还需要数据仓库？"
@@ -1771,6 +1806,7 @@
     },
     {
       "id": "q02",
+      "note": "n01",
       "stem": {
         "en": "Different operational systems in one company define “customer” in different ways, and some definitions contradict each other. What does a data warehouse offer here?",
         "zh": "一家公司里，不同的业务系统对“客户”的定义不一样，有的还互相矛盾。这时数据仓库能给什么？"
@@ -1804,6 +1840,7 @@
     },
     {
       "id": "q03",
+      "note": "n02",
       "stem": {
         "en": "Which of the following is NOT one of the four characteristics in Inmon's definition of a data warehouse?",
         "zh": "下面哪一个“不是” Inmon 定义里数据仓库的 4 个特征之一？"
@@ -1870,6 +1907,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "A warehouse stores its data under the headings “customers”, “products” and “sales”. Which characteristic does this show?",
         "zh": "一个仓库按“客户”“产品”“销售”来存数据。这体现了哪个特征？"
@@ -1936,6 +1974,7 @@
     },
     {
       "id": "q05",
+      "note": "n03",
       "stem": {
         "en": "Three source systems record dates in three different formats. Before users see the data, the warehouse puts all dates into one format. Which characteristic is this?",
         "zh": "3 个源系统用 3 种格式记日期。给用户看之前，仓库把日期统一成一种格式。这是哪个特征？"
@@ -1970,6 +2009,7 @@
     },
     {
       "id": "q06",
+      "note": "n04",
       "stem": {
         "en": "A warehouse keeps a picture of the sales figures at the end of every month for ten years. Which characteristic does this series of snapshots show?",
         "zh": "一个仓库把每个月底的销售数字都留一份，留了十年。这一连串快照体现了哪个特征？"
@@ -2003,6 +2043,7 @@
     },
     {
       "id": "q07",
+      "note": "n04",
       "stem": {
         "en": "What normally happens when new data arrives in a non-volatile data warehouse?",
         "zh": "在非易失的数据仓库里，新数据来了，一般怎么处理？"
@@ -2068,6 +2109,7 @@
     },
     {
       "id": "q08",
+      "note": "n05",
       "stem": {
         "en": "Which of the following is a benefit of data warehousing?",
         "zh": "下面哪个是数据仓库的好处？"
@@ -2101,6 +2143,7 @@
     },
     {
       "id": "q09",
+      "note": "n06b",
       "stem": {
         "en": "Which statement describes an OLTP system, not a data warehouse?",
         "zh": "哪一句说的是 OLTP 系统，不是数据仓库？"
@@ -2166,6 +2209,7 @@
     },
     {
       "id": "q10",
+      "note": "n06",
       "stem": {
         "en": "What level of detail does a data warehouse hold?",
         "zh": "数据仓库里存的数据，详细到什么程度？"
@@ -2200,6 +2244,7 @@
     },
     {
       "id": "q11",
+      "note": "n06b",
       "stem": {
         "en": "Reports from an OLTP system are best described as…",
         "zh": "OLTP 系统的报表，最合适的说法是……"
@@ -2234,6 +2279,7 @@
     },
     {
       "id": "q12",
+      "note": "n07",
       "stem": {
         "en": "What decides how complex the queries to a data warehouse can be?",
         "zh": "数据仓库能回答多复杂的查询，由什么决定？"
@@ -2267,6 +2313,7 @@
     },
     {
       "id": "q13",
+      "note": "n07",
       "stem": {
         "en": "Which of these is an end-user access tool of a data warehouse?",
         "zh": "下面哪个是数据仓库的最终用户工具？"
@@ -2300,6 +2347,7 @@
     },
     {
       "id": "q14",
+      "note": "n08",
       "stem": {
         "en": "A property form lets staff leave some fields empty, so the source data is incomplete. Which data warehousing problem is this?",
         "zh": "一张房产表单允许员工把一些字段留空，所以源数据不完整。这是数据仓库的哪个问题？"
@@ -2366,6 +2414,7 @@
     },
     {
       "id": "q15",
+      "note": "n08",
       "stem": {
         "en": "A designer treats property sales and property renting as if their data were the same, and misses important differences. What is this problem called?",
         "zh": "设计者把卖房和租房的数据当成一样的来处理，漏掉了重要的不同。这个问题叫什么？"
@@ -2400,6 +2449,7 @@
     },
     {
       "id": "q16",
+      "note": "n09",
       "stem": {
         "en": "Sales figures that only the sales department could see are now open to other departments. Which problem is this?",
         "zh": "原来只有销售部门能看的数字，现在别的部门也能看到。这是哪个问题？"
@@ -2433,6 +2483,7 @@
     },
     {
       "id": "q17",
+      "note": "n09",
       "stem": {
         "en": "Building a full warehouse may take several years. What do some organizations build because of this?",
         "zh": "建一个完整的仓库可能要好几年。因为这个，有的公司改建什么？"
@@ -2466,6 +2517,7 @@
     },
     {
       "id": "q18",
+      "note": "n09",
       "stem": {
         "en": "The problem “complexity of integration” is about combining…",
         "zh": "“整合复杂”（complexity of integration）这个问题，说的是要把什么合到一起？"
@@ -2500,6 +2552,7 @@
     },
     {
       "id": "q19",
+      "note": "n10",
       "stem": {
         "en": "An order is entered at 9:00 and reaches the warehouse at 23:00. What is this 14-hour gap called?",
         "zh": "一张订单 9:00 录入，23:00 才进仓库。中间这 14 个小时叫什么？"
@@ -2533,6 +2586,7 @@
     },
     {
       "id": "q20",
+      "note": "n11",
       "stem": {
         "en": "Why do OLAP queries cause trouble in a real-time data warehouse?",
         "zh": "为什么在实时数据仓库里，OLAP 查询会有麻烦？"
@@ -2598,6 +2652,7 @@
     },
     {
       "id": "q21",
+      "note": "n12",
       "stem": {
         "en": "In a typical data warehouse architecture, which part stands between the warehouse data and the end-user access tools?",
         "zh": "在典型的数据仓库架构里，哪个部件在仓库数据和最终用户工具之间？"
@@ -2631,6 +2686,7 @@
     },
     {
       "id": "q22",
+      "note": "n13",
       "stem": {
         "en": "A store keeps current, integrated operational data, and can be a staging area before the data goes into the warehouse. What is it?",
         "zh": "一个存储放着当前的、集成好的业务数据，也可以当数据进仓库前的暂存区。它是什么？"
@@ -2697,6 +2753,7 @@
     },
     {
       "id": "q23",
+      "note": "n13",
       "stem": {
         "en": "When is an operational data store often created?",
         "zh": "操作数据存储常常在什么时候建？"
@@ -2730,6 +2787,7 @@
     },
     {
       "id": "q24",
+      "note": "n14",
       "stem": {
         "en": "During which ETL step are surrogate keys created?",
         "zh": "代理键是在 ETL 的哪一步造的？"
@@ -2795,6 +2853,7 @@
     },
     {
       "id": "q25",
+      "note": "n14",
       "stem": {
         "en": "A company reads data from its supplier's system for its warehouse. Which statement is correct?",
         "zh": "一家公司为自己的仓库，从供应商的系统里读数据。哪句对？"
@@ -2828,6 +2887,7 @@
     },
     {
       "id": "q26",
+      "note": "n15",
       "stem": {
         "en": "Which task belongs to the Warehouse Manager?",
         "zh": "哪件事归仓库管理器做？"
@@ -2862,6 +2922,7 @@
     },
     {
       "id": "q27",
+      "note": "n16",
       "stem": {
         "en": "What is a query profile used for?",
         "zh": "查询概况（query profile）用来做什么？"
@@ -2895,6 +2956,7 @@
     },
     {
       "id": "q28",
+      "note": "n17",
       "stem": {
         "en": "Which of the following is a use of metadata in a data warehouse?",
         "zh": "下面哪个是元数据在数据仓库里的用途？"
@@ -2960,6 +3022,7 @@
     },
     {
       "id": "q29",
+      "note": "n18",
       "stem": {
         "en": "Which ETL tool function tells you about the quantity and quality of the source data?",
         "zh": "ETL 工具的哪个功能，告诉你源数据有多少、质量怎么样？"
@@ -2993,6 +3056,7 @@
     },
     {
       "id": "q30",
+      "note": "n19",
       "stem": {
         "en": "A warehouse DBMS must load hundreds of millions of rows per hour. Which requirement is this?",
         "zh": "数据仓库的 DBMS 要每小时装进几亿行。这是哪条要求？"
@@ -3027,6 +3091,7 @@
     },
     {
       "id": "q31",
+      "note": "n19",
       "stem": {
         "en": "Filtering, reformatting, integrity checks and indexing are all examples of…",
         "zh": "过滤、改格式、完整性检查、建索引，都属于……"
@@ -3060,6 +3125,7 @@
     },
     {
       "id": "q32",
+      "note": "n20",
       "stem": {
         "en": "Two thousand people use the warehouse at the same time, and queries are still fast enough. Which requirement does the DBMS meet?",
         "zh": "两千个人同时用仓库，查询还是够快。这个 DBMS 满足哪条要求？"
@@ -3094,6 +3160,7 @@
     },
     {
       "id": "q33",
+      "note": "n21",
       "stem": {
         "en": "The DBMS charges the cost of each query back to the department that ran it. Which requirement is this?",
         "zh": "DBMS 把每个查询的成本算回给运行它的部门。这是哪条要求？"
@@ -3159,6 +3226,7 @@
     },
     {
       "id": "q34",
+      "note": "n21",
       "stem": {
         "en": "How does a parallel DBMS help with decision support?",
         "zh": "并行 DBMS 怎么帮助支持决策？"

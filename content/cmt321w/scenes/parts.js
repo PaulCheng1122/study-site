@@ -1,0 +1,35 @@
+// 这门课的图里反复用到的零件。例子的数据都是自己编的。
+import { box, tile, text, arrow, line, poly, each, tableOf } from '../../../assets/draw.js';
+
+// 客户表：切分片、讲透明性都用这一张
+export const customer = tableOf(
+  [['id', 38], ['name', 62], ['city', 76], ['balance', 70]],
+  [['1', 'Aina', 'Penang', '900'], ['2', 'Wei', 'KL', '400'], ['3', 'Raj', 'Penang', '250'], ['4', 'Mei', 'KL', '700']]);
+export const byCity = r => (r < 0 ? '' : r % 2 ? 'b' : 'a'); // 槟城 a，吉隆坡 b
+
+// 三个站点排一行，每个站点一份 x。vals：每一份现在是多少；lock：哪一份被谁锁着
+export const SX = [8, 128, 248];
+export const sites = (vals, { y = 196, h = 92, lock = [], at = 24, tone = [] } = {}) => ({
+  ...each('s', [0, 1, 2], i => box(SX[i], y, 104, h, `S${i + 1}`, tone[i])),
+  ...each('x', [0, 1, 2], i => vals[i] != null && tile(SX[i] + 14, y + at, 76, 28, `x = ${vals[i]}`, lock[i], { cls: 'data' })),
+});
+
+// 全系统唯一的锁管理器（集中式）
+export const manager = (who, wait, tone = 'l') => ({
+  lm: box(88, 10, 184, 84, '锁管理器 lock manager', tone),
+  who: text(97, 50, who ? `x 锁给 ${who}` : 'x 没人占', who === 'T1' ? 'a' : who === 'T2' ? 'b' : ''),
+  wait: text(97, 74, wait ? `排队：${wait}` : '排队：没有', wait ? 'b' : ''),
+});
+export const up = (tone, list = [0, 1, 2]) => each(`up${tone}`, list, i => arrow(SX[i] + 52, 190, 134 + i * 46, 100, tone, { wait: i * 120 }));
+export const down = (tone, list = [0, 1, 2]) => each(`down${tone}`, list, i => arrow(134 + i * 46, 100, SX[i] + 52, 190, tone, { wait: i * 120 }));
+
+// 立方体（数据立方体、它的一片、一小块都用这个）。(x, y) 是正面的左上角；[nx, ny, nz] 是每个方向几格；u 一格多宽，e 往里一格斜多少
+export const cube = (p, x, y, [nx, ny, nz], tone, { u = 30, e = 13, ...more } = {}) => {
+  const w = nx * u, h = ny * u, d = nz * e, seq = n => Array.from({ length: n - 1 }, (_, i) => i + 1), g = tone === 'dim' ? 'dim' : tone;
+  return {
+    [`${p}F`]: poly(x, y, [[0, 0], [w, 0], [w, h], [0, h]], tone, more), [`${p}T`]: poly(x, y, [[0, 0], [d, -d], [w + d, -d], [w, 0]], tone, more), [`${p}S`]: poly(x, y, [[w, 0], [w + d, -d], [w + d, h - d], [w, h]], tone, more),
+    ...each(`${p}a`, seq(nx), i => line(x + i * u, y + h, x + i * u, y, g, more)), ...each(`${p}b`, seq(nx), i => line(x + i * u, y, x + i * u + d, y - d, g, more)),
+    ...each(`${p}c`, seq(ny), i => line(x, y + i * u, x + w, y + i * u, g, more)), ...each(`${p}d`, seq(ny), i => line(x + w, y + i * u, x + w + d, y + i * u - d, g, more)),
+    ...each(`${p}e`, seq(nz), i => line(x + i * e, y - i * e, x + w + i * e, y - i * e, g, more)), ...each(`${p}f`, seq(nz), i => line(x + w + i * e, y - i * e, x + w + i * e, y + h - i * e, g, more)),
+  };
+};

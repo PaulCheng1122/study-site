@@ -2,6 +2,7 @@
   "notes": [
     {
       "id": "n01",
+      "level": "should",
       "title": "本地 DBMS 的 4 个模块",
       "en": "modules in a local DBMS",
       "pages": "1–3",
@@ -44,6 +45,7 @@
     },
     {
       "id": "n02",
+      "level": "extra",
       "title": "全局事务管理器（事务协调器）",
       "en": "global transaction manager · transaction coordinator",
       "pages": "4",
@@ -78,6 +80,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "一个全局事务怎么执行",
       "en": "executing a global transaction",
       "pages": "5–6",
@@ -133,6 +136,7 @@
     },
     {
       "id": "n04",
+      "level": "extra",
       "title": "好的分布式并发控制机制：5 条",
       "en": "a good concurrency control mechanism",
       "pages": "7",
@@ -171,6 +175,9 @@
     },
     {
       "id": "n05",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "数据有了副本以后，会多出哪个并发问题？集中式里本来就有的是哪 3 个？", "zh": "多出**多副本一致性问题**：有一个副本没更新到，数据就不一致了。本来就有的 3 个：丢失更新、未提交依赖、不一致分析。", "keys": [{"zh": "多副本一致性", "en": "multiple-copy consistency", "alt": ["multiple-copy consistency problem"]}, {"zh": "丢失更新", "en": "lost update"}]},
       "title": "并发问题：3 个老问题加 1 个新问题",
       "en": "concurrency problems",
       "pages": "8",
@@ -217,6 +224,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "分布式可串行化",
       "en": "distributed serializability",
       "pages": "9",
@@ -251,6 +259,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "两条路：加锁和时间戳",
       "en": "locking vs. timestamping",
       "pages": "10",
@@ -290,6 +299,9 @@
     },
     {
       "id": "n08",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "集中式 2PL（centralized 2PL）里，全系统有几个锁管理器？锁的信息放在哪？", "zh": "只有**一个**锁管理器。全部加锁信息放在**一个站点**，只有它能发锁、放锁。", "keys": [{"zh": "锁管理器", "en": "lock manager"}, {"zh": "一个站点", "en": "single site", "alt": ["a single site"]}]},
       "title": "Centralized 2PL：怎么运作",
       "en": "centralized two-phase locking",
       "pages": "11–13",
@@ -324,6 +336,7 @@
     },
     {
       "id": "n08b",
+      "level": "should",
       "title": "Centralized 2PL：优缺点",
       "en": "centralized 2PL",
       "pages": "14",
@@ -366,6 +379,7 @@
     },
     {
       "id": "n09",
+      "level": "should",
       "title": "Primary copy 2PL",
       "en": "primary copy two-phase locking",
       "pages": "15–16",
@@ -423,6 +437,9 @@
     },
     {
       "id": "n10",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "分布式 2PL 用的 ROWA 是什么意思？读要几个副本，写要锁几个？", "zh": "**读一个，写全部**。读用任何一个副本都行；更新之前，所有副本都要加排他锁。", "keys": [{"zh": "读一个，写全部", "en": "read-one-write-all"}, {"zh": "加了排他锁", "en": "exclusively locked", "alt": ["exclusive lock"]}]},
       "title": "Distributed 2PL 和 ROWA",
       "en": "distributed two-phase locking",
       "pages": "17–18",
@@ -480,6 +497,9 @@
     },
     {
       "id": "n11",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "用多数锁的时候，要向多少个站点拿到锁？比 ROWA 好在哪？", "zh": "要拿到**超过一半**的站点：5 个要 3 个，6 个要 4 个。读和写都一样。好处是更新时不用锁住全部副本。", "keys": [{"zh": "多数", "en": "majority"}, {"zh": "超过一半", "en": "more than half"}]},
       "title": "Majority locking",
       "en": "majority locking",
       "pages": "19–20",
@@ -541,6 +561,7 @@
     },
     {
       "id": "n12",
+      "level": "should",
       "title": "4 种加锁协议放在一张表里",
       "en": "comparing the four locking protocols",
       "pages": "11–21",
@@ -1144,6 +1165,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "Which module of a local DBMS implements a particular strategy for concurrency control?",
         "zh": "本地 DBMS 的哪个模块负责落实某一种并发控制策略？"
@@ -1196,6 +1218,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "In a DDBMS, how do the transaction managers at different sites communicate with each other?",
         "zh": "在 DDBMS 里，不同站点的事务管理器之间是怎么通信的？"
@@ -1229,6 +1252,7 @@
     },
     {
       "id": "q03",
+      "note": "n03",
       "stem": {
         "en": "A global transaction is started at site S1 and needs data held at S2 and S3. Which component divides it into sub-transactions?",
         "zh": "一个全局事务在站点 S1 发起，要用到 S2 和 S3 上的数据。哪个部件把它拆成子事务？"
@@ -1273,6 +1297,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "What information does the transaction coordinator use when it splits a global transaction into sub-transactions?",
         "zh": "事务协调器把一个全局事务拆成子事务时，用的是什么信息？"
@@ -1306,6 +1331,7 @@
     },
     {
       "id": "q05",
+      "note": "n04",
       "stem": {
         "en": "Which of the following is NOT a property of a good concurrency control mechanism for a DDBMS?",
         "zh": "下面哪一项不是 DDBMS 的好的并发控制机制应有的性质？"
@@ -1340,6 +1366,7 @@
     },
     {
       "id": "q06",
+      "note": "n05",
       "stem": {
         "en": "A product price is stored at three sites. An update changes the price at two of them, but the third copy still shows the old price. Which concurrency problem is this?",
         "zh": "一个商品的价格存在三个站点上。一次更新改了其中两个站点的价格，第三个副本还是旧价格。这是哪一个并发问题？"
@@ -1383,6 +1410,7 @@
     },
     {
       "id": "q07",
+      "note": "n06",
       "stem": {
         "en": "At site S1 the local schedule is serializable with T1 before T2. At site S2 the local schedule is serializable with T2 before T1. Is the global schedule serializable?",
         "zh": "在站点 S1，本地调度可串行化，顺序是 T1 在 T2 前。在站点 S2，本地调度也可串行化，顺序是 T2 在 T1 前。全局调度可串行化吗？"
@@ -1417,6 +1445,7 @@
     },
     {
       "id": "q08",
+      "note": "n07",
       "stem": {
         "en": "Which approach guarantees that concurrent execution is equivalent to one specific serial execution of the transactions?",
         "zh": "哪一种办法保证并发执行等价于这些事务的一个特定的串行执行？"
@@ -1459,6 +1488,7 @@
     },
     {
       "id": "q09",
+      "note": "n08",
       "stem": {
         "en": "A retailer's DDBMS has sites in four cities. Every request for a lock, from any site, is sent to a single lock manager at head office. Which protocol is in use?",
         "zh": "一家零售商的 DDBMS 在四个城市有站点。任何站点的每一个加锁申请，都送到总部的同一个锁管理器。用的是哪种协议？"
@@ -1491,6 +1521,7 @@
       "topic": "centralized 2PL",
       "variants": [
         {
+          "note": "n10",
           "stem": {
             "en": "A retailer's DDBMS has sites in four cities. Each site has its own lock manager, which manages the locks for the data stored at that site. To update a replicated item, every copy must be exclusively locked. Which protocol is in use?",
             "zh": "一家零售商的 DDBMS 在四个城市有站点。每个站点有自己的锁管理器，管本站点数据的锁。要更新一个有副本的数据项，每个副本都要加排他锁。用的是哪种协议？"
@@ -1502,6 +1533,7 @@
     },
     {
       "id": "q10",
+      "note": "n08b",
       "stem": {
         "en": "Why is deadlock detection under centralized 2PL no more difficult than in a centralized DBMS?",
         "zh": "为什么在集中式两段锁下，死锁检测并不比集中式 DBMS 难？"
@@ -1535,6 +1567,7 @@
     },
     {
       "id": "q11",
+      "note": "n08b",
       "stem": {
         "en": "Which of the following is a disadvantage of centralized 2PL?",
         "zh": "下面哪一项是集中式两段锁的缺点？"
@@ -1568,6 +1601,7 @@
     },
     {
       "id": "q12",
+      "note": "n09",
       "stem": {
         "en": "What is the main difference between primary copy 2PL and centralized 2PL?",
         "zh": "主副本两段锁和集中式两段锁的主要区别是什么？"
@@ -1601,6 +1635,7 @@
     },
     {
       "id": "q13",
+      "note": "n09",
       "stem": {
         "en": "Which statement about primary copy 2PL is correct?",
         "zh": "关于主副本两段锁，下面哪一句是对的？"
@@ -1635,6 +1670,7 @@
     },
     {
       "id": "q14",
+      "note": "n10",
       "stem": {
         "en": "Under distributed 2PL, a data item is replicated at five sites. How many copies must be exclusively locked before the item can be updated?",
         "zh": "在分布式两段锁下，一个数据项在五个站点有副本。更新它之前，必须给几个副本加上排他锁？"
@@ -1668,6 +1704,7 @@
       "topic": "ROWA",
       "variants": [
         {
+          "note": "n11",
           "stem": {
             "en": "Under majority locking, a data item is replicated at five sites. What is the minimum number of sites that must grant the lock before a transaction can update the item?",
             "zh": "在多数锁下，一个数据项在五个站点有副本。事务要更新它，最少要有几个站点同意给锁？"
@@ -1731,6 +1768,7 @@
     },
     {
       "id": "q15",
+      "note": "n10",
       "stem": {
         "en": "When the data is not replicated, distributed 2PL is equivalent to which protocol?",
         "zh": "数据没有副本时，分布式两段锁等同于哪种协议？"
@@ -1764,6 +1802,7 @@
     },
     {
       "id": "q16",
+      "note": "n11",
       "stem": {
         "en": "A data item is replicated at seven sites. Under majority locking, a transaction asks for a lock but gets it from only three sites before the timeout. What must it do?",
         "zh": "一个数据项在七个站点有副本。在多数锁下，一个事务申请锁，到超时为止只有三个站点同意。它必须怎么做？"
@@ -1797,6 +1836,7 @@
     },
     {
       "id": "q17",
+      "note": "n11",
       "stem": {
         "en": "Under majority locking, which statement about locks on a majority of the copies is correct?",
         "zh": "在多数锁下，关于“在多数副本上持有的锁”，下面哪一句是对的？"
@@ -1831,6 +1871,7 @@
     },
     {
       "id": "q18",
+      "note": "n11",
       "stem": {
         "en": "Why was majority locking introduced as an extension of distributed 2PL?",
         "zh": "为什么要提出多数锁，作为分布式两段锁的扩展？"
@@ -1864,6 +1905,7 @@
     },
     {
       "id": "q19",
+      "note": "n12",
       "stem": {
         "en": "Which comparison of communication cost is correct?",
         "zh": "下面哪一句对通信成本的比较是正确的？"
@@ -1898,6 +1940,7 @@
     },
     {
       "id": "q20",
+      "note": "n12",
       "stem": {
         "en": "Which of the four locking protocols does NOT use more than one lock manager?",
         "zh": "四种加锁协议里，哪一种不使用多于一个的锁管理器？"
@@ -1931,6 +1974,7 @@
     },
     {
       "id": "q21",
+      "note": "n12",
       "stem": {
         "en": "Distributed 2PL and majority locking share the same advantage. What is it?",
         "zh": "分布式两段锁和多数锁有一个相同的优点。是什么？"
@@ -1964,6 +2008,7 @@
     },
     {
       "id": "q22",
+      "note": "n08",
       "stem": {
         "en": "Under centralized 2PL, the lock manager receives a lock request that is not compatible with the locks that already exist. What does it do?",
         "zh": "在集中式两段锁下，锁管理器收到一个加锁申请，它和已有的锁不相容。锁管理器怎么做？"

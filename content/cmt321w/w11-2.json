@@ -2,6 +2,9 @@
   "notes": [
     {
       "id": "n01",
+      "level": "must",
+      "basis": "列表",
+      "recall": {"ask": "关系 DBMS 应付不好、OODBMS 要处理的是哪 3 件事？", "zh": "**长事务**（几小时到几天）、**版本**（看得到对象以前的样子）、**模式演化**（改类的定义，系统不停）。", "keys": [{"zh": "版本", "en": "versions", "alt": ["version"]}, {"zh": "模式演化", "en": "schema evolution"}]},
       "title": "关系 DBMS 应付不好的 3 件事",
       "en": "issues in OODBMSs",
       "pages": "22–23",
@@ -38,6 +41,7 @@
     },
     {
       "id": "n02",
+      "level": "should",
       "title": "长事务是什么",
       "en": "long-duration transactions",
       "pages": "24",
@@ -78,6 +82,7 @@
     },
     {
       "id": "n03",
+      "level": "should",
       "title": "长事务不能随便中止",
       "en": "solutions for long-duration transactions",
       "pages": "25",
@@ -108,6 +113,7 @@
     },
     {
       "id": "n04",
+      "level": "should",
       "title": "为什么要保存对象的版本",
       "en": "version management",
       "pages": "26",
@@ -161,6 +167,9 @@
     },
     {
       "id": "n05",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "三种版本里，哪种能改？哪种既不能改也不能删？", "zh": "**瞬态版本**（transient）能改也能删。**工作版本**（working）不能改，创建者能删。**发布版本**（released）不能改也不能删，放在公共数据库。", "keys": [{"zh": "瞬态的，能改能删", "en": "transient"}, {"zh": "发布了的，不能改不能删", "en": "released"}]},
       "title": "三种版本：能不能改、能不能删",
       "en": "transient, working and released versions",
       "pages": "27–28",
@@ -227,6 +236,7 @@
     },
     {
       "id": "n06",
+      "level": "should",
       "title": "版本怎么变来变去",
       "en": "check-out, promote, check-in",
       "pages": "27–29",
@@ -282,6 +292,7 @@
     },
     {
       "id": "n07",
+      "level": "should",
       "title": "模式演化：改类不停机",
       "en": "schema evolution",
       "pages": "30–31",
@@ -363,6 +374,7 @@
     },
     {
       "id": "n08",
+      "level": "extra",
       "title": "模式不变量：3 组规则",
       "en": "schema invariants",
       "pages": "32",
@@ -402,6 +414,7 @@
     },
     {
       "id": "n09",
+      "level": "extra",
       "title": "规则 1：同名冲突听谁的",
       "en": "resolving conflicts",
       "pages": "32–34",
@@ -442,6 +455,7 @@
     },
     {
       "id": "n10",
+      "level": "extra",
       "title": "规则 2：改动怎么传给子类",
       "en": "propagating modifications",
       "pages": "34–35",
@@ -482,6 +496,7 @@
     },
     {
       "id": "n11",
+      "level": "extra",
       "title": "规则 3：增删父类、增删类",
       "en": "changing superclasses and classes",
       "pages": "36–37",
@@ -528,6 +543,9 @@
     },
     {
       "id": "n12",
+      "level": "must",
+      "basis": "对照",
+      "recall": {"ask": "三种 client–server 架构，处理各在哪一边做？", "zh": "**object server**：两边分担。**page server**：大多在客户端。**database server**：大多在服务器。", "keys": [{"zh": "处理大多在客户端的那种", "en": "page server"}, {"zh": "两边分担的那种", "en": "object server"}]},
       "title": "三种 client–server 架构",
       "en": "client–server architectures",
       "pages": "38–40",
@@ -618,6 +636,7 @@
     },
     {
       "id": "n13",
+      "level": "should",
       "title": "object server 里谁管什么",
       "en": "object server",
       "pages": "39",
@@ -693,6 +712,7 @@
     },
     {
       "id": "n14",
+      "level": "should",
       "title": "方法存在哪里",
       "en": "storing and executing methods",
       "pages": "41–42",
@@ -723,6 +743,7 @@
     },
     {
       "id": "n15",
+      "level": "should",
       "title": "方法存进数据库的 5 个好处",
       "en": "benefits of storing methods in the database",
       "pages": "43",
@@ -771,6 +792,7 @@
     },
     {
       "id": "n16",
+      "level": "should",
       "title": "优点（1）：建模更丰富、可扩展",
       "en": "enriched modelling · extensibility",
       "pages": "44",
@@ -818,6 +840,7 @@
     },
     {
       "id": "n17",
+      "level": "should",
       "title": "优点（2）：另外 6 个",
       "en": "six more advantages",
       "pages": "45–46",
@@ -876,6 +899,7 @@
     },
     {
       "id": "n18",
+      "level": "should",
       "title": "缺点（1）：缺模型、缺经验、缺标准、有竞争",
       "en": "disadvantages of OODBMSs (1)",
       "pages": "47–48",
@@ -922,6 +946,7 @@
     },
     {
       "id": "n19",
+      "level": "should",
       "title": "缺点（2）：封装、锁、复杂、视图、安全",
       "en": "disadvantages of OODBMSs (2)",
       "pages": "48–51",
@@ -1553,6 +1578,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "Relational DBMSs have trouble with three areas that OODBMSs must support. Which of the following is NOT one of them?",
         "zh": "有三个方面是关系 DBMS 不好办、OODBMS 要支持的。下面哪一项“不是”其中之一？"
@@ -1618,6 +1644,7 @@
     },
     {
       "id": "q02",
+      "note": "n02",
       "stem": {
         "en": "Engineers work on the design of a bridge inside one transaction, and the transaction stays open for two days. What is this called?",
         "zh": "几个工程师在一个事务里做一座桥的设计，这个事务一开就是两天。这叫什么？"
@@ -1651,6 +1678,7 @@
     },
     {
       "id": "q03",
+      "note": "n02",
       "stem": {
         "en": "Which kind of concurrency control mechanism is the most common in OODBMSs?",
         "zh": "OODBMS 里最常见的并发控制机制是哪一种？"
@@ -1684,6 +1712,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "Why is it unacceptable to abort a long-duration transaction because of a lock conflict?",
         "zh": "为什么不能因为锁冲突就中止一个长事务？"
@@ -1748,6 +1777,7 @@
     },
     {
       "id": "q05",
+      "note": "n04",
       "stem": {
         "en": "What is an object version?",
         "zh": "什么是对象版本（object version）？"
@@ -1812,6 +1842,7 @@
     },
     {
       "id": "q06",
+      "note": "n05",
       "stem": {
         "en": "Which type of version can be both updated and deleted?",
         "zh": "哪一种版本既能改也能删？"
@@ -1877,6 +1908,7 @@
     },
     {
       "id": "q07",
+      "note": "n05",
       "stem": {
         "en": "Where is a released version stored?",
         "zh": "发布版本存在哪里？"
@@ -1941,6 +1973,7 @@
     },
     {
       "id": "q08",
+      "note": "n06",
       "stem": {
         "en": "Which operation turns a working version into a released version?",
         "zh": "哪个操作把工作版本变成发布版本？"
@@ -2005,6 +2038,7 @@
     },
     {
       "id": "q09",
+      "note": "n06",
       "stem": {
         "en": "What does a generic object hold?",
         "zh": "generic object（通用对象）里放的是什么？"
@@ -2038,6 +2072,7 @@
     },
     {
       "id": "q10",
+      "note": "n07",
       "stem": {
         "en": "Which of these is a change to the inheritance hierarchy?",
         "zh": "下面哪一个是对继承层次（inheritance hierarchy）的改动？"
@@ -2071,6 +2106,7 @@
     },
     {
       "id": "q11",
+      "note": "n07",
       "stem": {
         "en": "At noon a company adds a new attribute to the class Staff. The system is not shut down, and users keep working. Which feature of OODBMSs is this?",
         "zh": "一家公司中午给 Staff 类加了一个新属性。系统没有关掉，用户照样工作。这是 OODBMS 的哪个特性？"
@@ -2104,6 +2140,7 @@
     },
     {
       "id": "q12",
+      "note": "n08",
       "stem": {
         "en": "What are schema invariants?",
         "zh": "什么是模式不变量（schema invariants）？"
@@ -2137,6 +2174,7 @@
     },
     {
       "id": "q13",
+      "note": "n09",
       "stem": {
         "en": "SalesStaffClient has two superclasses, SalesStaff first and then Client. Each of them defines its own attribute telNo. Which telNo does SalesStaffClient inherit?",
         "zh": "SalesStaffClient 有两个父类，先是 SalesStaff，再是 Client。两个父类各自定义了属性 telNo。SalesStaffClient 继承哪一个 telNo？"
@@ -2201,6 +2239,7 @@
     },
     {
       "id": "q14",
+      "note": "n09",
       "stem": {
         "en": "Staff has a method getMonthlySalary. Its subclass SalesStaff defines its own method with the same name. Which one is used for SalesStaff objects?",
         "zh": "Staff 有一个方法 getMonthlySalary。它的子类 SalesStaff 又定义了一个同名的方法。SalesStaff 的对象用哪一个？"
@@ -2234,6 +2273,7 @@
     },
     {
       "id": "q15",
+      "note": "n10",
       "stem": {
         "en": "In what way can the domain of an attribute be changed when a schema evolves?",
         "zh": "模式演化时，一个属性的值域（domain）可以怎么改？"
@@ -2298,6 +2338,7 @@
     },
     {
       "id": "q16",
+      "note": "n11",
       "stem": {
         "en": "Manager has only one superclass, Staff, and Staff is a direct subclass of Person. Staff is removed from the superclass list of Manager. What is the result?",
         "zh": "Manager 只有一个父类 Staff，Staff 是 Person 的直接子类。现在把 Staff 从 Manager 的父类名单里去掉。结果是什么？"
@@ -2362,6 +2403,7 @@
     },
     {
       "id": "q17",
+      "note": "n11",
       "stem": {
         "en": "Class C already has two superclasses. A third one is added. Where is it placed in the list of superclasses?",
         "zh": "类 C 已经有两个父类。现在加上第三个，它排在父类名单的哪里？"
@@ -2395,6 +2437,7 @@
     },
     {
       "id": "q18",
+      "note": "n12",
       "stem": {
         "en": "In which architecture does the client do most of the database processing?",
         "zh": "哪种架构里，大部分数据库处理由“客户端”完成？"
@@ -2488,6 +2531,7 @@
     },
     {
       "id": "q19",
+      "note": "n12",
       "stem": {
         "en": "In a page server, what travels between the client and the server?",
         "zh": "在 page server 里，客户端和服务器之间来回传的是什么？"
@@ -2552,6 +2596,7 @@
     },
     {
       "id": "q20",
+      "note": "n13",
       "stem": {
         "en": "In an object server architecture, which task belongs to the CLIENT?",
         "zh": "在 object server 架构里，下面哪个任务归“客户端”？"
@@ -2617,6 +2662,7 @@
     },
     {
       "id": "q21",
+      "note": "n14",
       "stem": {
         "en": "An OODBMS keeps its methods inside the database. When are the methods bound to the application?",
         "zh": "一个 OODBMS 把方法存在数据库里。这些方法什么时候绑定到应用程序？"
@@ -2681,6 +2727,7 @@
     },
     {
       "id": "q22",
+      "note": "n15",
       "stem": {
         "en": "A bank changes one method that is stored in the database. All its programs start using the new version at once. Which benefit is this?",
         "zh": "一家银行改了数据库里存的一个方法，所有程序马上就用上了新版本。这是哪个好处？"
@@ -2745,6 +2792,7 @@
     },
     {
       "id": "q23",
+      "note": "n16",
       "stem": {
         "en": "A programmer builds a new type, Coordinate, out of the types that already exist in the OODBMS. Which advantage of OODBMSs does this show?",
         "zh": "一位程序员用 OODBMS 里已有的类型，造出一个新类型 Coordinate。这体现了 OODBMS 的哪个优点？"
@@ -2809,6 +2857,7 @@
     },
     {
       "id": "q24",
+      "note": "n17",
       "stem": {
         "en": "What did the OO1 benchmark of 1989 and 1990 show?",
         "zh": "1989 和 1990 年的 OO1 基准测试得到什么结果？"
@@ -2843,6 +2892,7 @@
     },
     {
       "id": "q25",
+      "note": "n17",
       "stem": {
         "en": "Most OODBMSs do not suffer from the impedance mismatch. Why?",
         "zh": "多数 OODBMS 没有阻抗失配的问题。为什么？"
@@ -2876,6 +2926,7 @@
     },
     {
       "id": "q26",
+      "note": "n18",
       "stem": {
         "en": "Which statement about OODBMS standards is correct?",
         "zh": "关于 OODBMS 的标准，下面哪一句是对的？"
@@ -2909,6 +2960,7 @@
     },
     {
       "id": "q27",
+      "note": "n19",
       "stem": {
         "en": "Why does query optimization in an OODBMS compromise encapsulation?",
         "zh": "为什么 OODBMS 的查询优化会破坏封装？"
@@ -2973,6 +3025,7 @@
     },
     {
       "id": "q28",
+      "note": "n19",
       "stem": {
         "en": "A user may read the whole database, but the OODBMS has no way to let this user read just one object. Which weakness is this?",
         "zh": "一个用户可以读整个数据库，但 OODBMS 没办法只让他读某一个对象。这是哪个弱点？"
@@ -3006,6 +3059,7 @@
     },
     {
       "id": "q29",
+      "note": "n18",
       "stem": {
         "en": "Which of these is NOT a disadvantage of OODBMSs?",
         "zh": "下面哪一个“不是” OODBMS 的缺点？"
