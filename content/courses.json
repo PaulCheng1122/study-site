@@ -178,7 +178,8 @@
           "label": "第 12 章 ②",
           "en": "ISO/IEC 9126, Software Measurement, and Software Analytics",
           "zh": "ISO/IEC 9126 的质量特征、软件度量、动态和静态指标、测试指标、软件分析学",
-          "source": "Lecture 12，第 30–63 页"
+          "source": "Lecture 12，第 30–63 页",
+          "scenes": true
         }
       ]
     },
