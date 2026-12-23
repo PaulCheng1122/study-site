@@ -131,6 +131,13 @@
           "en": "Project Planning: Plan-Driven, Agile, and Project Approval",
           "zh": "项目规划、计划驱动和敏捷、计划书 7 部分、立项 4 件事",
           "source": "Lecture 11，第 1–26 页"
+        },
+        {
+          "id": "ch11-2",
+          "label": "第 11 章 ②",
+          "en": "Scheduling, Gantt Charts, and Cost Estimation",
+          "zh": "排进度、WBS、甘特图、监控进展、估算、COCOMO",
+          "source": "Lecture 11，第 27–59 页"
         }
       ]
     },

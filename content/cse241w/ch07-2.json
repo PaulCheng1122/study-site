@@ -1622,6 +1622,10 @@
       "id": "w34",
       "kind": "word",
       "en": "delay",
+      "forms": [
+        "delayed",
+        "delays"
+      ],
       "zh": "延迟"
     },
     {

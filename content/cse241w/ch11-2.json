@@ -1,0 +1,3287 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "规划和监控：5 项活动",
+      "en": "plan and monitor the project",
+      "pages": "27",
+      "level": "should",
+      "gist": "项目一批准，**大的规划**就开始；之后**每一轮**都要接着做。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Establish the project environment",
+              "zh": "先把环境搭好"
+            },
+            {
+              "en": "Schedule the work",
+              "zh": "排进度"
+            },
+            {
+              "en": "Staff and allocate resources",
+              "zh": "安排人和资源"
+            },
+            {
+              "en": "Evaluate work processes",
+              "zh": "看看做事的办法好不好"
+            },
+            {
+              "en": "Monitor progress and make corrections",
+              "zh": "盯着进展，偏了就改"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这一套**贯穿整个项目**，不是只在开头做一次。开头力气最大，后面每一轮都有。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "先把环境搭好",
+      "en": "establish the project environment",
+      "pages": "27–30",
+      "level": "extra",
+      "gist": "定 3 样：**怎么沟通、在哪干活、按什么步骤**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Recording and communicating",
+              "name": "记录和沟通",
+              "zh": "**谁、说什么、什么时候、怎么说**，对内对外都要定。",
+              "en": "Decide **who, what, when and how**, both **internal** and **external**."
+            },
+            {
+              "term": "Work environment",
+              "name": "工作环境",
+              "zh": "电脑、**开发工具**、服务器、开会的地方。",
+              "en": "It covers **workstations**, **development tools**, servers and meeting space."
+            },
+            {
+              "term": "Process and procedures",
+              "name": "过程和步骤",
+              "zh": "怎么写文档、怎么测试、怎么管代码版本。",
+              "en": "It covers **documentation**, testing, and code and **version control**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 28–30 页是例子：**仪表盘**（dashboard）看项目状态；**电子资料库**（repository）存计划、设计、测试、代码，组员都能用。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "两张进度表，一粗一细",
+      "en": "iteration schedule and detailed work schedule",
+      "pages": "31–32",
+      "level": "should",
+      "gist": "**粗**的管全部迭代，**细**的只管一轮迭代。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Project iteration schedule",
+              "name": "项目迭代进度表",
+              "zh": "有哪几轮，每一轮做哪些**用例**或**用户故事**。",
+              "en": "It lists the **iterations** and the **use cases** or **user stories** in each one."
+            },
+            {
+              "term": "Detailed work schedule",
+              "name": "详细工作进度表",
+              "zh": "**一轮之内**的任务，谁先谁后。",
+              "en": "Within **one iteration**, it shows the tasks and their **dependencies**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "细的那张**一轮一轮地写**：这一轮做完，才写下一轮的。",
+              "en": "A new detailed schedule is **prepared** when an iteration **is finished**."
+            },
+            {
+              "zh": "写的时候，要看上一轮的**反馈和进展**。",
+              "en": "It uses the **feedback** and the **progress** so far."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不是一开始就把所有轮的**详细**进度都写好。一开始有的是粗的那张。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "详细进度表：3 步",
+      "en": "developing a detailed work schedule",
+      "pages": "33",
+      "level": "must",
+      "basis": "过程 · 按顺序",
+      "recall": {
+        "ask": "写详细工作进度表，是哪 3 步？",
+        "zh": "先做**工作分解结构**，再**估工作量、找依赖**，最后画**甘特图**。",
+        "keys": [
+          {
+            "zh": "工作分解结构（缩写也行）",
+            "en": "WBS",
+            "alt": [
+              "work breakdown structure"
+            ]
+          },
+          {
+            "zh": "最后画的图",
+            "en": "Gantt chart",
+            "alt": [
+              "gantt"
+            ]
+          }
+        ]
+      },
+      "gist": "**拆任务 → 估时间、找先后 → 画甘特图**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Develop a WBS",
+              "zh": "把活拆成任务"
+            },
+            {
+              "en": "Estimate effort and identify dependencies",
+              "zh": "估要多久，找谁先谁后"
+            },
+            {
+              "en": "Create a Gantt chart",
+              "zh": "画成横条图"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**先拆再估**。还没拆成任务，就没有东西可以估。甘特图是**最后一步**。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "关键路径",
+      "en": "critical path",
+      "pages": "33",
+      "level": "should",
+      "gist": "这一串任务里，**一个拖了，整个项目就拖**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Critical path",
+          "zh": "不能拖的一串任务。",
+          "en": "A **sequence of tasks** that cannot be **delayed**; if one is late, the **entire project** is late."
+        },
+        {
+          "type": "eg",
+          "text": "开店：装修 10 天 → 搬货 2 天，另外印传单 3 天。装修和搬货一共 12 天，拖一天，开张就晚一天。传单晚几天不要紧。关键路径就是“装修 → 搬货”。"
+        },
+        {
+          "type": "trap",
+          "text": "不是“最重要的任务”，也不是“最难的任务”，而是**拖不得**的那一串。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "WBS：把项目拆成树",
+      "en": "work breakdown structure",
+      "pages": "34, 36",
+      "level": "should",
+      "gist": "从**大目标**拆到**小块的活**，画出来像一棵树。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Project objective",
+              "name": "项目目标",
+              "zh": "最后要**交出什么**。",
+              "en": "The final **goal or deliverable**."
+            },
+            {
+              "term": "Major phases",
+              "name": "大阶段",
+              "zh": "很大的几类活，比如规划、开发、测试。",
+              "en": "**Broad categories** of work."
+            },
+            {
+              "term": "Work packages",
+              "name": "工作包",
+              "zh": "阶段里的小块，可以**分给组员**。",
+              "en": "**Smaller units** of work that people can be **assigned** to."
+            },
+            {
+              "term": "Task dependencies",
+              "name": "任务依赖",
+              "zh": "工作包之间谁先谁后。",
+              "en": "The **relationships** between work packages."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件两页说法不一样：第 34 页说 WBS 里有**任务依赖**，第 39 页的对照表说 WBS **不显示**依赖。考对照题时，按第 39 页答。"
+        },
+        {
+          "type": "trap",
+          "text": "**work package** 是一块“活”，不是软件的安装包。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "怎么做出 WBS：6 步",
+      "en": "how to create a WBS",
+      "pages": "35",
+      "level": "should",
+      "gist": "前 3 步是**拆和分**，后 3 步是**排时间、画图、跟进**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Define project scope and objectives",
+              "zh": "定范围和目标"
+            },
+            {
+              "en": "Break down into work packages",
+              "zh": "拆成工作包"
+            },
+            {
+              "en": "Assign tasks and dependencies",
+              "zh": "分给谁，谁先谁后"
+            },
+            {
+              "en": "Establish timelines and milestones",
+              "zh": "定起止日期和里程碑"
+            },
+            {
+              "en": "Visualize with a Gantt chart",
+              "zh": "画成甘特图"
+            },
+            {
+              "en": "Track progress and adjust",
+              "zh": "跟着进展调整"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第 1 步是**定范围**，不是分任务。范围没定，不知道要拆什么。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "甘特图",
+      "en": "Gantt chart",
+      "pages": "37–38",
+      "level": "should",
+      "gist": "日历上的一条条**横条**，条越**长**，任务越**久**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Gantt chart",
+          "zh": "用横条的长短，把进度画在日历上。",
+          "en": "A **bar chart**: **horizontal bars** on a **calendar** show how long each task takes."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "看得到：任务、**要多久**、哪天开始。",
+              "en": "It shows each **task**, its **duration** and its **start date**."
+            },
+            {
+              "zh": "还看得到：**前面要先做完哪个**、谁来做。",
+              "en": "It also shows the **predecessors** and the **resources** assigned."
+            },
+            {
+              "zh": "**关键路径**也能在图上标出来。",
+              "en": "The **critical path** can be shown too."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**predecessor** 是“排在前面、要先做完的任务”，不是“以前的员工”。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "WBS 和甘特图，差在哪",
+      "en": "WBS vs Gantt chart",
+      "pages": "39",
+      "level": "must",
+      "basis": "对照 · 整页对照表",
+      "recall": {
+        "ask": "WBS 和甘特图差在哪？",
+        "zh": "WBS 说**交什么**：分层、用名词、没有日期。甘特图说**什么时候做**：横条、用动词、有日期和先后。",
+        "keys": [
+          {
+            "zh": "WBS 的样子：分层的",
+            "en": "hierarchical",
+            "alt": [
+              "hierarchy"
+            ]
+          },
+          {
+            "zh": "甘特图能看出的先后关系",
+            "en": "dependencies",
+            "alt": [
+              "dependency"
+            ]
+          }
+        ]
+      },
+      "gist": "WBS 说**交什么**，甘特图说**什么时候做**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "WBS",
+            "甘特图"
+          ],
+          "rows": [
+            [
+              {
+                "en": "what the project delivers",
+                "zh": "交出什么"
+              },
+              {
+                "en": "when tasks occur",
+                "zh": "什么时候做"
+              }
+            ],
+            [
+              {
+                "en": "hierarchical, like a tree",
+                "zh": "分层，像树"
+              },
+              {
+                "en": "linear, horizontal bars",
+                "zh": "一条线，横条"
+              }
+            ],
+            [
+              {
+                "en": "nouns: website",
+                "zh": "用名词"
+              },
+              {
+                "en": "verbs: design, install",
+                "zh": "用动词"
+              }
+            ],
+            [
+              {
+                "en": "static timeline, no dates",
+                "zh": "没有日期"
+              },
+              {
+                "en": "dynamic timeline: dates, durations",
+                "zh": "有日期、有长短"
+              }
+            ],
+            [
+              {
+                "en": "no dependencies",
+                "zh": "看不出先后"
+              },
+              {
+                "en": "dependencies, critical path",
+                "zh": "看得出先后"
+              }
+            ],
+            [
+              {
+                "en": "best for defining scope",
+                "zh": "适合定范围"
+              },
+              {
+                "en": "best for tracking progress",
+                "zh": "适合跟进度"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **date、duration、critical path** → 甘特图；看到 **scope、tree、deliverable** → WBS。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "安排人和资源：5 件事",
+      "en": "staff and allocate resources",
+      "pages": "40",
+      "level": "extra",
+      "gist": "先写**资源计划**，再**要人、分组、培训**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "给项目写一份**资源计划**。",
+              "en": "Develop a **resource plan**."
+            },
+            {
+              "zh": "找出并申请需要的**技术人员**。",
+              "en": "Request specific **technical staff**."
+            },
+            {
+              "zh": "找出并申请需要的**用户方的人**。",
+              "en": "Request specific **user staff**."
+            },
+            {
+              "zh": "把团队分成**小组**。",
+              "en": "Organize the team into **work groups**."
+            },
+            {
+              "zh": "先做**培训**，再搞些让大家熟起来的活动。",
+              "en": "Run **preliminary training** and **team-building exercises**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "要的不只是技术人员，还有**用户那边的人**（user staff）。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "做事的办法好不好：问自己",
+      "en": "evaluate work processes",
+      "pages": "41",
+      "level": "should",
+      "gist": "停下来问一句：**我们做得怎么样？**",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**沟通**够不够？怎么改进？",
+              "en": "Are our **communication procedures** good enough?"
+            },
+            {
+              "zh": "和**用户**合作得好不好？",
+              "en": "Do we **work well with the user**?"
+            },
+            {
+              "zh": "**截止日**赶上了没有？为什么？",
+              "en": "Did we meet the **deadlines**? Why, or why not?"
+            },
+            {
+              "zh": "有没有漏掉**大问题**？以后怎么避免？",
+              "en": "Did we **miss** any **major issues**?"
+            },
+            {
+              "zh": "哪里做得**特别好**？哪里**卡住**了？",
+              "en": "What **went well**? Where were the **bottlenecks**?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这里评的是**做事的办法**（processes），不是评**软件**好不好。“这个按钮好不好用”不属于这里。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "盯着进展：一圈一圈地查",
+      "en": "monitor and control project execution",
+      "pages": "42–43",
+      "level": "must",
+      "basis": "过程图",
+      "recall": {
+        "ask": "盯进展时，发现没按计划走，接下来怎么做？",
+        "zh": "先**分析偏差**。差得不多，继续问进展；差得多，才**采取纠正措施**，然后回到分活。",
+        "keys": [
+          {
+            "zh": "和计划的偏差",
+            "en": "variance"
+          },
+          {
+            "zh": "纠正的",
+            "en": "corrective"
+          }
+        ]
+      },
+      "gist": "分活 → 问进展 → 没做完又**偏得多**，才动手改。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "问什么",
+            "答案和去向"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Is the task complete?",
+                "zh": "做完了吗？"
+              },
+              {
+                "en": "yes: assign new work; no: go on",
+                "zh": "做完：分新的活；没有：往下问"
+              }
+            ],
+            [
+              {
+                "en": "Is the task on target?",
+                "zh": "按计划走吗？"
+              },
+              {
+                "en": "yes: collect status again; no: analyze variance",
+                "zh": "是：继续问进展；不是：看差多少"
+              }
+            ],
+            [
+              {
+                "en": "Is the variance significant?",
+                "zh": "差得多吗？"
+              },
+              {
+                "en": "no: collect status again; yes: take corrective action",
+                "zh": "不多：继续问进展；多：动手改"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 43 页是**问题跟踪表**的例子：写明问题、影响、谁负责、要在哪天前解决。"
+        },
+        {
+          "type": "trap",
+          "text": "一偏就改是错的。先**分析差多少**（analyze variance），差得**多**才改。改完回到**分活**，不是回到问进展。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "来不及了：砍功能，不推日期",
+      "en": "software delivery",
+      "pages": "44",
+      "level": "should",
+      "gist": "每一轮结束**一定交付**。做不完，就**少做一点**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每轮迭代结束，都会交出一个**增量**。",
+              "en": "An **increment** is delivered at the **end of each iteration**."
+            },
+            {
+              "zh": "时间不够：**缩小范围**，少放几个功能。",
+              "en": "If time is short, the **scope is reduced**."
+            },
+            {
+              "zh": "交付日期**从来不往后推**。",
+              "en": "The **delivery schedule** is **never extended**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "平常看到 **never** 要怀疑，这里课件真的就是这么说的：交付日期从来不推。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "估算：两种办法",
+      "en": "estimation techniques",
+      "pages": "45–46",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "估算工作量有哪两种办法？",
+        "zh": "**凭经验**：看以前的项目来判断。**用公式**：把大小、人员经验等放进公式里算。",
+        "keys": [
+          {
+            "zh": "凭经验的",
+            "en": "experience-based",
+            "alt": [
+              "experience based"
+            ]
+          },
+          {
+            "zh": "用公式算的",
+            "en": "algorithmic"
+          }
+        ]
+      },
+      "gist": "一种靠**经验**，一种靠**公式**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Experience-based techniques",
+              "name": "凭经验估",
+              "zh": "经理看**以前的项目**，做有根据的判断。",
+              "en": "The manager makes an **informed judgment** from **past projects** and the **application domain**."
+            },
+            {
+              "term": "Algorithmic cost modeling",
+              "name": "用公式算",
+              "zh": "把**大小**、人员经验这些数放进**公式**。",
+              "en": "A **formula** computes the effort from **product attributes**, like **size**, and **process characteristics**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两种都是**估**的。用公式算，填进去的数也是估出来的，所以不等于准确。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "越早估，越不准",
+      "en": "estimate uncertainty",
+      "pages": "47",
+      "level": "should",
+      "gist": "刚开始可能差 **4 倍**；越往后越准，交付时才**完全知道**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "什么时候",
+            "可能差多少"
+          ],
+          "rows": [
+            [
+              {
+                "en": "feasibility",
+                "zh": "最开始"
+              },
+              {
+                "en": "from 0.25x to 4x",
+                "zh": "真实的四分之一，到 4 倍"
+              }
+            ],
+            [
+              {
+                "en": "requirements, design, code",
+                "zh": "越往后"
+              },
+              {
+                "en": "the range gets narrower",
+                "zh": "范围越来越窄"
+              }
+            ],
+            [
+              {
+                "en": "delivery",
+                "zh": "交付时"
+              },
+              {
+                "en": "x: the real value",
+                "zh": "就是真实的数"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "图是**左边宽、右边窄**，像个漏斗。x 是**最后真正**花掉的工作量，不是第一次估的数。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "凭经验估：怎么做",
+      "en": "experience-based approaches",
+      "pages": "48",
+      "level": "should",
+      "gist": "**列出来 → 一个个估 → 加起来**，最好一群人一起估。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Identify deliverables and components",
+              "zh": "列出要交的东西和部件"
+            },
+            {
+              "en": "Document them in a spreadsheet",
+              "zh": "写进表格"
+            },
+            {
+              "en": "Estimate them individually",
+              "zh": "一个一个估"
+            },
+            {
+              "en": "Compute the total effort",
+              "zh": "加起来"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "找**几个人**一起估，让每个人**说说为什么**。",
+              "en": "Get a **group** to estimate, and ask each member to **explain** the estimate."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "是**一个个**估再加起来，不是对整个项目拍脑袋说一个数。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "凭经验估：为什么不够好",
+      "en": "problems with experience-based approaches",
+      "pages": "49",
+      "level": "must",
+      "basis": "列表 · 常考的缺点",
+      "recall": {
+        "ask": "凭经验估算，有哪 3 个问题？",
+        "zh": "新项目和以前的**没多少共同点**；技术变得快，要用**不熟的技术**；所以很难估得**准**。",
+        "keys": [
+          {
+            "zh": "不熟悉的",
+            "en": "unfamiliar"
+          },
+          {
+            "zh": "准确的",
+            "en": "accurate"
+          }
+        ]
+      },
+      "gist": "经验是**旧的**，项目是**新的**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Little in common",
+              "name": "和以前不像",
+              "zh": "新项目和以前的**没有多少共同点**。",
+              "en": "A new project may have **little in common** with earlier ones."
+            },
+            {
+              "term": "Unfamiliar techniques",
+              "name": "用的技术不熟",
+              "zh": "技术变得快，常要用**没用过**的。",
+              "en": "Software changes quickly, so teams meet **unfamiliar techniques**."
+            },
+            {
+              "term": "Hard to be accurate",
+              "name": "很难估准",
+              "zh": "没做过，以前的经验**帮不上忙**。",
+              "en": "Without that experience, **accurate** cost and schedule **estimates** are hard."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "问题不在“经理经验太少”。经验再多，碰上**新技术、新项目**一样估不准。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "用公式估",
+      "en": "Effort = A × Size^B × M",
+      "pages": "50–51",
+      "level": "must",
+      "basis": "公式",
+      "recall": {
+        "ask": "公式 Effort = A × Size^B × M 里，M 和 B 各管什么？",
+        "zh": "**M** 是乘数，看产品、过程和人。**B** 是次方，看项目越大、多花的力气越不成比例。",
+        "keys": [
+          {
+            "zh": "乘数",
+            "en": "multiplier"
+          },
+          {
+            "zh": "不成比例的",
+            "en": "disproportionate"
+          }
+        ]
+      },
+      "gist": "工作量 = **A** × 大小的 **B** 次方 × **M**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "A",
+              "name": "常数",
+              "zh": "看是哪个**组织**、哪类**软件**。",
+              "en": "A **constant** that depends on the **organization** and the **software type**."
+            },
+            {
+              "term": "Size",
+              "name": "大小",
+              "zh": "最常用**代码多少**，也可以用功能点、应用点。",
+              "en": "**Code size** is used most; **function points** and **application points** also work."
+            },
+            {
+              "term": "B",
+              "name": "指数",
+              "zh": "项目越大，多花的力气**越不成比例**。一般 1.0–1.5。",
+              "en": "It shows the **disproportionate effort** of **large projects**."
+            },
+            {
+              "term": "M",
+              "name": "乘数",
+              "zh": "看**产品、过程、人**：要多可靠、团队多有经验。",
+              "en": "A **multiplier** for **product, process and people** attributes."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**B 是次方**，管“越大越费力”；**M 是乘数**，管产品、过程、人。两个最容易对调。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "大小要到最后才知道",
+      "en": "estimation accuracy",
+      "pages": "52",
+      "level": "should",
+      "gist": "软件**做完了**，才知道到底多大。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Reused systems and components",
+              "name": "用了多少现成的"
+            },
+            {
+              "term": "Programming language",
+              "name": "用哪种编程语言"
+            },
+            {
+              "term": "Distribution of system",
+              "name": "系统分布在几个地方"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "开发越往后，**大小**估得越准。",
+              "en": "The **size estimate** becomes more **accurate** as development goes on."
+            },
+            {
+              "zh": "**B 和 M** 是主观的：换个人估，数就不一样。",
+              "en": "The values for **B and M** are **subjective**: they depend on the **estimator**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "主观的是 **B 和 M**。公式看着很科学，里面的数还是靠人判断。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "公式法为什么少人用",
+      "en": "effectiveness of algorithmic models",
+      "pages": "53",
+      "level": "should",
+      "gist": "有条理，但**复杂、难用**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "好处：是一种**有条理**的办法。",
+              "en": "It is a **systematic** way to estimate effort."
+            },
+            {
+              "zh": "坏处：**复杂**，难用。",
+              "en": "The models are **complex** and **difficult to use**."
+            },
+            {
+              "zh": "要估的属性太多，**不确定**的地方也多。",
+              "en": "There are **many attributes**, with much room for **uncertainty**."
+            },
+            {
+              "zh": "所以只有**少数大公司**在用，多半做**国防、航天**。",
+              "en": "So only some **large companies** use them, mostly in **defense and aerospace**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“大多数公司都在用公式法”是错的，用的是**少数**大公司。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "COCOMO 是什么",
+      "en": "Constructive Cost Model",
+      "pages": "54",
+      "level": "extra",
+      "gist": "一个很有名的公式法模型，从**真实项目的经验**来。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**从项目经验**总结出来的（empirical）。",
+              "en": "It is an **empirical** model, built from **project experience**."
+            },
+            {
+              "zh": "资料齐全，**不绑定**某一家软件公司。",
+              "en": "It is **well-documented** and **not tied** to one **vendor**."
+            },
+            {
+              "zh": "第一版在 **1981** 年，后来有了 **COCOMO 2**。",
+              "en": "The first version came out in **1981**; later came **COCOMO 2**."
+            },
+            {
+              "zh": "COCOMO 2 考虑了**不同的开发方法**和**复用**。",
+              "en": "COCOMO 2 covers different development **approaches** and **reuse**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "COCOMO 是**公式法**，但它的数是从以前的项目总结来的。看到 project experience，别选成 experience-based。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "COCOMO 2 的 4 个子模型",
+      "en": "COCOMO 2 sub-models",
+      "pages": "55–56",
+      "level": "must",
+      "basis": "列表 · 图",
+      "recall": {
+        "ask": "COCOMO 2 有哪 4 个子模型？",
+        "zh": "**应用组合**、**早期设计**、**复用**、**架构之后**。",
+        "keys": [
+          {
+            "zh": "架构之后",
+            "en": "post-architecture",
+            "alt": [
+              "post architecture"
+            ]
+          },
+          {
+            "zh": "早期设计",
+            "en": "early design"
+          }
+        ]
+      },
+      "gist": "看项目**走到哪一步、手上有什么**，选不同的模型。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "模型",
+            "什么时候用，数什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "application composition",
+                "zh": "应用组合"
+              },
+              {
+                "en": "built from existing parts; application points",
+                "zh": "用现成的零件拼；数应用点"
+              }
+            ],
+            [
+              {
+                "en": "early design",
+                "zh": "早期设计"
+              },
+              {
+                "en": "requirements ready, design not started; function points",
+                "zh": "有需求，还没设计；数功能点"
+              }
+            ],
+            [
+              {
+                "en": "reuse",
+                "zh": "复用"
+              },
+              {
+                "en": "integrating reusable or generated code; lines of that code",
+                "zh": "把复用的代码接进来；数这些代码的行数"
+              }
+            ],
+            [
+              {
+                "en": "post-architecture",
+                "zh": "架构之后"
+              },
+              {
+                "en": "architecture designed; lines of source code",
+                "zh": "架构定好了；数源代码行数"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**early design** 模型用在设计**还没开始**的时候，不是“设计做到一半”。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "里程碑和交付物",
+      "en": "milestone and deliverable",
+      "pages": "57–59",
+      "level": "should",
+      "gist": "里程碑是**到了哪一步**，交付物是**交给客户的东西**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Milestone",
+              "name": "里程碑",
+              "zh": "一项或几项活动**预期的结果**。到了就向上级**正式汇报**。",
+              "en": "A **predictable outcome** of activities. A **formal report of progress** goes to management."
+            },
+            {
+              "term": "Deliverable",
+              "name": "交付物",
+              "zh": "交给**客户**的工作产出。",
+              "en": "A **work product** that the project **customer** receives."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "总结里还有两句：敏捷规划是**全队一起**做的；**横条图**是最常用的进度图。第 57 页只是推荐的阅读，没有新内容。"
+        },
+        {
+          "type": "trap",
+          "text": "里程碑向**上级**汇报，交付物给**客户**。看东西最后交给谁。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "project environment",
+      "zh": "项目环境"
+    },
+    {
+      "id": "t02",
+      "en": "allocate resources",
+      "zh": "把人和东西分下去",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "corrective action",
+      "forms": [
+        "corrections",
+        "correction"
+      ],
+      "zh": "纠正措施",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "version control",
+      "zh": "版本管理"
+    },
+    {
+      "id": "t05",
+      "en": "development tool",
+      "zh": "开发工具"
+    },
+    {
+      "id": "t06",
+      "en": "dashboard",
+      "zh": "仪表盘：一页看完项目状态"
+    },
+    {
+      "id": "t07",
+      "en": "iteration schedule",
+      "forms": [
+        "project iteration schedule"
+      ],
+      "zh": "迭代进度表：每一轮做什么",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "detailed work schedule",
+      "zh": "详细工作进度表：一轮之内的任务",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "work breakdown structure",
+      "abbr": "WBS",
+      "forms": [
+        "WBS"
+      ],
+      "zh": "工作分解结构：把项目拆成树",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "Gantt chart",
+      "zh": "甘特图：日历上的横条",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "critical path",
+      "zh": "关键路径：一拖全拖的那一串任务",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "sequence of tasks",
+      "zh": "一串任务"
+    },
+    {
+      "id": "t14",
+      "en": "work package",
+      "zh": "工作包：能分给人的小块活",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "major phase",
+      "zh": "大阶段"
+    },
+    {
+      "id": "t16",
+      "en": "timeline",
+      "zh": "时间线、时间表",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "milestone",
+      "zh": "里程碑：到了哪一步",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "deliverable",
+      "zh": "交付物：交给客户的东西",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "bar chart",
+      "zh": "横条图",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "duration",
+      "zh": "时长：要做多久",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "predecessor",
+      "zh": "前置任务：要先做完的",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "start date",
+      "zh": "开始日期"
+    },
+    {
+      "id": "t23",
+      "en": "linear",
+      "zh": "一条线的"
+    },
+    {
+      "id": "t24",
+      "en": "resource plan",
+      "zh": "资源计划"
+    },
+    {
+      "id": "t25",
+      "en": "work group",
+      "zh": "小组"
+    },
+    {
+      "id": "t26",
+      "en": "team-building exercise",
+      "forms": [
+        "team-building"
+      ],
+      "zh": "让组员熟起来的活动"
+    },
+    {
+      "id": "t27",
+      "en": "work process",
+      "forms": [
+        "work processes"
+      ],
+      "zh": "做事的办法"
+    },
+    {
+      "id": "t28",
+      "en": "bottleneck",
+      "zh": "瓶颈：卡住的地方",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "variance",
+      "zh": "偏差：和计划差多少",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "on target",
+      "zh": "按计划走"
+    },
+    {
+      "id": "t31",
+      "en": "collect status",
+      "forms": [
+        "collecting status"
+      ],
+      "zh": "问进展、收集状态"
+    },
+    {
+      "id": "t32",
+      "en": "issues-tracking log",
+      "zh": "问题跟踪表"
+    },
+    {
+      "id": "t33",
+      "en": "delivery schedule",
+      "zh": "交付日期"
+    },
+    {
+      "id": "t34",
+      "en": "estimation technique",
+      "zh": "估算办法"
+    },
+    {
+      "id": "t36",
+      "en": "algorithmic cost modeling",
+      "forms": [
+        "algorithmic cost modelling",
+        "algorithmic cost model",
+        "algorithmic"
+      ],
+      "zh": "用公式估成本",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "informed judgment",
+      "forms": [
+        "judgment"
+      ],
+      "zh": "有根据的判断"
+    },
+    {
+      "id": "t38",
+      "en": "application domain",
+      "zh": "软件用在哪个行业"
+    },
+    {
+      "id": "t39",
+      "en": "disproportionate",
+      "zh": "不成比例的",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "multiplier",
+      "zh": "乘数",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "function point",
+      "zh": "功能点",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "application point",
+      "zh": "应用点",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "code size",
+      "zh": "代码的大小",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "subjective",
+      "zh": "主观的：看人的",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "estimator",
+      "zh": "估算的人"
+    },
+    {
+      "id": "t46",
+      "en": "COCOMO",
+      "forms": [
+        "Constructive Cost Model"
+      ],
+      "zh": "一个有名的估成本模型",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "empirical",
+      "zh": "从经验、数据来的",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "application composition model",
+      "forms": [
+        "application composition"
+      ],
+      "zh": "应用组合模型",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "early design model",
+      "forms": [
+        "early design"
+      ],
+      "zh": "早期设计模型",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "reuse model",
+      "zh": "复用模型",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "post-architecture model",
+      "forms": [
+        "post-architecture"
+      ],
+      "zh": "架构之后模型",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "lines of source code",
+      "forms": [
+        "lines of code"
+      ],
+      "zh": "源代码行数"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "same time",
+      "zh": "同时"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "sign a contract",
+      "forms": [
+        "contract is signed"
+      ],
+      "zh": "签合同"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "so far",
+      "zh": "到目前为止"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "workstation",
+      "zh": "工作用的电脑"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "paint",
+      "forms": [
+        "painting"
+      ],
+      "zh": "刷漆、刷墙"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "move in",
+      "forms": [
+        "moving in"
+      ],
+      "zh": "搬进去"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "print",
+      "forms": [
+        "printing"
+      ],
+      "zh": "印"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "at any time",
+      "zh": "任何时候"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "category",
+      "forms": [
+        "categories"
+      ],
+      "zh": "类别"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "broad",
+      "zh": "大的、宽的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "goal or",
+      "zh": "目标或者"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "visualize",
+      "zh": "画出来看"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "bar",
+      "zh": "横条"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "calendar",
+      "zh": "日历"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "horizontal",
+      "zh": "横的"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "wait for",
+      "zh": "等着……"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "tree",
+      "zh": "树"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "noun",
+      "zh": "名词"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "verb",
+      "zh": "动词"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "static timeline",
+      "zh": "固定的时间表：没有日期"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "dynamic timeline",
+      "zh": "会动的时间表：有起止日期"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "overlapping",
+      "zh": "重叠的"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "five days",
+      "zh": "五天"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "preliminary",
+      "zh": "预备的、先做的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "miss",
+      "zh": "漏掉"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "go well",
+      "forms": [
+        "went well",
+        "goes well"
+      ],
+      "zh": "进行得顺利"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "significant",
+      "zh": "明显的、够大的"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "return to",
+      "zh": "回到"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "cancel",
+      "zh": "取消"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "extended",
+      "zh": "往后推的、延长了的"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "longer",
+      "zh": "更长的"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "without",
+      "zh": "没有、不带"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "tomorrow",
+      "zh": "明天"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "ends",
+      "zh": "结束"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "judge",
+      "forms": [
+        "judges"
+      ],
+      "zh": "评判、下判断"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "compute",
+      "zh": "用公式算"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "least",
+      "zh": "最不、最少"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "narrower",
+      "zh": "更窄的"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "person-day",
+      "zh": "一个人做一天的工作量"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "real value",
+      "zh": "真实的数"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "spreadsheet",
+      "zh": "电子表格"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "individually",
+      "zh": "各自分开地"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "guess",
+      "zh": "猜"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "practice",
+      "zh": "实际的做法"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "in common",
+      "zh": "共同的"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "unfamiliar",
+      "zh": "不熟悉的"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "brand-new",
+      "zh": "全新的"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "mathematical",
+      "zh": "数学的"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "measure",
+      "zh": "量；衡量的东西"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "depend",
+      "zh": "看……而定"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "distribution of system",
+      "zh": "系统分布在几个地方"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "systematic",
+      "zh": "有条理的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "defense",
+      "zh": "国防"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "aerospace",
+      "zh": "航天"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "room for",
+      "zh": "……的余地"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "tied to",
+      "forms": [
+        "tied"
+      ],
+      "zh": "和……绑在一起"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "well-documented",
+      "zh": "资料齐全的"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "outcome",
+      "zh": "最后的结果"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "predictable",
+      "zh": "预料得到的"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "bigger",
+      "zh": "大一些的"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "search",
+      "zh": "搜索"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "past",
+      "zh": "以前的、过去的"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "accuracy",
+      "zh": "准确度"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "characteristic",
+      "zh": "特征、特点"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "quickly",
+      "zh": "快、很快就"
+    },
+    {
+      "id": "w102",
+      "kind": "word",
+      "en": "ask",
+      "forms": [
+        "asking",
+        "asks"
+      ],
+      "zh": "问、请"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "evaluate",
+      "forms": [
+        "evaluating",
+        "evaluates"
+      ],
+      "zh": "评价"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "business card",
+      "forms": [
+        "cards"
+      ],
+      "zh": "名片"
+    },
+    {
+      "id": "w105",
+      "kind": "word",
+      "en": "line of code",
+      "zh": "一行代码"
+    },
+    {
+      "id": "w106",
+      "kind": "word",
+      "en": "space",
+      "zh": "空间、地方"
+    },
+    {
+      "id": "w107",
+      "kind": "word",
+      "en": "internal",
+      "zh": "内部的"
+    },
+    {
+      "id": "w108",
+      "kind": "word",
+      "en": "smaller",
+      "zh": "更小的"
+    },
+    {
+      "id": "w109",
+      "kind": "word",
+      "en": "point in time",
+      "zh": "时间上的一点"
+    },
+    {
+      "id": "w110",
+      "kind": "word",
+      "en": "move",
+      "zh": "移动；改（日期）"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Which activity comes first when a team plans and monitors a project?",
+        "zh": "团队规划和监控项目时，先做哪一项？"
+      },
+      "options": [
+        {
+          "en": "Establish the project environment",
+          "zh": "把项目环境搭好",
+          "why": "对。先有**环境**，再排进度。"
+        },
+        {
+          "en": "Schedule the work",
+          "zh": "排进度",
+          "why": "这是**第 2** 项。"
+        },
+        {
+          "en": "Evaluate the work processes",
+          "zh": "评价做事的办法",
+          "why": "这是**第 4** 项，要做了一阵才能评。"
+        },
+        {
+          "en": "Staff and allocate resources",
+          "zh": "安排人和资源",
+          "why": "这是**第 3** 项。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**环境 → 进度 → 人和资源 → 评价 → 监控**。",
+      "pages": "27",
+      "topic": "规划和监控",
+      "variants": [
+        {
+          "stem": {
+            "en": "When does the planning and monitoring of a project end?",
+            "zh": "项目的规划和监控，什么时候结束？"
+          },
+          "options": [
+            {
+              "en": "At the end of the whole project",
+              "zh": "整个项目结束的时候",
+              "why": "对。它**贯穿整个项目**。"
+            },
+            {
+              "en": "After the first iteration",
+              "zh": "第一轮迭代以后",
+              "why": "开头力气最大，但**每一轮**都要做。"
+            },
+            {
+              "en": "When the project is approved",
+              "zh": "项目批准的时候",
+              "why": "反了：批准以后才**开始**大的规划。"
+            },
+            {
+              "en": "When the first schedule is ready",
+              "zh": "第一份进度表写好的时候",
+              "why": "进度表还要一直改。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**ongoing**：每一轮都有。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "A team decides where to store its code, designs and test results so that all members can reach them. What is it doing?",
+        "zh": "团队在决定把代码、设计、测试结果存在哪里，让所有组员都拿得到。这是在做什么？"
+      },
+      "options": [
+        {
+          "en": "Establishing the project environment",
+          "zh": "搭好项目环境",
+          "why": "对。**资料库**（repository）是环境的一部分。"
+        },
+        {
+          "en": "Creating a work breakdown structure",
+          "zh": "做工作分解结构",
+          "why": "这是在拆任务。"
+        },
+        {
+          "en": "Estimating the cost of the project",
+          "zh": "估项目的花费",
+          "why": "没有说到钱。"
+        },
+        {
+          "en": "Taking corrective action",
+          "zh": "采取纠正措施",
+          "why": "没有说到偏离计划。"
+        }
+      ],
+      "answer": 0,
+      "explain": "资料库、工具、沟通办法 → **project environment**。",
+      "pages": "27–30",
+      "topic": "项目环境"
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "Which schedule lists the user stories that belong to each iteration?",
+        "zh": "哪一张进度表，列出每一轮迭代要做的用户故事？"
+      },
+      "options": [
+        {
+          "en": "The project iteration schedule",
+          "zh": "项目迭代进度表",
+          "why": "对。**粗**的那张：每一轮做什么。"
+        },
+        {
+          "en": "The detailed work schedule",
+          "zh": "详细工作进度表",
+          "why": "细的那张，只管**一轮之内**的任务。"
+        },
+        {
+          "en": "The issues-tracking log",
+          "zh": "问题跟踪表",
+          "why": "它记的是问题。"
+        },
+        {
+          "en": "The resource plan",
+          "zh": "资源计划",
+          "why": "它写要用的人和东西。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**iterations + use cases / user stories** → iteration schedule。",
+      "pages": "31",
+      "topic": "两张进度表",
+      "variants": [
+        {
+          "stem": {
+            "en": "When is the detailed work schedule for iteration 3 prepared?",
+            "zh": "第 3 轮的详细工作进度表，什么时候写？"
+          },
+          "options": [
+            {
+              "en": "When iteration 2 is finished",
+              "zh": "第 2 轮做完的时候",
+              "why": "对。一轮做完，**才写下一轮**的。"
+            },
+            {
+              "en": "Before the project is approved",
+              "zh": "项目批准以前",
+              "why": "太早了，什么反馈都没有。"
+            },
+            {
+              "en": "At the same time as iteration 1",
+              "zh": "和第 1 轮同时",
+              "why": "那时还没有第 2 轮的**反馈和进展**。"
+            },
+            {
+              "en": "After the software is delivered",
+              "zh": "软件交付以后",
+              "why": "太晚了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "要用上一轮的**反馈**，所以上一轮做完才写。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "note": "n04",
+      "stem": {
+        "en": "A team has just finished its work breakdown structure. What is the next step in making the detailed work schedule?",
+        "zh": "团队刚做完工作分解结构。写详细进度表，下一步做什么？"
+      },
+      "options": [
+        {
+          "en": "Estimate effort and find dependencies",
+          "zh": "估工作量，找依赖",
+          "why": "对。拆完就**估时间、找先后**。"
+        },
+        {
+          "en": "Draw the Gantt chart",
+          "zh": "画甘特图",
+          "why": "甘特图是**最后一步**，要先有时间和先后。"
+        },
+        {
+          "en": "Define the scope of the project again",
+          "zh": "重新定项目范围",
+          "why": "范围在拆之前就定了。"
+        },
+        {
+          "en": "Deliver the first increment to the customer",
+          "zh": "把第一个增量交给客户",
+          "why": "还没开始做呢。"
+        }
+      ],
+      "answer": 0,
+      "explain": "WBS → **估算 + 依赖** → 甘特图。",
+      "pages": "33",
+      "topic": "详细进度表 3 步",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is the LAST step in developing a detailed work schedule?",
+            "zh": "写详细进度表的最后一步是什么？"
+          },
+          "options": [
+            {
+              "en": "Create a Gantt chart",
+              "zh": "画甘特图",
+              "why": "对。前面都有了，才画图。"
+            },
+            {
+              "en": "Develop a WBS",
+              "zh": "做 WBS",
+              "why": "这是**第一步**。"
+            },
+            {
+              "en": "Estimate the task times",
+              "zh": "估每个任务要多久",
+              "why": "这是**中间**那步。"
+            },
+            {
+              "en": "Identify the dependencies",
+              "zh": "找出依赖关系",
+              "why": "也是**中间**那步。"
+            }
+          ],
+          "answer": 0,
+          "explain": "WBS → 估算 → **Gantt chart**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n05",
+      "stem": {
+        "en": "In a project, a delay in task T would delay the whole project. What can we say about T?",
+        "zh": "在一个项目里，任务 T 一拖，整个项目就跟着拖。关于 T，可以说什么？"
+      },
+      "options": [
+        {
+          "en": "It is on the critical path.",
+          "zh": "它在关键路径上。",
+          "why": "对。**拖不得**的任务就在关键路径上。"
+        },
+        {
+          "en": "It is the most difficult task in the project.",
+          "zh": "它是项目里最难的任务。",
+          "why": "关键路径和**难不难**没关系。"
+        },
+        {
+          "en": "It has no predecessors at all.",
+          "zh": "它前面没有任何任务。",
+          "why": "和前面有没有任务没关系。"
+        },
+        {
+          "en": "It must be done by the project manager.",
+          "zh": "它必须由项目经理来做。",
+          "why": "和谁做没关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**一拖全拖** → critical path。",
+      "pages": "33",
+      "topic": "关键路径",
+      "variants": [
+        {
+          "stem": {
+            "en": "Painting takes 6 days, and then moving in takes 2 days. Printing cards takes 3 days and can be done at any time. Which tasks are on the critical path?",
+            "zh": "刷墙要 6 天，刷完再搬进去要 2 天。印名片要 3 天，什么时候做都行。哪些任务在关键路径上？"
+          },
+          "options": [
+            {
+              "en": "Painting and moving in",
+              "zh": "刷墙和搬进去",
+              "why": "对。一共 **8 天**，拖一天就晚一天。"
+            },
+            {
+              "en": "Printing cards only",
+              "zh": "只有印名片",
+              "why": "它有 5 天的空，晚一点不要紧。"
+            },
+            {
+              "en": "Printing cards and moving in",
+              "zh": "印名片和搬进去",
+              "why": "印名片**拖几天也没事**。"
+            },
+            {
+              "en": "All three tasks",
+              "zh": "三个任务都是",
+              "why": "印名片不在上面。All 要小心。"
+            }
+          ],
+          "answer": 0,
+          "explain": "6 + 2 = **8 天**，是最长的那一串。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n06",
+      "stem": {
+        "en": "In a WBS, what do we call a small unit of work that can be given to one team member?",
+        "zh": "在 WBS 里，可以分给一个组员的小块工作叫什么？"
+      },
+      "options": [
+        {
+          "en": "A work package",
+          "zh": "工作包",
+          "why": "对。**小块、能分给人**。"
+        },
+        {
+          "en": "A major phase",
+          "zh": "大阶段",
+          "why": "它是**很大**的一类活，下面还要再拆。"
+        },
+        {
+          "en": "A project objective",
+          "zh": "项目目标",
+          "why": "它是最上面的**目标**。"
+        },
+        {
+          "en": "A critical path",
+          "zh": "关键路径",
+          "why": "它是一串拖不得的任务。"
+        }
+      ],
+      "answer": 0,
+      "explain": "目标 → 阶段 → **work package**。",
+      "pages": "34",
+      "topic": "WBS 的组成"
+    },
+    {
+      "id": "q07",
+      "note": "n07",
+      "stem": {
+        "en": "Which step should a team do FIRST when it creates a WBS?",
+        "zh": "团队做 WBS，最先做哪一步？"
+      },
+      "options": [
+        {
+          "en": "Define the scope and objectives",
+          "zh": "定范围和目标",
+          "why": "对。先知道**要做什么**。"
+        },
+        {
+          "en": "Assign tasks to team members",
+          "zh": "把任务分给组员",
+          "why": "要先**拆出任务**才能分。第 3 步。"
+        },
+        {
+          "en": "Establish the timelines",
+          "zh": "定时间表",
+          "why": "第 4 步。"
+        },
+        {
+          "en": "Break the project into work packages",
+          "zh": "把项目拆成工作包",
+          "why": "第 2 步。范围没定，不知道拆什么。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**定范围 → 拆 → 分 → 定时间 → 画图 → 跟进**。",
+      "pages": "35",
+      "topic": "做 WBS 的 6 步"
+    },
+    {
+      "id": "q08",
+      "note": "n08",
+      "stem": {
+        "en": "In a Gantt chart, what does the length of a bar show?",
+        "zh": "甘特图里，横条的长短表示什么？"
+      },
+      "options": [
+        {
+          "en": "How long the task takes",
+          "zh": "任务要做多久",
+          "why": "对。条越**长**，时间越**久**。"
+        },
+        {
+          "en": "How many people do the task",
+          "zh": "有几个人做",
+          "why": "人写在 resources 里，不看条的长短。"
+        },
+        {
+          "en": "How important the task is",
+          "zh": "任务有多重要",
+          "why": "图不表示重要程度。"
+        },
+        {
+          "en": "How much the task costs",
+          "zh": "任务要花多少钱",
+          "why": "甘特图不画钱。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**length = duration**。",
+      "pages": "37",
+      "topic": "甘特图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Task B can start only after task A is finished. In a Gantt chart, what is A called?",
+            "zh": "任务 A 做完，任务 B 才能开始。在甘特图里，A 叫什么？"
+          },
+          "options": [
+            {
+              "en": "The predecessor of B",
+              "zh": "B 的前置任务",
+              "why": "对。**排在前面**、要先做完的。"
+            },
+            {
+              "en": "The milestone of B",
+              "zh": "B 的里程碑",
+              "why": "里程碑是活动的**结果**，不是前面的任务。"
+            },
+            {
+              "en": "The duration of B",
+              "zh": "B 的时长",
+              "why": "duration 是**要多久**。"
+            },
+            {
+              "en": "The resource of B",
+              "zh": "B 的资源",
+              "why": "resource 是人和东西。"
+            }
+          ],
+          "answer": 0,
+          "explain": "先做完的 → **predecessor**。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n09",
+      "stem": {
+        "en": "A manager wants to see on which date each task starts and which task must wait for another. Which one should the manager look at?",
+        "zh": "经理想看每个任务哪天开始，哪个任务要等别的任务。他该看哪一个？"
+      },
+      "options": [
+        {
+          "en": "The Gantt chart",
+          "zh": "甘特图",
+          "why": "对。**日期**和**先后**都在甘特图上。"
+        },
+        {
+          "en": "The WBS",
+          "zh": "WBS",
+          "why": "WBS **没有日期**，也看不出先后。"
+        },
+        {
+          "en": "The System Vision Document",
+          "zh": "系统愿景文档",
+          "why": "它写问题、能力、好处。"
+        },
+        {
+          "en": "The issues-tracking log",
+          "zh": "问题跟踪表",
+          "why": "它记问题，不排任务。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**dates + dependencies** → Gantt chart。",
+      "pages": "39",
+      "topic": "WBS 和甘特图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which description fits a WBS, NOT a Gantt chart?",
+            "zh": "哪一句说的是 WBS，不是甘特图？"
+          },
+          "options": [
+            {
+              "en": "A tree of deliverables",
+              "zh": "一棵由交付物组成的树",
+              "why": "对。**分层** + **交付物**。"
+            },
+            {
+              "en": "A line of bars from start to finish",
+              "zh": "从开始到结束的一排横条",
+              "why": "这是**甘特图**。"
+            },
+            {
+              "en": "A view with durations and overlapping tasks",
+              "zh": "看得到时长和重叠任务的图",
+              "why": "时长 → **甘特图**。"
+            },
+            {
+              "en": "A tool for tracking progress every day",
+              "zh": "每天跟进度的工具",
+              "why": "跟进度 → **甘特图**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**hierarchical + deliverables** → WBS。"
+        },
+        {
+          "stem": {
+            "en": "Which item would you expect to find in a WBS?",
+            "zh": "下面哪一项，应该会出现在 WBS 里？"
+          },
+          "options": [
+            {
+              "en": "Payment page",
+              "zh": "付款页面",
+              "why": "对。WBS 用**名词**，写要交出的东西。"
+            },
+            {
+              "en": "Install the server on 3 March",
+              "zh": "3 月 3 日装服务器",
+              "why": "有**日期**、有动词 → 甘特图。"
+            },
+            {
+              "en": "Design takes five days",
+              "zh": "设计要五天",
+              "why": "有**时长** → 甘特图。"
+            },
+            {
+              "en": "Testing starts after coding",
+              "zh": "写完代码才测试",
+              "why": "有**先后** → 甘特图。"
+            }
+          ],
+          "answer": 0,
+          "explain": "WBS：**名词**、没有日期、没有先后。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n10",
+      "stem": {
+        "en": "Which of these belongs to staffing the project?",
+        "zh": "下面哪一项，属于给项目安排人手？"
+      },
+      "options": [
+        {
+          "en": "Requesting specific user staff",
+          "zh": "申请需要的用户方人员",
+          "why": "对。不只要技术人员，还要**用户那边的人**。"
+        },
+        {
+          "en": "Analyzing the variance",
+          "zh": "分析偏差",
+          "why": "这是**监控进展**里的。"
+        },
+        {
+          "en": "Drawing the Gantt chart",
+          "zh": "画甘特图",
+          "why": "这是**排进度**里的。"
+        },
+        {
+          "en": "Choosing the version control tool",
+          "zh": "选版本管理工具",
+          "why": "这是**搭环境**里的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "写资源计划、要技术人员、**要用户方的人**、分组、培训。",
+      "pages": "40",
+      "topic": "安排人手"
+    },
+    {
+      "id": "q11",
+      "note": "n11",
+      "stem": {
+        "en": "Which question helps a team to evaluate its WORK PROCESSES?",
+        "zh": "哪一个问题，能帮团队评价自己做事的办法？"
+      },
+      "options": [
+        {
+          "en": "Did we meet our deadlines, and why?",
+          "zh": "截止日赶上了没有，为什么？",
+          "why": "对。问的是**我们做得怎么样**。"
+        },
+        {
+          "en": "Does the search page show correct results?",
+          "zh": "搜索页面的结果对不对？",
+          "why": "这是在评**软件**，不是评做事的办法。"
+        },
+        {
+          "en": "How many lines of code does the system have?",
+          "zh": "系统有多少行代码？",
+          "why": "这是**大小**，用来估工作量。"
+        },
+        {
+          "en": "What is the name of the main customer?",
+          "zh": "主要客户叫什么名字？",
+          "why": "这和做事的办法没关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "评的是**办法**，不是产品。",
+      "pages": "41",
+      "topic": "评价工作过程",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team asks: 'Which step slowed everyone down?' What is it looking for?",
+            "zh": "团队问：“哪一步拖慢了所有人？”他们在找什么？"
+          },
+          "options": [
+            {
+              "en": "A bottleneck",
+              "zh": "瓶颈（卡住的地方）",
+              "why": "对。**bottleneck** = 卡住大家的地方。"
+            },
+            {
+              "en": "A milestone",
+              "zh": "里程碑",
+              "why": "里程碑是活动的结果。"
+            },
+            {
+              "en": "A deliverable",
+              "zh": "交付物",
+              "why": "交付物是给客户的东西。"
+            },
+            {
+              "en": "A work package",
+              "zh": "工作包",
+              "why": "工作包是分给人的小块活。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**slowed down** → bottleneck。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n12",
+      "stem": {
+        "en": "A task is not complete and not on target. What should the manager do next?",
+        "zh": "一个任务没做完，也没按计划走。经理接下来该做什么？"
+      },
+      "options": [
+        {
+          "en": "Analyze the variance",
+          "zh": "分析偏差",
+          "why": "对。先看**差多少**。"
+        },
+        {
+          "en": "Take corrective action at once",
+          "zh": "马上纠正",
+          "why": "差得**多**才改。先分析。"
+        },
+        {
+          "en": "Assign new work to the team",
+          "zh": "给团队分新的活",
+          "why": "任务**做完了**才分新的。"
+        },
+        {
+          "en": "Collect the status again",
+          "zh": "再问一次进展",
+          "why": "**按计划走**的时候才直接回去问进展。"
+        }
+      ],
+      "answer": 0,
+      "explain": "没按计划 → **analyze variance** → 差得多才改。",
+      "pages": "42",
+      "topic": "监控进展",
+      "variants": [
+        {
+          "stem": {
+            "en": "The variance has been analyzed, and it is very small. What happens next?",
+            "zh": "偏差分析过了，很小。接下来怎么做？"
+          },
+          "options": [
+            {
+              "en": "Collect the status again",
+              "zh": "继续问进展",
+              "why": "对。**不严重**，接着盯就行。"
+            },
+            {
+              "en": "Take corrective action",
+              "zh": "采取纠正措施",
+              "why": "差得**多**才做这一步。"
+            },
+            {
+              "en": "Stop the task",
+              "zh": "停掉任务",
+              "why": "图上没有这一步。"
+            },
+            {
+              "en": "Move the delivery date",
+              "zh": "推迟交付日期",
+              "why": "课件说交付日期**从来不推**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "variance not significant → **collect status**。"
+        },
+        {
+          "stem": {
+            "en": "After corrective action is taken, which step does the process return to?",
+            "zh": "采取纠正措施以后，过程回到哪一步？"
+          },
+          "options": [
+            {
+              "en": "Assigning work",
+              "zh": "分配工作",
+              "why": "对。箭头回到**最开头**。"
+            },
+            {
+              "en": "Collecting status",
+              "zh": "收集进展",
+              "why": "很像，但从这里回去的是**偏差不大**的那条线。"
+            },
+            {
+              "en": "Analyzing variance",
+              "zh": "分析偏差",
+              "why": "它在纠正**之前**。"
+            },
+            {
+              "en": "Checking if the task is complete",
+              "zh": "看任务做完没有",
+              "why": "箭头没有回到这里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "take corrective action → **assign work**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "note": "n13",
+      "stem": {
+        "en": "An iteration ends tomorrow, but two features are not ready. What should the team do?",
+        "zh": "这一轮明天结束，但有两个功能还没做好。团队该怎么做？"
+      },
+      "options": [
+        {
+          "en": "Deliver without the two features",
+          "zh": "不带这两个功能，照样交付",
+          "why": "对。**缩小范围**，日期不动。"
+        },
+        {
+          "en": "Make the iteration one week longer",
+          "zh": "把这一轮延长一周",
+          "why": "交付日期**从来不推**。"
+        },
+        {
+          "en": "Cancel the delivery of this increment",
+          "zh": "取消这个增量的交付",
+          "why": "每一轮结束**一定**有交付。"
+        },
+        {
+          "en": "Deliver the two features without testing",
+          "zh": "这两个功能不测试就交",
+          "why": "课件没有这么说，也很危险。"
+        }
+      ],
+      "answer": 0,
+      "explain": "时间不够 → **reduce the scope**，不推日期。",
+      "trap": "真实生活里常常会延期，但这里要按课件答。",
+      "pages": "44",
+      "topic": "软件交付"
+    },
+    {
+      "id": "q14",
+      "note": "n14",
+      "stem": {
+        "en": "A manager looks at three similar past projects and judges that the new one needs ten people. Which technique is this?",
+        "zh": "经理看了三个相似的旧项目，判断新项目要十个人。这是哪一种办法？"
+      },
+      "options": [
+        {
+          "en": "Experience-based",
+          "zh": "凭经验",
+          "why": "对。看**以前的项目**来判断。"
+        },
+        {
+          "en": "Algorithmic",
+          "zh": "用公式",
+          "why": "没有公式，也没有计算。"
+        },
+        {
+          "en": "Agile",
+          "zh": "敏捷",
+          "why": "敏捷是开发方法，不是估算办法。"
+        },
+        {
+          "en": "Plan-driven",
+          "zh": "计划驱动",
+          "why": "这也是开发方法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**past projects + judgment** → experience-based。",
+      "pages": "46",
+      "topic": "估算办法",
+      "variants": [
+        {
+          "stem": {
+            "en": "A manager puts the code size and the team's experience into a formula to get the effort. Which technique is this?",
+            "zh": "经理把代码大小和团队经验放进公式，算出工作量。这是哪一种办法？"
+          },
+          "options": [
+            {
+              "en": "Algorithmic cost modeling",
+              "zh": "用公式算成本",
+              "why": "对。用了**公式**。"
+            },
+            {
+              "en": "Experience-based estimation",
+              "zh": "凭经验估算",
+              "why": "看到 team's experience 容易选它。但那只是公式里的一个**数**。"
+            },
+            {
+              "en": "Work breakdown",
+              "zh": "工作分解",
+              "why": "它是拆任务，不是算工作量。"
+            },
+            {
+              "en": "Iteration planning",
+              "zh": "迭代规划",
+              "why": "它是计划接下来几周的活。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**formula** → algorithmic。别被 experience 这个词带走。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n15",
+      "stem": {
+        "en": "At which point is an effort estimate usually the LEAST accurate?",
+        "zh": "工作量的估算，通常在什么时候最不准？"
+      },
+      "options": [
+        {
+          "en": "At the feasibility stage",
+          "zh": "可行性阶段",
+          "why": "对。最早，可能差 **4 倍**。"
+        },
+        {
+          "en": "At the design stage",
+          "zh": "设计阶段",
+          "why": "已经知道多一些了。"
+        },
+        {
+          "en": "At the coding stage",
+          "zh": "写代码的阶段",
+          "why": "更准了。"
+        },
+        {
+          "en": "At delivery",
+          "zh": "交付的时候",
+          "why": "这时就是**真实的数**，最准。"
+        }
+      ],
+      "answer": 0,
+      "explain": "左边宽、右边窄：**越早越不准**。",
+      "pages": "47",
+      "topic": "估算的不确定",
+      "variants": [
+        {
+          "stem": {
+            "en": "The real effort of a project is 100 person-days. What could an estimate at the feasibility stage be?",
+            "zh": "一个项目真正的工作量是 100 人天。在可行性阶段，估出来的数可能是多少？"
+          },
+          "options": [
+            {
+              "en": "Anything from 25 to 400",
+              "zh": "25 到 400 之间都有可能",
+              "why": "对。**0.25x 到 4x**。"
+            },
+            {
+              "en": "Exactly 100",
+              "zh": "正好 100",
+              "why": "到**交付**时才知道。"
+            },
+            {
+              "en": "From 95 to 105",
+              "zh": "95 到 105",
+              "why": "太准了，最早的时候做不到。"
+            },
+            {
+              "en": "Always more than 400",
+              "zh": "一定超过 400",
+              "why": "最多大约 4 倍。always 说得太满。"
+            }
+          ],
+          "answer": 0,
+          "explain": "0.25 × 100 = **25**，4 × 100 = **400**。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n16",
+      "stem": {
+        "en": "Which practice helps experience-based estimation?",
+        "zh": "哪一种做法，对凭经验估算有帮助？"
+      },
+      "options": [
+        {
+          "en": "Asking several people to explain their estimates",
+          "zh": "请几个人说说自己为什么这样估",
+          "why": "对。**一群人**估，还要**说理由**。"
+        },
+        {
+          "en": "Letting one manager guess the total for the whole project",
+          "zh": "让一个经理猜整个项目的总数",
+          "why": "应该**一个个部件**估，再加起来。"
+        },
+        {
+          "en": "Using only the numbers that the customer gives",
+          "zh": "只用客户给的数字",
+          "why": "课件没有这么说。only 说得太满。"
+        },
+        {
+          "en": "Waiting until the code is finished",
+          "zh": "等代码写完再估",
+          "why": "那就不用估了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "一个个估 + **多个人** + 说理由。",
+      "pages": "48",
+      "topic": "经验法怎么做"
+    },
+    {
+      "id": "q17",
+      "note": "n17",
+      "stem": {
+        "en": "A manager with 20 years of experience still gives a poor estimate for a project with a brand-new technology. Why?",
+        "zh": "一个有 20 年经验的经理，对一个用全新技术的项目还是估得很差。为什么？"
+      },
+      "options": [
+        {
+          "en": "Past experience does not cover it.",
+          "zh": "以前的经验里没有它。",
+          "why": "对。**不熟的技术**，经验帮不上。"
+        },
+        {
+          "en": "The manager did not use enough people.",
+          "zh": "经理用的人不够多。",
+          "why": "题干没有说到人数。"
+        },
+        {
+          "en": "New technology always costs less than old technology.",
+          "zh": "新技术总是比旧技术便宜。",
+          "why": "课件没有这么说。always 说得太满。"
+        },
+        {
+          "en": "Estimates are only possible after the delivery.",
+          "zh": "交付以后才能估算。",
+          "why": "交付以前也能估，只是**不够准**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**unfamiliar techniques** → 经验用不上。",
+      "pages": "49",
+      "topic": "经验法的问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which is a problem of experience-based estimation?",
+            "zh": "哪一个是凭经验估算的问题？"
+          },
+          "options": [
+            {
+              "en": "New projects may differ a lot from old ones.",
+              "zh": "新项目可能和旧的很不一样。",
+              "why": "对。**没多少共同点**。"
+            },
+            {
+              "en": "It needs a complex mathematical formula.",
+              "zh": "它要用复杂的数学公式。",
+              "why": "这是**公式法**的问题。"
+            },
+            {
+              "en": "It is used only in defense and aerospace.",
+              "zh": "它只用在国防和航天。",
+              "why": "这说的是**公式法**。"
+            },
+            {
+              "en": "It cannot be done by a group.",
+              "zh": "它不能由一群人来做。",
+              "why": "反了：最好**一群人**一起估。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**little in common** with past projects。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n18",
+      "stem": {
+        "en": "In the formula Effort = A × Size^B × M, which part reflects the extra effort that large projects need?",
+        "zh": "公式 Effort = A × Size^B × M 里，哪一个反映大项目要多花的力气？"
+      },
+      "options": [
+        {
+          "en": "B",
+          "zh": "B",
+          "why": "对。**B 是次方**：越大，越不成比例。"
+        },
+        {
+          "en": "A",
+          "zh": "A",
+          "why": "A 是**常数**，看组织和软件类型。"
+        },
+        {
+          "en": "M",
+          "zh": "M",
+          "why": "M 是**乘数**，看产品、过程、人。"
+        },
+        {
+          "en": "Effort",
+          "zh": "Effort（工作量）",
+          "why": "Effort 是算出来的**结果**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**disproportionate effort for large projects** → B。",
+      "pages": "50–51",
+      "topic": "估算公式",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team is new, and the system must be very dependable. Which part of Effort = A × Size^B × M changes because of this?",
+            "zh": "团队是新手，系统又要非常可靠。公式 Effort = A × Size^B × M 里，哪一个会因此改变？"
+          },
+          "options": [
+            {
+              "en": "M",
+              "zh": "M",
+              "why": "对。**可靠性要求**、**团队经验**都在 M 里。"
+            },
+            {
+              "en": "B",
+              "zh": "B",
+              "why": "B 只管“项目越大越费力”。"
+            },
+            {
+              "en": "Size",
+              "zh": "Size（大小）",
+              "why": "大小没有说变。"
+            },
+            {
+              "en": "A",
+              "zh": "A",
+              "why": "A 看的是组织和软件类型。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**product, process, people** → M。"
+        },
+        {
+          "stem": {
+            "en": "Which measure is used most often for Size in cost estimation?",
+            "zh": "成本估算里，Size 最常用什么来量？"
+          },
+          "options": [
+            {
+              "en": "Code size",
+              "zh": "代码的大小",
+              "why": "对。**代码多少**最常用。"
+            },
+            {
+              "en": "Team size",
+              "zh": "团队人数",
+              "why": "人数不是产品的大小。"
+            },
+            {
+              "en": "Budget size",
+              "zh": "预算大小",
+              "why": "预算不是产品的大小。"
+            },
+            {
+              "en": "Office size",
+              "zh": "办公室大小",
+              "why": "没有关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "最常用 **code size**。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n19",
+      "stem": {
+        "en": "Two managers use the same formula for the same project but get different results. What is the most likely reason?",
+        "zh": "两个经理用同一个公式、算同一个项目，结果却不一样。最可能是什么原因？"
+      },
+      "options": [
+        {
+          "en": "Their values for B and M are subjective.",
+          "zh": "他们给 B 和 M 的数是主观的。",
+          "why": "对。换个人估，数就不同。"
+        },
+        {
+          "en": "One of them must have made a mistake.",
+          "zh": "其中一个人一定算错了。",
+          "why": "不一定。**must** 说得太满。"
+        },
+        {
+          "en": "The formula can be used only once.",
+          "zh": "这个公式只能用一次。",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "The project has no size.",
+          "zh": "这个项目没有大小。",
+          "why": "每个项目都有大小，只是**还不知道**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**B 和 M 靠人判断**。",
+      "pages": "52",
+      "topic": "估算准不准",
+      "variants": [
+        {
+          "stem": {
+            "en": "When is the size of a software system known exactly?",
+            "zh": "软件系统的大小，什么时候才能确切知道？"
+          },
+          "options": [
+            {
+              "en": "When it is finished",
+              "zh": "做完的时候",
+              "why": "对。**做完**才知道。"
+            },
+            {
+              "en": "When the requirements are written",
+              "zh": "需求写好的时候",
+              "why": "这时只能**估**。"
+            },
+            {
+              "en": "When the team is chosen",
+              "zh": "选好团队的时候",
+              "why": "和选人没关系。"
+            },
+            {
+              "en": "When the contract is signed",
+              "zh": "签合同的时候",
+              "why": "这时最不准。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**only when it is finished**。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n20",
+      "stem": {
+        "en": "Why are algorithmic cost models used by only a few companies?",
+        "zh": "用公式估成本的模型，为什么只有少数公司在用？"
+      },
+      "options": [
+        {
+          "en": "They are complex and hard to use.",
+          "zh": "它们复杂，很难用。",
+          "why": "对。要估的属性多，**不确定**也多。"
+        },
+        {
+          "en": "They are not a systematic way to estimate.",
+          "zh": "它们不是有条理的估算办法。",
+          "why": "反了：它们**有条理**，这是好处。"
+        },
+        {
+          "en": "They work only for small web projects.",
+          "zh": "它们只适合小型网站项目。",
+          "why": "反了：多半是**大公司**在用。"
+        },
+        {
+          "en": "They need no information about the project.",
+          "zh": "它们不需要项目的任何信息。",
+          "why": "反了：要填**很多**属性。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**systematic，但 complex、difficult to use**。",
+      "pages": "53",
+      "topic": "公式法的效果"
+    },
+    {
+      "id": "q21",
+      "note": "n21",
+      "stem": {
+        "en": "Which statement about COCOMO is correct?",
+        "zh": "关于 COCOMO，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "It is based on data from real projects.",
+          "zh": "它的依据是真实项目的数据。",
+          "why": "对。**empirical** = 从经验、数据来的。"
+        },
+        {
+          "en": "It belongs to one software vendor.",
+          "zh": "它属于某一家软件公司。",
+          "why": "反了：它是**独立**的，不绑定哪一家。"
+        },
+        {
+          "en": "It cannot handle software reuse.",
+          "zh": "它处理不了软件复用。",
+          "why": "反了：COCOMO 2 **考虑了复用**。"
+        },
+        {
+          "en": "It is an agile planning method.",
+          "zh": "它是一种敏捷规划方法。",
+          "why": "它是**估成本**的模型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**empirical、independent**，COCOMO 2 考虑复用。",
+      "pages": "54",
+      "topic": "COCOMO"
+    },
+    {
+      "id": "q22",
+      "note": "n22",
+      "stem": {
+        "en": "The requirements are ready, but the design has not started. Which COCOMO 2 model should be used?",
+        "zh": "需求有了，设计还没开始。该用 COCOMO 2 的哪一个模型？"
+      },
+      "options": [
+        {
+          "en": "Early design model",
+          "zh": "早期设计模型",
+          "why": "对。有**需求**，**还没设计**。"
+        },
+        {
+          "en": "Post-architecture model",
+          "zh": "架构之后模型",
+          "why": "要等**架构定好**才用。"
+        },
+        {
+          "en": "Reuse model",
+          "zh": "复用模型",
+          "why": "它算的是把**复用的代码**接进来的力气。"
+        },
+        {
+          "en": "Application composition model",
+          "zh": "应用组合模型",
+          "why": "它用在拿**现成零件**拼软件的时候。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**requirements yes, design no** → early design。",
+      "pages": "55",
+      "topic": "COCOMO 2 子模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which COCOMO 2 model is based on the number of application points?",
+            "zh": "COCOMO 2 的哪一个模型，数的是应用点？"
+          },
+          "options": [
+            {
+              "en": "Application composition model",
+              "zh": "应用组合模型",
+              "why": "对。名字里就有 application。"
+            },
+            {
+              "en": "Early design model",
+              "zh": "早期设计模型",
+              "why": "它数**功能点**（function points）。"
+            },
+            {
+              "en": "Reuse model",
+              "zh": "复用模型",
+              "why": "它数复用或生成的**代码行数**。"
+            },
+            {
+              "en": "Post-architecture model",
+              "zh": "架构之后模型",
+              "why": "它数**源代码行数**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "应用组合 → application points；早期设计 → function points。"
+        },
+        {
+          "stem": {
+            "en": "A team wants to know how much effort is needed to integrate ready-made components. Which COCOMO 2 model fits?",
+            "zh": "团队想知道，把现成的部件接进系统要花多少力气。用 COCOMO 2 的哪一个模型？"
+          },
+          "options": [
+            {
+              "en": "Reuse model",
+              "zh": "复用模型",
+              "why": "对。算的就是**接进来**的力气。"
+            },
+            {
+              "en": "Application composition model",
+              "zh": "应用组合模型",
+              "why": "很像：它也用现成的零件，但用在**整个软件都是拼出来**的时候。"
+            },
+            {
+              "en": "Early design model",
+              "zh": "早期设计模型",
+              "why": "它用在还没设计的时候。"
+            },
+            {
+              "en": "Post-architecture model",
+              "zh": "架构之后模型",
+              "why": "它用在架构定好以后，算开发的力气。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**integrating reusable components** → reuse model。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "note": "n23",
+      "stem": {
+        "en": "A user manual is given to the customer at the end of the project. What is the manual?",
+        "zh": "项目结束时，把用户手册交给了客户。这本手册是什么？"
+      },
+      "options": [
+        {
+          "en": "A deliverable",
+          "zh": "交付物",
+          "why": "对。**交给客户**的东西。"
+        },
+        {
+          "en": "A milestone",
+          "zh": "里程碑",
+          "why": "里程碑是**到了哪一步**，不是一样东西。"
+        },
+        {
+          "en": "A predecessor",
+          "zh": "前置任务",
+          "why": "这是甘特图里的词。"
+        },
+        {
+          "en": "An estimate",
+          "zh": "估算",
+          "why": "手册不是估出来的数。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**delivered to the customer** → deliverable。",
+      "pages": "59",
+      "topic": "里程碑和交付物",
+      "variants": [
+        {
+          "stem": {
+            "en": "What should happen when a project reaches a milestone?",
+            "zh": "项目到了一个里程碑，应该做什么？"
+          },
+          "options": [
+            {
+              "en": "A formal progress report goes to management.",
+              "zh": "向上级交正式的进展报告。",
+              "why": "对。里程碑 → **正式汇报**。"
+            },
+            {
+              "en": "The team stops to choose a new project manager.",
+              "zh": "团队停下来，选新的项目经理。",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "All the software must be delivered to the customer.",
+              "zh": "所有软件都要交给客户。",
+              "why": "交给客户的是**交付物**。"
+            },
+            {
+              "en": "The project scope is made bigger.",
+              "zh": "项目范围变大。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "milestone → **formal report to management**。"
+        }
+      ]
+    }
+  ]
+}
