@@ -1,5 +1,5 @@
 // 这门课的图里反复用到的零件。例子的数据都是自己编的。
-import { box, tile, text, arrow, line, poly, each, tableOf } from '../../../assets/draw.js';
+import { box, tile, text, label, arrow, line, poly, each, tableOf } from '../../../assets/draw.js';
 
 // 客户表：切分片、讲透明性都用这一张
 export const customer = tableOf(
@@ -44,3 +44,13 @@ export const cue = (rows, { w = 140, on = null, top = 150 } = {}) => {
 // 只看形状、没有字的小表格：rows 行 cols 列，每格 w×h。tone(r,c) 颜色；dx、dy(r,c) 切开以后挪多少
 export const blank = (p, x, y, rows, cols, tone, { w = 40, h = 26, dx = () => 0, dy = () => 0 } = {}) =>
   Object.assign({}, ...seq(rows).map(r => each(`${p}${r}`, seq(cols), c => tile(x + c * w + dx(r, c), y + r * h + dy(r, c), w, h, '', tone(r, c)))));
+
+// 两样东西左右对照：两个大框。nl、nr 框的名字；左 a、右 b
+export const pair = (nl, nr, tl = 'a', tr = 'b', { y = 16, h = 240 } = {}) => ({ pl: box(8, y, 166, h, nl, tl), pr: box(186, y, 166, h, nr, tr) });
+// 有多强，三格：3 强，2 支持，1 有限，0 不支持
+export const meter = (p, x, y, n, tone) => each(p, seq(3), i => tile(x + i * 24, y, 20, 10, '', i < n ? tone : 'dim'));
+// 三栏对照表。rows：[[比什么, 左边, 右边, 左颜色, 右颜色], …]；on：只亮哪几行
+export const versus = (nl, nr, rows, { w = 146, top = 30, h = 38, gap = 4, on = null } = {}) => {
+  const c = (352 - 8 - w - 8) / 2, X = [8, 12 + w, 16 + w + c], t = (i, x) => (on === null || on.includes(i) ? x : 'dim');
+  return { hl: label(X[1] + c / 2, top - 12, nl, 'a', BIG), hr: label(X[2] + c / 2, top - 12, nr, 'b', BIG), ...Object.assign({}, ...rows.map(([k, l, r, tl = '', tr = ''], i) => { const y = top + i * (h + gap); return { [`vk${i}`]: tile(X[0], y, w, h, k, t(i, ''), W), [`vl${i}`]: tile(X[1], y, c, h, l, t(i, tl), W), [`vr${i}`]: tile(X[2], y, c, h, r, t(i, tr), W) }; })) };
+};
