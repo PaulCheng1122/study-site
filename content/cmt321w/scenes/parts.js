@@ -41,3 +41,6 @@ export const cue = (rows, { w = 140, on = null, top = 150 } = {}) => {
   const gap = Math.min(76, 284 / rows.length), y = i => top + (i - (rows.length - 1) / 2) * gap;
   return Object.assign({}, ...rows.map(([q, zh, en, tone = 'l'], i) => { const t = on === null || on === i ? tone : 'dim', h = q.includes('\n') ? 40 : 32; return { [`cq${i}`]: tile(8, y(i) - h / 2, w, h, q, t, W), [`cg${i}`]: arrow(w + 14, y(i), w + 36, y(i), 'dim'), [`cz${i}`]: text(w + 46, y(i) - (en ? 9 : 0), zh, t, BIG), ...(en ? { [`ce${i}`]: text(w + 46, y(i) + 10, en, t) } : {}) }; }));
 };
+// 只看形状、没有字的小表格：rows 行 cols 列，每格 w×h。tone(r,c) 颜色；dx、dy(r,c) 切开以后挪多少
+export const blank = (p, x, y, rows, cols, tone, { w = 40, h = 26, dx = () => 0, dy = () => 0 } = {}) =>
+  Object.assign({}, ...seq(rows).map(r => each(`${p}${r}`, seq(cols), c => tile(x + c * w + dx(r, c), y + r * h + dy(r, c), w, h, '', tone(r, c)))));
