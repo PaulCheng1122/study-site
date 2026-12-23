@@ -1,0 +1,2873 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "软件项目管理是什么",
+      "en": "software project management",
+      "pages": "1–5",
+      "level": "should",
+      "gist": "想办法让软件**按时交付**，又符合**开发方和买方**的要求。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software project management",
+          "zh": "管好一个软件项目：按时交付，符合开发方和买方的要求。",
+          "en": "It makes sure that software arrives **on time** and fits the **requirements** of the organisations that **develop** it and **procure** it."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "软件开发总受两样东西限制：**预算**和**进度**。",
+              "en": "Software development always has **budget** and **schedule constraints**."
+            },
+            {
+              "zh": "这两样是**开发软件的公司**定的。",
+              "en": "The **organisation developing** the software sets them."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这一章分三块：**风险管理**、**管人**、**团队**。"
+        },
+        {
+          "type": "trap",
+          "text": "**procure** 是“采购、买”，不是“做出来”（produce）。procuring the software = 买软件的那一方。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "项目成功的 4 条标准",
+      "en": "success criteria",
+      "pages": "6",
+      "level": "must",
+      "basis": "列表 · 关键词标了颜色",
+      "recall": {
+        "ask": "判断一个软件项目管得成不成功，看哪 4 条？",
+        "zh": "**按时**交付；不超**预算**；符合**客户的期望**；**团队**团结、运作得好。",
+        "keys": [
+          {
+            "zh": "预算",
+            "en": "budget"
+          },
+          {
+            "zh": "期望",
+            "en": "expectations",
+            "alt": [
+              "expectation"
+            ]
+          }
+        ]
+      },
+      "gist": "**按时、不超预算、客户满意、团队合得来**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Time",
+              "name": "时间",
+              "zh": "在**约好的时间**交给客户。",
+              "en": "The customer receives the software at the **agreed time**."
+            },
+            {
+              "term": "Costs",
+              "name": "花费",
+              "zh": "总花费**不超预算**。",
+              "en": "The total **costs** stay **within budget**."
+            },
+            {
+              "term": "Customer's expectations",
+              "name": "客户的期望",
+              "zh": "做出来的东西**符合客户想要的**。",
+              "en": "The software **meets** the customer's **expectations**."
+            },
+            {
+              "term": "Team",
+              "name": "团队",
+              "zh": "团队**团结**，运作得好。",
+              "en": "The development **team** is **coherent** and works well."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第 4 条最容易忘：**团队**也是一条。光有时间、钱、客户，只答了 3 条。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "和盖房子有什么不一样",
+      "en": "software management distinctions",
+      "pages": "7–8",
+      "level": "must",
+      "basis": "列表 · 对照",
+      "recall": {
+        "ask": "管软件项目，和管别的工程有哪 3 点不同？",
+        "zh": "产品**看不见摸不着**；项目多半是**一次性**的；**过程会变**，每个组织不同。",
+        "keys": [
+          {
+            "zh": "看不见摸不着的",
+            "en": "intangible"
+          },
+          {
+            "zh": "一次性的",
+            "en": "one-off"
+          }
+        ]
+      },
+      "gist": "3 点不同：**看不见**、**只做一次**、**过程会变**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "The product is intangible",
+              "name": "产品看不见、摸不着",
+              "zh": "光**看**，看不出做到哪了。",
+              "en": "Software is **intangible**: a manager cannot **see progress** just by looking at it."
+            },
+            {
+              "term": "One-off projects",
+              "name": "多半是一次性的",
+              "zh": "和以前的都不一样，**有经验**也难**预料问题**。",
+              "en": "Many projects are **one-off**, so even experienced managers may not **anticipate** the problems."
+            },
+            {
+              "term": "Processes are variable",
+              "name": "过程会变，各家不同",
+              "zh": "说不准**哪个过程**什么时候会出问题。",
+              "en": "Processes are **variable** and **organization specific**; it is hard to **predict** when one will lead to problems."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "3 点都是对的，要看题干**在说哪一点**：看不出进度 → intangible；经验帮不上 → one-off；过程说不准 → variable。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "影响管理方式的 6 个因素",
+      "en": "factors influencing project management",
+      "pages": "9–10",
+      "level": "should",
+      "gist": "公司、客户、软件、文化、过程不一样，经理的**做法就不一样**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "the organisation",
+              "zh": "公司和人",
+              "items": [
+                {
+                  "term": "Company size",
+                  "name": "公司大小",
+                  "zh": "小公司，管理上的**额外开销**少。"
+                },
+                {
+                  "term": "Software customers",
+                  "name": "软件的客户",
+                  "zh": "**内部**客户和**外部**客户，不一样。"
+                },
+                {
+                  "term": "Organizational culture",
+                  "name": "组织文化",
+                  "zh": "**支持人**的，还是**官僚**的。"
+                }
+              ]
+            },
+            {
+              "en": "the software",
+              "zh": "软件",
+              "items": [
+                {
+                  "term": "Software size",
+                  "name": "软件大小",
+                  "zh": "大系统可能要**好几个团队**。"
+                },
+                {
+                  "term": "Software type",
+                  "name": "软件类型",
+                  "zh": "影响**记录**怎么做、怎么保存。"
+                },
+                {
+                  "term": "Software development processes",
+                  "name": "开发过程",
+                  "zh": "**敏捷**用的是“**轻量**”的管理。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这是 6 个“**因素**”（factors），和上一张的 3 点“**不同**”（distinctions）是两张清单，别混着答。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "风险管理是什么",
+      "en": "risk management",
+      "pages": "11–12",
+      "level": "should",
+      "gist": "先想到**可能出什么事**，再订计划，让它的**影响最小**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Risk management",
+          "zh": "找出风险，订好计划，让它的影响最小。",
+          "en": "You **identify** risks and **draw up plans** that **minimise their effect**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "为什么重要：软件开发**本来就有**很多不确定。",
+              "en": "It matters because software development has **inherent uncertainties**."
+            },
+            {
+              "zh": "要做 3 件事：**预料**风险、弄清**影响**、想办法**避开**。",
+              "en": "You **anticipate** risks, understand their **impact**, and **take steps** to **avoid** them."
+            },
+            {
+              "zh": "影响看三个方面：**项目、产品、业务**。",
+              "en": "A risk can hit the **project**, the **product** or the **business**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "风险管理的目标是让影响**最小**（minimise），不是保证**完全没有**风险。看到 remove all risks，就要怀疑。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "风险分类有两个角度",
+      "en": "risk classification",
+      "pages": "13",
+      "level": "should",
+      "gist": "同一个风险，可以从两个角度分：**属于哪一类**、**影响了什么**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "角度",
+            "有哪些"
+          ],
+          "rows": [
+            [
+              {
+                "en": "type of risk",
+                "zh": "是哪一类"
+              },
+              {
+                "en": "technical, organizational, people…",
+                "zh": "技术、组织、人……"
+              }
+            ],
+            [
+              {
+                "en": "what is affected",
+                "zh": "影响了什么"
+              },
+              {
+                "en": "project, product, business",
+                "zh": "项目、产品、业务"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "组里唯一懂数据库的人辞职了。看**类型**：人的风险。看**影响**：项目风险（进度会拖）。两个答案都对，看题目问哪个角度。"
+        },
+        {
+          "type": "trap",
+          "text": "先看题干问的是 **type**，还是 **what is affected**。另一个角度的词出现在选项里，就是用来骗你的。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "看影响：项目、产品、业务",
+      "en": "project, product and business risks",
+      "pages": "14",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "按影响什么分，风险有哪 3 种？各影响什么？",
+        "zh": "**项目风险**：进度、资源。**产品风险**：软件的质量、性能。**业务风险**：开发或买软件的公司。",
+        "keys": [
+          {
+            "zh": "进度",
+            "en": "schedule"
+          },
+          {
+            "zh": "性能",
+            "en": "performance"
+          }
+        ]
+      },
+      "gist": "**项目**风险拖进度；**产品**风险伤质量；**业务**风险伤公司。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Project risks",
+              "name": "项目风险",
+              "zh": "影响**进度**或**资源**。比如有经验的架构师走了。",
+              "en": "They affect the **schedule** or the **resources**."
+            },
+            {
+              "term": "Product risks",
+              "name": "产品风险",
+              "zh": "影响软件的**质量**或**性能**。比如买来的部件不好用。",
+              "en": "They affect the **quality** or the **performance** of the software."
+            },
+            {
+              "term": "Business risks",
+              "name": "业务风险",
+              "zh": "影响开发或买软件的**公司**。比如对手出了新产品。",
+              "en": "They affect the **organisation** that develops or procures the software."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "别看“是什么坏了”，看**最后伤到谁**：进度、人手 → project；软件质量、性能 → product；公司、销量 → business。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "风险管理过程：4 步",
+      "en": "the risk management process",
+      "pages": "15",
+      "level": "must",
+      "basis": "过程图",
+      "recall": {
+        "ask": "风险管理过程有哪 4 步？监控完回到哪一步？",
+        "zh": "**识别 → 分析 → 规划 → 监控**，监控完回到**分析**。",
+        "keys": [
+          {
+            "zh": "识别",
+            "en": "identification",
+            "alt": [
+              "risk identification"
+            ]
+          },
+          {
+            "zh": "监控",
+            "en": "monitoring",
+            "alt": [
+              "risk monitoring"
+            ]
+          }
+        ]
+      },
+      "gist": "**识别 → 分析 → 规划 → 监控**，监控完再回去分析。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Risk identification",
+              "zh": "找出有哪些风险"
+            },
+            {
+              "en": "Risk analysis",
+              "zh": "多可能、多严重"
+            },
+            {
+              "en": "Risk planning",
+              "zh": "想好怎么办"
+            },
+            {
+              "en": "Risk monitoring",
+              "zh": "全程盯着"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "哪一步",
+            "交出什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "identification",
+                "zh": "识别"
+              },
+              {
+                "en": "list of potential risks",
+                "zh": "可能的风险清单"
+              }
+            ],
+            [
+              {
+                "en": "analysis",
+                "zh": "分析"
+              },
+              {
+                "en": "prioritized risk list",
+                "zh": "排好先后的风险清单"
+              }
+            ],
+            [
+              {
+                "en": "planning",
+                "zh": "规划"
+              },
+              {
+                "en": "risk avoidance and contingency plans",
+                "zh": "规避计划和应急计划"
+              }
+            ],
+            [
+              {
+                "en": "monitoring",
+                "zh": "监控"
+              },
+              {
+                "en": "risk assessment",
+                "zh": "风险评估"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "回头的那条线，是从 **monitoring** 回到 **analysis**，**不是**回到 identification。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "第 1 步：风险识别",
+      "en": "risk identification",
+      "pages": "16",
+      "level": "should",
+      "gist": "找出**会造成大威胁**的风险。可以大家一起想，也可以靠经理的经验。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "找的是对**过程、产品或公司**有**大威胁**的风险。",
+              "en": "Look for risks that are a **major threat** to the process, the product or the organisation."
+            },
+            {
+              "zh": "可以**团队一起做**，也可以靠**经理个人的经验**。",
+              "en": "It can be a **team activity**, or rest on the **manager's experience**."
+            },
+            {
+              "zh": "从一张**常见风险的清单**开始查。",
+              "en": "A **checklist** of **common risks** is a good **starting point**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**checklist** 只是**起点**（starting point），不是查完清单就算识别完了。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "看类型：6 类风险",
+      "en": "types of risk",
+      "pages": "17",
+      "level": "must",
+      "basis": "列表 · 老师的案例练习",
+      "recall": {
+        "ask": "按类型分，风险有哪 6 类？",
+        "zh": "**估计、组织、人、需求、技术、工具**。",
+        "keys": [
+          {
+            "zh": "估计",
+            "en": "estimation"
+          },
+          {
+            "zh": "工具",
+            "en": "tools",
+            "alt": [
+              "tool"
+            ]
+          }
+        ]
+      },
+      "gist": "估计、组织、人、需求、技术、工具，一共 **6 类**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Estimation",
+              "name": "估计",
+              "zh": "时间、大小**估少了**。",
+              "en": "Time, size or repair work is **underestimated**."
+            },
+            {
+              "term": "Organizational",
+              "name": "组织",
+              "zh": "公司**重组**、没钱了。",
+              "en": "The company is **restructured** or has **financial problems**."
+            },
+            {
+              "term": "People",
+              "name": "人",
+              "zh": "**招不到**人，关键的人**病了**。",
+              "en": "You cannot **recruit** skilled people, or key **staff are ill**."
+            },
+            {
+              "term": "Requirements",
+              "name": "需求",
+              "zh": "需求改了，要**大返工**。",
+              "en": "Changes to the requirements mean **major rework**."
+            },
+            {
+              "term": "Technology",
+              "name": "技术",
+              "zh": "**数据库**不够快，复用的部件有毛病。",
+              "en": "The **database** is too slow, or a **reused component** has faults."
+            },
+            {
+              "term": "Tools",
+              "name": "工具",
+              "zh": "**开发工具**不好用，互相配不上。",
+              "en": "The software **tools** are **inefficient** or do not work together."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**technology** 是系统**里面用的**东西（数据库、部件）；**tools** 是开发的人**手上用的**东西（代码生成器）。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "第 2 步：风险分析",
+      "en": "risk analysis",
+      "pages": "18",
+      "level": "should",
+      "gist": "给每个风险评两样：**多可能发生**、**发生了多严重**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Probability",
+              "name": "概率",
+              "zh": "很低、低、中等、高、很高，**5 级**。",
+              "en": "Five levels, from **very low** through **moderate** up to **very high**."
+            },
+            {
+              "term": "Consequences",
+              "name": "后果",
+              "zh": "灾难性、严重、可以忍受、不要紧，**4 级**。",
+              "en": "**Catastrophic, serious, tolerable** or **insignificant**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**tolerable** 是“可以忍受的”，比 insignificant（不要紧的）**重一点**。从重到轻：catastrophic → serious → tolerable → insignificant。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "风险矩阵怎么读",
+      "en": "risk matrix",
+      "pages": "19–20",
+      "level": "should",
+      "gist": "横着看**后果**，竖着看**可能性**，交叉的那一格就是风险等级。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "可能性",
+            "后果很轻",
+            "灾难性"
+          ],
+          "rows": [
+            [
+              {
+                "en": "certain",
+                "zh": "必然 >90%"
+              },
+              "High",
+              "Extreme"
+            ],
+            [
+              {
+                "en": "moderate",
+                "zh": "中等 10–50%"
+              },
+              "Low",
+              "Extreme"
+            ],
+            [
+              {
+                "en": "rare",
+                "zh": "少见 <3%"
+              },
+              "Low",
+              "High"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件的整张表是 5 × 5，这里只挑了两头看规律：**越往右、越往上，越危险**。"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "分析完，按**后果**从重到轻排好，先管重的。",
+              "en": "After the analysis, the risks are listed with the most serious **effects** first."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**很少发生**不等于**不用管**：rare + catastrophic 还是 **High**。两样要一起看。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "第 3 步：3 种对策",
+      "en": "risk planning strategies",
+      "pages": "21",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "风险规划的 3 种对策，各做什么？",
+        "zh": "**规避**：降低发生的**可能**。**最小化**：减轻**影响**。**应急计划**：真的发生了怎么处理。",
+        "keys": [
+          {
+            "zh": "规避",
+            "en": "avoidance"
+          },
+          {
+            "zh": "应急计划",
+            "en": "contingency plan",
+            "alt": [
+              "contingency plans",
+              "contingency"
+            ]
+          }
+        ]
+      },
+      "gist": "**规避**：别让它发生；**最小化**：发生了也不太伤；**应急**：真发生了怎么办。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Avoidance strategies",
+              "name": "规避策略",
+              "zh": "降低它**发生的可能**。",
+              "en": "The **probability** that the risk will **arise** goes down."
+            },
+            {
+              "term": "Minimization strategies",
+              "name": "最小化策略",
+              "zh": "减轻它的**影响**。",
+              "en": "The **impact** on the project or the product goes down."
+            },
+            {
+              "term": "Contingency plans",
+              "name": "应急计划",
+              "zh": "**真的发生了**，照着做。",
+              "en": "**If the risk arises**, you follow this plan to **deal with** it."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看句子降的是什么：降 **probability** → avoidance；降 **impact** → minimization；写着 **if it happens** → contingency。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "对策的例子",
+      "en": "strategies to help manage risk",
+      "pages": "22–23",
+      "level": "should",
+      "gist": "什么风险配什么办法，认得出就行。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "风险",
+            "办法"
+          ],
+          "rows": [
+            [
+              {
+                "en": "financial problems, restructuring",
+                "zh": "没钱、公司重组"
+              },
+              {
+                "en": "a briefing document for senior management",
+                "zh": "给高层写一份说明，讲项目多重要"
+              }
+            ],
+            [
+              {
+                "en": "staff illness",
+                "zh": "有人生病"
+              },
+              {
+                "en": "more overlap of work",
+                "zh": "让大家的工作有重叠，互相懂"
+              }
+            ],
+            [
+              {
+                "en": "defective components",
+                "zh": "部件有毛病"
+              },
+              {
+                "en": "buy in components of known reliability",
+                "zh": "换成可靠的现成部件"
+              }
+            ],
+            [
+              {
+                "en": "requirements changes",
+                "zh": "需求改动"
+              },
+              {
+                "en": "traceability, information hiding",
+                "zh": "可追溯、信息隐藏"
+              }
+            ],
+            [
+              {
+                "en": "recruitment problems, underestimated time",
+                "zh": "招不到人、时间估少了"
+              },
+              {
+                "en": "warn the customer; buy in components",
+                "zh": "提醒客户可能延期；买现成的部件"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**overlap** 是“重叠”：几个人都懂同一块工作，一个人病了，别人能顶上。不是说他们在做**重复**的工。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "第 4 步：风险监控",
+      "en": "risk monitoring",
+      "pages": "24",
+      "level": "should",
+      "gist": "**定期**回头看每个风险：更可能了吗？影响变了吗？",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "定期判断：它变得**更可能**，还是**更不可能**了？",
+              "en": "Check **regularly** if a risk has become **more or less probable**."
+            },
+            {
+              "zh": "它的**影响**有没有变？",
+              "en": "Check if the **effects** of the risk **have changed**."
+            },
+            {
+              "zh": "每个**关键**的风险，都要在**进度会议**上讨论。",
+              "en": "Discuss each **key risk** at **management progress meetings**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "监控看的是**两样**：probability **和** effects。只查一样，不完整。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "风险快来了的信号",
+      "en": "risk indicators",
+      "pages": "25",
+      "level": "should",
+      "gist": "每一类风险来之前都有**信号**。看到信号，要认出是**哪一类**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "类型",
+            "信号"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Estimation",
+                "zh": "估计"
+              },
+              {
+                "en": "agreed schedule not met",
+                "zh": "赶不上约好的进度"
+              }
+            ],
+            [
+              {
+                "en": "Organizational",
+                "zh": "组织"
+              },
+              {
+                "en": "gossip; senior management does nothing",
+                "zh": "公司里有传言；高层没有行动"
+              }
+            ],
+            [
+              {
+                "en": "People",
+                "zh": "人"
+              },
+              {
+                "en": "poor morale, high staff turnover",
+                "zh": "士气低，人走得多"
+              }
+            ],
+            [
+              {
+                "en": "Requirements",
+                "zh": "需求"
+              },
+              {
+                "en": "many change requests, customer complaints",
+                "zh": "改动请求多，客户抱怨"
+              }
+            ],
+            [
+              {
+                "en": "Technology",
+                "zh": "技术"
+              },
+              {
+                "en": "late delivery of hardware or support software",
+                "zh": "硬件、支持软件迟到"
+              }
+            ],
+            [
+              {
+                "en": "Tools",
+                "zh": "工具"
+              },
+              {
+                "en": "people do not want to use the tools",
+                "zh": "大家不想用那些工具"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**staff turnover** 是“人员流动”：很多人走、又来新人。**morale** 是士气，不是 moral（道德）。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "练习：智能家居项目",
+      "en": "risk analysis table; probability ranges",
+      "pages": "26–27",
+      "level": "extra",
+      "gist": "课堂练习：写出风险、类型、概率、办法。顺便给了一套**概率范围**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "等级",
+            "发生的可能"
+          ],
+          "rows": [
+            [
+              "Low 低",
+              "1–30%"
+            ],
+            [
+              "Medium 中",
+              "31–70%"
+            ],
+            [
+              "High 高",
+              "超过 70%"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "风险分析表有 4 栏：**风险描述、类型、概率、办法**。第 18、19 页的分级和这里不一样，题目用哪套就按哪套答。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "案例：一次更新，全球停机",
+      "en": "case study: 2024 global IT outage",
+      "pages": "28–32",
+      "level": "extra",
+      "gist": "一家安全公司的更新出错，很多航空公司停摆。拿它练**识别、规划、监控**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Avoidance",
+              "name": "规避",
+              "zh": "别只靠**一家**供应商；更新先在**隔离的环境**里试。",
+              "en": "Do not depend on a **single vendor**; test updates in an isolated **sandbox**."
+            },
+            {
+              "term": "Minimization",
+              "name": "最小化",
+              "zh": "准备**备用系统**；定期**演练**。",
+              "en": "Keep **redundant** systems, and run regular **drills**."
+            },
+            {
+              "term": "Contingency",
+              "name": "应急",
+              "zh": "改用**人工**值机，用事先写好的通知。",
+              "en": "**Switch to manual** check-in, with messages written earlier."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "该盯着的：更新稳不稳、系统健康、员工准备好没有、客流。",
+              "en": "Monitor vendor updates, **system health**, **staff readiness** and passenger traffic."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "project management",
+      "zh": "项目管理",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "procure",
+      "forms": [
+        "procuring",
+        "procured",
+        "procures"
+      ],
+      "zh": "采购、买",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "success criterion",
+      "forms": [
+        "success criteria"
+      ],
+      "zh": "成功标准",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "within budget",
+      "zh": "不超预算",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "well-functioning",
+      "zh": "运作良好的"
+    },
+    {
+      "id": "t06",
+      "en": "intangible",
+      "zh": "看不见摸不着的",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "one-off",
+      "zh": "一次性的、只做一次的",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "organization specific",
+      "forms": [
+        "organisation specific"
+      ],
+      "zh": "每个组织都不一样的"
+    },
+    {
+      "id": "t09",
+      "en": "anticipate",
+      "forms": [
+        "anticipated"
+      ],
+      "zh": "预料、提前想到",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "company size",
+      "zh": "公司大小"
+    },
+    {
+      "id": "t11",
+      "en": "software size",
+      "zh": "软件大小"
+    },
+    {
+      "id": "t12",
+      "en": "management overhead",
+      "forms": [
+        "overhead"
+      ],
+      "zh": "管理上的额外开销"
+    },
+    {
+      "id": "t13",
+      "en": "internal customer",
+      "zh": "内部客户：自己公司的人"
+    },
+    {
+      "id": "t14",
+      "en": "external customer",
+      "zh": "外部客户：别的公司的人"
+    },
+    {
+      "id": "t15",
+      "en": "organizational culture",
+      "forms": [
+        "culture"
+      ],
+      "zh": "组织文化"
+    },
+    {
+      "id": "t16",
+      "en": "bureaucratic",
+      "zh": "官僚的：手续多、层层批"
+    },
+    {
+      "id": "t17",
+      "en": "lightweight",
+      "zh": "轻量的、手续少的"
+    },
+    {
+      "id": "t18",
+      "en": "risk management",
+      "zh": "风险管理",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "uncertainty",
+      "forms": [
+        "uncertainties"
+      ],
+      "zh": "不确定",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "inherent",
+      "zh": "本来就有的"
+    },
+    {
+      "id": "t21",
+      "en": "minimise",
+      "forms": [
+        "minimize",
+        "minimises",
+        "minimised"
+      ],
+      "zh": "减到最小"
+    },
+    {
+      "id": "t22",
+      "en": "risk classification",
+      "forms": [
+        "classification"
+      ],
+      "zh": "风险分类"
+    },
+    {
+      "id": "t23",
+      "en": "project risk",
+      "zh": "项目风险：影响进度和资源",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "product risk",
+      "zh": "产品风险：影响质量和性能",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "business risk",
+      "zh": "业务风险：影响公司",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "risk identification",
+      "zh": "风险识别：找出有哪些风险",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "risk analysis",
+      "zh": "风险分析：多可能、多严重",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "risk planning",
+      "zh": "风险规划：想好怎么办",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "risk monitoring",
+      "zh": "风险监控：一直盯着",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "potential risk",
+      "forms": [
+        "potential"
+      ],
+      "zh": "可能的风险"
+    },
+    {
+      "id": "t31",
+      "en": "prioritized risk list",
+      "zh": "排好先后的风险清单"
+    },
+    {
+      "id": "t32",
+      "en": "risk assessment",
+      "zh": "风险评估"
+    },
+    {
+      "id": "t33",
+      "en": "checklist",
+      "zh": "检查清单"
+    },
+    {
+      "id": "t34",
+      "en": "estimation",
+      "zh": "估计",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "underestimate",
+      "forms": [
+        "underestimated"
+      ],
+      "zh": "估少了"
+    },
+    {
+      "id": "t36",
+      "en": "organizational",
+      "forms": [
+        "organisational"
+      ],
+      "zh": "组织的、公司的"
+    },
+    {
+      "id": "t37",
+      "en": "technology risk",
+      "zh": "技术风险"
+    },
+    {
+      "id": "t38",
+      "en": "tools risk",
+      "zh": "工具风险"
+    },
+    {
+      "id": "t39",
+      "en": "people risk",
+      "zh": "人的风险"
+    },
+    {
+      "id": "t40",
+      "en": "requirements risk",
+      "zh": "需求风险"
+    },
+    {
+      "id": "t41",
+      "en": "estimation risk",
+      "zh": "估计风险"
+    },
+    {
+      "id": "t42",
+      "en": "organizational risk",
+      "zh": "组织风险"
+    },
+    {
+      "id": "t43",
+      "en": "probability",
+      "forms": [
+        "probable",
+        "likelihood"
+      ],
+      "zh": "概率、可能性",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "catastrophic",
+      "zh": "灾难性的",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "tolerable",
+      "zh": "可以忍受的",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "insignificant",
+      "zh": "不要紧的",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "moderate",
+      "zh": "中等的",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "risk matrix",
+      "zh": "风险矩阵：可能性和后果的表"
+    },
+    {
+      "id": "t50",
+      "en": "avoidance strategy",
+      "forms": [
+        "avoidance strategies",
+        "avoidance"
+      ],
+      "zh": "规避策略：别让它发生",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "minimization strategy",
+      "forms": [
+        "minimization strategies",
+        "minimization",
+        "minimisation"
+      ],
+      "zh": "最小化策略：减轻影响",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "contingency plan",
+      "forms": [
+        "contingency"
+      ],
+      "zh": "应急计划：真发生了怎么办",
+      "spell": true
+    },
+    {
+      "id": "t53",
+      "en": "briefing document",
+      "zh": "给高层看的说明"
+    },
+    {
+      "id": "t54",
+      "en": "overlap",
+      "zh": "重叠"
+    },
+    {
+      "id": "t55",
+      "en": "traceability",
+      "zh": "可追溯：查得到从哪来"
+    },
+    {
+      "id": "t56",
+      "en": "information hiding",
+      "zh": "信息隐藏"
+    },
+    {
+      "id": "t57",
+      "en": "defective",
+      "zh": "有毛病的"
+    },
+    {
+      "id": "t58",
+      "en": "buy in",
+      "forms": [
+        "bought-in",
+        "buying-in"
+      ],
+      "zh": "买现成的"
+    },
+    {
+      "id": "t59",
+      "en": "risk indicator",
+      "forms": [
+        "indicator"
+      ],
+      "zh": "风险指标：快出事的信号",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "staff turnover",
+      "forms": [
+        "turnover"
+      ],
+      "zh": "人员流动：走的人多不多",
+      "spell": true
+    },
+    {
+      "id": "t61",
+      "en": "morale",
+      "zh": "士气",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "progress meeting",
+      "zh": "进度会议"
+    },
+    {
+      "id": "t63",
+      "en": "sandbox",
+      "zh": "沙箱：隔离的试验环境"
+    },
+    {
+      "id": "t64",
+      "en": "redundant",
+      "zh": "多备一份的"
+    },
+    {
+      "id": "t65",
+      "en": "vendor",
+      "zh": "卖家、供应商"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "progress",
+      "zh": "进度、进展"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "agreed",
+      "forms": [
+        "agree"
+      ],
+      "zh": "约好的"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "finish",
+      "forms": [
+        "finishes",
+        "finished"
+      ],
+      "zh": "做完"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "quit",
+      "zh": "辞职、离开"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "fight",
+      "forms": [
+        "fights"
+      ],
+      "zh": "吵架"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "feature of",
+      "zh": "……的特点"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "typing",
+      "zh": "打字"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "visit",
+      "forms": [
+        "visits"
+      ],
+      "zh": "去看、拜访"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "surprised",
+      "zh": "吃惊的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "coherent team",
+      "zh": "团结的团队"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "natural",
+      "zh": "天然的、本来的"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "task",
+      "zh": "任务"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "especially",
+      "zh": "特别"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "fall",
+      "forms": [
+        "falls"
+      ],
+      "zh": "掉、下降"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "sales",
+      "zh": "销量"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "sick leave",
+      "zh": "病假"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "slip",
+      "forms": [
+        "slips"
+      ],
+      "zh": "推迟"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "according to",
+      "zh": "按照"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "promise",
+      "forms": [
+        "promised"
+      ],
+      "zh": "承诺"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "dimension",
+      "zh": "角度、维度"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "threat",
+      "zh": "威胁"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "starting point",
+      "zh": "起点"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "complaint",
+      "zh": "投诉（名词）"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "merge",
+      "forms": [
+        "merges",
+        "merged"
+      ],
+      "zh": "合并"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "department",
+      "zh": "部门"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "boss",
+      "zh": "老板"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "take over",
+      "forms": [
+        "takes over"
+      ],
+      "zh": "接管"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "halfway",
+      "zh": "到一半"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "recruit",
+      "forms": [
+        "recruitment"
+      ],
+      "zh": "招聘、招人"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "ill",
+      "forms": [
+        "illness"
+      ],
+      "zh": "生病的"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "rework",
+      "zh": "返工"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "fire",
+      "zh": "火灾；火"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "unlikely",
+      "zh": "不太可能的"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "rare case",
+      "zh": "少见的情况"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "extreme risk",
+      "zh": "极高的风险"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "certain",
+      "zh": "必然的、一定的"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "arise",
+      "forms": [
+        "arises"
+      ],
+      "zh": "出现、冒出来"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "train",
+      "zh": "培训、教会"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "trouble",
+      "zh": "麻烦"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "paper",
+      "zh": "纸"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "opening day",
+      "zh": "开业那天"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "short of money",
+      "zh": "缺钱"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "reorganize",
+      "zh": "重新安排"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "investigate",
+      "zh": "研究、查一查"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "possibility",
+      "zh": "可能"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "regularly",
+      "zh": "定期地"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "resign",
+      "forms": [
+        "resigned"
+      ],
+      "zh": "辞职"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "seem",
+      "zh": "看起来"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "unhappy",
+      "zh": "不开心的"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "point to",
+      "zh": "指向"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "gossip",
+      "zh": "传言、闲话"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "keep missing",
+      "forms": [
+        "keeps missing"
+      ],
+      "zh": "一直赶不上"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "isolated",
+      "zh": "隔离的"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "drill",
+      "zh": "演练"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "readiness",
+      "zh": "准备好没有"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "passenger traffic",
+      "zh": "客流"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "draw up",
+      "zh": "写出、订出"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "medium",
+      "zh": "中等的、中间的"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "date",
+      "forms": [
+        "dates"
+      ],
+      "zh": "日期"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "difficult",
+      "zh": "难的"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "lead",
+      "forms": [
+        "leads"
+      ],
+      "zh": "带来、通向"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "influence",
+      "forms": [
+        "influences",
+        "influencing"
+      ],
+      "zh": "影响、左右"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "job",
+      "forms": [
+        "jobs"
+      ],
+      "zh": "工作、活"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "meeting",
+      "zh": "会议"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "probably",
+      "zh": "很可能、大概"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "touch",
+      "forms": [
+        "touched"
+      ],
+      "zh": "摸、碰"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "information",
+      "zh": "信息"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "discuss",
+      "zh": "讨论"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "distinction",
+      "zh": "不同、区别"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "financial",
+      "zh": "钱方面的"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "health",
+      "zh": "健康；运行得好不好"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "skilled",
+      "zh": "有技能的"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "switch to",
+      "zh": "改用"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "warn",
+      "zh": "提醒、警告"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "global",
+      "zh": "全球的"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "arrive",
+      "forms": [
+        "arrives"
+      ],
+      "zh": "到、送到"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "regular",
+      "zh": "定期的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "What is software project management mainly concerned with?",
+        "zh": "软件项目管理主要管什么？"
+      },
+      "options": [
+        {
+          "en": "Delivering software on schedule and in line with what the organisations require",
+          "zh": "按进度交付软件，并符合各方组织的要求",
+          "why": "对。**on time、on schedule**，符合开发方和买方的要求。"
+        },
+        {
+          "en": "Choosing the programming language that every developer in the company has to use",
+          "zh": "选一种公司里每个开发者都要用的编程语言",
+          "why": "这是技术上的决定，不是项目管理的主要工作。"
+        },
+        {
+          "en": "Writing the source code of the most difficult parts of the system by oneself",
+          "zh": "自己动手写系统里最难的那部分源代码",
+          "why": "经理管项目，不是去写最难的代码。"
+        },
+        {
+          "en": "Making sure that no risk of any kind can ever appear in the project",
+          "zh": "保证项目里永远不出现任何风险",
+          "why": "**no、ever** 太满。风险只能尽量减小。"
+        }
+      ],
+      "answer": 0,
+      "explain": "关键词：**on time、schedule、budget、requirements**。",
+      "pages": "1–5",
+      "topic": "项目管理是什么"
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "A team finishes on the agreed day and spends less than planned. The customer likes the product, but half of the team has quit because of constant fights. Which success criterion was not met?",
+        "zh": "一个团队在约好的那天做完，花的比计划少。客户喜欢这个产品，可是因为一直吵架，一半的人辞职了。哪一条成功标准没做到？"
+      },
+      "options": [
+        {
+          "en": "Keeping a coherent and well-functioning team",
+          "zh": "保持团队团结、运作良好",
+          "why": "对。时间、钱、客户都做到了，坏在**团队**。"
+        },
+        {
+          "en": "Delivering the software at the agreed time",
+          "zh": "在约好的时间交付",
+          "why": "做到了：on the agreed day。"
+        },
+        {
+          "en": "Keeping the overall costs within the budget",
+          "zh": "总花费不超预算",
+          "why": "做到了：花的比计划少。"
+        },
+        {
+          "en": "Meeting the expectations of the customer",
+          "zh": "符合客户的期望",
+          "why": "做到了：客户喜欢。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 条：**时间、花费、客户期望、团队**。一条一条划掉，剩下的就是答案。",
+      "pages": "6",
+      "topic": "4 条成功标准",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of the following is NOT one of the success criteria for project management?",
+            "zh": "下面哪一项不是项目管理的成功标准？"
+          },
+          "options": [
+            {
+              "en": "Using the newest development tools",
+              "zh": "用最新的开发工具",
+              "why": "对，选它。4 条里没有工具。"
+            },
+            {
+              "en": "Keeping the overall costs within budget",
+              "zh": "总花费不超预算",
+              "why": "是其中一条。"
+            },
+            {
+              "en": "Delivering at the agreed time",
+              "zh": "在约好的时间交付",
+              "why": "是其中一条。"
+            },
+            {
+              "en": "Keeping a coherent development team",
+              "zh": "保持开发团队团结",
+              "why": "是其中一条，也是最容易忘的一条。"
+            }
+          ],
+          "answer": 0,
+          "explain": "时间、花费、客户期望、团队，没有“工具”。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "One success criterion for project management is to keep the overall costs within ______.",
+        "zh": "项目管理的一条成功标准，是让总花费不超过______。"
+      },
+      "answers": [
+        "budget"
+      ],
+      "max": 1,
+      "explain": "**within budget**：在预算以内。",
+      "pages": "6",
+      "topic": "4 条成功标准"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "A manager visits the developers every day and sees people typing, but he cannot tell how much of the system is finished. Which feature of software explains this?",
+        "zh": "一位经理每天去看开发者，看到大家在打字，却说不出系统做完了多少。软件的哪个特点能解释？"
+      },
+      "options": [
+        {
+          "en": "The product is intangible.",
+          "zh": "产品看不见、摸不着。",
+          "why": "对。光**看**，看不出进度。"
+        },
+        {
+          "en": "Many projects are one-off.",
+          "zh": "很多项目是一次性的。",
+          "why": "一次性说的是**以前的经验**帮不上忙。"
+        },
+        {
+          "en": "The company is too large.",
+          "zh": "公司太大。",
+          "why": "公司大小是影响管理的**因素**，不是软件的特点。"
+        },
+        {
+          "en": "Processes are organization specific.",
+          "zh": "过程因组织而不同。",
+          "why": "这点说的是预测不了过程什么时候出问题。"
+        }
+      ],
+      "answer": 0,
+      "explain": "“看着，却**看不出进度**” → **intangible**。",
+      "trap": "选项里有几句本身都是对的，要对上题干说的那件事。",
+      "pages": "7–8",
+      "topic": "和别的工程的 3 点不同",
+      "variants": [
+        {
+          "stem": {
+            "en": "A manager with twenty years of experience is surprised by the problems in a new kind of project. Which feature of software projects explains this?",
+            "zh": "一位有二十年经验的经理，被一种新项目里的问题弄得措手不及。软件项目的哪个特点能解释？"
+          },
+          "options": [
+            {
+              "en": "Many of them are one-off projects.",
+              "zh": "很多是一次性的项目。",
+              "why": "对。和以前的都不一样，**有经验**也难预料。"
+            },
+            {
+              "en": "The product cannot be seen or touched.",
+              "zh": "产品看不见、摸不着。",
+              "why": "这点说的是看不出**进度**，不是经验帮不上。"
+            },
+            {
+              "en": "The budget is set by the customer.",
+              "zh": "预算是客户定的。",
+              "why": "题干没有提预算。"
+            },
+            {
+              "en": "Agile management is lightweight.",
+              "zh": "敏捷的管理是轻量的。",
+              "why": "这是影响管理的因素之一，和“预料不到”无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**experience** 帮不上忙 → **one-off**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "note": "n03",
+      "stem": {
+        "en": "Software cannot be seen or touched, so we say that the product is ______.",
+        "zh": "软件看不见也摸不着，所以说这个产品是______的。"
+      },
+      "answers": [
+        "intangible"
+      ],
+      "max": 1,
+      "explain": "**intangible**：in（不）+ tangible（摸得着的）。",
+      "trap": "拼写：intang**i**ble，结尾是 -ible，不是 -able。",
+      "pages": "7–8",
+      "topic": "和别的工程的 3 点不同"
+    },
+    {
+      "id": "q06",
+      "note": "n04",
+      "stem": {
+        "en": "Which factor influences project management because it decides whether several development teams are needed?",
+        "zh": "哪个因素会影响项目管理，因为它决定要不要好几个开发团队？"
+      },
+      "options": [
+        {
+          "en": "Software size",
+          "zh": "软件大小",
+          "why": "对。小系统一个小团队就行，大系统要**好几个团队**。"
+        },
+        {
+          "en": "Company size",
+          "zh": "公司大小",
+          "why": "公司大小影响的是管理的**额外开销**。"
+        },
+        {
+          "en": "Software customers",
+          "zh": "软件的客户",
+          "why": "这点说的是内部客户和外部客户不同。"
+        },
+        {
+          "en": "Organizational culture",
+          "zh": "组织文化",
+          "why": "这点说的是支持人的，还是官僚的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两个都有 **size**：**软件**大小管几个团队，**公司**大小管管理开销。",
+      "trap": "company size 和 software size 只差一个词。",
+      "pages": "9–10",
+      "topic": "影响管理的 6 个因素"
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "Why is risk management especially important in software projects?",
+        "zh": "为什么风险管理在软件项目里特别重要？"
+      },
+      "options": [
+        {
+          "en": "Because uncertainty is a natural part of software development",
+          "zh": "因为不确定本来就是软件开发的一部分",
+          "why": "对。**inherent uncertainties**。"
+        },
+        {
+          "en": "Because risk management removes every risk from the project",
+          "zh": "因为风险管理能去掉项目里的所有风险",
+          "why": "**every** 太满。只能让影响**最小**。"
+        },
+        {
+          "en": "Because the law says every project needs a list of its risks",
+          "zh": "因为法律规定每个项目都要有风险清单",
+          "why": "课件没有这个说法。"
+        },
+        {
+          "en": "Because it is the only task that a project manager has",
+          "zh": "因为这是项目经理唯一的工作",
+          "why": "**only** 太满，还要管人、管团队。"
+        }
+      ],
+      "answer": 0,
+      "explain": "目标是 **minimise their effect**，不是让风险消失。",
+      "pages": "11–12",
+      "topic": "风险管理是什么"
+    },
+    {
+      "id": "q08",
+      "note": "n06",
+      "stem": {
+        "en": "Which are the two dimensions of risk classification?",
+        "zh": "风险分类的两个角度是哪两个？"
+      },
+      "options": [
+        {
+          "en": "The type of risk and what the risk affects",
+          "zh": "风险的类型，和风险影响了什么",
+          "why": "对。两个角度可以同时用在一个风险上。"
+        },
+        {
+          "en": "The cost of the risk and who discovered it",
+          "zh": "风险的花费，和谁发现的",
+          "why": "谁发现的不影响分类。"
+        },
+        {
+          "en": "The size of the team and the length of the project",
+          "zh": "团队大小，和项目多长",
+          "why": "这说的是项目，不是风险。"
+        },
+        {
+          "en": "The probability of the risk and its plan",
+          "zh": "风险的概率，和它的计划",
+          "why": "这是**分析**和**规划**那两步的事，不是分类。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**type**（技术、组织、人……）+ **what is affected**（项目、产品、业务）。",
+      "pages": "13",
+      "topic": "风险分类"
+    },
+    {
+      "id": "q09",
+      "note": "n07",
+      "stem": {
+        "en": "The only tester in a team goes on a long sick leave, so the delivery date may slip. According to what is affected, which kind of risk is this?",
+        "zh": "团队里唯一的测试员要请很长的病假，交付日期可能要推迟。按“影响了什么”来分，这是哪种风险？"
+      },
+      "options": [
+        {
+          "en": "Project risk",
+          "zh": "项目风险",
+          "why": "对。影响的是**进度**和**人手**（schedule or resources）。"
+        },
+        {
+          "en": "Product risk",
+          "zh": "产品风险",
+          "why": "产品风险影响软件的**质量、性能**。题干说的是日期。"
+        },
+        {
+          "en": "Business risk",
+          "zh": "业务风险",
+          "why": "业务风险伤的是整个公司，比如销量。"
+        },
+        {
+          "en": "People risk",
+          "zh": "人的风险",
+          "why": "起因确实是人，但这是按**类型**分的。题目问的是影响了**什么**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两个条件：按 **what is affected** 分 + 影响的是**日期** → **project risk**。",
+      "trap": "people risk 是另一个角度的正确答案，专门用来骗没看清题目的人。",
+      "pages": "14",
+      "topic": "项目、产品、业务风险",
+      "variants": [
+        {
+          "stem": {
+            "en": "A bought-in map component is much slower than promised, and the whole app feels slow. According to what is affected, which kind of risk is this?",
+            "zh": "买来的地图部件比承诺的慢很多，整个 app 都变慢了。按“影响了什么”来分，这是哪种风险？"
+          },
+          "options": [
+            {
+              "en": "Product risk",
+              "zh": "产品风险",
+              "why": "对。影响软件的**性能**。"
+            },
+            {
+              "en": "Project risk",
+              "zh": "项目风险",
+              "why": "项目风险影响进度、资源，题干没有说要推迟。"
+            },
+            {
+              "en": "Business risk",
+              "zh": "业务风险",
+              "why": "没有说到公司的销量或生意。"
+            },
+            {
+              "en": "Technology risk",
+              "zh": "技术风险",
+              "why": "这是按**类型**分的答案，不是按影响分。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**performance** → product risk。"
+        },
+        {
+          "stem": {
+            "en": "Another company starts to sell a cheaper product of the same kind, and sales may fall. According to what is affected, which kind of risk is this?",
+            "zh": "另一家公司开始卖更便宜的同类产品，销量可能会掉。按“影响了什么”来分，这是哪种风险？"
+          },
+          "options": [
+            {
+              "en": "Business risk",
+              "zh": "业务风险",
+              "why": "对。伤的是**公司**。"
+            },
+            {
+              "en": "Product risk",
+              "zh": "产品风险",
+              "why": "题干里有 product 这个词，但那是**对手**的产品。自己软件的质量没有变。"
+            },
+            {
+              "en": "Project risk",
+              "zh": "项目风险",
+              "why": "进度和人手没有受影响。"
+            },
+            {
+              "en": "Tools risk",
+              "zh": "工具风险",
+              "why": "和开发工具没有关系，而且这是按类型分的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**对手、销量** → business risk。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n08",
+      "stem": {
+        "en": "Which step comes after risk analysis in the risk management process?",
+        "zh": "在风险管理过程里，风险分析之后是哪一步？"
+      },
+      "options": [
+        {
+          "en": "Risk planning",
+          "zh": "风险规划",
+          "why": "对。知道哪个严重了，再**想办法**。"
+        },
+        {
+          "en": "Risk monitoring",
+          "zh": "风险监控",
+          "why": "监控是最后一步，在规划之后。"
+        },
+        {
+          "en": "Risk identification",
+          "zh": "风险识别",
+          "why": "识别是**第一步**，没找出来就没法分析。"
+        },
+        {
+          "en": "Risk avoidance",
+          "zh": "风险规避",
+          "why": "规避是规划这一步里的**一种对策**，不是一步。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**识别 → 分析 → 规划 → 监控**。",
+      "pages": "15",
+      "topic": "风险管理过程",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is the output of risk analysis?",
+            "zh": "风险分析这一步的产出是什么？"
+          },
+          "options": [
+            {
+              "en": "A prioritized risk list",
+              "zh": "排好先后的风险清单",
+              "why": "对。分析过**多可能、多严重**，才排得出先后。"
+            },
+            {
+              "en": "A list of potential risks",
+              "zh": "可能的风险清单",
+              "why": "这是**识别**的产出，还没排先后。"
+            },
+            {
+              "en": "Contingency plans",
+              "zh": "应急计划",
+              "why": "这是**规划**的产出。"
+            },
+            {
+              "en": "A list of project staff",
+              "zh": "项目人员名单",
+              "why": "和风险没有关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "多了 **prioritized** 这个词，就是分析过的。"
+        },
+        {
+          "stem": {
+            "en": "In the risk management process, where does the loop from risk monitoring lead back to?",
+            "zh": "在风险管理过程里，从风险监控出来的回路回到哪一步？"
+          },
+          "options": [
+            {
+              "en": "Risk analysis",
+              "zh": "风险分析",
+              "why": "对。风险变了，要重新**分析**多可能、多严重。"
+            },
+            {
+              "en": "Risk identification",
+              "zh": "风险识别",
+              "why": "很容易以为是从头再来，但图上的线回到 analysis。"
+            },
+            {
+              "en": "Risk planning",
+              "zh": "风险规划",
+              "why": "要先重新分析，再规划。"
+            },
+            {
+              "en": "Project planning",
+              "zh": "项目计划",
+              "why": "这不是风险管理过程里的步骤。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**monitoring → analysis**，不是回到第一步。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "gap",
+      "note": "n08",
+      "stem": {
+        "en": "The first step of the risk management process is risk ______.",
+        "zh": "风险管理过程的第一步是风险______。"
+      },
+      "answers": [
+        "identification"
+      ],
+      "max": 1,
+      "explain": "**identification**（识别）→ analysis → planning → monitoring。",
+      "pages": "15",
+      "topic": "风险管理过程"
+    },
+    {
+      "id": "q12",
+      "note": "n09",
+      "stem": {
+        "en": "What is a good starting point for risk identification?",
+        "zh": "做风险识别，从哪里开始比较好？"
+      },
+      "options": [
+        {
+          "en": "A checklist of common risks",
+          "zh": "一张常见风险的清单",
+          "why": "对。清单是**起点**，再加上这个项目自己的风险。"
+        },
+        {
+          "en": "A contingency plan for each risk",
+          "zh": "每个风险的应急计划",
+          "why": "还没找出风险，没法写计划。"
+        },
+        {
+          "en": "The final report of the project",
+          "zh": "项目的最后报告",
+          "why": "识别要在**开始**的时候做。"
+        },
+        {
+          "en": "A complaint from the customer",
+          "zh": "客户的投诉",
+          "why": "等到客户投诉，已经晚了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "可以团队一起做，也可以靠经理的经验；**checklist of common risks** 当起点。",
+      "pages": "16",
+      "topic": "风险识别"
+    },
+    {
+      "id": "q13",
+      "note": "n10",
+      "stem": {
+        "en": "The program that generates code automatically produces very slow code. According to type, which kind of risk is this?",
+        "zh": "自动生成代码的那个程序，生成出来的代码很慢。按类型分，这是哪种风险？"
+      },
+      "options": [
+        {
+          "en": "Tools risk",
+          "zh": "工具风险",
+          "why": "对。代码生成器是开发的人**手上用的**工具。"
+        },
+        {
+          "en": "Technology risk",
+          "zh": "技术风险",
+          "why": "技术说的是系统**里面用的**东西，比如数据库、复用的部件。"
+        },
+        {
+          "en": "Estimation risk",
+          "zh": "估计风险",
+          "why": "估计风险是时间、大小估少了。"
+        },
+        {
+          "en": "Product risk",
+          "zh": "产品风险",
+          "why": "这是按**影响了什么**分的，题目问的是类型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "工具（**tools**）：开发时用的软件，不好用或者配不上。",
+      "pages": "17",
+      "topic": "6 类风险",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team thought that a feature would take one week, but it needs five. According to type, which kind of risk is this?",
+            "zh": "团队以为一个功能一星期就能做完，结果要五星期。按类型分，这是哪种风险？"
+          },
+          "options": [
+            {
+              "en": "Estimation risk",
+              "zh": "估计风险",
+              "why": "对。时间**估少了**（underestimated）。"
+            },
+            {
+              "en": "People risk",
+              "zh": "人的风险",
+              "why": "没有说人手不够或有人生病。"
+            },
+            {
+              "en": "Requirements risk",
+              "zh": "需求风险",
+              "why": "需求没有变，是时间算错了。"
+            },
+            {
+              "en": "Organizational risk",
+              "zh": "组织风险",
+              "why": "公司没有重组，也没有说没钱。"
+            }
+          ],
+          "answer": 0,
+          "explain": "以为要一星期，实际五星期 → **underestimated** → estimation。"
+        },
+        {
+          "stem": {
+            "en": "Halfway through a project, the company merges two departments and a new boss takes over the project. According to type, which kind of risk is this?",
+            "zh": "项目做到一半，公司把两个部门合并，换了一个新老板来管这个项目。按类型分，这是哪种风险？"
+          },
+          "options": [
+            {
+              "en": "Organizational risk",
+              "zh": "组织风险",
+              "why": "对。公司**重组**，换了管理层。"
+            },
+            {
+              "en": "People risk",
+              "zh": "人的风险",
+              "why": "也提到了人（new boss），但人的风险说的是**招不到人、员工生病、缺培训**。"
+            },
+            {
+              "en": "Requirements risk",
+              "zh": "需求风险",
+              "why": "没有说需求变了。"
+            },
+            {
+              "en": "Technology risk",
+              "zh": "技术风险",
+              "why": "没有提到技术。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**restructured + different management** → organizational。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n11",
+      "stem": {
+        "en": "Which list goes from the MOST serious consequence to the least serious one?",
+        "zh": "哪一项是按后果从最重到最轻排的？"
+      },
+      "options": [
+        {
+          "en": "Catastrophic, serious, tolerable, insignificant",
+          "zh": "灾难性的、严重的、可以忍受的、不要紧的",
+          "why": "对。"
+        },
+        {
+          "en": "Catastrophic, tolerable, serious, insignificant",
+          "zh": "灾难性的、可以忍受的、严重的、不要紧的",
+          "why": "serious（严重）比 tolerable（可以忍受）重。"
+        },
+        {
+          "en": "Serious, catastrophic, insignificant, tolerable",
+          "zh": "严重的、灾难性的、不要紧的、可以忍受的",
+          "why": "最重的是 catastrophic。"
+        },
+        {
+          "en": "Insignificant, tolerable, serious, catastrophic",
+          "zh": "不要紧的、可以忍受的、严重的、灾难性的",
+          "why": "顺序是对的，但方向反了：这是从**轻到重**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "后果 4 级。先记两头：**catastrophic** 最重，**insignificant** 最轻。",
+      "trap": "四个词都对，考的是顺序和**方向**。",
+      "pages": "18",
+      "topic": "风险分析"
+    },
+    {
+      "id": "q15",
+      "note": "n12",
+      "stem": {
+        "en": "A fire in the server room is very unlikely, but it would end the project. How should the team treat this risk?",
+        "zh": "服务器机房起火的可能性很小，但一旦发生，项目就完了。团队该怎么对待这个风险？"
+      },
+      "options": [
+        {
+          "en": "As a high risk, because its consequences are catastrophic",
+          "zh": "当成高风险，因为后果是灾难性的",
+          "why": "对。**很少发生 + 灾难性** = High。"
+        },
+        {
+          "en": "As a low risk, because it will probably never happen at all",
+          "zh": "当成低风险，因为大概不会发生",
+          "why": "只看了**可能性**，没看后果。"
+        },
+        {
+          "en": "As no risk, because fires have nothing to do with software",
+          "zh": "不算风险，因为火灾和软件无关",
+          "why": "会让项目完蛋的事，当然是风险。"
+        },
+        {
+          "en": "As a tools risk, because the servers are expensive tools",
+          "zh": "当成工具风险，因为服务器是很贵的工具",
+          "why": "题目问的是严重程度，不是类型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "矩阵要**横竖一起看**：可能性 × 后果。",
+      "trap": "题干有两个条件，只看 very unlikely 就会选低风险。",
+      "pages": "19–20",
+      "topic": "风险矩阵"
+    },
+    {
+      "id": "q16",
+      "note": "n13",
+      "stem": {
+        "en": "A team trains two people for every job, so that work goes on with little trouble if one of them falls ill. Which kind of strategy is this?",
+        "zh": "一个团队每样工作都教会两个人，万一有人病了，工作也不太受影响。这是哪种对策？"
+      },
+      "options": [
+        {
+          "en": "Minimization strategy",
+          "zh": "最小化策略",
+          "why": "对。人还是会病，但**影响**变小了。"
+        },
+        {
+          "en": "Avoidance strategy",
+          "zh": "规避策略",
+          "why": "规避要让“生病”本身**更少发生**。教会两个人，不会让人少生病。"
+        },
+        {
+          "en": "Risk identification",
+          "zh": "风险识别",
+          "why": "识别是找出风险，不是对策。"
+        },
+        {
+          "en": "Risk monitoring",
+          "zh": "风险监控",
+          "why": "监控是定期回头看风险。"
+        }
+      ],
+      "answer": 0,
+      "explain": "问自己：降的是**发生的可能**，还是**影响**？这里降的是影响。",
+      "pages": "21",
+      "topic": "3 种对策",
+      "variants": [
+        {
+          "stem": {
+            "en": "A plan says: 'If the network fails on opening day, staff will take orders on paper.' What is this?",
+            "zh": "有一份计划写着：“如果开业那天网络断了，员工就用纸来接单。”这是什么？"
+          },
+          "options": [
+            {
+              "en": "A contingency plan",
+              "zh": "应急计划",
+              "why": "对。**if** 真的发生了，照着做。"
+            },
+            {
+              "en": "An avoidance strategy",
+              "zh": "规避策略",
+              "why": "规避是想办法**不让**网络断，比如换更好的网络。"
+            },
+            {
+              "en": "A risk indicator",
+              "zh": "风险指标",
+              "why": "指标是快要出事的信号。"
+            },
+            {
+              "en": "A success criterion",
+              "zh": "成功标准",
+              "why": "和标准没有关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "看到 **if it happens, we will…** → contingency plan。"
+        },
+        {
+          "stem": {
+            "en": "A project uses only well-tested components, so faults in components are less likely. Which kind of strategy is this?",
+            "zh": "一个项目只用测试得很充分的部件，这样部件出毛病的可能就小了。这是哪种对策？"
+          },
+          "options": [
+            {
+              "en": "Avoidance strategy",
+              "zh": "规避策略",
+              "why": "对。**less likely** = 降低发生的可能。"
+            },
+            {
+              "en": "Minimization strategy",
+              "zh": "最小化策略",
+              "why": "最小化降的是**影响**，这里降的是可能性。"
+            },
+            {
+              "en": "Contingency plan",
+              "zh": "应急计划",
+              "why": "应急是出事以后才用的。"
+            },
+            {
+              "en": "Risk analysis",
+              "zh": "风险分析",
+              "why": "分析是评估，不是对策。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**probability ↓** → avoidance。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "gap",
+      "note": "n13",
+      "stem": {
+        "en": "A ______ plan describes how to deal with a risk if it really arises.",
+        "zh": "______计划写明：如果风险真的发生了，该怎么处理。"
+      },
+      "answers": [
+        "contingency"
+      ],
+      "max": 1,
+      "explain": "**contingency plan**（应急计划）。",
+      "pages": "21",
+      "topic": "3 种对策"
+    },
+    {
+      "id": "q18",
+      "note": "n14",
+      "stem": {
+        "en": "Senior managers may cut the budget because the company is short of money. Which strategy fits this risk?",
+        "zh": "公司缺钱，高层可能要砍预算。哪个办法适合对付这个风险？"
+      },
+      "options": [
+        {
+          "en": "Prepare a document that shows how the project helps the business",
+          "zh": "准备一份文件，说明这个项目怎样帮助公司",
+          "why": "对。**briefing document**，让高层看到项目有多重要。"
+        },
+        {
+          "en": "Reorganize the team so that people understand each other's jobs",
+          "zh": "重新安排团队，让大家懂彼此的工作",
+          "why": "这是对付**有人生病**的。"
+        },
+        {
+          "en": "Investigate the possibility of buying a much faster database",
+          "zh": "研究能不能买一个快得多的数据库",
+          "why": "这是对付**数据库太慢**的，而且更花钱。"
+        },
+        {
+          "en": "Hide as much information as possible inside the design",
+          "zh": "在设计里尽量做信息隐藏",
+          "why": "information hiding 对付的是**需求改动**，不是向老板隐瞒。"
+        }
+      ],
+      "answer": 0,
+      "explain": "风险来自**钱和高层** → 写说明给 **senior management**。",
+      "pages": "22–23",
+      "topic": "对策的例子"
+    },
+    {
+      "id": "q19",
+      "note": "n15",
+      "stem": {
+        "en": "What should a manager check regularly for each risk during risk monitoring?",
+        "zh": "做风险监控时，经理要定期检查每个风险的什么？"
+      },
+      "options": [
+        {
+          "en": "Whether its probability or its effects have changed",
+          "zh": "它的概率或影响有没有变",
+          "why": "对。两样都要看。"
+        },
+        {
+          "en": "Whether it was found by a manager or a developer",
+          "zh": "它是经理还是开发者发现的",
+          "why": "谁发现的不重要。"
+        },
+        {
+          "en": "Whether it can be deleted from the final report",
+          "zh": "能不能把它从最后的报告里删掉",
+          "why": "监控不是为了删掉它。"
+        },
+        {
+          "en": "Whether all the other teams have the same risk",
+          "zh": "别的团队是不是都有一样的风险",
+          "why": "课件没有这一条。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**更可能还是更不可能**了 + **影响变了没有**；关键的风险拿到进度会议上讨论。",
+      "pages": "24",
+      "topic": "风险监控"
+    },
+    {
+      "id": "q20",
+      "note": "n16",
+      "stem": {
+        "en": "Many developers have resigned this year, and those who stay seem unhappy. Which type of risk do these signs point to?",
+        "zh": "今年很多开发者辞职了，留下来的人看起来也不开心。这些信号指向哪一类风险？"
+      },
+      "options": [
+        {
+          "en": "People",
+          "zh": "人",
+          "why": "对。**staff turnover** 高、**morale** 低。"
+        },
+        {
+          "en": "Organizational",
+          "zh": "组织",
+          "why": "组织的信号是公司里的传言、高层没有行动。"
+        },
+        {
+          "en": "Estimation",
+          "zh": "估计",
+          "why": "估计的信号是赶不上约好的进度。"
+        },
+        {
+          "en": "Tools",
+          "zh": "工具",
+          "why": "工具的信号是大家不想用工具、抱怨工具。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**人走得多、士气低** → people risk。",
+      "pages": "25",
+      "topic": "风险的信号",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team keeps missing the dates that it agreed with the customer. Which type of risk does this sign point to?",
+            "zh": "团队一直赶不上和客户约好的日期。这个信号指向哪一类风险？"
+          },
+          "options": [
+            {
+              "en": "Estimation",
+              "zh": "估计",
+              "why": "对。时间多半**估少了**。"
+            },
+            {
+              "en": "Technology",
+              "zh": "技术",
+              "why": "技术的信号是硬件、支持软件迟到，或者技术问题多。"
+            },
+            {
+              "en": "Requirements",
+              "zh": "需求",
+              "why": "需求的信号是改动请求多、客户抱怨。题干有 customer，但说的是日期。"
+            },
+            {
+              "en": "People",
+              "zh": "人",
+              "why": "没有说到士气或辞职。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**failure to meet the agreed schedule** → estimation。"
+        }
+      ]
+    }
+  ]
+}
