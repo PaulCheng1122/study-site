@@ -23,3 +23,5 @@ export const item = (i, zh, en, tone = 'l', { y = 60 + i * 60, x = 30, good } = 
 export const LX = (i, n) => 360 / n * (i + 0.5);
 export const lives = (names, { y = 30, h = 200, w = 84, tone = [] } = {}) => ({ ...each('lt', seq(names.length), i => tile(LX(i, names.length) - w / 2, y, w, 30, names[i], tone[i], W)), ...each('ll', seq(names.length), i => line(LX(i, names.length), y + 30, LX(i, names.length), y + 30 + h, 'dim')) });
 export const msg = (k, i, j, n, y, t, tone, wait = 0, lx = (i + j) / 2) => { const a = LX(i, n), b = LX(j, n), s = Math.sign(b - a) * 4; return { [`mg${k}`]: arrow(a + s, y, b - s, y, tone, { wait }), [`mt${k}`]: label(LX(lx, n), y - 9, t, tone, { wait }) }; };
+// 收尾常用：几行选项，对的打勾、错的打叉。rows：[[字, 对不对], …]
+export const vote = (rows, { y = 56, w = 236, gap = 64, h = 48 } = {}) => ({ ...each('o', seq(rows.length), i => tile(24, y + i * gap, w, h, rows[i][0], rows[i][1] ? 'ok' : 'dim', W)), ...each('m', seq(rows.length), i => label(300, y + i * gap + h / 2 + 5, rows[i][1] ? '✓' : '✕', rows[i][1] ? 'ok' : 'bad', BIG)) });

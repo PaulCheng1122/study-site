@@ -1,6 +1,6 @@
 // 第 8 章 ①：测试的基本概念。例子：Raj 写点餐系统，Siti 是食堂经理
 import { box, tile, text, label, arrow, line, disc, each } from '../../../assets/draw.js';
-import { W, BIG, D, seq, cue, versus } from './parts.js';
+import { W, BIG, D, seq, cue, versus, vote } from './parts.js';
 
 // ---- 错误、缺陷、失效 ----
 const RIGHT = 'total = 饭 + 汤', WRONG = 'total = 饭 - 汤';
@@ -101,9 +101,6 @@ export const n17 = {
   ],
   after: 5, at: { 'q23.0': 0, 'q23.1': 2 },
 };
-
-// 收尾常用：几行选项，对的打勾、错的打叉。rows：[[字, 对不对], …]
-const vote = (rows, { y = 56, w = 236, gap = 64, h = 48 } = {}) => ({ ...each('o', seq(rows.length), i => tile(24, y + i * gap, w, h, rows[i][0], rows[i][1] ? 'ok' : 'dim', W)), ...each('m', seq(rows.length), i => label(300, y + i * gap + h / 2 + 5, rows[i][1] ? '✓' : '✕', rows[i][1] ? 'ok' : 'bad', BIG)) });
 
 // ---- 测试是什么 ----
 const run = (tone, out, ot) => ({ i: tile(10, 112, 96, 56, '编一份订单\n鸡饭 3 份', 'a', W), g0: arrow(110, 140, 134, 140, 'dim'), p: tile(140, 104, 84, 72, '点餐程序', tone, W), g1: arrow(228, 140, 252, 140, 'dim', { wait: 300 }), o: tile(258, 112, 92, 56, out, ot, { ...W, wait: 400 }) });
