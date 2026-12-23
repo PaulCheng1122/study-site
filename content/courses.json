@@ -80,7 +80,8 @@
         {
           "name": "第 12 章",
           "zh": "质量管理",
-          "en": "Quality management"
+          "en": "Quality management",
+          "pic": "ch12-1/n11"
         }
       ],
       "chapters": [
@@ -169,7 +170,8 @@
           "label": "第 12 章 ①",
           "en": "Quality Management: SQM, SQA, and Quality Standards",
           "zh": "质量管理、SQA、过程图、结对编程、产品和过程标准、ISO 9001",
-          "source": "Lecture 12，第 1–29 页"
+          "source": "Lecture 12，第 1–29 页",
+          "scenes": true
         },
         {
           "id": "ch12-2",
