@@ -33,3 +33,11 @@ export const cube = (p, x, y, [nx, ny, nz], tone, { u = 30, e = 13, ...more } = 
     ...each(`${p}e`, seq(nz), i => line(x + i * e, y - i * e, x + w + i * e, y - i * e, g, more)), ...each(`${p}f`, seq(nz), i => line(x + w + i * e, y - i * e, x + w + i * e, y + h - i * e, g, more)),
   };
 };
+
+export const W = { cls: 'word' }, BIG = { cls: 'big' };
+export const seq = n => [...Array(n).keys()];
+// 收尾常用的“看到什么 → 选什么”。rows：[[题里的词, 中文, 英文, 颜色], …]；w：左边格子多宽
+export const cue = (rows, { w = 140, on = null, top = 150 } = {}) => {
+  const gap = Math.min(76, 284 / rows.length), y = i => top + (i - (rows.length - 1) / 2) * gap;
+  return Object.assign({}, ...rows.map(([q, zh, en, tone = 'l'], i) => { const t = on === null || on === i ? tone : 'dim', h = q.includes('\n') ? 40 : 32; return { [`cq${i}`]: tile(8, y(i) - h / 2, w, h, q, t, W), [`cg${i}`]: arrow(w + 14, y(i), w + 36, y(i), 'dim'), [`cz${i}`]: text(w + 46, y(i) - (en ? 9 : 0), zh, t, BIG), ...(en ? { [`ce${i}`]: text(w + 46, y(i) + 10, en, t) } : {}) }; }));
+};
