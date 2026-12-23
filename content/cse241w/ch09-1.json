@@ -1,0 +1,3639 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "软件为什么一定要改",
+      "en": "software change is inevitable",
+      "pages": "1–3",
+      "level": "must",
+      "basis": "列表",
+      "recall": {
+        "ask": "软件为什么一定要改？说出 5 个原因。",
+        "zh": "用的时候冒出**新需求**；**业务环境**变了；**错误**要修；加了**新设备**；**性能或可靠性**要提升。",
+        "keys": [
+          {
+            "zh": "躲不掉的",
+            "en": "inevitable"
+          },
+          {
+            "zh": "可靠性",
+            "en": "reliability"
+          }
+        ]
+      },
+      "gist": "软件**一定**会改，5 个原因：新需求、环境变了、有错、加设备、要更快更稳。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "New requirements",
+              "name": "新需求",
+              "zh": "用着用着，用户会想要**新的东西**。",
+              "en": "New needs **emerge** once people start to use the software."
+            },
+            {
+              "term": "Business environment",
+              "name": "业务环境变了",
+              "zh": "比如**新的法规**、新的报表标准。",
+              "en": "The **business environment changes**, for example a new regulation."
+            },
+            {
+              "term": "Errors",
+              "name": "错误要修",
+              "zh": "运行中发现的**错误必须修**。",
+              "en": "**Errors must be repaired** when they show up in use."
+            },
+            {
+              "term": "New equipment",
+              "name": "加了新电脑、新设备",
+              "zh": "系统要跟着**适应**。",
+              "en": "**New computers and equipment** join the system, so it has to adapt."
+            },
+            {
+              "term": "Performance or reliability",
+              "name": "性能或可靠性要提升",
+              "zh": "要更**快**、更**稳**。",
+              "en": "**Performance or reliability** may need to be **improved**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "5 个原因里只有**一个**是“有错要修”。选项说“写得好的软件就不用改”，错：**inevitable** 的意思是**躲不掉**。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "演化为什么重要",
+      "en": "importance of evolution",
+      "pages": "4",
+      "level": "should",
+      "gist": "软件是公司的**重要资产**。想让它一直值钱，就得一直改。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "软件系统是**关键的业务资产**。",
+              "en": "Software systems are **critical business assets**."
+            },
+            {
+              "zh": "要**保住**它对公司的价值，就得**修改和更新**。",
+              "en": "To **maintain their value**, a business has to keep them **changed and updated**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目问“演化是为了什么”，答**保住资产的价值**（maintain the value），不是“为了重新写一遍”。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "螺旋模型：4 步转一圈",
+      "en": "a spiral model of development and evolution",
+      "pages": "5",
+      "level": "must",
+      "basis": "绿字 · 流程",
+      "recall": {
+        "ask": "螺旋模型一圈有哪 4 步？按顺序说。",
+        "zh": "**规格**（弄清要改什么）→ **实现**（动手改）→ **确认**（测对不对）→ **运行**（上线给人用），然后进下一圈。",
+        "keys": [
+          {
+            "zh": "规格",
+            "en": "specification"
+          },
+          {
+            "zh": "确认",
+            "en": "validation"
+          }
+        ]
+      },
+      "gist": "**规格 → 实现 → 确认 → 运行**，转完一圈出一个版本，再接着转。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Specification",
+              "zh": "弄清要改什么"
+            },
+            {
+              "en": "Implementation",
+              "zh": "动手改"
+            },
+            {
+              "en": "Validation",
+              "zh": "测对不对"
+            },
+            {
+              "en": "Operation",
+              "zh": "上线给人用"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每转一圈，出一个**新版本**（release）。",
+              "en": "Each turn of the spiral gives a new **release**."
+            },
+            {
+              "zh": "运行时发现的新需要，成了**下一圈**的起点。",
+              "en": "New needs found during **operation** start the **next turn**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件图里把 Implementation 错拼成了 Implemention，自己写的时候别照抄。"
+        },
+        {
+          "type": "trap",
+          "text": "**Validation**（确认）在 **Operation**（运行）**之前**：先测好，再上线。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "螺旋模型：每一步做什么",
+      "en": "activities in each stage",
+      "pages": "5",
+      "level": "should",
+      "gist": "看到一个动作，要认得出它属于**哪一步**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "哪一步",
+            "做什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Specification",
+                "zh": "规格"
+              },
+              {
+                "en": "identify requirements, analyse changes",
+                "zh": "找出需求，分析改动"
+              }
+            ],
+            [
+              {
+                "en": "Implementation",
+                "zh": "实现"
+              },
+              {
+                "en": "add features, fix bugs, update code and database",
+                "zh": "加功能、修 bug、更新代码和数据库"
+              }
+            ],
+            [
+              {
+                "en": "Validation",
+                "zh": "确认"
+              },
+              {
+                "en": "testing, regression testing, user acceptance",
+                "zh": "测试、回归测试、用户验收"
+              }
+            ],
+            [
+              {
+                "en": "Operation",
+                "zh": "运行"
+              },
+              {
+                "en": "release to real users, gather feedback, detect new needs",
+                "zh": "发给真实用户、收反馈、发现新需要"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这个模型适合**同一家公司从头到尾负责**的软件。专门为客户做的定制软件，一般走别的模型。"
+        },
+        {
+          "type": "trap",
+          "text": "“收集用户反馈”听着像在找需求，但它在 **Operation**：软件已经给人用了，才收得到反馈。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "演化、服务、退役",
+      "en": "evolution, servicing, retirement",
+      "pages": "6",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "演化和服务，差在哪？退役呢？",
+        "zh": "**演化**：新需求提出来，也做出来，会加新功能。**服务**：只改到能继续运行，不加新功能。**退役**：可能还有人用，但不再往下改。",
+        "keys": [
+          {
+            "zh": "服务阶段",
+            "en": "servicing"
+          },
+          {
+            "zh": "退役",
+            "en": "retirement"
+          }
+        ]
+      },
+      "gist": "**演化**还在加新功能；**服务**只做小修；**退役**基本不动了。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Evolution",
+              "name": "演化",
+              "zh": "正在用，新需求**提出来，也做出来**。会有大改动。",
+              "en": "The system is **in operational use**; new requirements are **proposed and implemented**.",
+              "tag": "第 2 段"
+            },
+            {
+              "term": "Servicing",
+              "name": "服务",
+              "zh": "还有用，但只改到**能继续运行**。**不加新功能**。",
+              "en": "It is still useful, but changes only **keep it operational**. **No new functionality**.",
+              "tag": "第 3 段"
+            },
+            {
+              "term": "Retirement",
+              "name": "退役",
+              "zh": "**可能还有人用**，但不再往下改，遇到问题自己绕开。",
+              "en": "It **may still be used**, but users have to **work around** problems.",
+              "tag": "最后"
+            }
+          ]
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Development",
+              "zh": "开发"
+            },
+            {
+              "en": "Evolution",
+              "zh": "演化"
+            },
+            {
+              "en": "Servicing",
+              "zh": "服务"
+            },
+            {
+              "en": "Retirement",
+              "zh": "退役"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件“退役”那一格漏了字，意思要看备注：只做非改不可的，最后停用。"
+        },
+        {
+          "type": "trap",
+          "text": "只看一点：**有没有加新功能**。加了是 evolution；只求能运行是 servicing。退役**不等于**没人用。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "演化过程看哪 3 样",
+      "en": "evolution processes – areas of consideration",
+      "pages": "7–8",
+      "level": "should",
+      "gist": "没有标准的演化过程，要看：**软件类型**、**开发过程**、**人的本事**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Type of software",
+              "name": "是什么软件",
+              "zh": "飞机控制系统**不能**像手机 app 那样随便更新。",
+              "en": "A **safety-critical** system cannot be updated in the way a mobile app is."
+            },
+            {
+              "term": "Development process",
+              "name": "当初怎么开发的",
+              "zh": "**瀑布**：死板，文档多，难改。**敏捷**：一直在改。",
+              "en": "**Waterfall** is **rigid**, so change is hard. In **agile**, evolution is **continuous**."
+            },
+            {
+              "term": "Skills and experience",
+              "name": "人会什么",
+              "zh": "比如 COBOL 写的老系统，会的人很少。",
+              "en": "Few people still know an old language such as COBOL."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**没有**一个“标准的演化过程”适合所有软件。选项里有 standard process for all systems，别选。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "改动从哪来，到哪去",
+      "en": "change identification and evolution processes",
+      "pages": "9",
+      "level": "should",
+      "gist": "找改动 → 改动建议 → 演化过程 → 新系统，**转成一圈**，一直转到停用。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Change identification process",
+              "zh": "找出要改什么"
+            },
+            {
+              "en": "Change proposals",
+              "zh": "写成改动建议"
+            },
+            {
+              "en": "Software evolution process",
+              "zh": "分析、改、测、部署"
+            },
+            {
+              "en": "New system",
+              "zh": "新系统上线"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "改动从**用户反馈、bug 报告、新法规**这些地方来。",
+              "en": "Changes come from **user feedback, bug reports** and new regulations."
+            },
+            {
+              "zh": "建议里写清：**改什么、为什么、好处、急不急**。",
+              "en": "A **change proposal** gives the reason, the benefits and the **priority**."
+            },
+            {
+              "zh": "新系统上线后，就是下一次改动的**基准**。",
+              "en": "The new system becomes the **baseline** for future changes."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这是一个**圈**（cyclical），不是一条走到头就完的线：只要系统还在用，就一直转。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "软件演化过程的 5 步",
+      "en": "the software evolution process",
+      "pages": "10",
+      "level": "must",
+      "basis": "绿字 · 流程",
+      "recall": {
+        "ask": "软件演化过程有哪 5 步？按顺序说。",
+        "zh": "**改动请求** → **影响分析** → **发布计划** → **实现改动** → **系统发布**。",
+        "keys": [
+          {
+            "zh": "影响分析",
+            "en": "impact analysis"
+          },
+          {
+            "zh": "发布计划",
+            "en": "release planning"
+          }
+        ]
+      },
+      "gist": "**请求 → 影响分析 → 发布计划 → 实现 → 发布**，然后再来一轮。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Change requests",
+              "zh": "有人要求改"
+            },
+            {
+              "en": "Impact analysis",
+              "zh": "会影响什么"
+            },
+            {
+              "en": "Release planning",
+              "zh": "放进哪一版"
+            },
+            {
+              "en": "Change implementation",
+              "zh": "动手改"
+            },
+            {
+              "en": "System release",
+              "zh": "发出新版"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "影响分析问：**影响哪些模块、要花多少力气、做不做得到**。",
+              "en": "**Impact analysis** asks which modules are affected, how much **effort** is needed, and if it is **feasible**."
+            },
+            {
+              "zh": "发布计划：排**先后**，分到**某一版**里。",
+              "en": "In **release planning**, a change is **prioritised** and assigned to a release."
+            },
+            {
+              "zh": "实现：改代码、**更新文档**、做测试。",
+              "en": "**Implementation**: modify the code, **update documentation**, conduct testing."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**影响分析在动手改之前**。先算清影响和花费，再决定做不做、放哪一版。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "改动分 3 类",
+      "en": "fault repair, platform adaptation, system enhancement",
+      "pages": "10–11",
+      "level": "should",
+      "gist": "做发布计划时，把改动分成：**修错**、**适应新平台**、**加功能**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Fault repair",
+              "name": "修错",
+              "zh": "东西**做错了**，把它修对。",
+              "en": "Something is **wrong**, so you **repair** it."
+            },
+            {
+              "term": "Platform adaptation",
+              "name": "适应新平台",
+              "zh": "**硬件、操作系统**换了，软件要跟上。",
+              "en": "The hardware or **operating system** has changed, so the software must **adapt**."
+            },
+            {
+              "term": "System enhancement",
+              "name": "增强系统",
+              "zh": "加**新功能**。",
+              "en": "You add **new functionality**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "课件的例子：教学网站算错总分。查出原因是进位和权重公式 → 归为 **fault repair** → 发一个紧急补丁。"
+        },
+        {
+          "type": "trap",
+          "text": "分类看的是**为什么改**，不看急不急。算错分很急，但它仍然是 fault repair。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "实现改动，先看懂程序",
+      "en": "change implementation",
+      "pages": "12",
+      "level": "should",
+      "gist": "实现改动也是一小轮开发。第一步是**看懂**原来的程序。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Proposed changes",
+              "zh": "要改的东西"
+            },
+            {
+              "en": "Requirements analysis",
+              "zh": "弄清改什么、为什么"
+            },
+            {
+              "en": "Requirements updating",
+              "zh": "更新需求文档"
+            },
+            {
+              "en": "Software development",
+              "zh": "改系统"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "第一阶段要**理解程序**，改的人不是原来的开发者时**特别重要**。",
+              "en": "The first stage involves **program understanding**, above all when the **original developers** do not make the change."
+            },
+            {
+              "zh": "要弄懂 3 样：**怎么组成的**、**怎么实现功能的**、**改了会影响哪里**。",
+              "en": "You learn how it is **structured**, how it **delivers functionality**, and what the change may **affect**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第一阶段不是写代码，是 **program understanding**。题干出现“原来的开发者已经离职”，多半在考这个。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "什么时候可以紧急改",
+      "en": "urgent change requests",
+      "pages": "13",
+      "level": "must",
+      "basis": "绿字 · 列表",
+      "recall": {
+        "ask": "哪 3 种情况可以做紧急修改？",
+        "zh": "**严重故障**，要修好才能正常运行；系统的**环境变了**，出了意外；**业务变化**要求马上反应。",
+        "keys": [
+          {
+            "zh": "环境",
+            "en": "environment"
+          },
+          {
+            "zh": "意外的",
+            "en": "unexpected"
+          }
+        ]
+      },
+      "gist": "3 种情况可以**不走完所有步骤**就先改：大故障、环境变了、业务很急。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Serious system fault",
+              "name": "严重故障",
+              "zh": "不修好，就**没法正常运行**。",
+              "en": "A **serious fault** must be repaired so that **normal operation** can continue."
+            },
+            {
+              "term": "Environment change",
+              "name": "环境变了，出了意外",
+              "zh": "比如**操作系统升级**，软件坏了。",
+              "en": "A change to the **environment**, such as an OS upgrade, has **unexpected effects**."
+            },
+            {
+              "term": "Business change",
+              "name": "业务要求马上反应",
+              "zh": "比如**对手出了新产品**，或者出了新法规。",
+              "en": "A **business change** needs a **very rapid response**, for example to a competing product."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "紧急改的意思是**不走完全部阶段**（without going through all stages），不是“不用测、不用管”。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "紧急修复的 4 步",
+      "en": "the emergency repair process",
+      "pages": "14",
+      "level": "should",
+      "gist": "**直接改代码**：先解决眼前的问题，不改需求和设计文档。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Change requests",
+              "zh": "出事了"
+            },
+            {
+              "en": "Analyze source code",
+              "zh": "查代码"
+            },
+            {
+              "en": "Modify source code",
+              "zh": "改代码"
+            },
+            {
+              "en": "Deliver modified system",
+              "zh": "交出改好的系统"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "停车场的闸门不开 → 查出是一个配置文件坏了 → 恢复默认配置 → 闸门能开了。"
+        },
+        {
+          "type": "trap",
+          "text": "和正常的演化过程比，这里**没有** impact analysis，也**没有** release planning。看到 analyze **source code**，就是紧急修复。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "敏捷和演化",
+      "en": "agile methods and evolution",
+      "pages": "15",
+      "level": "should",
+      "gist": "敏捷本来就一点一点做，从开发到演化是**接着做**，中间没有缝。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "敏捷是**增量**开发，所以过渡是**无缝**的。",
+              "en": "Agile is **incremental**, so the move from development to evolution is **seamless**."
+            },
+            {
+              "zh": "演化就是开发的**继续**，常常发新版。",
+              "en": "Evolution is a **continuation** of development, with **frequent releases**."
+            },
+            {
+              "zh": "改系统的时候，**自动回归测试**特别有用。",
+              "en": "**Automated regression testing** is **particularly valuable** when a system changes."
+            },
+            {
+              "zh": "改动可以写成新的**用户故事**。",
+              "en": "A change can be written as an extra **user story**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**回归测试**（regression）查的是：改了新的，**旧的有没有坏**。不是测新功能好不好用。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "Lehman 定律 ①：会变差的 4 条",
+      "en": "Lehman's laws: change, complexity, growth, quality",
+      "pages": "16–17",
+      "level": "must",
+      "basis": "老师出过课堂练习",
+      "recall": {
+        "ask": "Lehman 定律里“会变差”的 4 条是哪 4 条？",
+        "zh": "**持续变化**：不改就没用。**复杂度增加**：越改越乱。**持续增长**：功能要不断加，用户才满意。**质量下降**：不跟着环境改就变差。",
+        "keys": [
+          {
+            "zh": "复杂度增加",
+            "en": "increasing complexity"
+          },
+          {
+            "zh": "质量下降",
+            "en": "declining quality"
+          }
+        ]
+      },
+      "gist": "不管它，软件会**越来越没用、越来越乱、越来越不够用、越来越差**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Continuing change",
+              "name": "持续变化",
+              "zh": "真实在用的程序**必须改**，不然越来越**没用**。",
+              "en": "A program in real use **must change**, or it becomes **less useful**."
+            },
+            {
+              "term": "Increasing complexity",
+              "name": "复杂度增加",
+              "zh": "越改，**结构**越复杂。要花力气**简化**它。",
+              "en": "As a program changes, its **structure** gets **more complex**. **Extra resources** are needed to simplify it."
+            },
+            {
+              "term": "Continuing growth",
+              "name": "持续增长",
+              "zh": "**功能**要不断增加，用户才**满意**。",
+              "en": "**Functionality** has to keep increasing, or users will not stay **satisfied**."
+            },
+            {
+              "term": "Declining quality",
+              "name": "质量下降",
+              "zh": "不跟着**环境**改，**质量**就下降。",
+              "en": "**Quality** goes down unless the system is adapted to its **operational environment**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**change** 说“有没有用”；**growth** 说“**功能**够不够、用户满不满意”；**quality** 说“**质量**下降”。先找题干里的这几个词。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "Lehman 定律 ②：差不多不变的",
+      "en": "Lehman's laws: stability and feedback",
+      "pages": "16–17",
+      "level": "should",
+      "gist": "大系统演化时，有些东西**差不多一直不变**，加人也不会变快。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Large program evolution",
+              "name": "大程序演化",
+              "zh": "会**自己调节**：大小、两版间隔、报错数，每一版都差不多。",
+              "en": "It is **self-regulating**: size, time between releases and reported errors stay about the same."
+            },
+            {
+              "term": "Organizational stability",
+              "name": "组织稳定",
+              "zh": "**开发速度**差不多不变，和投入多少**资源无关**。",
+              "en": "The **rate of development** is almost constant, whatever the **resources**."
+            },
+            {
+              "term": "Conservation of familiarity",
+              "name": "保持熟悉",
+              "zh": "**每一版的改动量**差不多一样大。",
+              "en": "The **change in each release** stays about the same size."
+            },
+            {
+              "term": "Feedback system",
+              "name": "反馈系统",
+              "zh": "把演化当成**反馈系统**，才有明显的改进。",
+              "en": "Evolution is a **feedback system**; treat it as one to get real **improvement**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "都有“差不多不变”，看**什么**不变：**开发速度** → organizational stability；**每版改多少** → conservation of familiarity。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "遗留系统是什么",
+      "en": "legacy systems",
+      "pages": "18–19",
+      "level": "should",
+      "gist": "**旧系统**，用的语言和技术现在**没人拿来做新系统**了，但还在用。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Legacy system",
+          "zh": "还在用的旧系统，靠的是现在做新系统时已经不用的语言和技术。",
+          "en": "An **older system** that relies on **languages and technology** nobody picks for new development any more."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "可能离不开**旧硬件**，比如大型机。",
+              "en": "It may depend on **older hardware**, such as a **mainframe**."
+            },
+            {
+              "zh": "它不只是软件，是一个**社会技术系统**：硬件、软件、库、业务过程都算。",
+              "en": "It is a broader **socio-technical system**: hardware, software, libraries and **business processes**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "选项说“遗留系统就是旧软件”，不全对。关键词是 **socio-technical**：连**人怎么做事的流程**也算在内。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "旧东西长什么样",
+      "en": "examples of old technology",
+      "pages": "20–24",
+      "level": "extra",
+      "gist": "几页老照片：录像带、随身听、iPod、DOS 下的程序。只是让你有个印象。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "旧设备：录像带、卡带随身听、iPod，后来被**在线视频**这类东西取代。",
+              "en": "Old devices such as tapes and early music players."
+            },
+            {
+              "zh": "旧软件：MS-DOS 下的 BASIC 程序和数据库。",
+              "en": "Old software: BASIC programs and a database for MS-DOS."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "遗留系统的 6 个部分",
+      "en": "the elements of a legacy system",
+      "pages": "25",
+      "level": "should",
+      "gist": "从**硬件**到**公司规定**，一共 6 样，软件只占其中两样。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "technical parts",
+              "zh": "技术的部分",
+              "items": [
+                {
+                  "term": "System hardware",
+                  "name": "系统硬件",
+                  "zh": "可能已经**买不到**了。"
+                },
+                {
+                  "term": "Support software",
+                  "name": "支持软件",
+                  "zh": "比如操作系统，可能**过时、没人维护**。"
+                },
+                {
+                  "term": "Application software",
+                  "name": "应用软件",
+                  "zh": "提供业务服务，由**很多程序**组成。"
+                },
+                {
+                  "term": "Application data",
+                  "name": "应用数据",
+                  "zh": "可能**重复、不一致**，散在几个数据库里。"
+                }
+              ]
+            },
+            {
+              "en": "business parts",
+              "zh": "业务的部分",
+              "items": [
+                {
+                  "term": "Business processes",
+                  "name": "业务过程",
+                  "zh": "公司为了达到目标，**怎么做事**。"
+                },
+                {
+                  "term": "Business policies and rules",
+                  "name": "业务政策和规则",
+                  "zh": "规定该怎么做，**限制**做事的方式。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**processes** 是“怎么做”（一步步的做法），**policies and rules** 是“规定和限制”。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "为什么难替换",
+      "en": "legacy system replacement",
+      "pages": "26",
+      "level": "should",
+      "gist": "换掉旧系统**又冒险又贵**，4 个原因。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "No complete specification",
+              "name": "规格不全",
+              "zh": "当初的规格**不完整**，甚至丢了。",
+              "en": "There is a **lack** of a complete **system specification**."
+            },
+            {
+              "term": "Tight integration",
+              "name": "和业务绑得紧",
+              "zh": "系统和**业务过程**缠在一起。",
+              "en": "The system and the **business processes** are **tightly** bound together."
+            },
+            {
+              "term": "Undocumented rules",
+              "name": "规则没写下来",
+              "zh": "业务规则**藏在旧代码里**，没有文档。",
+              "en": "**Business rules** are **embedded** in the old system and were never **documented**."
+            },
+            {
+              "term": "Late or over budget",
+              "name": "新系统可能超支、延期",
+              "zh": "重做一个，也可能**做不完、花超了**。",
+              "en": "The new system may be **late** or **over budget**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这 4 条说的是**换掉**它的难处（risky and expensive）。“没有统一的编程风格”说的是**修改**它的难处，别混。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "为什么难修改",
+      "en": "legacy system change",
+      "pages": "27",
+      "level": "should",
+      "gist": "不换，接着改，也**很贵**：代码乱、语言老、文档少、数据脏。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "No consistent style",
+              "name": "没有统一风格",
+              "zh": "前后很多人写，**风格不一**。"
+            },
+            {
+              "term": "Obsolete language",
+              "name": "语言过时",
+              "zh": "**会的人很少**。"
+            },
+            {
+              "term": "Inadequate documentation",
+              "name": "文档不够",
+              "zh": "有时候**只剩源代码**。"
+            },
+            {
+              "term": "Structure degradation",
+              "name": "结构退化",
+              "zh": "改得多了，**结构变坏**。"
+            },
+            {
+              "term": "Program optimizations",
+              "name": "当年的优化",
+              "zh": "为了快写的技巧，**现在看不懂**。"
+            },
+            {
+              "term": "Data errors",
+              "name": "数据问题",
+              "zh": "数据有**错误、重复、不一致**。"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "优化本来是好事，这里却是**难改的原因**：it makes the program **hard to understand**。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "4 种处理办法",
+      "en": "legacy system management",
+      "pages": "28",
+      "level": "should",
+      "gist": "旧系统 4 条路：**扔掉、接着维护、再工程、换新的**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Scrap",
+              "name": "扔掉",
+              "zh": "改业务流程，让它**不再被需要**。",
+              "en": "**Scrap** it, and change the business processes so that nobody needs it."
+            },
+            {
+              "term": "Maintain",
+              "name": "接着维护",
+              "zh": "还需要，而且**挺稳定**，要改的不多。",
+              "en": "**Continue** to **maintain** it: it is still needed and quite **stable**."
+            },
+            {
+              "term": "Re-engineer",
+              "name": "再工程",
+              "zh": "**改造**它，让它**更好维护**。",
+              "en": "**Transform** it by **re-engineering**, which improves its **maintainability**."
+            },
+            {
+              "term": "Replace",
+              "name": "换新的",
+              "zh": "换成**新系统**。",
+              "en": "**Replace** it with a **new system**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "选哪条，看两样：**系统质量**和**业务价值**。",
+              "en": "The choice depends on **system quality** and **business value**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "选办法时要看**两个**条件：quality **和** business value。选项只提一个，就不完整。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "四象限：看价值和质量选办法",
+      "en": "legacy system assessment",
+      "pages": "29–30",
+      "level": "must",
+      "basis": "绿字 · 老师出过课堂练习",
+      "recall": {
+        "ask": "价值高、质量低的旧系统怎么办？两样都低呢？",
+        "zh": "价值高、质量低：**再工程**，有合适的系统就换掉。两样都低：**扔掉**。两样都高：照常维护。",
+        "keys": [
+          {
+            "zh": "扔掉",
+            "en": "scrap"
+          },
+          {
+            "zh": "再工程",
+            "en": "re-engineer",
+            "alt": [
+              "re-engineering",
+              "reengineer"
+            ]
+          }
+        ]
+      },
+      "gist": "先看**价值高不高**，再看**质量好不好**，四格各有各的办法。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "质量低 low",
+            "质量高 high"
+          ],
+          "rows": [
+            [
+              {
+                "en": "high business value",
+                "zh": "价值高"
+              },
+              {
+                "en": "re-engineer, or replace if a suitable system is available",
+                "zh": "再工程；有合适的就换掉"
+              },
+              {
+                "en": "continue normal maintenance",
+                "zh": "照常维护"
+              }
+            ],
+            [
+              {
+                "en": "low business value",
+                "zh": "价值低"
+              },
+              {
+                "en": "scrap",
+                "zh": "扔掉"
+              },
+              {
+                "en": "replace with COTS, scrap, or maintain",
+                "zh": "换现成的、扔掉，或接着维护"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "**COTS**（commercial off-the-shelf）是买来就能用的现成软件。"
+        },
+        {
+          "type": "trap",
+          "text": "“又慢又老”只说了质量低。**还要看重不重要**：重要的去再工程，不重要的才扔掉。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "inevitable",
+      "zh": "躲不掉的，一定会发生的",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "business environment",
+      "forms": [
+        "business environments"
+      ],
+      "zh": "业务环境：法规、市场这些外面的条件",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "equipment",
+      "zh": "设备"
+    },
+    {
+      "id": "t04",
+      "en": "business asset",
+      "forms": [
+        "asset",
+        "assets"
+      ],
+      "zh": "业务资产：公司值钱的东西",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "spiral model",
+      "forms": [
+        "spiral"
+      ],
+      "zh": "螺旋模型：一圈一圈地做",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "regression testing",
+      "forms": [
+        "regression"
+      ],
+      "zh": "回归测试：改了以后，看旧功能有没有坏",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "user acceptance",
+      "zh": "用户验收"
+    },
+    {
+      "id": "t08",
+      "en": "servicing",
+      "zh": "服务阶段：只做小修，不加新功能",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "retirement",
+      "zh": "退役阶段：不再往下改，最后停用",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "operational use",
+      "forms": [
+        "operational"
+      ],
+      "zh": "正式使用中"
+    },
+    {
+      "id": "t11",
+      "en": "safety-critical",
+      "zh": "安全关键的：出错会伤到人"
+    },
+    {
+      "id": "t12",
+      "en": "waterfall",
+      "zh": "瀑布模型：一步做完再做下一步"
+    },
+    {
+      "id": "t13",
+      "en": "baseline",
+      "zh": "基准：以后的改动都从它开始"
+    },
+    {
+      "id": "t14",
+      "en": "change identification",
+      "zh": "找出要改什么"
+    },
+    {
+      "id": "t15",
+      "en": "change request",
+      "zh": "改动请求",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "impact analysis",
+      "forms": [
+        "impact"
+      ],
+      "zh": "影响分析：会影响哪里、花多少力气",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "release planning",
+      "zh": "发布计划：改动放进哪一版",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "change implementation",
+      "zh": "实现改动：动手改"
+    },
+    {
+      "id": "t19",
+      "en": "fault repair",
+      "zh": "修错",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "platform adaptation",
+      "forms": [
+        "adaptation"
+      ],
+      "zh": "适应新平台",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "system enhancement",
+      "forms": [
+        "enhancement",
+        "enhance"
+      ],
+      "zh": "增强系统：加新功能",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "patch",
+      "zh": "补丁"
+    },
+    {
+      "id": "t23",
+      "en": "program understanding",
+      "zh": "理解程序：先看懂再改",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "urgent change",
+      "forms": [
+        "urgent"
+      ],
+      "zh": "紧急修改"
+    },
+    {
+      "id": "t25",
+      "en": "emergency repair",
+      "zh": "紧急修复"
+    },
+    {
+      "id": "t26",
+      "en": "incremental development",
+      "forms": [
+        "incremental"
+      ],
+      "zh": "增量开发：一点一点加"
+    },
+    {
+      "id": "t27",
+      "en": "seamless",
+      "zh": "无缝的",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "continuation",
+      "zh": "继续、接着做"
+    },
+    {
+      "id": "t29",
+      "en": "user story",
+      "forms": [
+        "user stories"
+      ],
+      "zh": "用户故事：用一两句话写的需求"
+    },
+    {
+      "id": "t30",
+      "en": "Lehman's laws",
+      "zh": "Lehman 定律：说软件怎么演化的 8 条"
+    },
+    {
+      "id": "t31",
+      "en": "continuing change",
+      "zh": "持续变化：不改就越来越没用",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "increasing complexity",
+      "forms": [
+        "complexity"
+      ],
+      "zh": "复杂度增加：越改越乱",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "continuing growth",
+      "forms": [
+        "growth"
+      ],
+      "zh": "持续增长：功能要不断加",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "declining quality",
+      "forms": [
+        "declining",
+        "decline"
+      ],
+      "zh": "质量下降：没跟着环境改",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "large program evolution",
+      "zh": "大程序演化：会自己调节"
+    },
+    {
+      "id": "t36",
+      "en": "self-regulating",
+      "zh": "自己调节的"
+    },
+    {
+      "id": "t37",
+      "en": "organizational stability",
+      "forms": [
+        "stability"
+      ],
+      "zh": "组织稳定：开发速度差不多不变"
+    },
+    {
+      "id": "t38",
+      "en": "conservation of familiarity",
+      "forms": [
+        "familiarity"
+      ],
+      "zh": "保持熟悉：每一版改得差不多多"
+    },
+    {
+      "id": "t39",
+      "en": "feedback system",
+      "zh": "反馈系统"
+    },
+    {
+      "id": "t40",
+      "en": "legacy system",
+      "forms": [
+        "legacy"
+      ],
+      "zh": "遗留系统：还在用的旧系统",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "mainframe",
+      "zh": "大型机：老式的大电脑"
+    },
+    {
+      "id": "t42",
+      "en": "socio-technical system",
+      "forms": [
+        "socio-technical"
+      ],
+      "zh": "社会技术系统：技术加上人和流程",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "system hardware",
+      "zh": "系统硬件"
+    },
+    {
+      "id": "t44",
+      "en": "support software",
+      "zh": "支持软件：操作系统这类"
+    },
+    {
+      "id": "t45",
+      "en": "application software",
+      "zh": "应用软件"
+    },
+    {
+      "id": "t46",
+      "en": "application data",
+      "zh": "应用数据"
+    },
+    {
+      "id": "t47",
+      "en": "business process",
+      "forms": [
+        "business processes"
+      ],
+      "zh": "业务过程：公司怎么做事",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "business policy",
+      "forms": [
+        "business policies"
+      ],
+      "zh": "业务政策"
+    },
+    {
+      "id": "t49",
+      "en": "business rule",
+      "zh": "业务规则"
+    },
+    {
+      "id": "t50",
+      "en": "undocumented",
+      "forms": [
+        "documented"
+      ],
+      "zh": "没写进文档的"
+    },
+    {
+      "id": "t51",
+      "en": "embedded",
+      "zh": "嵌在里面的"
+    },
+    {
+      "id": "t52",
+      "en": "over budget",
+      "forms": [
+        "budget"
+      ],
+      "zh": "超出预算"
+    },
+    {
+      "id": "t53",
+      "en": "obsolete",
+      "zh": "过时的、现在没人用的",
+      "spell": true
+    },
+    {
+      "id": "t54",
+      "en": "degradation",
+      "forms": [
+        "degrade",
+        "degraded"
+      ],
+      "zh": "退化、变坏"
+    },
+    {
+      "id": "t55",
+      "en": "scrap",
+      "forms": [
+        "scrapped"
+      ],
+      "zh": "扔掉、不要了",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "re-engineering",
+      "forms": [
+        "re-engineer",
+        "re-engineered",
+        "reengineering",
+        "reengineer"
+      ],
+      "zh": "再工程：改造旧系统，让它好维护",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "transform",
+      "forms": [
+        "transformed",
+        "transforms"
+      ],
+      "zh": "改造"
+    },
+    {
+      "id": "t58",
+      "en": "business value",
+      "zh": "业务价值：对公司重不重要",
+      "spell": true
+    },
+    {
+      "id": "t59",
+      "en": "system quality",
+      "zh": "系统质量"
+    },
+    {
+      "id": "t60",
+      "en": "commercial off-the-shelf",
+      "abbr": "COTS",
+      "forms": [
+        "COTS"
+      ],
+      "zh": "买来就能用的现成软件"
+    },
+    {
+      "id": "t61",
+      "en": "cyclical",
+      "zh": "一圈一圈循环的"
+    },
+    {
+      "id": "t62",
+      "en": "source code analysis",
+      "zh": "分析源代码"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "emerge",
+      "forms": [
+        "emerged",
+        "emerging"
+      ],
+      "zh": "冒出来、出现"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "improve",
+      "forms": [
+        "improved",
+        "improving",
+        "improvement"
+      ],
+      "zh": "改进、提升"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "regulation",
+      "zh": "法规"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "introduce",
+      "forms": [
+        "introduced",
+        "introducing"
+      ],
+      "zh": "推出、引入"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "tax",
+      "zh": "税"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "perfectly",
+      "zh": "完美地、没毛病地"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "invest",
+      "forms": [
+        "investing",
+        "invested",
+        "investment"
+      ],
+      "zh": "投钱"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "gather",
+      "forms": [
+        "gathered",
+        "gathering"
+      ],
+      "zh": "收集起来"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "feedback",
+      "zh": "反馈"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "watch",
+      "forms": [
+        "watches",
+        "watching"
+      ],
+      "zh": "观察、看"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "needs",
+      "zh": "需要的东西"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "rigid",
+      "zh": "死板的"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "continuous",
+      "zh": "一直不停的"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "cannot",
+      "zh": "不能"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "priority",
+      "forms": [
+        "prioritise",
+        "prioritised",
+        "prioritize"
+      ],
+      "zh": "优先级：先做还是后做"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "future",
+      "zh": "以后的"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "benefit",
+      "zh": "好处"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "feasible",
+      "zh": "做得到的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "modify",
+      "forms": [
+        "modified",
+        "modifying",
+        "modification"
+      ],
+      "zh": "修改"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "conduct",
+      "forms": [
+        "conducted"
+      ],
+      "zh": "进行、做"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "straight away",
+      "zh": "马上、立刻"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "leave",
+      "forms": [
+        "left",
+        "leaving"
+      ],
+      "zh": "离开；留着"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "urgently",
+      "zh": "紧急地"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "serious",
+      "zh": "严重的"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "unexpected",
+      "zh": "没想到的"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "rapid",
+      "zh": "很快的"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "rival",
+      "zh": "对手"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "wait",
+      "forms": [
+        "waiting"
+      ],
+      "zh": "等"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "suddenly",
+      "zh": "突然"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "routine",
+      "zh": "例行的、平常的"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "similar product",
+      "zh": "类似的产品"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "valuable",
+      "zh": "有价值的"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "frequent",
+      "forms": [
+        "frequently"
+      ],
+      "zh": "经常的"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "tangled",
+      "zh": "乱成一团的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "quick fix",
+      "forms": [
+        "quick fixes"
+      ],
+      "zh": "匆忙的修补"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "hardly",
+      "zh": "几乎不"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "double",
+      "forms": [
+        "doubles",
+        "doubled"
+      ],
+      "zh": "加一倍"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "amount",
+      "zh": "量、多少"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "constant",
+      "zh": "不变的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "useful",
+      "zh": "有用的"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "satisfied",
+      "zh": "满意的"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "simplify",
+      "zh": "简化"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "rate",
+      "zh": "速度、比率"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "resource",
+      "zh": "资源：人、钱、时间"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "again and again",
+      "zh": "一次又一次"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "rely on",
+      "forms": [
+        "relies on",
+        "relied on"
+      ],
+      "zh": "依靠"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "no longer used",
+      "zh": "不再使用的"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "modern",
+      "zh": "现代的"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "supplier's name",
+      "zh": "供应商的名字"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "risky",
+      "forms": [
+        "risk"
+      ],
+      "zh": "有风险的"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "expensive",
+      "zh": "贵的"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "lack",
+      "zh": "缺少"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "late",
+      "zh": "迟的、晚了的"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "loan",
+      "zh": "贷款"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "written down",
+      "forms": [
+        "write down"
+      ],
+      "zh": "写下来"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "inside",
+      "zh": "在里面"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "lose",
+      "forms": [
+        "lost"
+      ],
+      "zh": "丢掉"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "consistent",
+      "zh": "一致的、统一的"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "inadequate",
+      "zh": "不够的"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "duplication",
+      "forms": [
+        "duplicate",
+        "duplicated"
+      ],
+      "zh": "重复的东西"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "strategy",
+      "forms": [
+        "strategies"
+      ],
+      "zh": "办法、策略"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "stable",
+      "zh": "稳定的"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "suitable",
+      "zh": "合适的"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "payroll",
+      "zh": "发工资的"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "worker",
+      "zh": "工人"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "mess",
+      "zh": "一团糟"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "market",
+      "zh": "市场"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "income",
+      "zh": "收入"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "slow",
+      "zh": "慢的"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "rare",
+      "zh": "很少见的"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "club",
+      "zh": "社团"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "constraint",
+      "zh": "限制条件"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "limit",
+      "zh": "限制、上限"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "refuse to",
+      "zh": "拒绝做"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "government",
+      "zh": "政府"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "scanner",
+      "zh": "扫描仪"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "add",
+      "forms": [
+        "added",
+        "adds",
+        "adding"
+      ],
+      "zh": "加、加上"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "cost",
+      "forms": [
+        "costs"
+      ],
+      "zh": "花费"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "daily",
+      "zh": "每天的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "directly",
+      "zh": "直接地"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "reason",
+      "zh": "原因"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "security",
+      "zh": "安全"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "speed",
+      "zh": "速度快慢"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "technology",
+      "zh": "技术手段"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "original",
+      "zh": "原来的、最早的"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "important",
+      "forms": [
+        "importance"
+      ],
+      "zh": "重要的"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "law",
+      "zh": "定律；法律"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "cycle",
+      "zh": "一圈、一轮"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "dark mode",
+      "zh": "深色模式"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "hospital",
+      "zh": "医院"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "lecturer",
+      "zh": "大学老师"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "language",
+      "zh": "语言"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "size",
+      "zh": "大小"
+    },
+    {
+      "id": "w94",
+      "kind": "word",
+      "en": "stay",
+      "forms": [
+        "stays"
+      ],
+      "zh": "保持、留下"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "complex",
+      "zh": "复杂的"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "critical",
+      "zh": "关键的、非常重要的"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "device",
+      "zh": "设备、装置"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "extra",
+      "zh": "多出来的"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "technical",
+      "zh": "技术上的"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "upgrade",
+      "zh": "升级"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "unless",
+      "zh": "除非"
+    },
+    {
+      "id": "w102",
+      "kind": "word",
+      "en": "whatever",
+      "zh": "不管是什么"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "assign",
+      "forms": [
+        "assigned"
+      ],
+      "zh": "分给、指定"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "bound together",
+      "zh": "绑在一起"
+    },
+    {
+      "id": "w105",
+      "kind": "word",
+      "en": "competing",
+      "zh": "互相竞争的"
+    },
+    {
+      "id": "w106",
+      "kind": "word",
+      "en": "choice",
+      "zh": "可以选的东西"
+    },
+    {
+      "id": "w107",
+      "kind": "word",
+      "en": "themselves",
+      "zh": "他们自己"
+    },
+    {
+      "id": "w108",
+      "kind": "word",
+      "en": "bank",
+      "zh": "银行"
+    },
+    {
+      "id": "w109",
+      "kind": "word",
+      "en": "problem",
+      "zh": "问题"
+    },
+    {
+      "id": "w110",
+      "kind": "word",
+      "en": "patient",
+      "zh": "病人"
+    },
+    {
+      "id": "w111",
+      "kind": "word",
+      "en": "age",
+      "zh": "年龄"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "A shop system worked perfectly for two years. Then the government introduced a new tax rule, and the system had to be changed. Which reason for software change is this?",
+        "zh": "一个商店系统好好地用了两年。后来政府出了新的税务规定，系统只好改。这是哪一个改软件的原因？"
+      },
+      "options": [
+        {
+          "en": "The business environment changes.",
+          "zh": "业务环境变了。",
+          "why": "对。新规定来自外面，属于 **business environment**。"
+        },
+        {
+          "en": "Errors in the software must be repaired.",
+          "zh": "软件里的错误要修。",
+          "why": "系统本来是对的（worked perfectly），没有错误。看到“要改”就想到“有错”，是最常见的误会。"
+        },
+        {
+          "en": "New equipment is added to the system.",
+          "zh": "系统加了新设备。",
+          "why": "题干没有提到新电脑、新设备。"
+        },
+        {
+          "en": "The performance has to be improved.",
+          "zh": "性能要提升。",
+          "why": "没有说系统慢或不稳。"
+        }
+      ],
+      "answer": 0,
+      "explain": "先找**谁变了**：这里是外面的**规定**变了，不是软件错了，也不是设备变了。",
+      "trap": "题干里有 worked perfectly，就是在告诉你：不是修错。",
+      "pages": "1–3",
+      "topic": "为什么要改软件",
+      "variants": [
+        {
+          "stem": {
+            "en": "A hospital buys new scanners, and its patient system has to work with them. Which reason for software change is this?",
+            "zh": "一家医院买了新的扫描仪，病人系统要能和它们配合。这是哪一个改软件的原因？"
+          },
+          "options": [
+            {
+              "en": "New equipment is added to the system.",
+              "zh": "系统加了新设备。",
+              "why": "对。**new computers and equipment**。"
+            },
+            {
+              "en": "The business environment changes.",
+              "zh": "业务环境变了。",
+              "why": "业务环境指法规、市场这类。这里变的是**设备**。"
+            },
+            {
+              "en": "Errors in the software must be repaired.",
+              "zh": "软件里的错误要修。",
+              "why": "没有说系统出错。"
+            },
+            {
+              "en": "New requirements emerge from daily use.",
+              "zh": "日常使用中冒出新需求。",
+              "why": "起因是买了**设备**，不是用户用着用着想要新功能。"
+            }
+          ],
+          "answer": 0,
+          "explain": "变的是**设备**：new equipment。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n01",
+      "stem": {
+        "en": "Which statement about software change is TRUE?",
+        "zh": "关于软件的改动，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "Change cannot be avoided if the software is to stay useful.",
+          "zh": "要让软件一直有用，改动是躲不掉的。",
+          "why": "对。**inevitable** 就是 cannot be avoided。"
+        },
+        {
+          "en": "Well-designed software never needs to be changed after it has been released to users.",
+          "zh": "设计得好的软件，发布给用户以后就不用再改。",
+          "why": "**never** 说得太满。设计得再好，环境、需求也会变。"
+        },
+        {
+          "en": "Software is changed only when users report errors.",
+          "zh": "只有用户报错时才改软件。",
+          "why": "**only** 太满。修错只是 5 个原因里的一个。"
+        },
+        {
+          "en": "Change always means that the project has failed.",
+          "zh": "要改就说明项目失败了。",
+          "why": "改动是正常的，和失败没有关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "课件的说法是 software change is **inevitable**（躲不掉）。带 **never、only、always** 的句子先怀疑。",
+      "pages": "1–3",
+      "topic": "为什么要改软件"
+    },
+    {
+      "id": "q03",
+      "note": "n02",
+      "stem": {
+        "en": "Why do businesses keep investing in changes to their software systems?",
+        "zh": "公司为什么一直花钱改自己的软件系统？"
+      },
+      "options": [
+        {
+          "en": "To keep the software valuable to the company",
+          "zh": "为了保住这些资产对公司的价值",
+          "why": "对。软件是 **critical business assets**，要改才能 **maintain the value**。"
+        },
+        {
+          "en": "To avoid having to write any documents",
+          "zh": "为了不用写文档",
+          "why": "没有这个说法，改动时反而要更新文档。"
+        },
+        {
+          "en": "To make every old system look the same",
+          "zh": "为了让所有旧系统看起来一样",
+          "why": "课件没有这个目的。"
+        },
+        {
+          "en": "To prove that the first version contained many errors",
+          "zh": "为了证明第一版有很多错误",
+          "why": "改动不是为了证明有错。"
+        }
+      ],
+      "answer": 0,
+      "explain": "软件是公司的**重要资产**；不改，它的价值就会掉。",
+      "pages": "4",
+      "topic": "演化的重要性"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "In the spiral model of development and evolution, which stage comes right after implementation?",
+        "zh": "在开发和演化的螺旋模型里，实现之后紧接着是哪一步？"
+      },
+      "options": [
+        {
+          "en": "Validation",
+          "zh": "确认",
+          "why": "对。改完先**测对不对**，再上线。"
+        },
+        {
+          "en": "Operation",
+          "zh": "运行",
+          "why": "运行在**确认之后**。没测就上线，顺序跳了一步。"
+        },
+        {
+          "en": "Specification",
+          "zh": "规格",
+          "why": "规格是一圈的**第一步**。"
+        },
+        {
+          "en": "Retirement",
+          "zh": "退役",
+          "why": "退役不在这个螺旋里，它是另一张图（演化 → 服务 → 退役）的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "顺序是 **Specification → Implementation → Validation → Operation**。",
+      "trap": "Validation 和 Operation 的先后最容易反：先测，后用。",
+      "pages": "5",
+      "topic": "螺旋模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which list shows one turn of the spiral model in the correct order?",
+            "zh": "哪一项按正确的顺序写出了螺旋模型的一圈？"
+          },
+          "options": [
+            {
+              "en": "Specification, implementation, validation, operation",
+              "zh": "规格、实现、确认、运行",
+              "why": "对。弄清 → 动手 → 测 → 用。"
+            },
+            {
+              "en": "Specification, validation, implementation, operation",
+              "zh": "规格、确认、实现、运行",
+              "why": "还没实现，没有东西可以确认。"
+            },
+            {
+              "en": "Implementation, specification, operation, validation",
+              "zh": "实现、规格、运行、确认",
+              "why": "要先弄清改什么，才能动手。"
+            },
+            {
+              "en": "Operation, specification, validation, implementation",
+              "zh": "运行、规格、确认、实现",
+              "why": "先有软件才能运行，而且确认要在实现之后。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**规格 → 实现 → 确认 → 运行**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "note": "n03",
+      "stem": {
+        "en": "In the spiral model, each turn produces a new ______ of the system.",
+        "zh": "在螺旋模型里，每转一圈，就产出系统的一个新______。"
+      },
+      "answers": [
+        "release",
+        "version"
+      ],
+      "max": 1,
+      "explain": "一圈出一个 **release**（发布版），然后进下一圈：Release 1、Release 2……",
+      "pages": "5",
+      "topic": "螺旋模型"
+    },
+    {
+      "id": "q06",
+      "note": "n04",
+      "stem": {
+        "en": "A team watches how a new release behaves with real users and collects their comments. Which stage of the spiral model is this?",
+        "zh": "团队观察新版本在真实用户手里的表现，并收集他们的意见。这是螺旋模型的哪一步？"
+      },
+      "options": [
+        {
+          "en": "Operation",
+          "zh": "运行",
+          "why": "对。**real users**、收集反馈，都是上线以后的事。"
+        },
+        {
+          "en": "Specification",
+          "zh": "规格",
+          "why": "收意见听着像在找需求，但软件已经在用了。下一圈的规格才会用到这些意见。"
+        },
+        {
+          "en": "Validation",
+          "zh": "确认",
+          "why": "确认是上线**之前**的测试。"
+        },
+        {
+          "en": "Implementation",
+          "zh": "实现",
+          "why": "实现是动手改代码。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看关键词 **real users**：已经给真实用户用了，就是 **operation**。",
+      "trap": "“收集意见”容易让人想到找需求（specification），先看软件上线了没有。",
+      "pages": "5",
+      "topic": "螺旋模型每一步做什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "Regression testing and user acceptance belong to which stage of the spiral model?",
+            "zh": "回归测试和用户验收，属于螺旋模型的哪一步？"
+          },
+          "options": [
+            {
+              "en": "Validation",
+              "zh": "确认",
+              "why": "对。都是在检查**对不对**。"
+            },
+            {
+              "en": "Operation",
+              "zh": "运行",
+              "why": "有 user 这个词，但验收是在正式使用**之前**。"
+            },
+            {
+              "en": "Implementation",
+              "zh": "实现",
+              "why": "实现是写代码、修 bug、加功能。"
+            },
+            {
+              "en": "Specification",
+              "zh": "规格",
+              "why": "规格是弄清需求。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**testing、acceptance** 都是检查，属于 validation。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "A library system is still used every day. This year the team fixed two bugs and refused every request for new features. Which stage is the system in?",
+        "zh": "一个图书馆系统每天还有人用。今年团队修了两个 bug，加新功能的请求全都拒绝了。系统处在哪个阶段？"
+      },
+      "options": [
+        {
+          "en": "Software servicing",
+          "zh": "软件服务",
+          "why": "对。还在用，只改到能**继续运行**，**不加新功能**。"
+        },
+        {
+          "en": "Software evolution",
+          "zh": "软件演化",
+          "why": "演化要把新需求**做出来**。这里只有人提，没有做。"
+        },
+        {
+          "en": "Software retirement",
+          "zh": "软件退役",
+          "why": "团队还在修 bug，还没到退役。"
+        },
+        {
+          "en": "Software development",
+          "zh": "软件开发",
+          "why": "系统早就在用了，不是开发阶段。"
+        }
+      ],
+      "answer": 0,
+      "explain": "先看**有没有加新功能**：没有，所以不是 evolution。再看**团队还修不修**：还在修，所以是 **servicing**。",
+      "trap": "有人提新需求不算，要 proposed **and implemented** 才是 evolution。",
+      "pages": "6",
+      "topic": "演化、服务、退役",
+      "variants": [
+        {
+          "stem": {
+            "en": "In which stage may people still use the software, although they have to work around its problems themselves?",
+            "zh": "在哪个阶段，人们可能还在用这个软件，但遇到问题要自己绕开？"
+          },
+          "options": [
+            {
+              "en": "Software retirement",
+              "zh": "软件退役",
+              "why": "对。退役**不等于**没人用。"
+            },
+            {
+              "en": "Software servicing",
+              "zh": "软件服务",
+              "why": "服务阶段团队还会做小修，用户不用自己绕。"
+            },
+            {
+              "en": "Software evolution",
+              "zh": "软件演化",
+              "why": "演化阶段还在加新功能，更不会不管。"
+            },
+            {
+              "en": "Software development",
+              "zh": "软件开发",
+              "why": "开发时还没有给人用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**may still be used**，但不再往下改了，这是 **retirement**。"
+        },
+        {
+          "stem": {
+            "en": "Which change is a sign that a system is in the evolution stage?",
+            "zh": "哪一种改动，说明系统处在演化阶段？"
+          },
+          "options": [
+            {
+              "en": "A new online payment feature is built and released.",
+              "zh": "做出并发布了新的在线支付功能。",
+              "why": "对。新需求**提出来，也做出来**了。"
+            },
+            {
+              "en": "A small security problem is fixed.",
+              "zh": "修了一个小的安全问题。",
+              "why": "小修只是让它继续运行，服务阶段也会做。"
+            },
+            {
+              "en": "A user asks for a chat feature, but it is not built.",
+              "zh": "有用户要聊天功能，但没有做。",
+              "why": "只提出，没做出来，不算。"
+            },
+            {
+              "en": "Users find their own way around an error.",
+              "zh": "用户自己想办法绕开一个错误。",
+              "why": "这是退役阶段的样子。"
+            }
+          ],
+          "answer": 0,
+          "explain": "evolution = 新需求 **proposed and implemented**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "During software ______, small changes keep the system operational, but no new functionality is added.",
+        "zh": "在软件______阶段，小的修改让系统能继续运行，但不加新功能。"
+      },
+      "answers": [
+        "servicing"
+      ],
+      "max": 1,
+      "explain": "只求能运行、不加新功能 = **servicing**。",
+      "trap": "拼写：servic**ing**，去掉 e 再加 ing。",
+      "pages": "6",
+      "topic": "演化、服务、退役"
+    },
+    {
+      "id": "q09",
+      "note": "n06",
+      "stem": {
+        "en": "Which of the following is NOT one of the things that software evolution processes depend on?",
+        "zh": "软件演化过程取决于几样东西。下面哪一项不是其中之一？"
+      },
+      "options": [
+        {
+          "en": "The number of users who paid for the software",
+          "zh": "付钱买软件的用户有多少",
+          "why": "对，选它。课件列的 3 样里没有这个。"
+        },
+        {
+          "en": "The type of software being maintained",
+          "zh": "被维护的是什么类型的软件",
+          "why": "是其中之一。飞机控制系统和手机 app 不能一样更新。"
+        },
+        {
+          "en": "The development processes that were used",
+          "zh": "用过的开发过程",
+          "why": "是其中之一。瀑布难改，敏捷一直在改。"
+        },
+        {
+          "en": "The skills and experience of the people",
+          "zh": "人的技能和经验",
+          "why": "是其中之一。老语言会的人很少。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 样：**软件类型、开发过程、人的技能和经验**。",
+      "trap": "题目问 NOT：先把记得的三样划掉，剩下的就是答案。",
+      "pages": "7–8",
+      "topic": "演化过程看哪 3 样"
+    },
+    {
+      "id": "q10",
+      "note": "n07",
+      "stem": {
+        "en": "What happens to the new system at the end of the change identification and evolution cycle?",
+        "zh": "在找改动和演化的这一圈里，新系统最后会怎样？"
+      },
+      "options": [
+        {
+          "en": "It becomes the baseline for future changes.",
+          "zh": "它成了以后改动的基准。",
+          "why": "对。上线以后，下一次改动就从它开始。"
+        },
+        {
+          "en": "It is stored and never changed again.",
+          "zh": "它被存起来，再也不改。",
+          "why": "**never** 太满。这是一个**圈**，会接着改。"
+        },
+        {
+          "en": "It replaces all change proposals.",
+          "zh": "它代替所有的改动建议。",
+          "why": "改动建议是下一圈里又会出现的东西。"
+        },
+        {
+          "en": "It goes back to the first design document.",
+          "zh": "它回到最早的设计文档。",
+          "why": "没有这一步。"
+        }
+      ],
+      "answer": 0,
+      "explain": "这张图是一个**圈**（cyclical）：新系统上线 → 又有新的改动要找。",
+      "pages": "9",
+      "topic": "改动的循环"
+    },
+    {
+      "id": "q11",
+      "note": "n08",
+      "stem": {
+        "en": "A lecturer reports a bug. The team wants to know which modules are affected and how much effort the fix needs. Which step of the software evolution process is this?",
+        "zh": "一位老师报告了一个 bug。团队想知道会影响哪些模块、修它要花多少力气。这是软件演化过程的哪一步？"
+      },
+      "options": [
+        {
+          "en": "Impact analysis",
+          "zh": "影响分析",
+          "why": "对。问**影响哪里、花多少力气**，就是影响分析。"
+        },
+        {
+          "en": "Release planning",
+          "zh": "发布计划",
+          "why": "发布计划决定**放进哪一版**，要先分析完影响。"
+        },
+        {
+          "en": "Change implementation",
+          "zh": "实现改动",
+          "why": "实现是动手改代码。现在还在估计。"
+        },
+        {
+          "en": "System release",
+          "zh": "系统发布",
+          "why": "发布是最后一步。"
+        }
+      ],
+      "answer": 0,
+      "explain": "关键词 **which modules are affected、how much effort** → **impact analysis**。",
+      "pages": "10",
+      "topic": "软件演化过程",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team decides that a change is high priority and will go into version 3.2. Which step of the software evolution process is this?",
+            "zh": "团队决定：某个改动优先级高，放进 3.2 版。这是软件演化过程的哪一步？"
+          },
+          "options": [
+            {
+              "en": "Release planning",
+              "zh": "发布计划",
+              "why": "对。排**先后**，定**哪一版**。"
+            },
+            {
+              "en": "Impact analysis",
+              "zh": "影响分析",
+              "why": "影响分析看会影响什么、花多少，在这一步之前。"
+            },
+            {
+              "en": "System release",
+              "zh": "系统发布",
+              "why": "有 version 这个词，但现在只是**计划**放进去，还没发出去。"
+            },
+            {
+              "en": "Change requests",
+              "zh": "改动请求",
+              "why": "请求早就提出来了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**prioritised and assigned to a release** → release planning。"
+        },
+        {
+          "stem": {
+            "en": "Which order of steps matches the software evolution process?",
+            "zh": "哪一项的顺序符合软件演化过程？"
+          },
+          "options": [
+            {
+              "en": "Change requests, impact analysis, release planning, change implementation, system release",
+              "zh": "改动请求、影响分析、发布计划、实现改动、系统发布",
+              "why": "对。先分析，再计划，再动手。"
+            },
+            {
+              "en": "Change requests, release planning, impact analysis, change implementation, system release",
+              "zh": "改动请求、发布计划、影响分析、实现改动、系统发布",
+              "why": "还没分析影响，没法决定放哪一版。"
+            },
+            {
+              "en": "Impact analysis, change requests, release planning, system release, change implementation",
+              "zh": "影响分析、改动请求、发布计划、系统发布、实现改动",
+              "why": "要先有人提请求；发布在实现之后。"
+            },
+            {
+              "en": "Change requests, change implementation, impact analysis, release planning, system release",
+              "zh": "改动请求、实现改动、影响分析、发布计划、系统发布",
+              "why": "动手改之后才分析影响，太晚了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**请求 → 影响分析 → 发布计划 → 实现 → 发布**。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "gap",
+      "note": "n08",
+      "stem": {
+        "en": "In the software evolution process, ______ analysis shows which parts of the system a change will affect.",
+        "zh": "在软件演化过程里，______分析说明一个改动会影响系统的哪些部分。"
+      },
+      "answers": [
+        "impact"
+      ],
+      "max": 1,
+      "explain": "**impact analysis**（影响分析），在发布计划之前。",
+      "pages": "10",
+      "topic": "软件演化过程"
+    },
+    {
+      "id": "q13",
+      "note": "n09",
+      "stem": {
+        "en": "The company moves its servers to a new operating system, and the software must be modified to run on it. Which type of change is this?",
+        "zh": "公司把服务器换成了新的操作系统，软件要改了才能在上面运行。这是哪一类改动？"
+      },
+      "options": [
+        {
+          "en": "Platform adaptation",
+          "zh": "适应新平台",
+          "why": "对。变的是**操作系统**，软件跟着适应。"
+        },
+        {
+          "en": "Fault repair",
+          "zh": "修错",
+          "why": "软件本来没有错，是平台换了。"
+        },
+        {
+          "en": "System enhancement",
+          "zh": "增强系统",
+          "why": "没有加新功能，只是让它能在新系统上运行。"
+        },
+        {
+          "en": "Change identification",
+          "zh": "找改动",
+          "why": "这是另一张图里的步骤，不是改动的类别。"
+        }
+      ],
+      "answer": 0,
+      "explain": "三类看**为什么改**：做错了 → fault repair；**平台换了** → platform adaptation；要新功能 → enhancement。",
+      "pages": "10–11",
+      "topic": "改动分 3 类",
+      "variants": [
+        {
+          "stem": {
+            "en": "Students ask for a dark mode, and the team adds it to the app. Which type of change is this?",
+            "zh": "学生想要深色模式，团队把它加进了 app。这是哪一类改动？"
+          },
+          "options": [
+            {
+              "en": "System enhancement",
+              "zh": "增强系统",
+              "why": "对。加了**新功能**。"
+            },
+            {
+              "en": "Fault repair",
+              "zh": "修错",
+              "why": "没有深色模式不算出错。"
+            },
+            {
+              "en": "Platform adaptation",
+              "zh": "适应新平台",
+              "why": "手机和操作系统都没换。"
+            },
+            {
+              "en": "Emergency repair",
+              "zh": "紧急修复",
+              "why": "不急，也没有故障。"
+            }
+          ],
+          "answer": 0,
+          "explain": "加**新功能** = enhancement。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n10",
+      "stem": {
+        "en": "A new team must change a system, but the people who wrote it have left. What is the first stage of change implementation about?",
+        "zh": "一个新团队要改一个系统，可是当初写它的人已经走了。实现改动的第一阶段是做什么？"
+      },
+      "options": [
+        {
+          "en": "Understanding how the program works",
+          "zh": "弄懂程序是怎么工作的",
+          "why": "对。**program understanding**，改的人不是原作者时特别重要。"
+        },
+        {
+          "en": "Writing the new code straight away",
+          "zh": "马上写新代码",
+          "why": "还没看懂就改，很可能改坏别的地方。"
+        },
+        {
+          "en": "Releasing the system to customers",
+          "zh": "把系统发布给客户",
+          "why": "发布在最后。"
+        },
+        {
+          "en": "Choosing a new programming language",
+          "zh": "选一种新的编程语言",
+          "why": "实现改动不是重写。"
+        }
+      ],
+      "answer": 0,
+      "explain": "要弄懂三样：程序**怎么组成**、**怎么实现功能**、改动会**影响**哪里。",
+      "pages": "12",
+      "topic": "实现改动"
+    },
+    {
+      "id": "q15",
+      "note": "n11",
+      "stem": {
+        "en": "Which situation is a good reason to make an urgent change without going through all the usual stages?",
+        "zh": "哪一种情况，可以不走完平常的所有阶段，就先做紧急修改？"
+      },
+      "options": [
+        {
+          "en": "A phone update suddenly stops the delivery app from opening.",
+          "zh": "手机更新以后，外卖 app 突然打不开了。",
+          "why": "对。**环境变了**，带来意外的后果。"
+        },
+        {
+          "en": "A manager would like a nicer colour on the home page.",
+          "zh": "经理想让首页的颜色好看一点。",
+          "why": "这个不急，走正常流程。"
+        },
+        {
+          "en": "The team plans to add a new report next year.",
+          "zh": "团队打算明年加一种新报表。",
+          "why": "明年的事，不急。"
+        },
+        {
+          "en": "A developer wants to make the code easier to read.",
+          "zh": "一位开发者想让代码更好读。",
+          "why": "代码能运行，这不是紧急的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 种情况：**严重故障**、**环境变了**出意外、**业务**要马上反应。手机系统更新属于第二种。",
+      "pages": "13",
+      "topic": "紧急修改",
+      "variants": [
+        {
+          "stem": {
+            "en": "A rival company releases a similar product, and the managers want an answer to it within days. Which kind of urgent change is this?",
+            "zh": "对手公司发布了一个类似的产品，经理们要在几天之内做出回应。这属于哪一种紧急修改？"
+          },
+          "options": [
+            {
+              "en": "A business change that needs a very rapid response",
+              "zh": "要马上反应的业务变化",
+              "why": "对。课件的例子就是对手出了产品（competing product）。"
+            },
+            {
+              "en": "A serious system fault that stops normal operation",
+              "zh": "让系统没法正常运行的严重故障",
+              "why": "自己的系统没有坏。"
+            },
+            {
+              "en": "An unexpected effect of a change in the environment",
+              "zh": "环境变化带来的意外后果",
+              "why": "environment 在这里指**系统运行的环境**，比如操作系统，不是市场环境。"
+            },
+            {
+              "en": "A routine change that can wait for the next release",
+              "zh": "可以等下一版的普通改动",
+              "why": "题干说几天之内，等不了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "对手、市场、新法规要求**马上反应** → business change。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n12",
+      "stem": {
+        "en": "How does the emergency repair process differ from the normal software evolution process?",
+        "zh": "紧急修复过程和正常的软件演化过程，差在哪？"
+      },
+      "options": [
+        {
+          "en": "The source code is analysed and modified directly.",
+          "zh": "直接分析、修改源代码。",
+          "why": "对。没有影响分析和发布计划，先解决眼前的问题。"
+        },
+        {
+          "en": "The requirements document is rewritten first.",
+          "zh": "先重写需求文档。",
+          "why": "紧急时**不**先改需求和设计。"
+        },
+        {
+          "en": "The change must wait for the next planned release.",
+          "zh": "改动要等下一个计划好的版本。",
+          "why": "等得了就不叫紧急了。"
+        },
+        {
+          "en": "The whole system is replaced with a new one.",
+          "zh": "整个系统换成新的。",
+          "why": "只改出问题的地方。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 步：**改动请求 → 分析源代码 → 改源代码 → 交出改好的系统**。",
+      "pages": "14",
+      "topic": "紧急修复"
+    },
+    {
+      "id": "q17",
+      "note": "n13",
+      "stem": {
+        "en": "Why is the transition from development to evolution seamless in agile methods?",
+        "zh": "在敏捷方法里，从开发到演化为什么是无缝的？"
+      },
+      "options": [
+        {
+          "en": "Agile development is incremental, so evolution just continues it.",
+          "zh": "敏捷开发是一点一点增加的，演化只是接着做。",
+          "why": "对。**incremental**，加上经常发新版。"
+        },
+        {
+          "en": "Agile teams never have to test the system again after the first release.",
+          "zh": "敏捷团队在第一版之后就不用再测系统了。",
+          "why": "**never** 太满。改动时自动回归测试特别有用。"
+        },
+        {
+          "en": "Agile projects do not accept changes after delivery.",
+          "zh": "敏捷项目交付后不接受改动。",
+          "why": "正好反了，改动可以写成新的 user story。"
+        },
+        {
+          "en": "Agile teams finish all the documents before coding.",
+          "zh": "敏捷团队在写代码前把文档都写完。",
+          "why": "这更像瀑布（plan-driven）。"
+        }
+      ],
+      "answer": 0,
+      "explain": "敏捷是**增量**的，演化就是开发的 **continuation**（继续）。",
+      "pages": "15",
+      "topic": "敏捷和演化"
+    },
+    {
+      "id": "q18",
+      "note": "n14",
+      "stem": {
+        "en": "After ten years of quick fixes, a program's structure is so tangled that a small change takes weeks. Which of Lehman's laws does this show?",
+        "zh": "改了十年，都是匆忙补上的，程序的结构乱成一团，一个小改动也要几星期。这说明 Lehman 的哪条定律？"
+      },
+      "options": [
+        {
+          "en": "Increasing complexity",
+          "zh": "复杂度增加",
+          "why": "对。说的是**结构**越改越复杂。"
+        },
+        {
+          "en": "Declining quality",
+          "zh": "质量下降",
+          "why": "也觉得它变差了，但质量那条说的是没跟着**环境**改。这里关键词是 **structure**。"
+        },
+        {
+          "en": "Continuing growth",
+          "zh": "持续增长",
+          "why": "增长说的是**功能**要不断加，用户才满意。"
+        },
+        {
+          "en": "Organizational stability",
+          "zh": "组织稳定",
+          "why": "稳定说的是开发**速度**差不多不变。题干有“花几星期”，但不是在比每年的速度。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看到 **structure** 变乱、越改越难 → **increasing complexity**，要另外花力气简化。",
+      "pages": "16–17",
+      "topic": "Lehman 定律",
+      "variants": [
+        {
+          "stem": {
+            "en": "Customers of a map app are happy only when useful functions are added again and again. Which of Lehman's laws does this show?",
+            "zh": "一个地图 app 的客户，只有不断加上有用的功能才会满意。这说明 Lehman 的哪条定律？"
+          },
+          "options": [
+            {
+              "en": "Continuing growth",
+              "zh": "持续增长",
+              "why": "对。**功能**要不断增加，用户才满意。"
+            },
+            {
+              "en": "Continuing change",
+              "zh": "持续变化",
+              "why": "变化那条说不改就**没用**了。这里说的是**加功能、满意**。"
+            },
+            {
+              "en": "Conservation of familiarity",
+              "zh": "保持熟悉",
+              "why": "这条说每一版的改动量差不多。"
+            },
+            {
+              "en": "Increasing complexity",
+              "zh": "复杂度增加",
+              "why": "这条说结构变复杂，题干没有提结构。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**functions added** + 用户 **happy** → continuing growth。"
+        },
+        {
+          "stem": {
+            "en": "A shop program is never modified, although the way people pay has changed. Nobody finds it useful any more. Which of Lehman's laws does this show?",
+            "zh": "一个商店程序从来没改过，可是人们付钱的方式变了。现在没人觉得它有用了。这说明 Lehman 的哪条定律？"
+          },
+          "options": [
+            {
+              "en": "Continuing change",
+              "zh": "持续变化",
+              "why": "对。真实在用的程序必须改，不然越来越**没用**。"
+            },
+            {
+              "en": "Increasing complexity",
+              "zh": "复杂度增加",
+              "why": "它从来没改过，结构不会因为改动变乱。"
+            },
+            {
+              "en": "Large program evolution",
+              "zh": "大程序演化",
+              "why": "这条说大程序会自己调节，每一版的数据差不多。"
+            },
+            {
+              "en": "Feedback system",
+              "zh": "反馈系统",
+              "why": "这条说要把演化当成反馈系统来看。"
+            }
+          ],
+          "answer": 0,
+          "explain": "不改 → 越来越没用（**less useful**）→ continuing change。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "gap",
+      "note": "n14",
+      "stem": {
+        "en": "Lehman's law of increasing ______ says that a program's structure gets harder to manage as the program evolves.",
+        "zh": "Lehman 的______增加定律说：程序不断演化，它的结构会越来越难管。"
+      },
+      "answers": [
+        "complexity"
+      ],
+      "max": 1,
+      "explain": "**increasing complexity**（复杂度增加）。",
+      "pages": "16–17",
+      "topic": "Lehman 定律"
+    },
+    {
+      "id": "q20",
+      "note": "n15",
+      "stem": {
+        "en": "A company doubles the number of developers on a large system, but the speed of development hardly changes. Which of Lehman's laws explains this?",
+        "zh": "一家公司把一个大系统的开发人数加了一倍，可是开发速度几乎没变。Lehman 的哪条定律能解释？"
+      },
+      "options": [
+        {
+          "en": "Organizational stability",
+          "zh": "组织稳定",
+          "why": "对。**开发速度**差不多不变，和投入的资源无关。"
+        },
+        {
+          "en": "Conservation of familiarity",
+          "zh": "保持熟悉",
+          "why": "也说“差不多不变”，但说的是**每一版改多少**，不是速度。"
+        },
+        {
+          "en": "Continuing growth",
+          "zh": "持续增长",
+          "why": "名字里有 growth，人数也变多了，但它说的是**功能**增长。"
+        },
+        {
+          "en": "Declining quality",
+          "zh": "质量下降",
+          "why": "题干没有提质量。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**速度**不变 → organizational **stability**；**每版改动量**不变 → conservation of **familiarity**。",
+      "trap": "两条都说“差不多不变”，先看清**什么**不变。",
+      "pages": "16–17",
+      "topic": "Lehman 定律",
+      "variants": [
+        {
+          "stem": {
+            "en": "Over many years, each release of a system changes the software by about the same amount. Which of Lehman's laws is this?",
+            "zh": "很多年来，一个系统的每一版对软件的改动量都差不多。这是 Lehman 的哪条定律？"
+          },
+          "options": [
+            {
+              "en": "Conservation of familiarity",
+              "zh": "保持熟悉",
+              "why": "对。**每一版的改动量**差不多。"
+            },
+            {
+              "en": "Organizational stability",
+              "zh": "组织稳定",
+              "why": "这条说的是开发**速度**。"
+            },
+            {
+              "en": "Continuing change",
+              "zh": "持续变化",
+              "why": "这条说不改就没用。"
+            },
+            {
+              "en": "Increasing complexity",
+              "zh": "复杂度增加",
+              "why": "这条说结构变复杂。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**each release** 改多少 → conservation of familiarity。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n16",
+      "stem": {
+        "en": "Why is a legacy system called a socio-technical system?",
+        "zh": "为什么说遗留系统是社会技术系统？"
+      },
+      "options": [
+        {
+          "en": "It includes business processes as well as hardware and software.",
+          "zh": "除了硬件和软件，它还包括业务过程。",
+          "why": "对。人怎么做事的**流程**也算在里面。"
+        },
+        {
+          "en": "It is used by people to talk with friends.",
+          "zh": "人们用它来和朋友聊天。",
+          "why": "看到 socio 就想到社交，是按字面联想。"
+        },
+        {
+          "en": "It was built by several companies.",
+          "zh": "它是几家公司一起做的。",
+          "why": "和谁做的没有关系。"
+        },
+        {
+          "en": "It runs only on modern hardware.",
+          "zh": "它只能在现代的硬件上运行。",
+          "why": "正好反了，它常常离不开**旧**硬件。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**socio-technical** = 技术（硬件、软件、库）+ 社会（业务过程、规定、人）。",
+      "trap": "socio 不是“社交网络”的意思。",
+      "pages": "18–19",
+      "topic": "遗留系统是什么"
+    },
+    {
+      "id": "q22",
+      "type": "gap",
+      "note": "n16",
+      "stem": {
+        "en": "An older system that relies on languages and technology no longer used for new development is called a ______ system.",
+        "zh": "靠的是现在做新系统时已经不用的语言和技术，这样的旧系统叫______系统。"
+      },
+      "answers": [
+        "legacy"
+      ],
+      "max": 1,
+      "explain": "**legacy system**（遗留系统）。",
+      "pages": "18–19",
+      "topic": "遗留系统是什么"
+    },
+    {
+      "id": "q23",
+      "note": "n18",
+      "stem": {
+        "en": "In a legacy system, which element sets limits on how the business may be carried out?",
+        "zh": "在遗留系统里，哪个部分限制了业务可以怎么做？"
+      },
+      "options": [
+        {
+          "en": "Business policies and rules",
+          "zh": "业务政策和规则",
+          "why": "对。规定该怎么做，也是**限制**（constraints）。"
+        },
+        {
+          "en": "Business processes",
+          "zh": "业务过程",
+          "why": "过程是**怎么做**的步骤，它受规则限制。"
+        },
+        {
+          "en": "Support software",
+          "zh": "支持软件",
+          "why": "支持软件是操作系统这类。"
+        },
+        {
+          "en": "Application data",
+          "zh": "应用数据",
+          "why": "数据是被处理的东西。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**rules** 管 **processes**：规则定限制，过程照着做。",
+      "trap": "两个都以 business 开头。看题目问的是“怎么做”还是“限制”。",
+      "pages": "25",
+      "topic": "遗留系统的 6 个部分"
+    },
+    {
+      "id": "q24",
+      "note": "n19",
+      "stem": {
+        "en": "A bank wants to replace its old loan system, but nobody has written down the rules inside its code. Why does this make replacement risky?",
+        "zh": "一家银行想换掉旧的贷款系统，可是代码里的规则从来没人写下来过。为什么这会让替换变得冒险？"
+      },
+      "options": [
+        {
+          "en": "Important business rules may be lost in the new system.",
+          "zh": "重要的业务规则可能在新系统里丢了。",
+          "why": "对。规则**藏在**旧系统里，又**没有文档**。"
+        },
+        {
+          "en": "The old hardware will stop working at once.",
+          "zh": "旧硬件会马上坏掉。",
+          "why": "题干没有提到硬件。"
+        },
+        {
+          "en": "The programming style will not be consistent.",
+          "zh": "编程风格会不统一。",
+          "why": "这是旧系统**难修改**的原因，不是难替换的原因。"
+        },
+        {
+          "en": "The users will refuse to use any computer.",
+          "zh": "用户会拒绝用任何电脑。",
+          "why": "没有这个说法，any 也太满。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 个原因之一：**undocumented business rules** embedded in the system。没写下来，做新系统的人就不知道。",
+      "pages": "26",
+      "topic": "为什么难替换"
+    },
+    {
+      "id": "q25",
+      "note": "n20",
+      "stem": {
+        "en": "Which of these makes a legacy system expensive to CHANGE, rather than risky to replace?",
+        "zh": "下面哪一项是遗留系统难“修改”的原因，而不是难“替换”的原因？"
+      },
+      "options": [
+        {
+          "en": "Few people still know its programming language.",
+          "zh": "现在会它那种编程语言的人很少。",
+          "why": "对。**obsolete language**，要改代码，先得找到会的人。"
+        },
+        {
+          "en": "The new system may be finished late.",
+          "zh": "新系统可能做不完。",
+          "why": "说的是**新系统**，这是替换的风险。"
+        },
+        {
+          "en": "The new system may cost more than planned.",
+          "zh": "新系统可能花得比计划多。",
+          "why": "也是在说**新系统**，属于替换的风险。"
+        },
+        {
+          "en": "The original specification may be incomplete.",
+          "zh": "原来的规格可能不完整。",
+          "why": "没有完整规格，就不知道新系统该做什么，是替换的原因。"
+        }
+      ],
+      "answer": 0,
+      "explain": "带 **new system** 的都在说替换；说**旧代码难懂、难找人**的，才是修改。",
+      "trap": "先看清题目问 change 还是 replace。",
+      "pages": "27",
+      "topic": "为什么难修改"
+    },
+    {
+      "id": "q26",
+      "note": "n21",
+      "stem": {
+        "en": "Which two things should decide the strategy for a legacy system?",
+        "zh": "该用哪两样来决定怎么处理一个遗留系统？"
+      },
+      "options": [
+        {
+          "en": "Its quality and its business value",
+          "zh": "它的质量和业务价值",
+          "why": "对。**system quality** 和 **business value**。"
+        },
+        {
+          "en": "Its age and its programming language",
+          "zh": "它的年龄和编程语言",
+          "why": "老不一定要扔。这两样只说明它旧。"
+        },
+        {
+          "en": "Its size and the number of developers",
+          "zh": "它的大小和开发人数",
+          "why": "不在课件说的两样里。"
+        },
+        {
+          "en": "Its price and the name of its supplier",
+          "zh": "它的价钱和供应商的名字",
+          "why": "也不是。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**两个**条件一起看：质量好不好、对业务重不重要。",
+      "pages": "28",
+      "topic": "4 种处理办法",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which strategy keeps the old system but transforms it so that it is easier to maintain?",
+            "zh": "哪一种办法留着旧系统，但把它改造得更好维护？"
+          },
+          "options": [
+            {
+              "en": "Re-engineer it",
+              "zh": "再工程",
+              "why": "对。**transform**，提高 **maintainability**。"
+            },
+            {
+              "en": "Scrap it",
+              "zh": "扔掉",
+              "why": "扔掉就不留了。"
+            },
+            {
+              "en": "Replace it",
+              "zh": "换掉",
+              "why": "换掉就是用新系统，旧的不留。"
+            },
+            {
+              "en": "Continue to maintain it",
+              "zh": "接着维护",
+              "why": "也留着旧系统，但只是照常修修补补，没有**改造**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**transform + maintainability** → re-engineering。"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "note": "n22",
+      "stem": {
+        "en": "A payroll system pays 5,000 workers every month. It crashes often and its code is a mess. No suitable product is on the market. What should the company do?",
+        "zh": "一个工资系统每个月给 5,000 名工人发钱。它常常崩溃，代码一团糟。市面上没有合适的产品。公司该怎么办？"
+      },
+      "options": [
+        {
+          "en": "Re-engineer the system",
+          "zh": "对系统做再工程",
+          "why": "对。**价值高**（每月发工资）、**质量低** → 再工程；没有合适的可换。"
+        },
+        {
+          "en": "Scrap the system",
+          "zh": "扔掉系统",
+          "why": "质量低不等于没用。扔掉了，工资就发不了。"
+        },
+        {
+          "en": "Continue normal maintenance",
+          "zh": "照常维护",
+          "why": "照常维护是给**质量高**的系统的。"
+        },
+        {
+          "en": "Leave the system as it is",
+          "zh": "放着不管",
+          "why": "常常崩溃又很重要，不能不管。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两步：**重要吗？**重要。**质量好吗？**不好。→ high value, low quality → **re-engineer**，或者有合适的就换。",
+      "trap": "题干里“常崩溃、代码乱”很显眼，容易直接选 scrap。先问重不重要。",
+      "pages": "29–30",
+      "topic": "四象限",
+      "variants": [
+        {
+          "stem": {
+            "en": "A club's old photo program is slow, full of errors, and almost nobody opens it. What should be done with it?",
+            "zh": "一个社团的旧照片程序又慢又多错，几乎没人打开。该怎么处理？"
+          },
+          "options": [
+            {
+              "en": "Scrap it",
+              "zh": "扔掉",
+              "why": "对。**价值低、质量低** → 扔掉。"
+            },
+            {
+              "en": "Re-engineer it",
+              "zh": "再工程",
+              "why": "再工程要花钱，用在不重要的系统上不值得。"
+            },
+            {
+              "en": "Continue normal maintenance",
+              "zh": "照常维护",
+              "why": "两样都高才照常维护。"
+            },
+            {
+              "en": "Replace it with a specially built system",
+              "zh": "专门做一个新系统来换它",
+              "why": "没人用的东西，不值得专门再做一个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "没人用 = 价值低；多错 = 质量低 → **scrap**。"
+        },
+        {
+          "stem": {
+            "en": "An online order system brings in most of a company's income, and it runs fast and rarely fails. What should the company do?",
+            "zh": "一个网上订单系统带来公司大部分的收入，而且运行快、很少出错。公司该怎么做？"
+          },
+          "options": [
+            {
+              "en": "Continue normal maintenance",
+              "zh": "照常维护",
+              "why": "对。**两样都高** → 照常维护，接着用。"
+            },
+            {
+              "en": "Re-engineer it",
+              "zh": "再工程",
+              "why": "质量已经很好，不用改造。"
+            },
+            {
+              "en": "Scrap it",
+              "zh": "扔掉",
+              "why": "它带来大部分收入，不能扔。"
+            },
+            {
+              "en": "Replace it with an off-the-shelf product",
+              "zh": "换成现成的产品",
+              "why": "换现成的是给**价值低、质量高**的系统考虑的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "价值高、质量高 → **normal maintenance**。"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "gap",
+      "note": "n22",
+      "stem": {
+        "en": "A legacy system with low quality and low business value should be ______.",
+        "zh": "质量低、业务价值也低的遗留系统，应该______。"
+      },
+      "answers": [
+        "scrapped"
+      ],
+      "max": 1,
+      "explain": "两样都低 → **scrapped**（扔掉）。",
+      "trap": "动词是 scrap，这里在 be 后面，要写成 **scrapped**，两个 p。",
+      "pages": "29–30",
+      "topic": "四象限"
+    }
+  ]
+}

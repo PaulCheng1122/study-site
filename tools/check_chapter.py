@@ -8,7 +8,7 @@ spec = importlib.util.spec_from_file_location("validate", SITE / "tools/validate
 V = importlib.util.module_from_spec(spec); spec.loader.exec_module(V)
 cid, chid = sys.argv[1], sys.argv[2]
 first, last = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1, int(sys.argv[3])) if len(sys.argv) > 3 else (None, None)
-n, v, q, longest = V.check_chapter(cid, {"id": chid})
+n, v, q, longest, _ = V.check_chapter(cid, {"id": chid})
 data = json.load(open(SITE / "content" / cid / f"{chid}.json", encoding="utf-8"))
 def span(s):
     out = set()

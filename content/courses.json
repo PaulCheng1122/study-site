@@ -56,6 +56,11 @@
           "name": "第 8 章",
           "zh": "软件测试",
           "en": "Software testing"
+        },
+        {
+          "name": "第 9 章",
+          "zh": "软件演化",
+          "en": "Software evolution"
         }
       ],
       "chapters": [
@@ -86,6 +91,13 @@
           "en": "Development Testing, Release Testing and User Testing",
           "zh": "单元 / 部件 / 系统测试、接口错误、发布测试、alpha / beta / 验收测试",
           "source": "Lecture 8，第 51–83 页"
+        },
+        {
+          "id": "ch09-1",
+          "label": "第 9 章 ①",
+          "en": "Software Evolution: Change, Evolution Processes and Legacy Systems",
+          "zh": "为什么要改软件、演化过程、Lehman 定律、遗留系统、四象限",
+          "source": "Lecture 9，第 1–30 页"
         }
       ]
     },
