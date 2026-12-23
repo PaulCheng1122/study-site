@@ -9,12 +9,14 @@ env.allowRemoteModels = false; env.useFSCache = false; env.localModelPath = proc
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), out = process.argv[3];
 const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'fp32', device: 'cpu' });
 
-// clearT：data 里的 t 念清楚。工具给美音标的是很轻的闪音 ɾ，常常听不见，换成 t
+// clearT：data 里的 t 念清楚。工具给美音标的是很轻的闪音 ɾ，常常听不见。
+// 只换成 t 不够：database 里还是念成 day-duh-base。要给 ta 加次重音 ˌ，t 才会送气，和英音一样清楚。
+// 试过不行的：前面加空格（有的词 day 和 ta 之间停两百多毫秒）、加主重音 ˈ（念成 day-TA-base）
 const read = tts.tokenizer;
 let clearT = false;
 tts.tokenizer = (p, o) => {
   if (!clearT) return read(p, o);
-  const q = p.replace(/(d[ˈˌ]?eɪ)ɾ[əɚ]/g, '$1tə'); // ɚ：后面跟着 r 时它会连读成 dater
+  const q = p.replace(/(d[ˈˌ]?eɪ)ɾ[əɚ]/g, '$1tˌə'); // ɚ：后面跟着 r 时它会连读成 dater
   if (q === p) throw new Error(`音标里没找到 data：${p}`);
   return read(q, o);
 };

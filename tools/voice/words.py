@@ -108,7 +108,7 @@ MADE = f'{ROOT}/audio/made.json'                    # 录好的每一段是照�
 
 def how(j):
     """这一段是照什么念的。念法变了，就知道要重录"""
-    return f"{j['voice']}: {j['text']}" + ('（t 念清楚）' if j.get('clearT') else '')
+    return f"{j['voice']}: {j['text']}" + ('（data 的 t 送气）' if j.get('clearT') else '')
 
 
 def missing():
