@@ -1002,6 +1002,51 @@
         "noticing"
       ],
       "zh": "注意到、察觉"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "category",
+      "forms": [
+        "categories"
+      ],
+      "zh": "类别"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "desktop",
+      "zh": "桌面电脑"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "device",
+      "zh": "设备"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "huge",
+      "zh": "巨大的"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "option",
+      "zh": "可以选的一项"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "proposal",
+      "zh": "提议、方案"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "style",
+      "zh": "风格、方式"
     }
   ],
   "questions": [

@@ -991,6 +991,71 @@
         "aggregating"
       ],
       "zh": "把很多条数据合起来算"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "core",
+      "zh": "核心"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "council",
+      "zh": "委员会、理事会"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "financial",
+      "zh": "财务的"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "intelligence",
+      "zh": "智能；情报"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "modem",
+      "zh": "调制解调器（上网用的设备）"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "period",
+      "zh": "一段时间"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "powerful",
+      "zh": "功能强的"
+    },
+    {
+      "id": "w30",
+      "en": "procedural",
+      "zh": "过程式的：要写出每一步怎么做"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "realistic",
+      "zh": "符合实际的"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "research",
+      "zh": "学术研究"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "unknown",
+      "zh": "不知道的"
     }
   ],
   "questions": [

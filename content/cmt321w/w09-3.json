@@ -1216,6 +1216,9 @@
       "id": "w02",
       "kind": "word",
       "en": "frequency",
+      "forms": [
+        "frequently"
+      ],
       "zh": "频率、多久一次"
     },
     {
@@ -1267,6 +1270,9 @@
       "id": "w10",
       "kind": "word",
       "en": "properly",
+      "forms": [
+        "proper"
+      ],
       "zh": "恰当地、得当地"
     },
     {
@@ -1738,6 +1744,289 @@
       "kind": "word",
       "en": "balanced",
       "zh": "平均的、不偏向一边的"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "active",
+      "zh": "用得多的、活跃的"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "algebra",
+      "zh": "代数",
+      "note": "relational algebra：关系代数，用一套运算来查数据"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "benefit",
+      "forms": [
+        "benefited",
+        "benefiting"
+      ],
+      "zh": "好处"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "capacity",
+      "forms": [
+        "capacities"
+      ],
+      "zh": "容量、能装多少"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "central",
+      "forms": [
+        "centrally"
+      ],
+      "zh": "中心的、集中在一处的"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "column",
+      "zh": "列"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "correctness",
+      "zh": "正确性"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "efficient",
+      "forms": [
+        "efficiently",
+        "efficiency"
+      ],
+      "zh": "效率高的",
+      "note": "名词 efficiency：效率"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "elsewhere",
+      "zh": "在别的地方"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "employee",
+      "zh": "员工"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "equal",
+      "zh": "相等的"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "horizontal",
+      "forms": [
+        "horizontally"
+      ],
+      "zh": "横向的、水平的"
+    },
+    {
+      "id": "w73",
+      "en": "locality",
+      "zh": "局部性：数据离用它的地方近"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "main",
+      "forms": [
+        "mainly"
+      ],
+      "zh": "主要的"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "mass",
+      "zh": "大量的"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "member",
+      "zh": "成员"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "modularity",
+      "zh": "模块化：分成一块一块"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "natural",
+      "zh": "自然的"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "necessary",
+      "zh": "必要的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "original",
+      "forms": [
+        "originally"
+      ],
+      "zh": "原来的"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "piece",
+      "zh": "一块、一片"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "poor",
+      "forms": [
+        "poorly"
+      ],
+      "zh": "差的、不好的"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "position",
+      "zh": "位置；职位"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "reason",
+      "zh": "原因、理由"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "resource",
+      "zh": "资源"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "right",
+      "forms": [
+        "rights"
+      ],
+      "zh": "对的；权利",
+      "note": "access rights：访问权限"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "row",
+      "zh": "行"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "rule",
+      "zh": "规则"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "salary",
+      "forms": [
+        "salaries"
+      ],
+      "zh": "工资"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "selective",
+      "zh": "有选择的"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "special",
+      "zh": "特殊的"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "strategy",
+      "forms": [
+        "strategies"
+      ],
+      "zh": "策略"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "subject",
+      "zh": "主题"
+    },
+    {
+      "id": "w94",
+      "kind": "word",
+      "en": "technique",
+      "zh": "技巧、手法"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "terminology",
+      "forms": [
+        "terminologies"
+      ],
+      "zh": "术语、行话"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "type",
+      "zh": "类型"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "unit",
+      "zh": "单位、单元"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "usage",
+      "zh": "使用情况"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "vertical",
+      "forms": [
+        "vertically"
+      ],
+      "zh": "纵向的、垂直的"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "against",
+      "zh": "对着、和……比"
     }
   ],
   "questions": [

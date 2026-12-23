@@ -931,6 +931,9 @@
       "id": "w02",
       "kind": "word",
       "en": "entity",
+      "forms": [
+        "entities"
+      ],
       "zh": "实体、一个整体"
     },
     {
@@ -1315,7 +1318,8 @@
       "en": "succeed",
       "forms": [
         "succeeded",
-        "succeeding"
+        "succeeding",
+        "successfully"
       ],
       "zh": "成功"
     },
@@ -1338,6 +1342,125 @@
         "counting"
       ],
       "zh": "数一数有几个"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "alternative",
+      "zh": "另一种选择"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "among",
+      "zh": "在……当中"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "aspect",
+      "zh": "（事情的）一个方面"
+    },
+    {
+      "id": "w52",
+      "en": "atomic",
+      "zh": "不能再拆的：要么全做，要么全不做"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "aware",
+      "zh": "知道的、意识到的"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "currently",
+      "zh": "目前、现在"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "detail",
+      "forms": [
+        "details"
+      ],
+      "zh": "细节"
+    },
+    {
+      "id": "w56",
+      "en": "durable",
+      "zh": "持久的：存下来就不会丢"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "final",
+      "forms": [
+        "finally"
+      ],
+      "zh": "最后的"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "general",
+      "zh": "一般的、笼统的"
+    },
+    {
+      "id": "w59",
+      "en": "isolation",
+      "zh": "隔离性：事务之间互不干扰"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "operator",
+      "zh": "运算符"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "permanently",
+      "zh": "永久地"
+    },
+    {
+      "id": "w62",
+      "en": "serial",
+      "forms": [
+        "serially"
+      ],
+      "zh": "串行的：一个做完再做下一个"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "simply",
+      "zh": "只是、简单地"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "as soon as",
+      "zh": "一……就"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "task",
+      "zh": "任务"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "therefore",
+      "zh": "因此"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "various",
+      "zh": "各种各样的"
     }
   ],
   "questions": [

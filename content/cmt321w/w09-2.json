@@ -1040,6 +1040,129 @@
         "meaning"
       ],
       "zh": "意思是、说明"
+    },
+    {
+      "id": "w41",
+      "en": "catalog",
+      "forms": [
+        "catalogue"
+      ],
+      "zh": "目录：记着数据放在哪、长什么样"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "conceptual",
+      "zh": "概念层面的"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "directly",
+      "zh": "直接地"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "environment",
+      "zh": "环境"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "fully",
+      "zh": "完全地"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "function",
+      "zh": "函数；功能"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "global",
+      "forms": [
+        "globally"
+      ],
+      "zh": "全局的：涉及所有站点"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "instead of",
+      "forms": [
+        "instead"
+      ],
+      "zh": "代替、而不是"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "level",
+      "zh": "级别、层次"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "major",
+      "zh": "重大的、主要的"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "object",
+      "zh": "对象"
+    },
+    {
+      "id": "w52",
+      "en": "object-oriented",
+      "forms": [
+        "object-orientation",
+        "object orientation"
+      ],
+      "zh": "面向对象的"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "pair",
+      "zh": "一对"
+    },
+    {
+      "id": "w54",
+      "en": "relational",
+      "zh": "关系型的：用表来存数据的"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "relationship",
+      "zh": "联系、关系（两样东西之间）"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "tax",
+      "zh": "税"
+    },
+    {
+      "id": "w57",
+      "en": "transaction",
+      "zh": "事务：一组操作，要么全做，要么全不做"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "version",
+      "zh": "版本"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "whole",
+      "zh": "整个、全部的"
     }
   ],
   "questions": [

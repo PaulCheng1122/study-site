@@ -760,7 +760,9 @@
       "id": "t12",
       "en": "transparency",
       "forms": [
-        "transparent"
+        "transparent",
+        "transparently",
+        "transparencies"
       ],
       "zh": "透明性",
       "note": "把分布的细节对用户藏起来，不是“看得见”"
@@ -1213,6 +1215,9 @@
       "id": "w41",
       "kind": "word",
       "en": "organizational",
+      "forms": [
+        "organisational"
+      ],
       "zh": "组织的"
     },
     {
@@ -1980,6 +1985,418 @@
         "securing"
       ],
       "zh": "安全的；保护好"
+    },
+    {
+      "id": "w117",
+      "kind": "word",
+      "en": "account",
+      "forms": [
+        "accounts"
+      ],
+      "zh": "账户",
+      "note": "take account of A：把 A 考虑进去"
+    },
+    {
+      "id": "w118",
+      "kind": "word",
+      "en": "alone",
+      "zh": "单独、只靠自己"
+    },
+    {
+      "id": "w119",
+      "kind": "word",
+      "en": "amount",
+      "zh": "数量、金额"
+    },
+    {
+      "id": "w120",
+      "kind": "word",
+      "en": "application",
+      "zh": "应用、应用程序"
+    },
+    {
+      "id": "w121",
+      "kind": "word",
+      "en": "certain",
+      "zh": "某个、某些"
+    },
+    {
+      "id": "w122",
+      "en": "cluster",
+      "zh": "集群：几台机器连在一起用"
+    },
+    {
+      "id": "w123",
+      "kind": "word",
+      "en": "common",
+      "forms": [
+        "commonly"
+      ],
+      "zh": "共同的；常见的"
+    },
+    {
+      "id": "w124",
+      "kind": "word",
+      "en": "complex",
+      "zh": "复杂的"
+    },
+    {
+      "id": "w125",
+      "kind": "word",
+      "en": "correct",
+      "forms": [
+        "correctly"
+      ],
+      "zh": "正确的"
+    },
+    {
+      "id": "w126",
+      "kind": "word",
+      "en": "designer",
+      "zh": "设计的人"
+    },
+    {
+      "id": "w127",
+      "kind": "word",
+      "en": "developer",
+      "zh": "开发人员"
+    },
+    {
+      "id": "w128",
+      "kind": "word",
+      "en": "disk",
+      "zh": "磁盘"
+    },
+    {
+      "id": "w129",
+      "kind": "word",
+      "en": "entire",
+      "forms": [
+        "entirely"
+      ],
+      "zh": "整个的"
+    },
+    {
+      "id": "w130",
+      "kind": "word",
+      "en": "exactly",
+      "zh": "正好、一点不差"
+    },
+    {
+      "id": "w131",
+      "kind": "word",
+      "en": "experience",
+      "forms": [
+        "experienced"
+      ],
+      "zh": "经验"
+    },
+    {
+      "id": "w132",
+      "kind": "word",
+      "en": "extra",
+      "zh": "额外的"
+    },
+    {
+      "id": "w133",
+      "kind": "word",
+      "en": "following",
+      "zh": "下面这些、接下来的"
+    },
+    {
+      "id": "w134",
+      "kind": "word",
+      "en": "goal",
+      "zh": "要达到的目标"
+    },
+    {
+      "id": "w135",
+      "kind": "word",
+      "en": "industry",
+      "forms": [
+        "industries"
+      ],
+      "zh": "行业"
+    },
+    {
+      "id": "w136",
+      "en": "integrity",
+      "zh": "完整性：数据正确、不自相矛盾"
+    },
+    {
+      "id": "w137",
+      "kind": "word",
+      "en": "item",
+      "zh": "一项、一个数据项"
+    },
+    {
+      "id": "w138",
+      "kind": "word",
+      "en": "local",
+      "forms": [
+        "locally"
+      ],
+      "zh": "本地的：只在一个站点"
+    },
+    {
+      "id": "w139",
+      "kind": "word",
+      "en": "logical",
+      "forms": [
+        "logically"
+      ],
+      "zh": "逻辑上的"
+    },
+    {
+      "id": "w140",
+      "kind": "word",
+      "en": "loosely",
+      "zh": "松散地"
+    },
+    {
+      "id": "w141",
+      "kind": "word",
+      "en": "memory",
+      "zh": "内存"
+    },
+    {
+      "id": "w142",
+      "kind": "word",
+      "en": "multiple",
+      "zh": "好几个的"
+    },
+    {
+      "id": "w143",
+      "kind": "word",
+      "en": "necessarily",
+      "zh": "一定、必然",
+      "note": "not necessarily：不一定"
+    },
+    {
+      "id": "w144",
+      "kind": "word",
+      "en": "network",
+      "forms": [
+        "networking"
+      ],
+      "zh": "网络"
+    },
+    {
+      "id": "w145",
+      "kind": "word",
+      "en": "no longer",
+      "zh": "不再"
+    },
+    {
+      "id": "w146",
+      "kind": "word",
+      "en": "on its own",
+      "forms": [
+        "on their own"
+      ],
+      "zh": "靠自己、独自"
+    },
+    {
+      "id": "w147",
+      "kind": "word",
+      "en": "one another",
+      "forms": [
+        "each other"
+      ],
+      "zh": "互相"
+    },
+    {
+      "id": "w148",
+      "kind": "word",
+      "en": "operation",
+      "zh": "操作、运算"
+    },
+    {
+      "id": "w149",
+      "kind": "word",
+      "en": "organization",
+      "forms": [
+        "organisation"
+      ],
+      "zh": "公司、机构"
+    },
+    {
+      "id": "w150",
+      "kind": "word",
+      "en": "parallel",
+      "forms": [
+        "in parallel"
+      ],
+      "zh": "几件事一起做的",
+      "note": "in parallel：同时做"
+    },
+    {
+      "id": "w151",
+      "kind": "word",
+      "en": "past",
+      "zh": "过去的；超过"
+    },
+    {
+      "id": "w152",
+      "kind": "word",
+      "en": "perhaps",
+      "zh": "也许"
+    },
+    {
+      "id": "w153",
+      "kind": "word",
+      "en": "physical",
+      "forms": [
+        "physically"
+      ],
+      "zh": "物理上的、实际存放的"
+    },
+    {
+      "id": "w154",
+      "kind": "word",
+      "en": "point",
+      "zh": "点；某个程度"
+    },
+    {
+      "id": "w155",
+      "kind": "word",
+      "en": "possible",
+      "forms": [
+        "possibly"
+      ],
+      "zh": "可能的、做得到的"
+    },
+    {
+      "id": "w156",
+      "kind": "word",
+      "en": "principle",
+      "zh": "原则"
+    },
+    {
+      "id": "w157",
+      "kind": "word",
+      "en": "product",
+      "zh": "产品"
+    },
+    {
+      "id": "w158",
+      "kind": "word",
+      "en": "security",
+      "zh": "安全"
+    },
+    {
+      "id": "w159",
+      "kind": "word",
+      "en": "service",
+      "zh": "服务"
+    },
+    {
+      "id": "w160",
+      "kind": "word",
+      "en": "several",
+      "zh": "好几个"
+    },
+    {
+      "id": "w161",
+      "kind": "word",
+      "en": "single",
+      "zh": "单个的"
+    },
+    {
+      "id": "w162",
+      "kind": "word",
+      "en": "specific",
+      "forms": [
+        "specifically"
+      ],
+      "zh": "具体的、特定的"
+    },
+    {
+      "id": "w163",
+      "kind": "word",
+      "en": "staff",
+      "zh": "员工（总称）"
+    },
+    {
+      "id": "w164",
+      "kind": "word",
+      "en": "standard",
+      "zh": "标准"
+    },
+    {
+      "id": "w165",
+      "kind": "word",
+      "en": "statement",
+      "zh": "说法；语句"
+    },
+    {
+      "id": "w166",
+      "kind": "word",
+      "en": "structure",
+      "zh": "结构"
+    },
+    {
+      "id": "w167",
+      "kind": "word",
+      "en": "technology",
+      "forms": [
+        "technologies"
+      ],
+      "zh": "技术"
+    },
+    {
+      "id": "w168",
+      "kind": "word",
+      "en": "tightly",
+      "zh": "紧密地"
+    },
+    {
+      "id": "w169",
+      "kind": "word",
+      "en": "together",
+      "zh": "一起、合起来"
+    },
+    {
+      "id": "w170",
+      "kind": "word",
+      "en": "toward",
+      "forms": [
+        "towards"
+      ],
+      "zh": "朝着"
+    },
+    {
+      "id": "w171",
+      "kind": "word",
+      "en": "uncontrolled",
+      "zh": "没人管的、不受控制的"
+    },
+    {
+      "id": "w172",
+      "kind": "word",
+      "en": "versus",
+      "forms": [
+        "vs"
+      ],
+      "zh": "和……对比"
+    },
+    {
+      "id": "w173",
+      "kind": "word",
+      "en": "whenever",
+      "zh": "每当、只要"
+    },
+    {
+      "id": "w174",
+      "kind": "word",
+      "en": "whether",
+      "zh": "是否"
+    },
+    {
+      "id": "w175",
+      "kind": "word",
+      "en": "within",
+      "zh": "在……以内"
     }
   ],
   "questions": [

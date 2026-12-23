@@ -1478,6 +1478,9 @@
       "id": "w14",
       "kind": "word",
       "en": "figures",
+      "forms": [
+        "figure"
+      ],
       "zh": "数字、数据"
     },
     {
@@ -1948,6 +1951,219 @@
         "understanding"
       ],
       "zh": "看懂、明白"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "administration",
+      "zh": "日常的管理工作"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "analytical",
+      "zh": "做分析用的"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "basis",
+      "forms": [
+        "bases"
+      ],
+      "zh": "依据、标准",
+      "note": "on a regular basis：定期"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "corporate",
+      "zh": "整个公司的"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "detailed",
+      "zh": "详细的"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "dimensional",
+      "zh": "和维度有关的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "ease",
+      "forms": [
+        "eased",
+        "easing"
+      ],
+      "zh": "减轻、缓解；容易"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "empty",
+      "zh": "空的"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "encoding",
+      "zh": "编码：换成代号来存"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "entry",
+      "forms": [
+        "entries"
+      ],
+      "zh": "录入、输入"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "field",
+      "zh": "（表里的）字段"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "firm",
+      "zh": "公司、商行",
+      "note": "这里是名词，不是“坚固的”"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "heading",
+      "zh": "标题"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "investment",
+      "zh": "投资"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "legacy",
+      "zh": "老旧的、以前留下来的"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "maximum",
+      "zh": "最大值、上限"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "operational",
+      "zh": "日常业务用的"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "pattern",
+      "zh": "规律、模式"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "per",
+      "zh": "每"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "personal",
+      "zh": "个人的"
+    },
+    {
+      "id": "w94",
+      "en": "profiling",
+      "zh": "摸清数据的特点"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "project",
+      "zh": "项目、工程"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "purpose",
+      "zh": "目的、用途"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "quality",
+      "zh": "质量"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "real-time",
+      "forms": [
+        "in real time",
+        "real time"
+      ],
+      "zh": "实时的：马上就能用"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "reasonable",
+      "zh": "合理的"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "regular",
+      "zh": "定期的、固定的"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "source",
+      "zh": "数据从哪里来、出处"
+    },
+    {
+      "id": "w102",
+      "kind": "word",
+      "en": "strange",
+      "zh": "奇怪的"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "supplier",
+      "zh": "供货商"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "valid",
+      "zh": "有效的、能算数的"
+    },
+    {
+      "id": "w105",
+      "kind": "word",
+      "en": "warehouse",
+      "zh": "仓库（这里指数据仓库）"
+    },
+    {
+      "id": "w106",
+      "kind": "word",
+      "en": "dirty",
+      "zh": "脏的：有错误的"
     }
   ],
   "questions": [

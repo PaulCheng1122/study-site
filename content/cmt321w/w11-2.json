@@ -1698,6 +1698,232 @@
         "winning"
       ],
       "zh": "赢得"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "address",
+      "forms": [
+        "addresses"
+      ],
+      "zh": "地址"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "advanced",
+      "zh": "高级的"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "alphabetical",
+      "zh": "按字母顺序的"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "business",
+      "zh": "业务、公司的事"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "closely",
+      "zh": "紧紧地、密切地"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "commercial",
+      "zh": "市面上卖的、商用的"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "competitor",
+      "zh": "竞争对手"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "creator",
+      "zh": "创建它的人"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "de facto",
+      "zh": "事实上的：没人规定，但大家都在用"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "fold",
+      "zh": "……倍",
+      "note": "30-fold：30 倍"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "for ever",
+      "zh": "永远"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "freely",
+      "zh": "随意地、不受限制"
+    },
+    {
+      "id": "w62",
+      "en": "generic",
+      "zh": "泛指这一类的、通用的"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "greatly",
+      "zh": "大大地"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "hardly",
+      "zh": "几乎不",
+      "note": "不是“努力地”"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "interface",
+      "zh": "接口：两边打交道的地方"
+    },
+    {
+      "id": "w66",
+      "en": "invariant",
+      "zh": "不变的规则：改的时候不能破坏"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "issue",
+      "zh": "问题、要解决的事"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "mostly",
+      "zh": "大多、大部分"
+    },
+    {
+      "id": "w69",
+      "en": "multilevel",
+      "zh": "多层的"
+    },
+    {
+      "id": "w70",
+      "en": "multiversion",
+      "zh": "多个版本的"
+    },
+    {
+      "id": "w71",
+      "en": "navigational",
+      "zh": "导航式的：顺着引用一个一个走"
+    },
+    {
+      "id": "w72",
+      "en": "nested",
+      "zh": "嵌套的：一个套着一个"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "object level",
+      "forms": [
+        "object-level"
+      ],
+      "zh": "对象这一层的"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "page",
+      "zh": "页：存储里的一小块"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "private",
+      "zh": "私有的：只有自己能用"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "programmer",
+      "zh": "程序员"
+    },
+    {
+      "id": "w77",
+      "en": "specialization",
+      "forms": [
+        "specialisation"
+      ],
+      "zh": "特化：分出更具体的子类"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "study",
+      "forms": [
+        "studied",
+        "studies",
+        "studying"
+      ],
+      "zh": "研究"
+    },
+    {
+      "id": "w79",
+      "en": "transient",
+      "zh": "临时的、不长久的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "trouble",
+      "zh": "麻烦"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "unlike",
+      "zh": "不像"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "weak",
+      "forms": [
+        "weakness",
+        "weaknesses"
+      ],
+      "zh": "弱的",
+      "note": "名词 weakness：弱点"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "grade",
+      "zh": "等级、级别"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "strong",
+      "forms": [
+        "strongly"
+      ],
+      "zh": "强的"
     }
   ],
   "questions": [

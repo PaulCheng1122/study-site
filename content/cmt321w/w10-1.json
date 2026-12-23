@@ -1405,6 +1405,109 @@
         "finding out"
       ],
       "zh": "查清楚"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "in addition to",
+      "zh": "除了……以外，还有"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "buffer",
+      "zh": "缓冲区：内存里临时放数据的地方"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "choice",
+      "zh": "选择、选项"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "complicated",
+      "zh": "复杂、难弄的"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "computational",
+      "zh": "计算方面的"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "contents",
+      "zh": "里面的内容"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "exclusive",
+      "zh": "独占的：只给一个用，不让别人用"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "keyword",
+      "zh": "关键词"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "layer",
+      "zh": "层（一层叠一层）"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "normally",
+      "zh": "通常、正常情况下"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "particular",
+      "forms": [
+        "particularly"
+      ],
+      "zh": "某个特定的"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "primary",
+      "zh": "最主要的、第一位的"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "relatively",
+      "zh": "相对来说、比较"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "rest",
+      "zh": "剩下的部分"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "state",
+      "zh": "状态"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "forward",
+      "forms": [
+        "forwarded",
+        "forwarding"
+      ],
+      "zh": "转发给别人"
     }
   ],
   "questions": [

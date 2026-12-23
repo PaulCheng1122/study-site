@@ -1128,6 +1128,9 @@
       "id": "w01",
       "kind": "word",
       "en": "hierarchy",
+      "forms": [
+        "hierarchies"
+      ],
       "zh": "层次结构、一层管一层"
     },
     {
@@ -1219,7 +1222,8 @@
       "kind": "word",
       "en": "dependence",
       "forms": [
-        "dependent"
+        "dependent",
+        "dependencies"
       ],
       "zh": "依赖"
     },
@@ -1440,7 +1444,8 @@
         "optimizing",
         "optimising",
         "optimisation",
-        "optimization"
+        "optimization",
+        "optimizer"
       ],
       "zh": "优化：找更快更省的做法"
     },
@@ -1496,6 +1501,118 @@
         "carrying"
       ],
       "zh": "带着"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "best-known",
+      "zh": "最出名的"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "definitely",
+      "zh": "肯定、一定"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "detector",
+      "zh": "检测器：专门查问题的程序"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "graph",
+      "zh": "图：由点和线组成"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "highly",
+      "zh": "非常、高度地"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "individual",
+      "forms": [
+        "individually"
+      ],
+      "zh": "单个的、各自的"
+    },
+    {
+      "id": "w52",
+      "en": "localisation",
+      "forms": [
+        "localization"
+      ],
+      "zh": "本地化、定位到具体站点"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "method",
+      "zh": "方法：对象能做的操作；办法"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "output",
+      "forms": [
+        "outputs"
+      ],
+      "zh": "输出"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "plus",
+      "zh": "加上"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "previous",
+      "forms": [
+        "previously"
+      ],
+      "zh": "之前的、上一个"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "reply",
+      "forms": [
+        "replied",
+        "replies",
+        "replying"
+      ],
+      "zh": "回复"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "sender",
+      "zh": "发送的一方"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "space",
+      "zh": "空间"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "topic",
+      "zh": "话题"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "value",
+      "zh": "值"
     }
   ],
   "questions": [

@@ -1192,6 +1192,90 @@
       "kind": "word",
       "en": "given",
       "zh": "指定的、给定的；被给"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "analyst",
+      "zh": "分析人员"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "billion",
+      "zh": "十亿"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "complaint",
+      "zh": "抱怨、批评"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "document",
+      "zh": "文件、文档"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "knowledge",
+      "zh": "知识"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "multiuser",
+      "zh": "很多人同时用的"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "probably",
+      "zh": "大概、多半"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "procedure",
+      "zh": "一套步骤、过程"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "public",
+      "zh": "公开的"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "pure",
+      "zh": "纯粹的"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "supporter",
+      "zh": "支持的人"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "tool",
+      "zh": "工具"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "total",
+      "zh": "总共的、总数"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "market",
+      "zh": "市场"
     }
   ],
   "questions": [

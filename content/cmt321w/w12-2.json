@@ -1724,6 +1724,9 @@
       "id": "w44",
       "kind": "word",
       "en": "independent",
+      "forms": [
+        "independence"
+      ],
       "zh": "独立的"
     },
     {
@@ -1807,6 +1810,91 @@
       "kind": "word",
       "en": "subject matter",
       "zh": "讲的内容、主题"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "diagram",
+      "zh": "图、示意图"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "enterprise",
+      "zh": "企业、大公司"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "extremely",
+      "zh": "极其、非常"
+    },
+    {
+      "id": "w57",
+      "en": "generalized",
+      "zh": "一般化的、通用化的"
+    },
+    {
+      "id": "w58",
+      "en": "latency",
+      "zh": "延迟：从产生到能用隔了多久"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "likely",
+      "zh": "很可能"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "owner",
+      "zh": "拥有它的人"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "partly",
+      "zh": "一部分地"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "partner",
+      "zh": "合作的一方、另一半"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "shipper",
+      "zh": "送货的公司"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "technical",
+      "forms": [
+        "technically"
+      ],
+      "zh": "技术上的"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "constellation",
+      "zh": "星座：好几颗星连在一起"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "clean",
+      "zh": "干净的：没有错误的"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "chance",
+      "zh": "机会；可能性"
     }
   ],
   "questions": [

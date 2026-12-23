@@ -970,6 +970,9 @@
       "id": "w06",
       "kind": "word",
       "en": "redundancy",
+      "forms": [
+        "redundancies"
+      ],
       "zh": "冗余、多余的重复"
     },
     {
@@ -1041,7 +1044,8 @@
       "forms": [
         "declared",
         "declares",
-        "declaring"
+        "declaring",
+        "declaration"
       ],
       "zh": "声明"
     },
@@ -1194,6 +1198,170 @@
       "en": "viewed",
       "zh": "被看作",
       "note": "be viewed as A：被看作 A"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "according to",
+      "zh": "按照、根据"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "area",
+      "zh": "方面、领域；地区"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "arrow",
+      "zh": "箭头"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "beyond",
+      "zh": "超出、在……之外"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "character",
+      "zh": "字符"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "class",
+      "zh": "类：同一种对象的模板"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "collective",
+      "zh": "总的、合在一起的"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "direction",
+      "zh": "方向"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "feature",
+      "zh": "特点、功能"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "format",
+      "zh": "格式"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "functional",
+      "zh": "函数式的；功能上的"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "headed",
+      "zh": "带箭头的",
+      "note": "double-headed：双箭头"
+    },
+    {
+      "id": "w46",
+      "en": "impedance",
+      "zh": "阻抗（电学的词，这里只是打比方）"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "integer",
+      "zh": "整数"
+    },
+    {
+      "id": "w48",
+      "en": "inverse",
+      "zh": "反过来的"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "multi-valued",
+      "zh": "一个属性有好几个值的"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "programming",
+      "zh": "编程"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "real-world",
+      "zh": "现实世界的"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "role",
+      "zh": "角色、作用"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "string",
+      "zh": "字符串"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "suitability",
+      "zh": "合不合适"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "sum",
+      "zh": "总和"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "supervisor",
+      "zh": "主管"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "threshold",
+      "zh": "门槛、最低要求"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "traditional",
+      "forms": [
+        "traditionally"
+      ],
+      "zh": "传统的"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "underneath",
+      "zh": "在底下"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "key",
+      "zh": "键：用来认出或连接一行数据的列"
     }
   ],
   "questions": [
