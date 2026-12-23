@@ -34,6 +34,10 @@ AS_IS = {'API', 'SQL', 'DBMS', 'CPU', 'WFG', 'BSD', 'GNU', 'EC'}
 WHOLE = {'coordinate': 'coordinayt', 'moderate': 'moderayt', 'increase': 'inkrease', 'insert': 'insurt'}
 
 
+# 美音把 data 的 t 念得太轻，distributed database 听着像 dear base。这些要把 t 念清楚（rec.mjs 里换音标）
+CLEAR_T = re.compile(r'data', re.I)
+
+
 def spoken(t):
     if norm(t) in WHOLE:
         return WHOLE[norm(t)]
@@ -91,12 +95,20 @@ def jobs():
     out = []
     for t in sorted(words.values(), key=norm):
         for k, v in VOICE.items():
-            out.append({'id': f'{k}/{slug(t)}', 'voice': v, 'text': spoken(t), 'speed': SPEED['word']})
+            j = {'id': f'{k}/{slug(t)}', 'voice': v, 'text': spoken(t), 'speed': SPEED['word']}
+            if k == 'us' and CLEAR_T.search(j['text']):
+                j['clearT'] = True
+            out.append(j)
     out += [{'id': i, 'voice': v, 'text': t, 'speed': SPEED['line']} for i, t, v in lines]
     return out
 
 
 MADE = f'{ROOT}/audio/made.json'                    # 录好的每一段是照什么念的
+
+
+def how(j):
+    """这一段是照什么念的。念法变了，就知道要重录"""
+    return f"{j['voice']}: {j['text']}" + ('（t 念清楚）' if j.get('clearT') else '')
 
 
 def missing():
@@ -105,11 +117,11 @@ def missing():
     if os.path.exists(MADE):
         with open(MADE, encoding='utf-8') as fp:
             made = json.load(fp)
-    return [j for j in jobs() if made.get(j['id']) != f"{j['voice']}: {j['text']}" or not os.path.exists(f"{ROOT}/audio/{j['id']}.mp3")]
+    return [j for j in jobs() if made.get(j['id']) != how(j) or not os.path.exists(f"{ROOT}/audio/{j['id']}.mp3")]
 
 
 def done():
-    made = {j['id']: f"{j['voice']}: {j['text']}" for j in jobs() if os.path.exists(f"{ROOT}/audio/{j['id']}.mp3")}
+    made = {j['id']: how(j) for j in jobs() if os.path.exists(f"{ROOT}/audio/{j['id']}.mp3")}
     with open(MADE, 'w', encoding='utf-8') as fp:
         json.dump(made, fp, ensure_ascii=False, indent=0, sort_keys=True)
 

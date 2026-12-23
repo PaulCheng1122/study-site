@@ -1,5 +1,5 @@
 // 照任务单录音，由 record.sh 调用（断网、只能写 out/）。用法：node rec.mjs 任务.json 输出文件夹
-// 任务 = [{ id, voice, text, speed }]，录好的是 wav：去掉头尾空白，音量调成一样大
+// 任务 = [{ id, voice, text, speed, clearT }]，录好的是 wav：去掉头尾空白，音量调成一样大
 import fs from 'node:fs';
 import path from 'node:path';
 import { env, RawAudio } from '@huggingface/transformers';
@@ -8,6 +8,16 @@ import { KokoroTTS } from 'kokoro-js';
 env.allowRemoteModels = false; env.useFSCache = false; env.localModelPath = process.env.MODEL;
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), out = process.argv[3];
 const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'fp32', device: 'cpu' });
+
+// clearT：data 里的 t 念清楚。工具给美音标的是很轻的闪音 ɾ，常常听不见，换成 t
+const read = tts.tokenizer;
+let clearT = false;
+tts.tokenizer = (p, o) => {
+  if (!clearT) return read(p, o);
+  const q = p.replace(/(d[ˈˌ]?eɪ)ɾ[əɚ]/g, '$1tə'); // ɚ：后面跟着 r 时它会连读成 dater
+  if (q === p) throw new Error(`音标里没找到 data：${p}`);
+  return read(q, o);
+};
 
 function tidy(a, rate) {
   const w = Math.round(rate * 0.01), loud = [];
@@ -28,6 +38,7 @@ for (const j of jobs) {
   if (!fs.existsSync(f)) {
     fs.mkdirSync(path.dirname(f), { recursive: true });
     try {
+      clearT = !!j.clearT;
       const a = await tts.generate(j.text, { voice: j.voice, speed: j.speed });
       fs.writeFileSync(f, Buffer.from(new RawAudio(tidy(a.audio, a.sampling_rate), a.sampling_rate).toWav()));
     } catch (e) { console.log('没录成', j.id, e.message); }

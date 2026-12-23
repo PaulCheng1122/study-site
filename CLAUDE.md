@@ -277,7 +277,7 @@ sh tools/voice/record.sh         # 录，放进 audio/
 
 - 用的是开源模型 Kokoro（Apache 2.0，录出来的可以公开放）。第一次跑要下载约 750 MB，**先问用户能不能下载**；只从 npm 官方和 Hugging Face 下，核对签名和指纹，运行时断网、读不到个人文件。这几步 `record.sh` 里都有，不要去掉。
 - 声音：美音 `af_heart`，英音 `bf_emma`，雅思听力按说话人出场顺序轮流用 `PEOPLE` 里的几个英音。
-- 缩写怎么念写在 `words.py` 的 `spoken()`：OLAP 念成一个词，DBMS 一个字母一个字母念。加了新缩写，先看它会被念成什么。同一个写法动词、名词读音不同的（coordinate），写进 `WHOLE`。
+- 缩写怎么念写在 `words.py` 的 `spoken()`：OLAP 念成一个词，DBMS 一个字母一个字母念。加了新缩写，先看它会被念成什么。同一个写法动词、名词读音不同的（coordinate），写进 `WHOLE`。美音会把两个元音中间的 t 念得很轻，data 里的那个几乎听不见（database 听着像 dear base），所以带 data 的词由 `CLEAR_T` 挑出来，录的时候把 t 念清楚；别的词要是也听不清，照样加进去。
 - 没录的词会用机器声顶上，不会坏；`validate.py` 会提醒还缺几段。
 
 ### 今天这一轮（`assets/plan.js`、`assets/views/round.js`）
