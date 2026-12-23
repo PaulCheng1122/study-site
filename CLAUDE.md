@@ -183,7 +183,7 @@ export const n10 = {                      // 名字就是卡的 id
 - `zh` 写用户看得懂的大白话。同一门课里两个词的 `zh` 不要完全一样（认词时会成为两个分不出的选项）。
 - `spell: true`：考试里要自己写出来的词才标（简答题、大题的课）。全选择题的课不用标。
 - **写完题以后回头看一遍题干和选项**，里面用户可能不认识的普通词都要加进来当 `word`。
-- **普通动词也要加，别觉得简单就跳过**（split、hold、share、require）：用户遮住中文、只看英文时会去点它们。一个动词的过去式、-ing、不规则变化和同根名词都写进 `forms`；拆开看不懂的短语单独一条（carry out、work out、take up）。`zh` 写它在这门课里的意思（规则 hold 是“成立”）。名词、形容词、副词也一样：operational、purpose、threshold、versus、necessarily 都要加。the、of、big、time 这类最基本的，还有表名、列名、人名不用加。CMT321W 全部补过一遍，照着它做。
+- **普通动词也要加，别觉得简单就跳过**（split、hold、share、require）：用户遮住中文、只看英文时会去点它们。一个动词的过去式、-ing、不规则变化和同根名词都写进 `forms`；拆开看不懂的短语单独一条（carry out、work out、take up）。`zh` 写它在这门课里的意思（规则 hold 是“成立”）。名词、形容词、副词也一样：operational、purpose、threshold、versus、necessarily 都要加。the、of、big、time 这类最基本的，还有表名、列名、人名不用加。CMT321W、CSE241W 全部补过一遍，照着它们做。
 
 #### 题 `questions`
 

@@ -1588,6 +1588,446 @@
         "treated"
       ],
       "zh": "处理、对待"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "accept",
+      "forms": [
+        "accepted",
+        "accepting",
+        "acceptance"
+      ],
+      "zh": "接受、收下"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "action",
+      "zh": "动作"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "affect",
+      "forms": [
+        "affected",
+        "affecting"
+      ],
+      "zh": "影响"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "against",
+      "zh": "对照着、对着"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "aim",
+      "forms": [
+        "aimed"
+      ],
+      "zh": "目标；目的是"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "analyse",
+      "forms": [
+        "analyze",
+        "analysed",
+        "analyzed",
+        "analysing",
+        "analyzing",
+        "analysis"
+      ],
+      "zh": "分析"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "area",
+      "zh": "区域、方面"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "as soon as",
+      "zh": "一……就"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "at a time",
+      "zh": "一次"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "at least",
+      "zh": "至少"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "at once",
+      "zh": "马上"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "begin",
+      "forms": [
+        "began",
+        "beginning"
+      ],
+      "zh": "开始"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "behave",
+      "forms": [
+        "behaved",
+        "behaving"
+      ],
+      "zh": "表现出（某种样子）"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "calculate",
+      "forms": [
+        "calculated",
+        "calculating"
+      ],
+      "zh": "算出来"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "combine",
+      "forms": [
+        "combined",
+        "combining"
+      ],
+      "zh": "合在一起"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "complimentary",
+      "zh": "免费的；称赞的",
+      "note": "和 complementary（互补的）只差一个字母"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "cover",
+      "forms": [
+        "covered",
+        "covering"
+      ],
+      "zh": "包括到、盖住"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "custom",
+      "zh": "专门定做的"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "cut",
+      "forms": [
+        "cutting"
+      ],
+      "zh": "减少、砍掉"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "delivery",
+      "forms": [
+        "deliver",
+        "delivered"
+      ],
+      "zh": "交付：把东西交出去"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "discover",
+      "forms": [
+        "discovered",
+        "discovering"
+      ],
+      "zh": "找出、发现到"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "effect",
+      "zh": "后果、效果"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "expect",
+      "forms": [
+        "expected",
+        "expecting",
+        "expectation"
+      ],
+      "zh": "预料、预期"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "form",
+      "zh": "表格；形式"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "generic",
+      "zh": "泛指的、面向很多人的"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "goal",
+      "zh": "目标"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "human",
+      "zh": "人、人的"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "implement",
+      "forms": [
+        "implemented",
+        "implementing"
+      ],
+      "zh": "实现、写成代码"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "impossible",
+      "zh": "不可能的"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "input",
+      "zh": "输入"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "lead to",
+      "forms": [
+        "leads to",
+        "led to",
+        "leading to"
+      ],
+      "zh": "导致"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "member",
+      "zh": "成员"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "missing",
+      "zh": "缺少的"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "mostly",
+      "zh": "大多"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "negative",
+      "zh": "负的"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "observe",
+      "forms": [
+        "observed",
+        "observing"
+      ],
+      "zh": "看着它的变化"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "pass",
+      "forms": [
+        "passed",
+        "passing"
+      ],
+      "zh": "传递；通过"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "plan",
+      "forms": [
+        "planned",
+        "planning"
+      ],
+      "zh": "计划"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "poor",
+      "forms": [
+        "poorly"
+      ],
+      "zh": "差的、不好的"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "procedure",
+      "zh": "过程：一段能调用的程序；一套步骤"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "produce",
+      "forms": [
+        "produced",
+        "producing"
+      ],
+      "zh": "产生、做出"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "purpose",
+      "zh": "目的、用途"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "quality",
+      "zh": "质量"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "release",
+      "forms": [
+        "released",
+        "releasing"
+      ],
+      "zh": "发布；发布的版本"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "rule",
+      "zh": "规则"
+    },
+    {
+      "id": "w94",
+      "kind": "word",
+      "en": "screen",
+      "zh": "屏幕"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "similar",
+      "forms": [
+        "similarly"
+      ],
+      "zh": "相似的"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "step",
+      "zh": "步骤"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "store",
+      "forms": [
+        "stored",
+        "storing",
+        "storage"
+      ],
+      "zh": "存放"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "study",
+      "forms": [
+        "studied",
+        "studying"
+      ],
+      "zh": "研究"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "technique",
+      "zh": "技巧、手法"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "term",
+      "zh": "说法、术语"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "tester",
+      "zh": "测试人员"
+    },
+    {
+      "id": "w102",
+      "kind": "word",
+      "en": "validity",
+      "zh": "有效"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "value",
+      "zh": "值"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "vs",
+      "forms": [
+        "versus"
+      ],
+      "zh": "和……对比"
     }
   ],
   "questions": [

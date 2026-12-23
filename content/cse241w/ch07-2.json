@@ -1794,6 +1794,739 @@
       "kind": "word",
       "en": "syntax",
       "zh": "语法"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "allow",
+      "forms": [
+        "allowed",
+        "allowing"
+      ],
+      "zh": "允许、让……可以"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "apply",
+      "forms": [
+        "applied",
+        "applies",
+        "applying"
+      ],
+      "zh": "适用；用上"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "automatically",
+      "forms": [
+        "automatic"
+      ],
+      "zh": "自动地"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "available",
+      "zh": "能拿到的、能用的"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "aware",
+      "zh": "知道的、意识到的"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "believe",
+      "forms": [
+        "believed",
+        "believing"
+      ],
+      "zh": "认为、相信"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "block",
+      "zh": "一整块"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "bring",
+      "forms": [
+        "brought",
+        "bringing"
+      ],
+      "zh": "带来"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "business",
+      "zh": "业务、生意"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "by hand",
+      "zh": "手动、人工"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "cause",
+      "forms": [
+        "caused",
+        "causing"
+      ],
+      "zh": "引起；原因"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "charge",
+      "forms": [
+        "charged",
+        "charging"
+      ],
+      "zh": "收费"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "clean",
+      "forms": [
+        "cleaned",
+        "cleaning"
+      ],
+      "zh": "干净的、整齐的"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "complete",
+      "forms": [
+        "completed",
+        "completely",
+        "completing"
+      ],
+      "zh": "完整的；做完"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "condition",
+      "zh": "条件；情况"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "connect",
+      "forms": [
+        "connected",
+        "connecting",
+        "connection"
+      ],
+      "zh": "连接"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "consider",
+      "forms": [
+        "considered",
+        "considering"
+      ],
+      "zh": "考虑"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "contain",
+      "forms": [
+        "contained",
+        "containing"
+      ],
+      "zh": "包含、里面有"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "create",
+      "forms": [
+        "created",
+        "creating",
+        "creation"
+      ],
+      "zh": "创建、造出来"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "desktop",
+      "zh": "桌面电脑"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "developer",
+      "zh": "开发人员"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "distribution",
+      "forms": [
+        "distribute",
+        "distributed"
+      ],
+      "zh": "分发"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "document",
+      "forms": [
+        "documented",
+        "documentation",
+        "documenting"
+      ],
+      "zh": "文档"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "edit",
+      "forms": [
+        "edited",
+        "editing"
+      ],
+      "zh": "编辑"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "even if",
+      "zh": "就算"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "exactly",
+      "zh": "正好、完全"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "execute",
+      "forms": [
+        "executed",
+        "executing",
+        "execution"
+      ],
+      "zh": "运行、执行"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "exist",
+      "forms": [
+        "existed",
+        "existing",
+        "existence"
+      ],
+      "zh": "存在着",
+      "note": "existing：现有的"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "explain",
+      "forms": [
+        "explained",
+        "explaining",
+        "explanation"
+      ],
+      "zh": "解释"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "factor",
+      "zh": "因素"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "focus",
+      "forms": [
+        "focused",
+        "focusing"
+      ],
+      "zh": "重点；把注意力放在"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "follow",
+      "forms": [
+        "followed",
+        "following"
+      ],
+      "zh": "跟着、按照",
+      "note": "following：下面的"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "foundation",
+      "zh": "基金会；基础"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "freely",
+      "zh": "自由地、不受限制"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "function",
+      "forms": [
+        "functional"
+      ],
+      "zh": "功能；函数"
+    },
+    {
+      "id": "w94",
+      "kind": "word",
+      "en": "general-purpose",
+      "zh": "通用的、不限用途"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "generally",
+      "forms": [
+        "general"
+      ],
+      "zh": "一般来说"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "hire",
+      "forms": [
+        "hired",
+        "hiring"
+      ],
+      "zh": "招人"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "hold",
+      "forms": [
+        "held",
+        "holding"
+      ],
+      "zh": "拿着、存着"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "include",
+      "forms": [
+        "included",
+        "including"
+      ],
+      "zh": "包括"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "instead of",
+      "forms": [
+        "instead"
+      ],
+      "zh": "代替、而不是"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "issue",
+      "zh": "问题、要解决的事"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "join",
+      "forms": [
+        "joined",
+        "joining"
+      ],
+      "zh": "加入"
+    },
+    {
+      "id": "w102",
+      "kind": "word",
+      "en": "key",
+      "zh": "关键的"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "level",
+      "zh": "层次、级别"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "manage",
+      "forms": [
+        "managed",
+        "managing",
+        "management"
+      ],
+      "zh": "管理"
+    },
+    {
+      "id": "w105",
+      "kind": "word",
+      "en": "no longer",
+      "zh": "不再"
+    },
+    {
+      "id": "w106",
+      "kind": "word",
+      "en": "normal",
+      "forms": [
+        "normally"
+      ],
+      "zh": "正常的"
+    },
+    {
+      "id": "w107",
+      "kind": "word",
+      "en": "operating system",
+      "zh": "操作系统"
+    },
+    {
+      "id": "w108",
+      "kind": "word",
+      "en": "operation",
+      "forms": [
+        "operate",
+        "operated"
+      ],
+      "zh": "操作"
+    },
+    {
+      "id": "w109",
+      "kind": "word",
+      "en": "overall",
+      "zh": "总的、整体的"
+    },
+    {
+      "id": "w110",
+      "kind": "word",
+      "en": "participate",
+      "forms": [
+        "participated",
+        "participating"
+      ],
+      "zh": "参加、参与"
+    },
+    {
+      "id": "w111",
+      "kind": "word",
+      "en": "pathway",
+      "zh": "路线、道路"
+    },
+    {
+      "id": "w112",
+      "kind": "word",
+      "en": "per",
+      "zh": "每"
+    },
+    {
+      "id": "w113",
+      "kind": "word",
+      "en": "performance",
+      "forms": [
+        "perform",
+        "performed",
+        "performing"
+      ],
+      "zh": "性能：跑得快不快"
+    },
+    {
+      "id": "w114",
+      "kind": "word",
+      "en": "plus",
+      "zh": "加上"
+    },
+    {
+      "id": "w115",
+      "kind": "word",
+      "en": "price",
+      "forms": [
+        "pricing",
+        "priced"
+      ],
+      "zh": "价格"
+    },
+    {
+      "id": "w116",
+      "kind": "word",
+      "en": "product",
+      "zh": "产品"
+    },
+    {
+      "id": "w117",
+      "kind": "word",
+      "en": "programmer",
+      "zh": "写程序的人"
+    },
+    {
+      "id": "w118",
+      "kind": "word",
+      "en": "rather than",
+      "forms": [
+        "rather"
+      ],
+      "zh": "而不是"
+    },
+    {
+      "id": "w119",
+      "kind": "word",
+      "en": "reach",
+      "forms": [
+        "reached",
+        "reaching"
+      ],
+      "zh": "到达、够得着"
+    },
+    {
+      "id": "w120",
+      "kind": "word",
+      "en": "receive",
+      "forms": [
+        "received",
+        "receiving"
+      ],
+      "zh": "收到"
+    },
+    {
+      "id": "w121",
+      "kind": "word",
+      "en": "reduce",
+      "forms": [
+        "reduced",
+        "reducing",
+        "reduction"
+      ],
+      "zh": "减少"
+    },
+    {
+      "id": "w122",
+      "kind": "word",
+      "en": "secret",
+      "forms": [
+        "secretly"
+      ],
+      "zh": "秘密的"
+    },
+    {
+      "id": "w123",
+      "kind": "word",
+      "en": "server",
+      "zh": "服务器"
+    },
+    {
+      "id": "w124",
+      "kind": "word",
+      "en": "service",
+      "zh": "服务"
+    },
+    {
+      "id": "w125",
+      "kind": "word",
+      "en": "set up",
+      "forms": [
+        "sets up",
+        "setting up"
+      ],
+      "zh": "架设、准备好"
+    },
+    {
+      "id": "w126",
+      "kind": "word",
+      "en": "single",
+      "zh": "单一的、只有一个的"
+    },
+    {
+      "id": "w127",
+      "kind": "word",
+      "en": "solution",
+      "zh": "解决办法"
+    },
+    {
+      "id": "w128",
+      "kind": "word",
+      "en": "solve",
+      "forms": [
+        "solved",
+        "solving"
+      ],
+      "zh": "解决"
+    },
+    {
+      "id": "w129",
+      "kind": "word",
+      "en": "source",
+      "zh": "来源"
+    },
+    {
+      "id": "w130",
+      "kind": "word",
+      "en": "standard",
+      "zh": "标准"
+    },
+    {
+      "id": "w131",
+      "kind": "word",
+      "en": "style",
+      "zh": "风格"
+    },
+    {
+      "id": "w132",
+      "kind": "word",
+      "en": "subject",
+      "zh": "主题；被观察的那一方"
+    },
+    {
+      "id": "w133",
+      "kind": "word",
+      "en": "successful",
+      "forms": [
+        "success",
+        "successfully",
+        "succeed"
+      ],
+      "zh": "成功的"
+    },
+    {
+      "id": "w134",
+      "kind": "word",
+      "en": "support",
+      "forms": [
+        "supported",
+        "supporting"
+      ],
+      "zh": "支持；辅助"
+    },
+    {
+      "id": "w135",
+      "kind": "word",
+      "en": "tool",
+      "zh": "工具"
+    },
+    {
+      "id": "w136",
+      "kind": "word",
+      "en": "training",
+      "forms": [
+        "trained"
+      ],
+      "zh": "培训"
+    },
+    {
+      "id": "w137",
+      "kind": "word",
+      "en": "type",
+      "zh": "类型"
+    },
+    {
+      "id": "w138",
+      "kind": "word",
+      "en": "update",
+      "forms": [
+        "updated",
+        "updating"
+      ],
+      "zh": "更新"
+    },
+    {
+      "id": "w139",
+      "kind": "word",
+      "en": "version",
+      "zh": "版本"
+    },
+    {
+      "id": "w140",
+      "kind": "word",
+      "en": "well-known",
+      "zh": "大家都知道的、有名的"
+    },
+    {
+      "id": "w141",
+      "kind": "word",
+      "en": "whoever",
+      "zh": "不管是谁"
+    },
+    {
+      "id": "w142",
+      "kind": "word",
+      "en": "wish",
+      "zh": "想要"
+    },
+    {
+      "id": "w143",
+      "kind": "word",
+      "en": "within",
+      "zh": "在……以内"
+    },
+    {
+      "id": "w144",
+      "kind": "word",
+      "en": "speed up",
+      "forms": [
+        "speeds up",
+        "sped up",
+        "speeding up"
+      ],
+      "zh": "加快"
+    },
+    {
+      "id": "w145",
+      "kind": "word",
+      "en": "download",
+      "forms": [
+        "downloaded",
+        "downloading"
+      ],
+      "zh": "下载"
+    },
+    {
+      "id": "w146",
+      "kind": "word",
+      "en": "network",
+      "zh": "网络"
+    },
+    {
+      "id": "w147",
+      "kind": "word",
+      "en": "earn",
+      "forms": [
+        "earned",
+        "earning"
+      ],
+      "zh": "挣到"
     }
   ],
   "questions": [

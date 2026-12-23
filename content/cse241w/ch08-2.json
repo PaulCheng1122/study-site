@@ -1130,6 +1130,10 @@
       "id": "w17",
       "kind": "word",
       "en": "display",
+      "forms": [
+        "displayed",
+        "displaying"
+      ],
       "zh": "显示"
     },
     {
@@ -1287,6 +1291,330 @@
       "kind": "word",
       "en": "intended",
       "zh": "打算用来……的"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "advantage",
+      "zh": "好处、优点"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "appear",
+      "forms": [
+        "appeared",
+        "appearing"
+      ],
+      "zh": "出现"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "as a whole",
+      "zh": "当成一个整体"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "assume",
+      "forms": [
+        "assuming"
+      ],
+      "zh": "假定、当作是这样"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "avoid",
+      "forms": [
+        "avoided",
+        "avoiding"
+      ],
+      "zh": "避免"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "basis",
+      "forms": [
+        "bases"
+      ],
+      "zh": "依据、基础"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "caller",
+      "zh": "发起调用的那一方"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "column",
+      "zh": "列、栏"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "count",
+      "forms": [
+        "counted",
+        "counting"
+      ],
+      "zh": "计数、个数"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "criterion",
+      "zh": "一条标准（criteria 的单数）"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "differ",
+      "forms": [
+        "differed",
+        "differing"
+      ],
+      "zh": "不一样、有区别"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "enter",
+      "forms": [
+        "entered",
+        "entering"
+      ],
+      "zh": "输入、填进去"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "examine",
+      "forms": [
+        "examined",
+        "examining"
+      ],
+      "zh": "仔细检查"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "exercise",
+      "forms": [
+        "exercised",
+        "exercising"
+      ],
+      "zh": "让它动起来、都跑一遍",
+      "note": "测试里的意思，不是“练习”"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "increase",
+      "forms": [
+        "increased",
+        "increasing"
+      ],
+      "zh": "增加、提高"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "involve",
+      "forms": [
+        "involved",
+        "involving"
+      ],
+      "zh": "牵涉到"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "made of",
+      "forms": [
+        "made up of"
+      ],
+      "zh": "由……组成"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "memory",
+      "zh": "内存"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "on its own",
+      "forms": [
+        "on their own"
+      ],
+      "zh": "单独、靠自己"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "one by one",
+      "zh": "一个一个地"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "opinion",
+      "zh": "看法"
+    },
+    {
+      "id": "w63",
+      "en": "parameter",
+      "zh": "参数：传进去的数据"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "particular",
+      "forms": [
+        "particularly"
+      ],
+      "zh": "某个特定的"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "present",
+      "zh": "在的；现在的"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "procedural",
+      "zh": "过程式的"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "raise",
+      "forms": [
+        "raised",
+        "raising"
+      ],
+      "zh": "提出（问题）"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "range",
+      "forms": [
+        "ranged",
+        "ranging"
+      ],
+      "zh": "范围"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "reflect",
+      "forms": [
+        "reflected",
+        "reflecting"
+      ],
+      "zh": "反映出"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "return",
+      "forms": [
+        "returned",
+        "returning"
+      ],
+      "zh": "返回、交回"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "reusable",
+      "zh": "能重复使用的"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "site",
+      "zh": "地点、所在的地方"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "step by step",
+      "zh": "一步一步地"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "strongly",
+      "forms": [
+        "strong"
+      ],
+      "zh": "强烈地"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "sub-team",
+      "zh": "小分队"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "suggest",
+      "forms": [
+        "suggested",
+        "suggesting",
+        "suggestion"
+      ],
+      "zh": "建议、提议"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "total",
+      "zh": "总数"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "unit",
+      "zh": "单元"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "break",
+      "forms": [
+        "broke",
+        "broken",
+        "breaking"
+      ],
+      "zh": "弄坏"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "menu",
+      "zh": "菜单"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "select",
+      "forms": [
+        "selected",
+        "selecting"
+      ],
+      "zh": "选中"
     }
   ],
   "questions": [
