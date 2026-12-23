@@ -60,7 +60,11 @@ export function stage(label, { still = false, view } = {}) {
     if (n.w) {
       const r = it.g.firstChild;
       r.style.width = `${n.w}px`; r.style.height = `${n.h}px`;
-      if (n.k === 'cell') { const t = it.g.querySelector('text'); t.setAttribute('y', n.h / 2); }
+      if (n.k === 'cell') { // 同一个格子变宽变窄了，字要跟着回到正中，不然会留在外面
+        const t = it.g.querySelector('text');
+        t.setAttribute('y', n.h / 2);
+        if (n.mid) for (const e of [t, ...t.children]) e.setAttribute('x', n.w / 2);
+      }
     }
     it.g.style.transform = `translate(${n.x}px, ${n.y}px)`;
   }
