@@ -1,0 +1,3453 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "业务价值：要问 5 种人",
+      "en": "business value assessment",
+      "pages": "31",
+      "level": "should",
+      "gist": "一个系统重不重要，不能只问一种人，要从**不同的角度**问。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "End-users",
+              "name": "最终用户",
+              "zh": "天天**用它**的人。"
+            },
+            {
+              "term": "Business customers",
+              "name": "业务客户",
+              "zh": "**付钱**、受影响的客户。"
+            },
+            {
+              "term": "Line managers",
+              "name": "部门经理",
+              "zh": "管**一个部门**的人。"
+            },
+            {
+              "term": "IT managers",
+              "name": "IT 经理",
+              "zh": "管**电脑系统**的人。"
+            },
+            {
+              "term": "Senior managers",
+              "name": "高层经理",
+              "zh": "看**整个公司**的人。"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "做法：**采访**不同的人，再把结果**汇总**。",
+              "en": "**Interview** different **stakeholders**, then **collate** the results."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**collate** 是把收来的意见**合在一起整理**，不是只挑老板的意见。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "业务价值：看 4 样",
+      "en": "issues in business value assessment",
+      "pages": "32",
+      "level": "must",
+      "basis": "列表",
+      "recall": {
+        "ask": "判断一个旧系统的业务价值，看哪 4 样？",
+        "zh": "**用得多不多**；支持的**业务流程**好不好；系统**可不可靠**；公司离不离得开它的**产出**。",
+        "keys": [
+          {
+            "zh": "可靠性",
+            "en": "dependability",
+            "alt": [
+              "dependable"
+            ]
+          },
+          {
+            "zh": "产出",
+            "en": "outputs",
+            "alt": [
+              "output"
+            ]
+          }
+        ]
+      },
+      "gist": "看 4 样：**用得多不多**、**流程好不好**、**可不可靠**、**结果重不重要**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Use of the system",
+              "name": "用得多不多",
+              "zh": "**偶尔用**、只有几个人用 → 价值**低**。",
+              "en": "Used only **occasionally**, or by a **small number** of people: the value may be **low**."
+            },
+            {
+              "term": "Business processes supported",
+              "name": "支持的流程好不好",
+              "zh": "逼大家用**低效率**的流程 → 价值**低**。",
+              "en": "It forces **inefficient** processes on people: the value may be **low**."
+            },
+            {
+              "term": "System dependability",
+              "name": "可不可靠",
+              "zh": "不可靠，而且**直接影响客户** → 价值**低**。",
+              "en": "It is **not dependable** and customers are **directly affected**: **low** value."
+            },
+            {
+              "term": "System outputs",
+              "name": "产出重不重要",
+              "zh": "公司**离不开**它的结果 → 价值**高**。",
+              "en": "The business **depends on** its **outputs**: **high** value."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "4 样里，前 3 样说的是什么时候价值**低**，只有 **outputs** 那条说的是价值**高**。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "系统质量：分 3 块评",
+      "en": "system quality assessment",
+      "pages": "33",
+      "level": "should",
+      "gist": "质量分 3 块看：**业务过程**、**运行环境**、**应用软件本身**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Business process assessment",
+              "name": "评业务过程",
+              "zh": "它支不支持公司**现在的目标**？",
+              "en": "Does the process help the business to reach its **current goals**?"
+            },
+            {
+              "term": "Environment assessment",
+              "name": "评环境",
+              "zh": "系统的环境**好不好用**？维护它**贵不贵**？",
+              "en": "How **effective** is the environment, and how **expensive** to maintain?"
+            },
+            {
+              "term": "Application assessment",
+              "name": "评应用",
+              "zh": "这个**软件本身**质量怎么样？",
+              "en": "How good is the **quality** of the **application** itself?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**environment** 说的是硬件和支持软件，**application** 说的是程序自己。操作系统老崩溃，属于**环境**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "评业务过程：问什么",
+      "en": "business process assessment",
+      "pages": "34",
+      "level": "extra",
+      "gist": "去问用这个流程的人：有没有**规定的做法**？大家**照着做**吗？",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "有没有定好的**过程模型**，有没有照做？",
+              "en": "Is there a **defined process model**, and do people follow it?"
+            },
+            {
+              "zh": "不同部门做同一件事，用的是不是**不同的过程**？",
+              "en": "Do **different parts** of the organisation do the same job in different ways?"
+            },
+            {
+              "zh": "过程**改过**吗？和别的过程有什么**关系**？",
+              "en": "How was the process **adapted**, and how is it **related** to other processes?"
+            },
+            {
+              "zh": "旧软件**支持得好不好**？",
+              "en": "Does the legacy software **support** the process well?"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "一个订旅行的老系统，现在大家都在**网上订**了，它的业务价值就可能变低。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "评环境：5 个因素",
+      "en": "factors in environment assessment",
+      "pages": "35",
+      "level": "should",
+      "gist": "看**硬件和支持软件**：供应商还在吗？常坏吗？多老了？够快吗？",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Supplier stability",
+              "name": "供应商稳不稳",
+              "zh": "卖家**还在不在**？倒了谁来管？",
+              "en": "Is the **supplier** still in **existence** and **financially stable**?"
+            },
+            {
+              "term": "Failure rate",
+              "name": "坏得多不多",
+              "zh": "硬件**常坏**吗？支持软件会不会**崩溃**？",
+              "en": "Does the **hardware** fail often, or the **support software** crash?"
+            },
+            {
+              "term": "Age",
+              "name": "多老了",
+              "zh": "越老越**过时**。",
+              "en": "The older it is, the more **obsolete** it gets."
+            },
+            {
+              "term": "Performance",
+              "name": "够不够快",
+              "zh": "慢得**影响用户**吗？",
+              "en": "Is it **adequate**, or do users suffer?"
+            },
+            {
+              "term": "Support requirements",
+              "name": "要多少支持",
+              "zh": "支持费太高，就考虑**换掉**。",
+              "en": "If **support** costs too much, think about **replacement**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题干出现**供应商倒闭**（supplier no longer in business）→ **supplier stability**，属于环境评估。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "评应用 ①：代码和文档",
+      "en": "factors in application assessment (1)",
+      "pages": "36",
+      "level": "should",
+      "gist": "看**程序自己**：看得懂吗？文档全吗？数据乱吗？够快吗？语言老吗？",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Understandability",
+              "name": "好不好懂",
+              "zh": "**源代码**难不难懂？变量名有没有意思？",
+              "en": "How hard is the **source code** to understand?"
+            },
+            {
+              "term": "Documentation",
+              "name": "文档",
+              "zh": "**完整、一致、最新**吗？",
+              "en": "Is it **complete, consistent and current**?"
+            },
+            {
+              "term": "Data",
+              "name": "数据",
+              "zh": "有没有**数据模型**？重复多不多？",
+              "en": "Is there a **data model**, and how much data is **duplicated**?"
+            },
+            {
+              "term": "Performance",
+              "name": "性能",
+              "zh": "程序够不够快？",
+              "en": "Is the **application** fast enough for its users?"
+            },
+            {
+              "term": "Programming language",
+              "name": "编程语言",
+              "zh": "现在还有**编译器**吗？还有人用吗？",
+              "en": "Are **modern compilers** available, and is the language still used?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**performance** 在环境和应用两张表里**都有**。看题干说的是**硬件慢**还是**程序慢**。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "评应用 ②：测试、人、花费",
+      "en": "factors in application assessment (2)",
+      "pages": "37",
+      "level": "extra",
+      "gist": "还要看：**版本**有没有人管、**测试数据**、**人手**、**维护费**、能不能**接别的系统**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Configuration management",
+              "name": "配置管理",
+              "zh": "各部分的**版本**有没有管起来？"
+            },
+            {
+              "term": "Test data",
+              "name": "测试数据",
+              "zh": "有没有测试数据和**回归测试**的记录？"
+            },
+            {
+              "term": "Personnel skills",
+              "name": "人员技能",
+              "zh": "有没有**会维护它的人**？"
+            },
+            {
+              "term": "Maintenance costs",
+              "name": "维护花费",
+              "zh": "硬件维护、软件**授权费**高不高？"
+            },
+            {
+              "term": "Interoperability",
+              "name": "能不能互相配合",
+              "zh": "和**别的系统**连得上吗？"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件这一页标题写 application assessment，但后两条说的其实是硬件和支持软件。答题先照课件的分法。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "例子：把旧系统搬到云上",
+      "en": "case study: modernization",
+      "pages": "38–39",
+      "level": "extra",
+      "gist": "一个视频，加一个邮政公司的例子：旧系统撑不住网购的量，**搬到云上**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**问题**：旧系统加不了**实时追踪**，还常常停机。",
+              "en": "**Problem**: no real-time tracking, and frequent **outages**."
+            },
+            {
+              "zh": "**办法**：把 60 多个重要的应用**搬到云上**。",
+              "en": "**Solution**: more than 60 important applications **migrate** to the **cloud**."
+            },
+            {
+              "zh": "**好处**：更能**扩展**，更**可靠**。",
+              "en": "**Benefit**: more **scalable** and more **reliable**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "软件维护是什么",
+      "en": "software maintenance",
+      "pages": "40–41",
+      "level": "should",
+      "gist": "程序**投入使用以后**再改，就叫维护。一般**不大动架构**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software maintenance",
+          "zh": "程序投入使用以后，再去修改它。",
+          "en": "A program is already **in use**, and **after** that you **modify** it."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "多半说的是**定制软件**。通用产品说“演化”出新版本。",
+              "en": "The word is mostly used for **custom software**; **generic products** are said to **evolve**."
+            },
+            {
+              "zh": "一般**不会大改架构**。",
+              "en": "It normally makes no **major** change to the **architecture**."
+            },
+            {
+              "zh": "做法：**改**现有的部件，或者**加**新的部件。",
+              "en": "You **modify existing components** and **add new** ones."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看**时间**：还没交付就改 bug，是开发、测试；**after it is in use** 才叫 maintenance。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "3 种维护",
+      "en": "types of maintenance",
+      "pages": "42",
+      "level": "must",
+      "basis": "对照 · 本章小结",
+      "recall": {
+        "ask": "软件维护有哪 3 种？",
+        "zh": "**修错**：修 bug 和漏洞。**适应环境**：硬件、操作系统变了。**加改功能**：满足新需求。",
+        "keys": [
+          {
+            "zh": "修错",
+            "en": "fault repair",
+            "alt": [
+              "fault repairs"
+            ]
+          },
+          {
+            "zh": "适应环境",
+            "en": "environmental adaptation"
+          }
+        ]
+      },
+      "gist": "**修错**、**适应新环境**、**加改功能**。先问：为什么要改？",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Fault repairs",
+              "name": "修错",
+              "zh": "修 **bug、漏洞**，补上没达到需求的地方。",
+              "en": "You fix **bugs and vulnerabilities**, or places where it does not meet its requirements."
+            },
+            {
+              "term": "Environmental adaptation",
+              "name": "适应环境",
+              "zh": "**硬件、操作系统**变了，让它能在新环境里运行。",
+              "en": "The **hardware or OS** is different, so the software is **adapted** to it."
+            },
+            {
+              "term": "Functionality addition and modification",
+              "name": "加功能、改功能",
+              "zh": "满足**新需求**。",
+              "en": "You change the system to satisfy **new requirements**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "备注：改**代码**的错比较便宜，改**设计**的错更贵，因为可能要重写好几个部件。"
+        },
+        {
+          "type": "trap",
+          "text": "“新系统上一打开就崩”：起因是**环境变了**，算 **environmental adaptation**，不算 fault repair。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "力气花在哪",
+      "en": "maintenance effort distribution",
+      "pages": "43",
+      "level": "should",
+      "gist": "**加功能**花得最多，过半；修错只占约四分之一。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "占多少",
+            "为什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Functionality addition or modification",
+                "zh": "加改功能"
+              },
+              "58%",
+              "客户一直要新功能、更快"
+            ],
+            [
+              {
+                "en": "Fault repair",
+                "zh": "修错"
+              },
+              "24%",
+              "崩溃、安全问题、结果错"
+            ],
+            [
+              {
+                "en": "Environmental adaptation",
+                "zh": "适应环境"
+              },
+              "19%",
+              "新系统、新硬件、新浏览器"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "三个数加起来是 101%，是四舍五入的缘故，照课件记就行。"
+        },
+        {
+          "type": "trap",
+          "text": "一说维护就想到修 bug，但**修错不是花得最多的**（not the most expensive activity）。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "维护为什么贵",
+      "en": "maintenance costs",
+      "pages": "44",
+      "level": "should",
+      "gist": "维护的花费常常**比开发还多**，而且**越修越贵**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "大约是开发费用的 **2 到 100 倍**，看是什么应用。",
+              "en": "Often **2 to 100 times** the development cost."
+            },
+            {
+              "zh": "**技术**的和**非技术**的因素都有影响。",
+              "en": "**Technical** and **non-technical** factors both matter."
+            },
+            {
+              "zh": "维护会**弄坏结构**，下一次更难改。",
+              "en": "Maintenance **corrupts the structure**, so the next change is harder."
+            },
+            {
+              "zh": "软件老了，**支持费**也高，比如老语言、老编译器。",
+              "en": "**Ageing** software can have high **support costs**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“软件写完，主要的钱就花完了”，错：usually **greater than** development costs。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "为什么维护时加功能更贵",
+      "en": "why adding features later costs more",
+      "pages": "45",
+      "level": "should",
+      "gist": "同一个功能，**维护时加**比**开发时加**贵，4 个原因。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "New team",
+              "name": "换了新团队",
+              "zh": "接手的人要先**看懂**程序。",
+              "en": "A **new team** has to **understand** the program first."
+            },
+            {
+              "term": "No incentive",
+              "name": "没有动力",
+              "zh": "开发和维护**分开**，开发的人没动力写得好维护。",
+              "en": "If the two jobs are **separate**, developers have no **incentive** to write **maintainable** code."
+            },
+            {
+              "term": "Unpopular work",
+              "name": "没人爱做",
+              "zh": "维护的人常常**经验少**。",
+              "en": "The work is **unpopular**, so staff are often **inexperienced**."
+            },
+            {
+              "term": "Structure degrades",
+              "name": "结构变坏",
+              "zh": "程序**越老越难改**。",
+              "en": "As a program **ages**, its **structure degrades**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**incentive** 是“动力、好处”，不是“能力”。开发团队不是不会写，是**没有理由**去写好。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "例子：银行 app",
+      "en": "example: a banking app",
+      "pages": "46",
+      "level": "extra",
+      "gist": "银行 app 要一直改：系统版本多、接的东西多、**安全**要求高。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**为什么复杂**：要支持新旧很多系统版本，接很多支付系统。",
+              "en": "It must work on many **OS versions** and connect to many **payment** systems."
+            },
+            {
+              "zh": "**什么推着它改**：法规、新支付功能、安全漏洞、设备兼容、防诈骗。",
+              "en": "Changes come from **regulations**, new features, **security vulnerabilities**, **device compatibility** and **fraud**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "维护预测：猜 3 样",
+      "en": "maintenance prediction",
+      "pages": "47–48",
+      "level": "should",
+      "gist": "提前估计**哪些部分会出问题、会花很多钱**，好做预算。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Predicting maintainability",
+              "name": "好不好维护",
+              "zh": "哪些部分**最贵**？",
+              "en": "Which parts will be the most **expensive** to maintain?"
+            },
+            {
+              "term": "Predicting system changes",
+              "name": "会有多少改动",
+              "zh": "会来**多少**请求？哪些部分**最可能**受影响？",
+              "en": "How many **change requests** will come, and which parts are most **likely** to be affected?"
+            },
+            {
+              "term": "Predicting maintenance costs",
+              "name": "要花多少钱",
+              "zh": "**明年**要多少？**一辈子**要多少？",
+              "en": "What will it cost **next year**, and over its **lifetime**?"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每改一次，系统就**变差**一点，更难维护。",
+              "en": "Every change **degrades** the system and **reduces** its **maintainability**."
+            },
+            {
+              "zh": "总花费看两样：改**多少次**、每次**多好改**。",
+              "en": "Total cost depends on the **number of changes** and on **maintainability**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向别反：改动**降低**（reduces）可维护性，不是提高。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "改动预测：看和环境的关系",
+      "en": "change prediction",
+      "pages": "49",
+      "level": "should",
+      "gist": "系统和环境**绑得越紧**，环境一变，它就得跟着变。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "和环境**紧耦合**的系统，环境变一次就要改一次。",
+              "en": "A **tightly coupled** system must change **whenever** its **environment** changes."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "System interfaces",
+              "name": "接口",
+              "zh": "接口**越多、越复杂**，越要常改。",
+              "en": "More interfaces, and more **complex** ones, mean more changes."
+            },
+            {
+              "term": "Volatile requirements",
+              "name": "易变的需求",
+              "zh": "**天生容易变**的需求有多少。",
+              "en": "The number of requirements that are **inherently volatile**."
+            },
+            {
+              "term": "Business processes",
+              "name": "业务过程",
+              "zh": "系统用在哪些**业务过程**里；过程会变。",
+              "en": "The **business processes** that use the system also evolve."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**volatile** 是“容易变的”。它形容**需求**，不是形容代码写得差。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "复杂度度量",
+      "en": "complexity metrics",
+      "pages": "50",
+      "level": "should",
+      "gist": "部件**越复杂，越难维护**。大部分力气花在**少数**几个部件上。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Control structures",
+              "name": "控制结构",
+              "zh": "if、循环套得多不多。",
+              "en": "How **complex** the **control structures** are."
+            },
+            {
+              "term": "Data structures",
+              "name": "数据结构",
+              "zh": "数据组织得复不复杂。",
+              "en": "How **complex** the **data structures** are."
+            },
+            {
+              "term": "Size",
+              "name": "大小",
+              "zh": "对象、方法、模块有多**大**。",
+              "en": "The **size** of objects, methods and modules."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "大部分维护力气花在**比较少的**几个部件上。",
+              "en": "Most effort goes into a **relatively small number** of components."
+            },
+            {
+              "zh": "想省钱，就把复杂的部件**换成简单的**。",
+              "en": "To save money, **replace** complex components with **simpler** ones."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不是每个部件都花一样多的力气。**relatively small number** 是考点。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "过程度量：4 个数在涨，就不妙",
+      "en": "process metrics",
+      "pages": "51",
+      "level": "should",
+      "gist": "4 个数里有**任何一个在涨**，就说明系统**越来越难维护**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Corrective maintenance requests",
+              "name": "修错请求的数量",
+              "zh": "报 bug 的**越来越多**。",
+              "en": "The **number** of requests for **corrective maintenance**."
+            },
+            {
+              "term": "Time for impact analysis",
+              "name": "影响分析的平均时间",
+              "zh": "受影响的部件**越来越多**。",
+              "en": "The **average time** that **impact analysis** needs."
+            },
+            {
+              "term": "Time to implement a change",
+              "name": "实现一个改动的平均时间",
+              "zh": "**越改越慢**。",
+              "en": "The **average time** to **implement** one change."
+            },
+            {
+              "term": "Outstanding change requests",
+              "name": "还没处理的请求数量",
+              "zh": "**越积越多**。",
+              "en": "The number of **outstanding** change requests."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**outstanding** 在这里是“**还没处理的**”，不是“出色的”。increasing → **decline** in maintainability，方向相反。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "再工程是什么",
+      "en": "software reengineering",
+      "pages": "52–53",
+      "level": "must",
+      "basis": "定义 · 本章小结",
+      "recall": {
+        "ask": "再工程做什么？和重新做一个比，有哪两个好处？",
+        "zh": "重新整理或重写旧系统，**功能不变**，让它更好维护。好处：**风险小**、**花费少**。",
+        "keys": [
+          {
+            "zh": "功能",
+            "en": "functionality"
+          },
+          {
+            "zh": "风险",
+            "en": "risk",
+            "alt": [
+              "reduced risk"
+            ]
+          }
+        ]
+      },
+      "gist": "重新整理或重写旧系统，**功能不变**，只求**更好维护**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software reengineering",
+          "zh": "把旧系统的一部分或全部重新整理、重写，但不改变功能。",
+          "en": "You **restructure or rewrite** part or all of a **legacy system**; its **functionality does not change**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "适合：**一部分**子系统老要维护，不是全部。",
+              "en": "It suits a system in which **some but not all** sub-systems need **frequent maintenance**."
+            },
+            {
+              "zh": "会重新整理**结构**，也会补上**文档**。",
+              "en": "The old system gets **re-structured**, and also **re-documented**."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Reduced risk",
+              "name": "风险小",
+              "zh": "全部重做，**开发、人手、规格**都可能出问题。",
+              "en": "New development has a **high risk**."
+            },
+            {
+              "term": "Reduced cost",
+              "name": "花费少",
+              "zh": "常常比做一个新的**便宜得多**。",
+              "en": "It often costs **significantly less** than new software."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“顺便加几个新功能”，就**不是**再工程了：**without changing its functionality**。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "再工程的 5 件事",
+      "en": "the reengineering process",
+      "pages": "54–55",
+      "level": "must",
+      "basis": "过程图",
+      "recall": {
+        "ask": "再工程过程里有哪 5 件事？",
+        "zh": "**翻译源代码**、**逆向工程**（弄懂程序）、**改进程序结构**、**模块化**、**数据再工程**。",
+        "keys": [
+          {
+            "zh": "逆向工程",
+            "en": "reverse engineering"
+          },
+          {
+            "zh": "模块化",
+            "en": "program modularisation",
+            "alt": [
+              "program modularization",
+              "modularisation",
+              "modularization"
+            ]
+          }
+        ]
+      },
+      "gist": "**翻译代码 → 弄懂它 → 改好结构 → 分模块 → 整理数据**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Source code translation",
+              "name": "翻译源代码",
+              "zh": "换成**新的语言**。",
+              "en": "The code is **converted** to a **new language**."
+            },
+            {
+              "term": "Reverse engineering",
+              "name": "逆向工程",
+              "zh": "**分析程序，弄懂它**，顺便得到文档。",
+              "en": "You **analyse** the program to **understand** it, which also gives documentation."
+            },
+            {
+              "term": "Program structure improvement",
+              "name": "改进程序结构",
+              "zh": "让**控制结构**好读好懂。",
+              "en": "The control structure becomes easier to **read and understand**."
+            },
+            {
+              "term": "Program modularisation",
+              "name": "模块化",
+              "zh": "把相关的部分**放在一起**，去掉重复。",
+              "en": "**Related parts** are **grouped**, and redundancy is removed."
+            },
+            {
+              "term": "Data reengineering",
+              "name": "数据再工程",
+              "zh": "**清理、重组**数据。",
+              "en": "The system's data is **cleaned up** and **restructured**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**reverse engineering**（逆向工程）只是再工程里的**一步**，目的是**看懂**，还没有动手改。两个词长得像。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "再工程：越往右越贵",
+      "en": "reengineering approaches and cost factors",
+      "pages": "56–57",
+      "level": "should",
+      "gist": "只**自动翻译代码**最便宜；连**架构**也改最贵。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Automated source code conversion",
+              "zh": "自动翻译代码，最便宜"
+            },
+            {
+              "en": "Automated program restructuring",
+              "zh": "自动整理程序"
+            },
+            {
+              "en": "Automated restructuring with manual changes",
+              "zh": "自动整理，加人工改"
+            },
+            {
+              "en": "Program and data restructuring",
+              "zh": "程序和数据都整理"
+            },
+            {
+              "en": "Restructuring plus architectural changes",
+              "zh": "再加上改架构，最贵"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "花多少，看**软件的质量**和有没有**工具**。",
+              "en": "Cost depends on the **quality** of the software and on **tool support**."
+            },
+            {
+              "zh": "还看要转换**多少数据**。",
+              "en": "It also depends on the **extent** of **data conversion**."
+            },
+            {
+              "zh": "还看找不找得到**专家**。旧技术会的人少。",
+              "en": "And on the **availability** of **expert staff**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向：**自动**的便宜，**人工、架构**的贵。看到 architectural changes，就是最贵的那头。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "重构是什么",
+      "en": "refactoring",
+      "pages": "58",
+      "level": "must",
+      "basis": "定义 · 本章小结",
+      "recall": {
+        "ask": "重构是什么？为什么叫预防性维护？",
+        "zh": "不断**改进**程序的结构，不加功能，**减慢变坏**。以后再改时问题少，所以叫**预防性**维护。",
+        "keys": [
+          {
+            "zh": "重构",
+            "en": "refactoring"
+          },
+          {
+            "zh": "预防性的",
+            "en": "preventative",
+            "alt": [
+              "preventive"
+            ]
+          }
+        ]
+      },
+      "gist": "**小步改进**程序，不加功能，让它**坏得慢一点**。叫“预防性维护”。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Refactoring",
+          "zh": "不断改进程序，减慢它因为改动而变坏的速度。",
+          "en": "You keep **improving** a program to **slow down** its **degradation**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "是一种**预防性维护**：以后改起来问题少。",
+              "en": "It is a kind of **preventative maintenance**: later changes cause fewer problems."
+            },
+            {
+              "zh": "做 3 样：改进**结构**、降低**复杂度**、更**好懂**。",
+              "en": "It improves the **structure**, reduces the **complexity**, or makes the code **easier to understand**."
+            },
+            {
+              "zh": "**不加功能**，只改进程序。",
+              "en": "It does **not add functionality**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "把写死的税率 0.06 改成一个有名字的常量，再放进一个函数里。算出来的钱一样，但代码清楚多了。"
+        },
+        {
+          "type": "trap",
+          "text": "“修了一个 bug”“加了一个按钮”都**不是**重构。重构前后，程序**做的事一样**。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "重构和再工程，差在哪",
+      "en": "refactoring vs. reengineering",
+      "pages": "59",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "重构和再工程，各在什么时候做？",
+        "zh": "**重构**：开发和演化中**一直**做。**再工程**：系统维护了一阵子、花费上涨以后才做。",
+        "keys": [
+          {
+            "zh": "一直不断的",
+            "en": "continuous",
+            "alt": [
+              "continuously"
+            ]
+          },
+          {
+            "zh": "再工程",
+            "en": "reengineering",
+            "alt": [
+              "re-engineering"
+            ]
+          }
+        ]
+      },
+      "gist": "**再工程**是老了以后大修一次；**重构**是平时一直做的小保养。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "再工程 reengineering",
+            "重构 refactoring"
+          ],
+          "rows": [
+            [
+              "何时",
+              {
+                "en": "after some time, when costs are increasing",
+                "zh": "维护了一阵子，花费上涨时"
+              },
+              {
+                "en": "continuous, all through development",
+                "zh": "开发和演化中一直做"
+              }
+            ],
+            [
+              "做法",
+              {
+                "en": "automated tools, on a legacy system",
+                "zh": "用自动工具处理旧系统"
+              },
+              {
+                "en": "small improvements",
+                "zh": "一点一点改进"
+              }
+            ],
+            [
+              "目的",
+              {
+                "en": "a new system that is more maintainable",
+                "zh": "得到更好维护的新系统"
+              },
+              {
+                "en": "avoid degradation",
+                "zh": "不让结构变坏"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**一样的地方**：都让软件更好懂、更好改，都**不改变功能**。",
+              "en": "Both make software **easier to understand and change**, and both **keep its functionality**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看**时间**：**continuous**（一直做）→ refactoring；**after some time**（老了才做）→ reengineering。"
+        }
+      ]
+    },
+    {
+      "id": "n24",
+      "title": "代码的 5 种坏味道",
+      "en": "'bad smells' in program code",
+      "pages": "60–64",
+      "level": "must",
+      "basis": "列表 · 课件讲了 5 页",
+      "recall": {
+        "ask": "代码的坏味道有哪 5 种？",
+        "zh": "**重复代码**、**方法太长**、**switch 语句**、**数据扎堆**、**想太多的通用**。",
+        "keys": [
+          {
+            "zh": "重复代码",
+            "en": "duplicate code"
+          },
+          {
+            "zh": "数据扎堆",
+            "en": "data clumping",
+            "alt": [
+              "data clumps"
+            ]
+          }
+        ]
+      },
+      "gist": "闻到这 5 种“坏味道”，就说明代码该**重构**了。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Duplicate code",
+              "name": "重复代码",
+              "zh": "同样的代码出现在好几处 → 合成**一个方法**。",
+              "en": "The same code is in **several places**; make it **one method**."
+            },
+            {
+              "term": "Long methods",
+              "name": "方法太长",
+              "zh": "一个方法管太多 → 拆成几个**短的**。",
+              "en": "Split it into several **shorter methods**."
+            },
+            {
+              "term": "Switch (case) statements",
+              "name": "switch 语句",
+              "zh": "按类型分情况，散在各处 → 改用**多态**。",
+              "en": "They are **scattered** around the program; use **polymorphism** instead."
+            },
+            {
+              "term": "Data clumping",
+              "name": "数据扎堆",
+              "zh": "同一组数据**老是一起出现** → 包成**一个对象**。",
+              "en": "The same **group of data items** keeps coming back; put it in **one object**."
+            },
+            {
+              "term": "Speculative generality",
+              "name": "想太多的通用",
+              "zh": "为“**以后可能要用**”写的 → **删掉**。",
+              "en": "It was written **in case** somebody needs it later; **remove** it."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**duplicate code** 是**代码**重复；**data clumping** 是**一组数据**老是一起出现。看重复的是什么。"
+        }
+      ]
+    },
+    {
+      "id": "n25",
+      "title": "这一章的小结",
+      "en": "key points",
+      "pages": "65–68",
+      "level": "extra",
+      "gist": "一个 Y2K 视频，加 3 页小结。用来**对一遍**，看有没有忘的。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "定制系统的**维护费**通常**超过开发费**。",
+              "en": "For **custom systems**, maintenance usually costs more than development."
+            },
+            {
+              "zh": "维护旧系统，常常比换一个**便宜、风险小**。",
+              "en": "Keeping a legacy system is often **cheaper and less risky** than building a new one."
+            },
+            {
+              "zh": "看**业务价值**和**质量**，决定换掉、改造还是维护。",
+              "en": "**Business value** and **quality** help you decide: replace, transform or maintain."
+            },
+            {
+              "zh": "重构**保留功能**，是预防性维护。",
+              "en": "**Refactoring** **preserves functionality** and is **preventative**."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "business value assessment",
+      "zh": "评估业务价值"
+    },
+    {
+      "id": "t02",
+      "en": "stakeholder",
+      "zh": "相关的人：受系统影响的各种人",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "end-user",
+      "forms": [
+        "end user"
+      ],
+      "zh": "最终用户：天天用它的人"
+    },
+    {
+      "id": "t04",
+      "en": "collate",
+      "zh": "收集起来整理",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "inefficient",
+      "zh": "低效率的",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "dependable",
+      "zh": "可靠的、靠得住的",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "business process assessment",
+      "zh": "评估业务过程"
+    },
+    {
+      "id": "t08",
+      "en": "environment assessment",
+      "zh": "评估环境：硬件和支持软件",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "application assessment",
+      "zh": "评估应用：程序本身",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "process model",
+      "zh": "过程模型：规定好的做法"
+    },
+    {
+      "id": "t11",
+      "en": "supplier stability",
+      "zh": "供应商稳不稳"
+    },
+    {
+      "id": "t12",
+      "en": "failure rate",
+      "zh": "坏得多不多"
+    },
+    {
+      "id": "t13",
+      "en": "support requirements",
+      "zh": "需要多少支持"
+    },
+    {
+      "id": "t14",
+      "en": "understandability",
+      "zh": "好不好懂",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "data model",
+      "zh": "数据模型"
+    },
+    {
+      "id": "t16",
+      "en": "personnel skills",
+      "forms": [
+        "personnel"
+      ],
+      "zh": "人员会什么"
+    },
+    {
+      "id": "t17",
+      "en": "interoperability",
+      "zh": "能不能和别的系统配合",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "outage",
+      "zh": "停机、用不了"
+    },
+    {
+      "id": "t19",
+      "en": "migrate",
+      "forms": [
+        "migration",
+        "migrated"
+      ],
+      "zh": "搬迁、搬过去"
+    },
+    {
+      "id": "t20",
+      "en": "scalable",
+      "zh": "能扩展的：用的人多了也撑得住"
+    },
+    {
+      "id": "t21",
+      "en": "cloud",
+      "zh": "云：别人的服务器，网上用"
+    },
+    {
+      "id": "t22",
+      "en": "software maintenance",
+      "zh": "软件维护：投入使用以后再改",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "environmental adaptation",
+      "forms": [
+        "environmental"
+      ],
+      "zh": "适应环境：硬件、系统变了",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "functionality addition",
+      "forms": [
+        "addition"
+      ],
+      "zh": "加功能",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "vulnerability",
+      "forms": [
+        "vulnerabilities"
+      ],
+      "zh": "漏洞"
+    },
+    {
+      "id": "t26",
+      "en": "effort distribution",
+      "zh": "力气怎么分"
+    },
+    {
+      "id": "t27",
+      "en": "maintenance cost",
+      "zh": "维护花费"
+    },
+    {
+      "id": "t28",
+      "en": "incentive",
+      "zh": "动力：让人愿意去做的好处",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "maintainable",
+      "zh": "好维护的",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "maintenance prediction",
+      "forms": [
+        "prediction",
+        "predict",
+        "predicting"
+      ],
+      "zh": "维护预测",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "lifetime",
+      "zh": "一辈子、整个使用期"
+    },
+    {
+      "id": "t32",
+      "en": "tightly coupled",
+      "zh": "紧耦合：绑得很紧",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "volatile",
+      "zh": "容易变的",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "inherently",
+      "zh": "天生地、本来就"
+    },
+    {
+      "id": "t35",
+      "en": "complexity metric",
+      "forms": [
+        "metric"
+      ],
+      "zh": "复杂度度量：看代码复不复杂",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "process metric",
+      "zh": "过程度量：看维护过程里的数",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "control structure",
+      "zh": "控制结构：if、循环这些"
+    },
+    {
+      "id": "t38",
+      "en": "data structure",
+      "zh": "数据结构"
+    },
+    {
+      "id": "t39",
+      "en": "corrective maintenance",
+      "forms": [
+        "corrective"
+      ],
+      "zh": "修错的维护"
+    },
+    {
+      "id": "t40",
+      "en": "outstanding",
+      "zh": "还没处理的",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "restructure",
+      "forms": [
+        "restructuring",
+        "re-structured",
+        "restructured"
+      ],
+      "zh": "重新整理结构",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "rewrite",
+      "forms": [
+        "rewrites",
+        "rewriting",
+        "rewritten"
+      ],
+      "zh": "重写"
+    },
+    {
+      "id": "t43",
+      "en": "re-documented",
+      "zh": "重新写文档的"
+    },
+    {
+      "id": "t44",
+      "en": "source code translation",
+      "forms": [
+        "translation"
+      ],
+      "zh": "翻译源代码：换一种语言",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "reverse engineering",
+      "zh": "逆向工程：分析程序，弄懂它",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "program structure improvement",
+      "zh": "改进程序结构"
+    },
+    {
+      "id": "t47",
+      "en": "program modularisation",
+      "forms": [
+        "modularisation",
+        "modularization",
+        "program modularization"
+      ],
+      "zh": "模块化：相关的放一起",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "data reengineering",
+      "zh": "数据再工程：清理、重组数据",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "redundancy",
+      "zh": "多余、重复"
+    },
+    {
+      "id": "t50",
+      "en": "data conversion",
+      "forms": [
+        "conversion",
+        "convert",
+        "converted"
+      ],
+      "zh": "数据转换"
+    },
+    {
+      "id": "t51",
+      "en": "tool support",
+      "zh": "有没有工具帮忙"
+    },
+    {
+      "id": "t52",
+      "en": "expert staff",
+      "forms": [
+        "expert"
+      ],
+      "zh": "专家"
+    },
+    {
+      "id": "t53",
+      "en": "refactoring",
+      "forms": [
+        "refactor"
+      ],
+      "zh": "重构：不加功能，只改进程序",
+      "spell": true
+    },
+    {
+      "id": "t54",
+      "en": "preventative maintenance",
+      "forms": [
+        "preventative",
+        "preventive"
+      ],
+      "zh": "预防性维护",
+      "spell": true
+    },
+    {
+      "id": "t55",
+      "en": "bad smell",
+      "zh": "坏味道：说明代码该整理了",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "duplicate code",
+      "zh": "重复代码",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "long method",
+      "zh": "方法太长"
+    },
+    {
+      "id": "t58",
+      "en": "switch statement",
+      "zh": "switch 语句：按情况分开做"
+    },
+    {
+      "id": "t59",
+      "en": "data clumping",
+      "forms": [
+        "data clumps"
+      ],
+      "zh": "数据扎堆：一组数据老是一起出现",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "speculative generality",
+      "forms": [
+        "speculative",
+        "generality"
+      ],
+      "zh": "为了“以后可能要用”写的东西",
+      "spell": true
+    },
+    {
+      "id": "t61",
+      "en": "scattered",
+      "zh": "散在各处的"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "interview",
+      "forms": [
+        "interviewing"
+      ],
+      "zh": "采访、面谈"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "figure",
+      "zh": "数字；图"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "evening",
+      "zh": "晚上"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "bill",
+      "forms": [
+        "billing"
+      ],
+      "zh": "账单"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "employee",
+      "zh": "员工、雇员"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "trust",
+      "zh": "相信"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "occasionally",
+      "zh": "偶尔"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "costly",
+      "zh": "很花钱的"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "look after",
+      "zh": "照看、维护"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "financially",
+      "zh": "在钱这方面"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "adequate",
+      "zh": "够用的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "suffer",
+      "zh": "受苦、受影响"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "stand for",
+      "zh": "代表"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "variable",
+      "zh": "变量"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "explicit",
+      "zh": "写明的"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "nested",
+      "zh": "一层套一层的"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "loop",
+      "zh": "循环"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "first version",
+      "zh": "第一版"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "overtime",
+      "zh": "加班"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "wrongly",
+      "zh": "错误地"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "browser",
+      "zh": "浏览器"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "newest",
+      "zh": "最新的"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "bus",
+      "zh": "巴士"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "greater",
+      "zh": "更大的"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "rise",
+      "forms": [
+        "rising",
+        "rises"
+      ],
+      "zh": "上涨"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "corrupt",
+      "forms": [
+        "corrupts"
+      ],
+      "zh": "弄坏、破坏"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "ageing",
+      "zh": "变老的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "different company",
+      "zh": "另一家公司"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "unpopular",
+      "zh": "不受欢迎的、没人爱做的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "inexperienced",
+      "zh": "没经验的"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "fraud",
+      "zh": "诈骗"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "compatibility",
+      "zh": "兼容：能不能一起用"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "biometrics",
+      "zh": "用指纹、脸来认人"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "trade",
+      "forms": [
+        "trading"
+      ],
+      "zh": "交易"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "independent of",
+      "zh": "不依赖"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "whenever",
+      "zh": "每次……的时候"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "suggest that",
+      "zh": "说明、暗示"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "few",
+      "zh": "很少几个"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "fewer",
+      "zh": "更少的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "grow",
+      "forms": [
+        "grew",
+        "growing"
+      ],
+      "zh": "变大、增加"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "throw away",
+      "forms": [
+        "throws away"
+      ],
+      "zh": "扔掉"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "significantly",
+      "zh": "明显地、大大地"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "clean up",
+      "forms": [
+        "cleaned up"
+      ],
+      "zh": "清理"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "extent",
+      "zh": "程度、多大范围"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "manual change",
+      "zh": "人工修改"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "automated tool",
+      "zh": "自动工具"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "confusing",
+      "zh": "让人看不懂的"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "clear",
+      "zh": "清楚的"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "piece",
+      "zh": "一块"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "prevent",
+      "forms": [
+        "prevents",
+        "preventing"
+      ],
+      "zh": "防止"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "change their minds",
+      "zh": "改变主意"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "slow down",
+      "zh": "减慢"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "go on",
+      "forms": [
+        "goes on"
+      ],
+      "zh": "继续进行"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "yearly",
+      "zh": "每年的"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "turn into",
+      "zh": "把……变成"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "preserve",
+      "forms": [
+        "preserves"
+      ],
+      "zh": "保留"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "postcode",
+      "zh": "邮编"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "street",
+      "zh": "街道"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "in case",
+      "zh": "以防、万一"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "in the long run",
+      "zh": "长远来看"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "ago",
+      "zh": "……以前"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "concern",
+      "zh": "和……有关"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "data",
+      "zh": "数据"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "different",
+      "zh": "不一样的"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "file",
+      "zh": "文件"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "nested loop",
+      "zh": "循环里套循环"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "online",
+      "zh": "网上的"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "own",
+      "zh": "自己的"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "large",
+      "forms": [
+        "larger",
+        "largest"
+      ],
+      "zh": "大的"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "send",
+      "forms": [
+        "sent"
+      ],
+      "zh": "发出去"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "sign",
+      "zh": "迹象、说明"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "sell",
+      "forms": [
+        "sold"
+      ],
+      "zh": "卖"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "spend",
+      "forms": [
+        "spent"
+      ],
+      "zh": "花（钱、时间、力气）"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "split",
+      "forms": [
+        "splits"
+      ],
+      "zh": "拆开"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "test",
+      "forms": [
+        "tests",
+        "tested",
+        "testing"
+      ],
+      "zh": "测试"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "zero",
+      "zh": "零"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "wrong",
+      "zh": "错的"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "place",
+      "zh": "地方"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "exactly the same",
+      "zh": "完全一样"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "current",
+      "zh": "现在的"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "effective",
+      "zh": "有效的、管用的"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "group",
+      "forms": [
+        "groups"
+      ],
+      "zh": "一组；放在一起"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "matter",
+      "zh": "重要、要紧"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "track",
+      "forms": [
+        "tracking"
+      ],
+      "zh": "追踪"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "suit",
+      "forms": [
+        "suits"
+      ],
+      "zh": "适合"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "reliable",
+      "zh": "可靠的"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "cheap",
+      "forms": [
+        "cheaper",
+        "cheapest"
+      ],
+      "zh": "便宜的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "A team wants to know how valuable an old system is to the company. What is the best way to start?",
+        "zh": "一个团队想知道一个旧系统对公司有多大价值。最好从哪里开始？"
+      },
+      "options": [
+        {
+          "en": "Interview different stakeholders and collate the results.",
+          "zh": "采访不同的相关人员，再把结果汇总。",
+          "why": "对。要有**不同的角度**：用户、客户、部门经理、IT 经理、高层。"
+        },
+        {
+          "en": "Ask only the senior managers, who decide the budget.",
+          "zh": "只问高层经理，因为预算由他们定。",
+          "why": "**only** 太满。高层只是 5 种人里的一种。"
+        },
+        {
+          "en": "Count how many lines of source code the system has.",
+          "zh": "数一数系统有多少行源代码。",
+          "why": "代码多少说的是程序，不是业务价值。"
+        },
+        {
+          "en": "Run every test case again and record the results.",
+          "zh": "把所有测试用例再跑一遍，记下结果。",
+          "why": "测试看质量，看不出对公司重不重要。"
+        }
+      ],
+      "answer": 0,
+      "explain": "评业务价值要 **different viewpoints**，所以问很多种人。",
+      "pages": "31",
+      "topic": "业务价值评估"
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "Every evening a bank's managers must have the figures that an old system produces, or they cannot open the next day. What does this say about the system?",
+        "zh": "每天晚上，银行的经理一定要拿到一个旧系统算出来的数字，不然第二天没法开门。这说明这个系统怎么样？"
+      },
+      "options": [
+        {
+          "en": "It has high business value, because its outputs are needed.",
+          "zh": "业务价值高，因为它的产出离不开。",
+          "why": "对。离不开它的 **outputs** → 价值**高**。"
+        },
+        {
+          "en": "It has low business value, because it is an old system.",
+          "zh": "业务价值低，因为它是旧系统。",
+          "why": "老不等于没价值。看的是公司离不离得开。"
+        },
+        {
+          "en": "It has low business value, because only a few managers ever look at it.",
+          "zh": "业务价值低，因为只有几个经理会看它。",
+          "why": "用的人少**可能**价值低，但这里结果非常重要，而且天天要用。"
+        },
+        {
+          "en": "It has high quality, because it works every evening.",
+          "zh": "质量高，因为它每晚都工作。",
+          "why": "题干只说重要，没说质量。**价值**和**质量**是两回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 样里的 **system outputs**：公司靠它的结果 → **high business value**。",
+      "trap": "选项里有价值也有质量。看清题干说的是**重不重要**，还是**好不好**。",
+      "pages": "32",
+      "topic": "业务价值看 4 样",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is a sign that a system has LOW business value?",
+            "zh": "下面哪一项说明一个系统的业务价值低？"
+          },
+          "options": [
+            {
+              "en": "It forces staff to follow inefficient processes.",
+              "zh": "它逼员工用又慢又低效的流程。",
+              "why": "对。支持的**业务过程**不好 → 价值可能低。"
+            },
+            {
+              "en": "The company cannot send bills without its reports.",
+              "zh": "没有它的报表，公司就没法发账单。",
+              "why": "离不开它的产出，价值**高**。"
+            },
+            {
+              "en": "Hundreds of employees use it all day.",
+              "zh": "几百个员工整天在用它。",
+              "why": "用得多，价值一般不低。"
+            },
+            {
+              "en": "Customers can trust its results.",
+              "zh": "客户能相信它的结果。",
+              "why": "可靠是好事。**不可靠**又影响客户，价值才低。"
+            }
+          ],
+          "answer": 0,
+          "explain": "价值低的 3 种：**偶尔用**、**流程低效**、**不可靠还影响客户**。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "If a system is not ______ and its problems directly affect customers, it has a low business value.",
+        "zh": "如果一个系统不______，而且问题直接影响客户，它的业务价值就低。"
+      },
+      "answers": [
+        "dependable",
+        "reliable"
+      ],
+      "max": 1,
+      "explain": "4 样之一：**system dependability**（可靠性）。形容词是 **dependable**。",
+      "trap": "拼写：depend**able**，不是 dependible。",
+      "pages": "32",
+      "topic": "业务价值看 4 样"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "The operating system under an old application crashes often and is costly to look after. Which part of system quality assessment covers this?",
+        "zh": "一个旧应用下面的操作系统常常崩溃，维护起来也很花钱。系统质量评估的哪一块管这个？"
+      },
+      "options": [
+        {
+          "en": "Environment assessment",
+          "zh": "环境评估",
+          "why": "对。操作系统、硬件是应用的**环境**。"
+        },
+        {
+          "en": "Application assessment",
+          "zh": "应用评估",
+          "why": "应用评估看**程序自己**。这里出问题的是它下面的操作系统。"
+        },
+        {
+          "en": "Business process assessment",
+          "zh": "业务过程评估",
+          "why": "这块看流程支不支持公司的目标。"
+        },
+        {
+          "en": "Business value assessment",
+          "zh": "业务价值评估",
+          "why": "这是另一件事：重不重要，不是质量好不好。"
+        }
+      ],
+      "answer": 0,
+      "explain": "环境 = **硬件 + 支持软件**。操作系统属于支持软件。",
+      "trap": "题干里有 application 这个词，别被它带走：坏的是 operating system。",
+      "pages": "33",
+      "topic": "系统质量分 3 块"
+    },
+    {
+      "id": "q05",
+      "note": "n05",
+      "stem": {
+        "en": "The company that made the server hardware closed two years ago. Which factor in environment assessment does this concern?",
+        "zh": "做这台服务器硬件的公司两年前关门了。这关系到环境评估里的哪个因素？"
+      },
+      "options": [
+        {
+          "en": "Supplier stability",
+          "zh": "供应商稳不稳",
+          "why": "对。供应商**还在不在**，倒了谁来管。"
+        },
+        {
+          "en": "Failure rate",
+          "zh": "坏得多不多",
+          "why": "没有说硬件常坏。"
+        },
+        {
+          "en": "Performance",
+          "zh": "性能",
+          "why": "没有说慢。"
+        },
+        {
+          "en": "Age",
+          "zh": "年龄",
+          "why": "有“两年前”这个时间，但说的是**公司**关门，不是硬件多老。"
+        }
+      ],
+      "answer": 0,
+      "explain": "公司 = **supplier**。它没了，就没人修、没人卖零件。",
+      "pages": "35",
+      "topic": "环境评估的因素"
+    },
+    {
+      "id": "q06",
+      "note": "n06",
+      "stem": {
+        "en": "Nobody can tell what the variables in an old program stand for, because they are called a1, a2 and a3. Which factor in application assessment is this?",
+        "zh": "一个旧程序里的变量叫 a1、a2、a3，没人知道它们代表什么。这是应用评估里的哪个因素？"
+      },
+      "options": [
+        {
+          "en": "Understandability",
+          "zh": "好不好懂",
+          "why": "对。变量名没有意思，**源代码**就难懂。"
+        },
+        {
+          "en": "Documentation",
+          "zh": "文档",
+          "why": "文档是写在程序外面的说明。这里说的是代码里的名字。"
+        },
+        {
+          "en": "Data",
+          "zh": "数据",
+          "why": "变量里装的是数据，但这个因素看的是数据模型、重复和一致。"
+        },
+        {
+          "en": "Programming language",
+          "zh": "编程语言",
+          "why": "语言因素看还有没有编译器、还有没有人用。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**understandability** 问：源代码难不难懂、控制结构复不复杂、变量名有没有意思。",
+      "pages": "36",
+      "topic": "应用评估的因素"
+    },
+    {
+      "id": "q07",
+      "note": "n09",
+      "stem": {
+        "en": "Which activity is software maintenance?",
+        "zh": "下面哪一件事是软件维护？"
+      },
+      "options": [
+        {
+          "en": "Changing a hospital system that has been in use since last year",
+          "zh": "修改一个去年就开始用的医院系统",
+          "why": "对。**已经在用**了才改，就是维护。"
+        },
+        {
+          "en": "Fixing a bug found by testers a week before the first delivery",
+          "zh": "第一次交付前一周，修测试人员找到的 bug",
+          "why": "还没交付，属于开发和测试。"
+        },
+        {
+          "en": "Drawing the class diagram of a planned system",
+          "zh": "画一个计划中的系统的类图",
+          "why": "这是设计。"
+        },
+        {
+          "en": "Interviewing customers about a new product that does not exist yet",
+          "zh": "为一个还不存在的产品采访客户",
+          "why": "这是找需求。"
+        }
+      ],
+      "answer": 0,
+      "explain": "维护 = 程序 **put into use** 以后再改。",
+      "trap": "“修 bug”不一定是维护，看它是交付**前**还是交付**后**。",
+      "pages": "40–41",
+      "topic": "软件维护是什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement about software maintenance is TRUE?",
+            "zh": "关于软件维护，哪一句是对的？"
+          },
+          "options": [
+            {
+              "en": "It normally leaves the architecture as it is.",
+              "zh": "它一般不大动架构。",
+              "why": "对。通常**不**涉及架构的大改。"
+            },
+            {
+              "en": "It is the work done before the system is delivered.",
+              "zh": "它是系统交付之前做的工作。",
+              "why": "反了，是**投入使用以后**。"
+            },
+            {
+              "en": "It never adds new components to the system.",
+              "zh": "它从来不加新部件。",
+              "why": "**never** 太满。可以改现有的，也可以加新的。"
+            },
+            {
+              "en": "It is another word for writing the first version.",
+              "zh": "它就是写第一版的另一个说法。",
+              "why": "写第一版是开发。"
+            }
+          ],
+          "answer": 0,
+          "explain": "维护：改现有部件、加新部件，但**不大动架构**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n10",
+      "stem": {
+        "en": "A web shop stops working in the newest browser, although its own code has not changed. The team modifies it so that it runs there. Which type of maintenance is this?",
+        "zh": "一个网店在最新的浏览器里不能用了，它自己的代码并没有变。团队改了它，让它能在那里运行。这是哪一种维护？"
+      },
+      "options": [
+        {
+          "en": "Environmental adaptation",
+          "zh": "适应环境",
+          "why": "对。变的是**浏览器**，也就是运行环境。"
+        },
+        {
+          "en": "Fault repair",
+          "zh": "修错",
+          "why": "“不能用了”像出错，但代码没变，是**环境**变了。"
+        },
+        {
+          "en": "Functionality addition",
+          "zh": "加功能",
+          "why": "没有加新功能，只是让原来的功能能用。"
+        },
+        {
+          "en": "Functionality modification",
+          "zh": "改功能",
+          "why": "功能还是一样的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "先问**什么变了**：代码错了 → fault repair；**环境**变了 → environmental adaptation；需求变了 → functionality addition。",
+      "pages": "42",
+      "topic": "3 种维护",
+      "variants": [
+        {
+          "stem": {
+            "en": "A payroll system calculates overtime wrongly, and the team corrects the formula. Which type of maintenance is this?",
+            "zh": "一个工资系统把加班费算错了，团队改正了公式。这是哪一种维护？"
+          },
+          "options": [
+            {
+              "en": "Fault repair",
+              "zh": "修错",
+              "why": "对。结果**算错**了，改对它。"
+            },
+            {
+              "en": "Environmental adaptation",
+              "zh": "适应环境",
+              "why": "电脑、系统都没变。"
+            },
+            {
+              "en": "Functionality addition",
+              "zh": "加功能",
+              "why": "算加班费本来就有，不是新加的。"
+            },
+            {
+              "en": "Reengineering",
+              "zh": "再工程",
+              "why": "再工程是整理结构，不是修一个公式。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**wrongly、correct** → fault repair。"
+        },
+        {
+          "stem": {
+            "en": "Users of a bus app want to pay inside the app, and the team builds this. Which type of maintenance is this?",
+            "zh": "巴士 app 的用户想在 app 里付钱，团队就做了。这是哪一种维护？"
+          },
+          "options": [
+            {
+              "en": "Functionality addition",
+              "zh": "加功能",
+              "why": "对。**新需求** → 加功能。"
+            },
+            {
+              "en": "Fault repair",
+              "zh": "修错",
+              "why": "以前不能付钱，不算出错，只是没有这个功能。"
+            },
+            {
+              "en": "Environmental adaptation",
+              "zh": "适应环境",
+              "why": "手机和系统没有变。"
+            },
+            {
+              "en": "Preventative maintenance",
+              "zh": "预防性维护",
+              "why": "那是重构：不加功能，只改进程序。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**want** + 新做出来 = 新需求 → functionality addition。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n11",
+      "stem": {
+        "en": "On which type of maintenance is the most effort spent?",
+        "zh": "哪一种维护花的力气最多？"
+      },
+      "options": [
+        {
+          "en": "Adding or modifying functionality",
+          "zh": "加功能、改功能",
+          "why": "对。约 **58%**，超过一半。"
+        },
+        {
+          "en": "Repairing faults",
+          "zh": "修错",
+          "why": "约 24%。一说维护就想到修 bug，其实不是最多的。"
+        },
+        {
+          "en": "Adapting to a new operating environment",
+          "zh": "适应新的运行环境",
+          "why": "约 19%，最少。"
+        },
+        {
+          "en": "Updating the user manual",
+          "zh": "更新用户手册",
+          "why": "课件的分布里没有这一类。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**加功能 58% ＞ 修错 24% ＞ 适应环境 19%**。",
+      "trap": "凭感觉会选修 bug。",
+      "pages": "43",
+      "topic": "维护的力气分布"
+    },
+    {
+      "id": "q10",
+      "note": "n12",
+      "stem": {
+        "en": "How do maintenance costs usually compare with development costs?",
+        "zh": "维护的花费和开发的花费，通常谁多？"
+      },
+      "options": [
+        {
+          "en": "Maintenance usually costs more.",
+          "zh": "维护通常更贵。",
+          "why": "对。维护会弄坏结构，下一次更难改。"
+        },
+        {
+          "en": "Development always costs more than maintenance.",
+          "zh": "开发总是比维护贵。",
+          "why": "反了，**always** 也太满。"
+        },
+        {
+          "en": "Both cost exactly the same.",
+          "zh": "两个完全一样。",
+          "why": "没有这个说法。"
+        },
+        {
+          "en": "Maintenance is free once the software is finished.",
+          "zh": "软件一写完，维护就不花钱。",
+          "why": "正好相反。"
+        }
+      ],
+      "answer": 0,
+      "explain": "大约是开发的 **2 到 100 倍**；而且 maintenance **corrupts the structure**，越修越贵。",
+      "pages": "44",
+      "topic": "维护的花费"
+    },
+    {
+      "id": "q11",
+      "note": "n13",
+      "stem": {
+        "en": "One company develops a system and a different company maintains it. Why can this make maintenance more expensive?",
+        "zh": "一家公司开发系统，另一家公司维护它。为什么这会让维护更贵？"
+      },
+      "options": [
+        {
+          "en": "The developers have no incentive to keep it simple.",
+          "zh": "开发的人没有动力把它写得简单好改。",
+          "why": "对。以后难不难改，不是他们的事，所以没有 **incentive**。"
+        },
+        {
+          "en": "The developers do not know any programming language.",
+          "zh": "开发的人不会任何编程语言。",
+          "why": "any 太满，而且他们写得出系统，当然会。"
+        },
+        {
+          "en": "The second company is not allowed to read the code.",
+          "zh": "第二家公司不准看代码。",
+          "why": "没有这个说法，维护一定要看代码。"
+        },
+        {
+          "en": "The system can no longer be tested.",
+          "zh": "系统再也不能测试了。",
+          "why": "能测，只是花力气。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 个原因之一：维护和开发**分开**，开发团队就没有动力。",
+      "pages": "45",
+      "topic": "维护时加功能更贵的原因"
+    },
+    {
+      "id": "q12",
+      "note": "n15",
+      "stem": {
+        "en": "What does maintenance prediction try to find out?",
+        "zh": "维护预测想弄清什么？"
+      },
+      "options": [
+        {
+          "en": "Which parts may be expensive to maintain",
+          "zh": "哪些部分维护起来可能很贵",
+          "why": "对。提前知道，才好做**预算**。"
+        },
+        {
+          "en": "Which developer wrote the largest number of faults",
+          "zh": "哪个开发者写的错误最多",
+          "why": "预测的是**系统的部分**，不是查人。"
+        },
+        {
+          "en": "How many copies of the software will be sold",
+          "zh": "软件会卖出多少份",
+          "why": "那是销售预测。"
+        },
+        {
+          "en": "When the first version will be delivered",
+          "zh": "第一版什么时候交付",
+          "why": "那是开发进度。"
+        }
+      ],
+      "answer": 0,
+      "explain": "三样一起猜：**好不好维护、会有多少改动、要花多少钱**。",
+      "pages": "47–48",
+      "topic": "维护预测",
+      "variants": [
+        {
+          "stem": {
+            "en": "What happens to a system each time a change is implemented?",
+            "zh": "每实现一次改动，系统会怎样？"
+          },
+          "options": [
+            {
+              "en": "Its maintainability goes down.",
+              "zh": "它的可维护性下降。",
+              "why": "对。改动 **degrades** 系统，**reduces** 可维护性。"
+            },
+            {
+              "en": "Its maintainability goes up.",
+              "zh": "它的可维护性上升。",
+              "why": "反了。越改结构越差。只有专门去整理（重构、再工程）才会变好。"
+            },
+            {
+              "en": "Its environment stops changing.",
+              "zh": "它的环境不再变化。",
+              "why": "环境会一直变。"
+            },
+            {
+              "en": "Its lifetime cost becomes zero.",
+              "zh": "它一辈子的花费变成零。",
+              "why": "改动次数越多，总花费越高。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**Implementing changes → degrades → reduces maintainability**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "note": "n16",
+      "stem": {
+        "en": "A trading program has forty links to outside systems, and it must be changed whenever one of them changes. How is such a system described?",
+        "zh": "一个交易程序和外面的系统有四十个连接，其中一个变了，它就得跟着改。这样的系统叫什么？"
+      },
+      "options": [
+        {
+          "en": "Tightly coupled to its environment",
+          "zh": "和环境紧耦合",
+          "why": "对。环境变一次，它就要改一次。"
+        },
+        {
+          "en": "Independent of its environment",
+          "zh": "不依赖环境",
+          "why": "正好反了。"
+        },
+        {
+          "en": "Written in an obsolete programming language",
+          "zh": "用过时的编程语言写的",
+          "why": "题干没有提语言。"
+        },
+        {
+          "en": "In the retirement stage",
+          "zh": "处在退役阶段",
+          "why": "它还在用，也还在改。"
+        }
+      ],
+      "answer": 0,
+      "explain": "接口**多而且复杂**，是预测改动次数时要看的第一样。",
+      "pages": "49",
+      "topic": "改动预测"
+    },
+    {
+      "id": "q14",
+      "type": "gap",
+      "note": "n16",
+      "stem": {
+        "en": "Requirements that are likely to change are called ______ requirements.",
+        "zh": "很可能会变的需求，叫______需求。"
+      },
+      "answers": [
+        "volatile"
+      ],
+      "max": 1,
+      "explain": "**volatile**：容易变的。易变的需求越多，改动请求越多。",
+      "pages": "49",
+      "topic": "改动预测"
+    },
+    {
+      "id": "q15",
+      "note": "n17",
+      "stem": {
+        "en": "A manager wants to cut maintenance costs. What do studies of maintenance effort suggest?",
+        "zh": "一位经理想减少维护花费。对维护工作量的研究给了什么建议？"
+      },
+      "options": [
+        {
+          "en": "Simplify the few most complex components.",
+          "zh": "把最复杂的那几个部件变简单。",
+          "why": "对。大部分力气花在**比较少的**部件上，先改它们最划算。"
+        },
+        {
+          "en": "Spend exactly the same effort on every component.",
+          "zh": "给每个部件花一样多的力气。",
+          "why": "力气本来就不是平均分的。"
+        },
+        {
+          "en": "Make every module as large as possible.",
+          "zh": "把每个模块做得越大越好。",
+          "why": "模块越**大**越复杂，更难维护。"
+        },
+        {
+          "en": "Remove all the control structures.",
+          "zh": "把所有控制结构都去掉。",
+          "why": "all 太满，没有 if 和循环就写不出程序。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**relatively small number of components** 占了大部分力气。复杂度看：**控制结构、数据结构、大小**。",
+      "pages": "50",
+      "topic": "复杂度度量"
+    },
+    {
+      "id": "q16",
+      "note": "n18",
+      "stem": {
+        "en": "Over six months, the average time to implement a change grew from two days to nine. What does this suggest?",
+        "zh": "半年里，实现一个改动的平均时间从两天涨到九天。这说明什么？"
+      },
+      "options": [
+        {
+          "en": "Maintainability is declining.",
+          "zh": "可维护性在下降。",
+          "why": "对。4 个数里任何一个**在涨**，都是这个意思。"
+        },
+        {
+          "en": "Maintainability is improving.",
+          "zh": "可维护性在变好。",
+          "why": "数字在涨，听着像进步。但涨的是**花的时间**，是坏事。"
+        },
+        {
+          "en": "The system has fewer users.",
+          "zh": "系统的用户变少了。",
+          "why": "时间和用户多少没有关系。"
+        },
+        {
+          "en": "The environment has become stable.",
+          "zh": "环境变稳定了。",
+          "why": "看不出来。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**increasing → decline in maintainability**：数往上走，可维护性往下走。",
+      "pages": "51",
+      "topic": "过程度量",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which number belongs to the process metrics used to assess maintainability?",
+            "zh": "哪一个数，属于用来判断可维护性的过程度量？"
+          },
+          "options": [
+            {
+              "en": "The number of waiting change requests",
+              "zh": "等着处理的改动请求数量",
+              "why": "对。就是 **outstanding** change requests。"
+            },
+            {
+              "en": "The number of people in the company",
+              "zh": "公司有多少人",
+              "why": "和可维护性没关系。"
+            },
+            {
+              "en": "The number of nested loops in a method",
+              "zh": "一个方法里套了几层循环",
+              "why": "这是**复杂度**度量（看代码），不是**过程**度量（看做事的过程）。"
+            },
+            {
+              "en": "The size of each module",
+              "zh": "每个模块的大小",
+              "why": "这也是**复杂度**度量。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**过程度量**看做维护时的数：请求数、花的时间。**复杂度度量**看代码本身。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "note": "n19",
+      "stem": {
+        "en": "Which project is software reengineering?",
+        "zh": "哪一个项目是软件再工程？"
+      },
+      "options": [
+        {
+          "en": "A company rewrites part of an old billing system but keeps what it does.",
+          "zh": "公司重写了旧账单系统的一部分，但它做的事不变。",
+          "why": "对。**功能不变**，更好维护。"
+        },
+        {
+          "en": "A company adds online payment to an old billing system.",
+          "zh": "公司给旧账单系统加上网上付款。",
+          "why": "加了**新功能**，就不是再工程。"
+        },
+        {
+          "en": "A company throws away an old billing system and buys a ready-made new product.",
+          "zh": "公司扔掉旧账单系统，买了现成的新产品。",
+          "why": "这是**替换**。"
+        },
+        {
+          "en": "A company corrects one wrong total in an old bill.",
+          "zh": "公司改正了旧账单里一个错的总数。",
+          "why": "这是**修错**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两个条件：重新整理或**重写**旧系统 + **功能不变**。",
+      "trap": "“rewrite”听着像重做一个新的，关键看**功能变没变**。",
+      "pages": "52–53",
+      "topic": "再工程是什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "What are the two main advantages of reengineering over developing a new system?",
+            "zh": "和开发一个新系统比，再工程的两个主要好处是什么？"
+          },
+          "options": [
+            {
+              "en": "Lower risk and lower cost",
+              "zh": "风险更小、花费更少",
+              "why": "对。**reduced risk、reduced cost**。"
+            },
+            {
+              "en": "More functions and a new design",
+              "zh": "功能更多、设计全新",
+              "why": "再工程**不加功能**。"
+            },
+            {
+              "en": "More users and a higher price",
+              "zh": "用户更多、卖得更贵",
+              "why": "课件没有这个说法。"
+            },
+            {
+              "en": "No testing and no documents",
+              "zh": "不用测试、不用文档",
+              "why": "反而会**补上**文档（re-documented）。"
+            }
+          ],
+          "answer": 0,
+          "explain": "重做一个新的，**开发、人手、规格**都可能出问题，也更贵。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "gap",
+      "note": "n19",
+      "stem": {
+        "en": "Reengineering restructures or rewrites a legacy system without changing its ______.",
+        "zh": "再工程重新整理或重写遗留系统，但不改变它的______。"
+      },
+      "answers": [
+        "functionality"
+      ],
+      "max": 1,
+      "explain": "**without changing its functionality**：功能不变。",
+      "pages": "52–53",
+      "topic": "再工程是什么"
+    },
+    {
+      "id": "q19",
+      "note": "n20",
+      "stem": {
+        "en": "During reengineering, developers study an old program with no documents to find out what each part does. Which activity is this?",
+        "zh": "再工程时，开发者研究一个没有文档的旧程序，弄清每一部分是做什么的。这是哪一件事？"
+      },
+      "options": [
+        {
+          "en": "Reverse engineering",
+          "zh": "逆向工程",
+          "why": "对。**分析程序，弄懂它**，还能顺便得到文档。"
+        },
+        {
+          "en": "Source code translation",
+          "zh": "翻译源代码",
+          "why": "翻译是换成新的语言。"
+        },
+        {
+          "en": "Program modularisation",
+          "zh": "模块化",
+          "why": "模块化是把相关的部分放在一起。"
+        },
+        {
+          "en": "Data reengineering",
+          "zh": "数据再工程",
+          "why": "这一步处理的是数据，不是程序。"
+        }
+      ],
+      "answer": 0,
+      "explain": "目的是 **understand** → reverse engineering。",
+      "pages": "54–55",
+      "topic": "再工程的 5 件事",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which reengineering activity groups related parts of the program together and removes redundancy?",
+            "zh": "再工程里，哪一件事把程序相关的部分放在一起，并去掉重复？"
+          },
+          "options": [
+            {
+              "en": "Program modularisation",
+              "zh": "模块化",
+              "why": "对。**related parts grouped together**。"
+            },
+            {
+              "en": "Program structure improvement",
+              "zh": "改进程序结构",
+              "why": "也在整理程序，但说的是让**控制结构**好读。"
+            },
+            {
+              "en": "Reverse engineering",
+              "zh": "逆向工程",
+              "why": "那只是看懂，还没动手改。"
+            },
+            {
+              "en": "Source code translation",
+              "zh": "翻译源代码",
+              "why": "那是换语言。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**group + related** → 分成模块。"
+        },
+        {
+          "stem": {
+            "en": "An old program is converted from COBOL to Java by a tool. Which reengineering activity is this?",
+            "zh": "用工具把一个旧程序从 COBOL 转成 Java。这是再工程里的哪一件事？"
+          },
+          "options": [
+            {
+              "en": "Source code translation",
+              "zh": "翻译源代码",
+              "why": "对。换成**新的语言**。"
+            },
+            {
+              "en": "Reverse engineering",
+              "zh": "逆向工程",
+              "why": "那是分析程序，弄懂它。"
+            },
+            {
+              "en": "Data reengineering",
+              "zh": "数据再工程",
+              "why": "转的是代码，不是数据。"
+            },
+            {
+              "en": "Program modularisation",
+              "zh": "模块化",
+              "why": "没有重新分组。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**COBOL → Java** 就是换语言。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n21",
+      "stem": {
+        "en": "Which reengineering approach is likely to cost the most?",
+        "zh": "哪一种再工程的做法可能最贵？"
+      },
+      "options": [
+        {
+          "en": "Restructuring plus architectural changes",
+          "zh": "整理结构，再加上改架构",
+          "why": "对。在图的**最右边**，最贵。"
+        },
+        {
+          "en": "Automated source code conversion",
+          "zh": "自动转换源代码",
+          "why": "在**最左边**，最便宜。"
+        },
+        {
+          "en": "Automated program restructuring",
+          "zh": "自动整理程序",
+          "why": "比较靠左，工具能做，便宜。"
+        },
+        {
+          "en": "Automated restructuring with manual changes",
+          "zh": "自动整理，加上人工修改",
+          "why": "在中间。有人工，但还没动架构。"
+        }
+      ],
+      "answer": 0,
+      "explain": "从左到右越来越贵：**自动**的便宜，动**架构**的最贵。",
+      "pages": "56–57",
+      "topic": "再工程的花费"
+    },
+    {
+      "id": "q21",
+      "note": "n22",
+      "stem": {
+        "en": "A developer splits a confusing function into clear pieces. The program still gives the same results. What is this called?",
+        "zh": "开发者把一个让人看不懂的函数拆成清楚的几块。程序的结果还是一样。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "Refactoring",
+          "zh": "重构",
+          "why": "对。改进结构，**结果一样**，没有加功能。"
+        },
+        {
+          "en": "Fault repair",
+          "zh": "修错",
+          "why": "程序没有错，只是难懂。"
+        },
+        {
+          "en": "Functionality addition",
+          "zh": "加功能",
+          "why": "没有新功能。"
+        },
+        {
+          "en": "Regression testing",
+          "zh": "回归测试",
+          "why": "回归测试是改完以后去**测**，不是改代码。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**improve structure + 不加功能** = refactoring，也叫 **preventative maintenance**。",
+      "pages": "58",
+      "topic": "重构是什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is refactoring called preventative maintenance?",
+            "zh": "为什么说重构是预防性维护？"
+          },
+          "options": [
+            {
+              "en": "It reduces the problems of later changes.",
+              "zh": "它减少以后改动时的问题。",
+              "why": "对。现在整理好，**以后**少出问题。"
+            },
+            {
+              "en": "It prevents users from changing their minds.",
+              "zh": "它防止用户改变主意。",
+              "why": "看到 prevent 就按字面想。没法不让用户变。"
+            },
+            {
+              "en": "It stops all bugs from ever appearing.",
+              "zh": "它让 bug 永远不出现。",
+              "why": "**all、ever** 太满。"
+            },
+            {
+              "en": "It is done only once, before delivery.",
+              "zh": "它只在交付前做一次。",
+              "why": "重构是**一直**做的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "预防的是**以后改动的麻烦**：problems of **future change**。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "gap",
+      "note": "n22",
+      "stem": {
+        "en": "______ is a kind of preventative maintenance that improves a program without adding functionality.",
+        "zh": "______是一种预防性维护：改进程序，但不加功能。"
+      },
+      "answers": [
+        "refactoring"
+      ],
+      "max": 1,
+      "explain": "**refactoring**（重构）。",
+      "trap": "别写成 reengineering：那是老了以后大修，不叫预防性维护。",
+      "pages": "58",
+      "topic": "重构是什么"
+    },
+    {
+      "id": "q23",
+      "note": "n23",
+      "stem": {
+        "en": "A legacy system has been maintained for eight years, and the yearly cost keeps going up. The team uses automated tools to turn it into a more maintainable system. What is this?",
+        "zh": "一个遗留系统维护了八年，每年的花费不停上涨。团队用自动工具把它变成一个更好维护的系统。这是什么？"
+      },
+      "options": [
+        {
+          "en": "Reengineering",
+          "zh": "再工程",
+          "why": "对。**维护了一阵子、花费上涨**以后才做，用**自动工具**。"
+        },
+        {
+          "en": "Refactoring",
+          "zh": "重构",
+          "why": "重构也让软件更好维护，但它是**平时一直做**的小改进。"
+        },
+        {
+          "en": "Fault repair",
+          "zh": "修错",
+          "why": "不是在修某一个错。"
+        },
+        {
+          "en": "Release planning",
+          "zh": "发布计划",
+          "why": "那是决定改动放进哪一版。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两个线索：**eight years、cost going up**（老了才做）+ **automated tools**。",
+      "trap": "两个都“让软件更好维护”，要靠**时间**分。",
+      "pages": "59",
+      "topic": "重构和再工程",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement is true of refactoring but NOT of reengineering?",
+            "zh": "哪一句说的是重构，而不是再工程？"
+          },
+          "options": [
+            {
+              "en": "It goes on continuously through development and evolution.",
+              "zh": "它在开发和演化中一直进行。",
+              "why": "对。**continuous** 是重构的标志。"
+            },
+            {
+              "en": "It makes software easier to understand.",
+              "zh": "它让软件更好懂。",
+              "why": "两个都是。"
+            },
+            {
+              "en": "It keeps the functions of the system the same.",
+              "zh": "它保持系统的功能不变。",
+              "why": "两个都是。"
+            },
+            {
+              "en": "It starts after maintenance costs have been rising for some time.",
+              "zh": "它在维护花费涨了一阵子以后才开始。",
+              "why": "这是**再工程**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "先划掉两个都有的，再看时间：**一直做** = 重构。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "note": "n24",
+      "stem": {
+        "en": "The fields street, city and postcode always appear together as parameters in many methods. Which bad smell is this?",
+        "zh": "街道、城市、邮编这三项，在很多方法里总是一起当参数出现。这是哪一种坏味道？"
+      },
+      "options": [
+        {
+          "en": "Data clumping",
+          "zh": "数据扎堆",
+          "why": "对。同一**组数据**老是一起出现 → 包成一个对象。"
+        },
+        {
+          "en": "Duplicate code",
+          "zh": "重复代码",
+          "why": "也是“重复出现”，但重复的是一组**数据**，不是代码。"
+        },
+        {
+          "en": "Long methods",
+          "zh": "方法太长",
+          "why": "题干没说方法有多长。"
+        },
+        {
+          "en": "Speculative generality",
+          "zh": "想太多的通用",
+          "why": "那是为以后可能用到而写的东西。"
+        }
+      ],
+      "answer": 0,
+      "explain": "重复的是**一组数据项** → data clumping；做法是用**一个对象**包起来。",
+      "trap": "先看重复的是**代码**还是**数据**。",
+      "pages": "60–64",
+      "topic": "5 种坏味道",
+      "variants": [
+        {
+          "stem": {
+            "en": "A developer wrote an extra class two years ago in case it was needed one day. Nobody has used it. Which bad smell is this?",
+            "zh": "两年前，一位开发者多写了一个类，想着说不定哪天用得上。到现在没人用过。这是哪一种坏味道？"
+          },
+          "options": [
+            {
+              "en": "Speculative generality",
+              "zh": "想太多的通用",
+              "why": "对。**in case it was needed** → 直接**删掉**。"
+            },
+            {
+              "en": "Duplicate code",
+              "zh": "重复代码",
+              "why": "只有一份，没有重复。"
+            },
+            {
+              "en": "Data clumping",
+              "zh": "数据扎堆",
+              "why": "没有一组数据一起出现。"
+            },
+            {
+              "en": "Switch statements",
+              "zh": "switch 语句",
+              "why": "没有按类型分情况。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**speculative** 是“猜的”：猜以后会用到。"
+        },
+        {
+          "stem": {
+            "en": "What is the usual way to remove a switch statement that depends on the type of an object?",
+            "zh": "一个 switch 语句按对象的类型分情况，通常怎么去掉它？"
+          },
+          "options": [
+            {
+              "en": "Use polymorphism.",
+              "zh": "用多态。",
+              "why": "对。每种对象自己知道该怎么做，就不用 switch 了。"
+            },
+            {
+              "en": "Copy it into every method.",
+              "zh": "把它抄进每个方法。",
+              "why": "这样变成**重复代码**，更糟。"
+            },
+            {
+              "en": "Put the data into a new file.",
+              "zh": "把数据放进新文件。",
+              "why": "和分情况没有关系。"
+            },
+            {
+              "en": "Write a longer method.",
+              "zh": "写一个更长的方法。",
+              "why": "**方法太长**也是一种坏味道。"
+            }
+          ],
+          "answer": 0,
+          "explain": "面向对象语言里，**polymorphism** 能做同样的事。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "gap",
+      "note": "n24",
+      "stem": {
+        "en": "When the same code appears in several places in a program, the bad smell is called ______ code.",
+        "zh": "同样的代码出现在程序的好几处，这种坏味道叫______代码。"
+      },
+      "answers": [
+        "duplicate",
+        "duplicated"
+      ],
+      "max": 1,
+      "explain": "**duplicate code**：合成一个方法，要用的时候调用它。",
+      "pages": "60–64",
+      "topic": "5 种坏味道"
+    },
+    {
+      "id": "q26",
+      "note": "n25",
+      "stem": {
+        "en": "Which statement about keeping or replacing a legacy system is correct?",
+        "zh": "关于留着还是换掉遗留系统，哪一句对？"
+      },
+      "options": [
+        {
+          "en": "Maintaining it is often cheaper than replacing it.",
+          "zh": "维护它，常常比换掉它便宜。",
+          "why": "对，风险也更小。但是**常常**，不是一定，还要看价值和质量。"
+        },
+        {
+          "en": "Replacing it is always the cheapest choice in the long run.",
+          "zh": "长远看，换掉它总是最便宜。",
+          "why": "**always** 太满，而且换系统又贵又冒险。"
+        },
+        {
+          "en": "It must be scrapped as soon as it is ten years old.",
+          "zh": "它一满十年就必须扔掉。",
+          "why": "看的是**价值和质量**，不是年龄。"
+        },
+        {
+          "en": "It cannot be maintained after the developers leave.",
+          "zh": "开发者一走，就不能再维护了。",
+          "why": "能，只是要先看懂程序。"
+        }
+      ],
+      "answer": 0,
+      "explain": "选哪条路，看 **business value** 和 **quality**。",
+      "pages": "65–68",
+      "topic": "本章小结"
+    }
+  ]
+}
