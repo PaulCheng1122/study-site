@@ -93,7 +93,8 @@
           "label": "第 7 章 ②",
           "en": "Design Patterns, Reuse, Configuration Management and Open Source",
           "zh": "设计模式、复用、配置管理、主机–目标开发、开源许可证",
-          "source": "Lecture 7，第 29–62 页"
+          "source": "Lecture 7，第 29–62 页",
+          "scenes": true
         },
         {
           "id": "ch08-1",
