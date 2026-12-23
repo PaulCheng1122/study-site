@@ -116,3 +116,182 @@ export const n21 = {
   ],
   after: 4, at: { 'q27.0': 1, 'q27.1': 5, 'q27.2': 2, q28: 1 },
 };
+
+// ---- 观察者模式：用在什么时候 ----
+const SOLD = [['鸡饭', 40], ['面', 25], ['汤', 15]];
+const data = (n = 40, tone = 'a', hot = false) => ({ st: box(10, 74, 118, 146, '今天卖了几份', tone), ...each('d', seq(3), i => tile(22, 100 + i * 38, 94, 32, `${SOLD[i][0]} ${i ? SOLD[i][1] : n}`, hot && !i ? 'ok' : tone, W)) });
+const shows = (n = 40, tone = 'b') => ({
+  ...each('v', seq(3), i => box(214, 16 + i * 86, 136, 76, ['厨房屏幕', '经理的手机', '门口大屏'][i], tone)),
+  ...each('q', seq(3), i => tile(226, 40 + i * 15, [n * 2.6, 65, 39][i], 11, '', tone)),
+  t1: label(282, 152, `${n} | 25 | 15`, tone, BIG), t2: label(282, 238, '第 1 名：鸡饭', tone, BIG),
+});
+const fan = (tone, wait = 0) => each('f', seq(3), i => arrow(134, [130, 147, 164][i], 208, [58, 140, 226][i], tone, { wait: wait && i * wait }));
+export const n03 = {
+  cover: [0, '4 10 352 256'],
+  frames: [
+    { say: '同一份数据，要用[b:好几种样子]显示。', en: '[b:multiple displays] of the same **state**', draw: { ...data(), ...shows(), ...fan('dim') } },
+    { say: '数据一变，三个显示都[ok:自动收到通知]，一起变。', en: '[ok:notified automatically] and **updated**', draw: { ...data(41, 'a', true), ...shows(41, 'ok'), ...fan('ok', 200) } },
+    { say: '办法：把[a:状态]和[b:显示]分开。', en: 'the [b:display] is **separated** from the [a:state]', draw: { a: box(14, 70, 140, 140, '状态', 'a'), a1: tile(30, 112, 108, 56, '卖了几份', 'a', BIG), l: line(180, 50, 180, 232, 'dim', { cls: 'dash' }), b: box(206, 70, 140, 140, '显示', 'b'), ...each('k', seq(3), i => tile(222, 98 + i * 36, 108, 30, ['条形', '数字', '第几名'][i], 'b', W)) } },
+    { say: '管数据的对象，[l:不用知道]是哪几种显示。', en: 'it does not need to know **which displays**', draw: { ...data(), ...fan('dim'), ...each('u', seq(3), i => tile(214, 30 + i * 84, 136, 56, '？', 'dim', BIG)) } },
+    { say: '题里有 [b:multiple displays]、一起更新，就选 [l:Observer]。', en: 'multiple displays → [l:Observer pattern]', draw: cue([['multiple displays', '观察者模式', 'Observer pattern', 'l'], ['notified,\nupdated', '状态一变就通知', 'when the state changes', 'ok']], { w: 128 }) },
+  ],
+  after: 4, at: { 'q06.0': 4 },
+};
+
+// ---- 观察者模式的 4 个角色 ----
+const RO = [['Subject', 10, 46, 'l'], ['Observer', 196, 46, 'l'], ['ConcreteSubject', 10, 178, 'a'], ['ConcreteObserver', 196, 178, 'b']];
+const roles = (on, sub = ['', '', '', '']) => ({ ...each('r', seq(4), i => tile(RO[i][1], RO[i][2], 154, 60, RO[i][0] + (sub[i] ? `\n${sub[i]}` : ''), on === null || on.includes(i) ? RO[i][3] : 'dim', W)), ...each('h', seq(2), i => arrow(87 + i * 186, 174, 87 + i * 186, 110, on === null ? '' : 'dim')) });
+export const n04 = {
+  cover: [0, '4 38 352 208'],
+  frames: [
+    { say: '4 个角色：上面两个是[l:抽象]的，下面两个是具体的。', en: 'the **concrete** ones inherit from the [l:abstract] ones', draw: { ...roles(null, ['抽象', '抽象', '具体', '具体']), t0: text(94, 148, '继承', 'dim'), t1: text(280, 148, '继承', 'dim') } },
+    { say: '[l:Subject]：能加人、能减人，还能[b:通知]大家。', en: '[l:Subject]: **attach**, **detach**, [b:notify]', draw: { s: box(20, 56, 320, 176, 'Subject', 'l'), ...each('o', seq(3), i => tile(36, 86 + i * 48, 120, 38, ['Attach()', 'Detach()', 'Notify()'][i], i === 2 ? 'b' : 'l', W)), ...each('z', seq(3), i => text(174, 110 + i * 48, ['加一个观察者', '去掉一个观察者', '状态变了，告诉大家'][i], i === 2 ? 'b' : '', BIG)) } },
+    { say: '[l:Observer]：只规定一件事，要会[b:更新]。', en: '[l:Observer]: defines [b:Update()]', draw: { s: box(20, 88, 320, 100, 'Observer', 'l'), o0: tile(36, 122, 120, 44, 'Update()', 'b', W), z0: text(174, 150, '收到通知，就更新', 'b', BIG) } },
+    { say: '[a:ConcreteSubject]：状态的[a:原件]存在这里。', en: 'the **state** is kept in [a:ConcreteSubject]', draw: { ...roles([2]), p: tile(28, 246, 118, 28, '原件：鸡饭 40', 'a', W) } },
+    { say: '[b:ConcreteObserver]：存一份[b:副本]，拿去显示。', en: '[b:ConcreteObserver]: a **copy** of the state, to **display**', draw: { ...roles([2, 3]), p: tile(28, 246, 118, 28, '原件：鸡饭 40', 'a', W), c: arrow(150, 260, 210, 260, 'b'), p1: tile(214, 246, 118, 28, '副本：鸡饭 40', 'b', { ...W, wait: 400 }) } },
+    { say: '一个观察者，管[b:一种显示]。变了，就一个个通知。', en: '**Notify()** → **Update()**', draw: { s: tile(10, 116, 130, 56, 'ConcreteSubject\n鸡饭 41', 'a', W), n: label(180, 40, 'Notify()', 'b', BIG), ...each('g', seq(3), i => arrow(146, [130, 144, 158][i], 218, [74, 144, 214][i], 'b', { wait: i * 250 })), ...each('v', seq(3), i => tile(224, 50 + i * 70, 124, 48, ['厨房屏幕', '经理的手机', '门口大屏'][i] + '\nUpdate()', 'b', W)) } },
+    { say: '看词认是哪一个角色。', en: 'match the **words** to the role', draw: cue([['attach, detach,\nnotify', '管名单、发通知', 'Subject', 'l'], ['Update()', '规定要会更新', 'Observer', 'l'], ['state is kept', '存原件', 'ConcreteSubject', 'a'], ['copy, display', '存副本，拿去显示', 'ConcreteObserver', 'b']], { w: 126 }) },
+  ],
+  after: 6, at: { 'q07.0': 3, 'q07.1': 1 },
+};
+
+// ---- 观察者模式的后果 ----
+export const n05 = {
+  cover: [2, '6 44 348 208'],
+  frames: [
+    { say: '主题只认识[l:抽象的] Observer，不知道后面是谁。', en: 'it knows only the [l:abstract] **Observer**', draw: { s: tile(10, 116, 84, 56, '主题', 'a', BIG), g: arrow(100, 144, 130, 144, 'l'), o: tile(136, 116, 92, 56, 'Observer', 'l', W), ...each('u', seq(3), i => tile(270, 52 + i * 72, 78, 48, '？', 'dim', BIG)), ...each('g', seq(3), i => line(232, 144, 266, 76 + i * 72, 'dim')) } },
+    { say: '好处：[ok:耦合最小]。换掉一种显示，主题不用改。', en: '[ok:minimal coupling]', draw: { s: tile(14, 112, 110, 64, '主题\n不用改 ✓', 'ok', W), ...each('g', seq(2), i => line(130, 144, 218, 90 + i * 108, 'dim')), a: tile(224, 62, 122, 52, '旧的大屏', 'dim', W), x: label(362 - 30, 54, '✕', 'bad', BIG), b: tile(224, 172, 122, 52, '新的大屏', 'ok', { ...W, wait: 300 }), h: arrow(285, 118, 285, 168, 'ok') } },
+    { say: '代价 1：不知道细节，显示就[bad:很难优化]。', en: '**optimizations** are [bad:impractical]', draw: { s: tile(10, 116, 96, 56, '主题', 'a', BIG), ...each('g', seq(2), i => arrow(112, 144, 176, 88 + i * 112, 'bad')), t: label(116, 74, '100 种菜，全给', 'bad', BIG), a: tile(182, 60, 166, 54, '厨房屏幕\n100 种都要', '', W), b: tile(182, 174, 166, 54, '门口大屏\n其实只要第 1 名', 'bad', W) } },
+    { say: '代价 2：改一下，引起[bad:一连串更新]，有些没必要。', en: 'a **set of linked updates**, some [bad:not necessary]', draw: { s: tile(8, 116, 78, 56, '改 1 份汤', 'a', W), ...each('g', seq(3), i => arrow(88 + i * 90, 144, 100 + i * 90, 144, 'dim')), ...each('v', seq(3), i => tile(104 + i * 90, 116, 72, 56, ['厨房\n更新', '手机\n更新', '大屏\n更新'][i], i === 2 ? 'bad' : 'ok', { ...W, wait: 200 + i * 250 })), t: label(284, 200, '第 1 名没变', 'bad', BIG), t1: label(284, 222, '白更新了', 'bad', BIG) } },
+    { say: '好处和代价 1，是[l:同一个原因]：主题不知道细节。', en: 'low **coupling** and hard to **optimize**: one reason', draw: { r: tile(80, 50, 200, 50, '主题不知道细节', 'l', BIG), g0: arrow(140, 106, 98, 154, 'ok'), g1: arrow(220, 106, 262, 154, 'bad'), a: tile(22, 160, 146, 54, '耦合低 ✓', 'ok', BIG), b: tile(192, 160, 146, 54, '难优化 ✕', 'bad', BIG) } },
+  ],
+  after: 4, at: { 'q08.0': 2 },
+};
+
+// ---- 实现阶段要注意的 3 件事 ----
+export const n07 = {
+  cover: [1, '6 48 348 188'],
+  frames: [
+    { say: '讲实现，课件的重点[bad:不是]编程，是另外 3 件事。', en: 'the focus is **not** on **programming**', draw: { ...each('k', seq(2), i => tile(24, 62 + i * 58, 230, 44, ['写法 programming style', '算法 algorithms'][i], 'dim', W)), ...each('x', seq(2), i => label(296, 90 + i * 58, '✕', 'bad', BIG)), ...each('u', seq(3), i => tile(24 + i * 106, 186, 98, 44, ['复用', '配置管理', '主机–目标'][i], ['a', 'b', 'l'][i], { ...W, wait: i * 200 })) } },
+    { say: '[a:复用]：多用[a:已有的]部件来搭。', en: '[a:reuse]: **existing components or systems**', draw: { s: box(180, 56, 168, 172, '点餐系统', ''), ...each('k', seq(3), i => tile(194, 84 + i * 47, 140, 38, ['付款部件', '登录部件', '自己写的'][i], i === 2 ? 'dim' : 'a', { ...W, wait: i === 2 ? 0 : 200 + i * 250, ...(i === 2 ? {} : { from: { x: 14, y: 84 + i * 47 } }) })), ...each('g', seq(2), i => arrow(100, 103 + i * 47, 186, 103 + i * 47, 'a')), t: label(54, 130, '已有的', 'a', BIG) } },
+    { say: '[b:配置管理]：每个部件有[b:很多版本]，要记清楚。', en: '[b:configuration management]: **keep track** of **versions**', draw: { ...each('n', seq(2), i => text(14, 114 + i * 74, ['菜单', '付款'][i], '', BIG)), ...each('m', seq(4), i => tile(66 + i * 70, 86, 60, 46, `v${i + 1}`, i === 3 ? 'b' : 'dim', { ...D, wait: i * 150 })), ...each('p', seq(2), i => tile(66 + i * 70, 160, 60, 46, `v${i + 1}`, i === 1 ? 'b' : 'dim', { ...D, wait: i * 150 })), t: label(180, 238, '现在用的是哪两个？', 'b', BIG) } },
+    { say: '[l:主机–目标开发]：在这台[l:写]，在那台[l:跑]。', en: 'develop on the [l:host], execute on the [l:target]', draw: { a: box(14, 72, 134, 124, '主机 host', 'l'), a1: tile(28, 110, 106, 60, 'Wei 的电脑\n写程序', 'l', W), g: arrow(156, 134, 204, 134, 'l'), b: box(212, 72, 134, 124, '目标机 target', 'l'), b1: tile(226, 110, 106, 60, '食堂点餐机\n运行', 'l', { ...W, wait: 400 }) } },
+    { say: '看词认是哪一件。', en: 'the 3 **implementation issues**', draw: cue([['existing\ncomponents', '复用', 'reuse', 'a'], ['many versions,\nkeep track', '配置管理', 'configuration management', 'b'], ['develop here,\nexecute there', '主机–目标开发', 'host-target development', 'l']], { w: 126 }) },
+  ],
+  after: 4, at: { 'q10.0': 4, 'q10.1': 2 },
+};
+
+// ---- 为什么要复用 ----
+// 一个系统 12 块，后 n 块是拿现成的
+const wall = (n, tone = 'ok') => ({ wb: box(90, 58, 180, 150, '一个系统', ''), ...each('w', seq(12), i => tile(100 + (i % 4) * 41, 84 + Math.floor(i / 4) * 39, 36, 33, i >= 12 - n ? '现成' : '写', i >= 12 - n ? tone : 'a', { ...W, wait: i >= 12 - n ? (i - 12 + n) * 60 : 0 })) });
+export const n08 = {
+  cover: [3, '84 52 192 162'],
+  frames: [
+    { say: '1960 到 1990 年代，软件大多[a:从零写]。', en: '**1960s–1990s**: mostly [a:from scratch]', draw: { ...wall(0), t: label(180, 238, '几乎每一块都自己写', 'a', BIG) } },
+    { say: '那时复用的，只有编程语言[l:库]里的函数和对象。', en: '**functions and objects** from [l:language libraries]', draw: { ...wall(1, 'l'), t: label(180, 238, '语言自带的一点点', 'l', BIG) } },
+    { say: '后来[bad:成本]和[bad:进度]压过来，从零写越来越行不通。', en: '[bad:costs and schedule pressure]', draw: { ...each('n', seq(2), i => text(14, 104 + i * 86, ['花多少钱', '花多久'][i], '', BIG)), a0: tile(90, 66, 90, 28, '能给 30 万', 'ok', W), a1: tile(90, 100, 256, 28, '从零写：要 90 万', 'bad', { ...W, wait: 250 }), b0: tile(90, 152, 90, 28, '只有 1 年', 'ok', W), b1: tile(90, 186, 256, 28, '从零写：要 3 年', 'bad', { ...W, wait: 500 }) } },
+    { say: '于是变成[ok:以复用为主]。商业、科学软件，一般都这样。', en: '[ok:reuse-based development]', draw: { ...wall(9), t: label(180, 238, '大部分拿现成的', 'ok', BIG) } },
+    { say: '逼人改做法的，是[ok:成本和进度]。别的都不选。', en: 'because of [ok:costs and schedule pressure]', draw: { ...each('k', seq(3), i => tile(24, 56 + i * 64, 236, 48, ['成本和进度', '程序员不够', '编程语言太旧'][i], i ? 'dim' : 'ok', BIG)), ...each('v', seq(3), i => label(300, 85 + i * 64, i ? '✕' : '✓', i ? 'bad' : 'ok', BIG)) } },
+  ],
+  after: 4, at: { 'q11.0': 2 },
+};
+
+// ---- 复用也要花钱 ----
+export const n10 = {
+  cover: [3, '10 60 340 160'],
+  frames: [
+    { say: '第 1 种钱，[a:找]：花时间找，还要看合不合适。', en: '[a:looking for] software and [a:assessing] it', draw: { r: disc(48, 142, 32, 'Raj', 'a'), ...each('g', seq(3), i => arrow(84, [130, 142, 154][i], 122, [88, 142, 196][i], 'dim')), ...each('k', seq(3), i => tile(130, 66 + i * 54, 210, 44, ['部件 1：不能退款 ✕', '部件 2：太久没人改 ✕', '部件 3：合适 ✓'][i], i === 2 ? 'ok' : 'dim', { ...W, wait: i * 250 })) } },
+    { say: '第 2 种，[b:买]：大的现成系统，可能很贵。', en: '[b:buying] it: the cost can be **very high**', draw: { a: tile(30, 150, 110, 50, '小部件', '', W), at: label(85, 224, '50 块', 'b', BIG), b: tile(190, 66, 140, 134, '大型现成系统', 'b', BIG), bt: label(260, 224, '80000 块', 'bad', BIG) } },
+    { say: '第 3 种，[l:改]：照自己的需求，[l:调整和配置]。', en: '[l:adapting and configuring] it', draw: { b: box(24, 52, 312, 170, '付款部件的设置', 'l'), ...each('n', seq(3), i => text(40, 100 + i * 46, ['用哪种钱', '最多付多少', '要不要密码'][i], '', BIG)), ...each('o', seq(3), i => tile(140, 80 + i * 46, 78, 34, ['美元', '1000', '要'][i], 'dim', W)), ...each('g', seq(3), i => arrow(222, 97 + i * 46, 238, 97 + i * 46, 'l')), ...each('v', seq(3), i => tile(244, 80 + i * 46, 78, 34, ['马币', '50', '不要'][i], 'l', { ...W, wait: i * 250 })) } },
+    { say: '第 4 种，[ok:合]：和别的部件、自己的新代码[ok:接起来]。', en: '[ok:integrating] the parts with your **new code**', draw: { a: tile(16, 74, 124, 54, '买来的付款部件', 'b', W), b: tile(220, 74, 124, 54, '买来的短信部件', 'b', W), c: tile(110, 172, 140, 48, '自己新写的代码', 'a', W), g0: line(140, 101, 220, 101, 'ok'), g1: line(88, 130, 138, 170, 'ok'), g2: line(272, 130, 222, 170, 'ok'), t: label(180, 92, '接', 'ok', BIG), t1: label(98, 160, '接', 'ok', BIG), t2: label(262, 160, '接', 'ok', BIG) } },
+    { say: '最容易混：动[l:设置]是“改”，把东西[ok:连上]是“合”。', en: '[l:adapting and configuring] or [ok:integrating]?', draw: { a: tile(20, 66, 150, 62, '把“美元”\n换成“马币”', 'l', W), b: tile(190, 66, 150, 62, '让付款部件\n叫得到我的代码', 'ok', W), g0: arrow(95, 134, 95, 160, 'dim'), g1: arrow(265, 134, 265, 160, 'dim'), at: label(95, 184, '改', 'l', BIG), ae: label(95, 206, 'adapting, configuring', 'l'), bt: label(265, 184, '合', 'ok', BIG), be: label(265, 206, 'integrating', 'ok') } },
+    { say: '4 种钱：找、买、改、合。', en: '**four** costs of reuse', draw: cue([['looking for,\nassessing', '找', 'time to find it', 'a'], ['buying', '买', 'the price', 'b'], ['adapting,\nconfiguring', '改', 'fit your requirements', 'l'], ['integrating', '合', 'connect to your new code', 'ok']], { w: 126 }) },
+  ],
+  after: 5, at: { 'q14.0': 3 },
+};
+
+// ---- 配置管理是什么 ----
+const EDIT = [['周一', 'Raj', '改了菜单'], ['周二', 'Wei', '改了付款'], ['周三', 'Raj', '改了小票']];
+export const n11 = {
+  cover: [2, '8 40 344 208'],
+  frames: [
+    { say: '点餐系统[b:一直在变]：今天你改，明天我改。', en: 'a software system that [b:keeps changing]', draw: { ax: line(30, 176, 340, 176, 'dim'), ...each('e', seq(3), i => tile(22 + i * 112, 96, 98, 60, `${EDIT[i][1]}\n${EDIT[i][2]}`, 'b', { ...W, wait: i * 250 })), ...each('t', seq(3), i => label(71 + i * 112, 200, EDIT[i][0], 'dim', BIG)) } },
+    { say: '没人管就会[bad:乱]：两个人手里的，不一样。', en: 'different **versions** at the same time', draw: { a: disc(80, 88, 32, 'Raj', 'a'), b: disc(280, 88, 32, 'Wei', 'b'), a1: tile(20, 146, 120, 60, '菜单 第 3 版\n付款 第 1 版', 'a', W), b1: tile(220, 146, 120, 60, '菜单 第 2 版\n付款 第 2 版', 'b', W), x: label(180, 184, '≠', 'bad', BIG), t: label(180, 238, '到底用哪一份？', 'bad', BIG) } },
+    { say: '[ok:配置管理]：代码、文档放一处，大家[ok:有控制地]拿。', en: 'in a [ok:controlled way]', draw: { s: box(110, 50, 140, 118, '放在一处', 'ok'), s0: tile(124, 78, 112, 34, '代码', 'ok', W), s1: tile(124, 122, 112, 34, '文档', 'ok', W), a: disc(56, 212, 30, 'Raj', 'a'), b: disc(304, 212, 30, 'Wei', 'b'), g0: arrow(82, 190, 118, 172, 'ok'), g1: arrow(278, 190, 242, 172, 'ok'), t: label(180, 214, '先说一声，再拿、再改', 'ok', BIG) } },
+    { say: '查得出[a:改了什么]。', en: '**find out what changes** were made', draw: { b: box(24, 50, 312, 176, '改动记录', 'a'), ...each('u', seq(3), i => tile(40, 80 + i * 46, 60, 36, EDIT[i][0], 'dim', W)), ...each('v', seq(3), i => tile(108, 80 + i * 46, 60, 36, EDIT[i][1], '', W)), ...each('w', seq(3), i => tile(176, 80 + i * 46, 144, 36, EDIT[i][2], 'a', { ...W, wait: i * 200 })) } },
+    { say: '还能把各个部件[l:编译、链接]，拼成一个系统。', en: '[l:compile and link] the components', draw: { ...each('k', seq(3), i => tile(16, 66 + i * 56, 108, 44, ['菜单', '付款', '小票'][i], '', W)), ...each('g', seq(3), i => arrow(130, 88 + i * 56, 204, [124, 144, 164][i], 'l', { wait: i * 150 })), s: tile(212, 104, 134, 80, '点餐系统', 'l', { ...BIG, wait: 500 }) } },
+    { say: '它管的是[ok:变化]。不管员工，也不管电脑硬件。', en: 'managing a system that [ok:keeps changing]', draw: { ...each('k', seq(3), i => tile(24, 56 + i * 64, 236, 48, ['管系统的变化', '管理员工', '配置电脑硬件'][i], i ? 'dim' : 'ok', BIG)), ...each('v', seq(3), i => label(300, 85 + i * 64, i ? '✕' : '✓', i ? 'bad' : 'ok', BIG)) } },
+  ],
+  after: 5, at: { 'q15.0': 5 },
+};
+
+// ---- 集成开发环境 IDE ----
+const TOOL = ['写代码', '编译', '找错', '测试'], far4 = [[16, 48], [238, 60], [30, 190], [226, 200]], near4 = [[74, 96], [186, 96], [74, 156], [186, 156]];
+const tools = (at, tone) => each('t', seq(4), i => tile(at[i][0], at[i][1], 104, 46, TOOL[i], tone, W));
+export const n16 = {
+  cover: [1, '52 58 256 164'],
+  frames: [
+    { say: '写程序，要用[a:一组工具]。分开放，得来回换。', en: 'a [a:set of software tools]', draw: tools(far4, 'a') },
+    { say: '放进[l:同一个框架和界面]，就是 IDE。', en: 'one **common framework and user interface**', draw: { f: box(58, 64, 248, 152, 'IDE', 'l'), ...tools(near4, 'a') } },
+    { say: '它通常为[b:某一种语言]做，比如 Java。', en: 'for one **specific programming language**', draw: { f: box(58, 64, 248, 152, '给 Java 用的 IDE', 'l'), ...tools(near4, 'b') } },
+    { say: '也可以拿[l:通用的]，再[b:装上]这种语言的工具。', en: '[l:general-purpose IDE] + [b:language-support tools]', draw: { f: box(14, 74, 140, 132, '通用的 IDE', 'l'), f1: tile(28, 104, 112, 38, '写代码', 'l', W), f2: tile(28, 154, 112, 38, '找错', 'l', W), p: label(174, 146, '+', '', BIG), ...each('k', seq(2), i => tile(200, 90 + i * 60, 146, 44, ['Java 的工具', 'Python 的工具'][i], i ? 'dim' : 'b', { ...W, wait: i * 250 })) } },
+    { say: 'IDE 是[ok:一组]工具，[bad:不是]一个编译器。', en: 'a **set of tools**, not one **compiler**', draw: { a: tile(20, 84, 90, 70, '编译器', 'dim', BIG), at: label(65, 184, '只有一样 ✕', 'bad', BIG), l: line(134, 60, 134, 216, 'dim'), f: box(154, 66, 190, 100, 'IDE', 'ok'), ...each('t', seq(4), i => tile(164 + (i % 2) * 88, 88 + Math.floor(i / 2) * 38, 82, 32, TOOL[i], 'ok', W)), bt: label(249, 192, '一组，一个界面 ✓', 'ok', BIG) } },
+  ],
+  after: 4, at: { 'q22.0': 1 },
+};
+
+// ---- 部件放在哪台机器上 ----
+const mac = (k, x, name, tone, y = 66, w = 146, h = 130) => ({ [`mc${k}`]: box(x, y, w, h, name, tone) });
+export const n17 = {
+  cover: [2, '10 58 340 146'],
+  frames: [
+    { say: '部件写好了，放在[l:哪台机器]上？看 3 件事。', en: 'where to **deploy** each **component**', draw: { c: tile(110, 40, 140, 46, '打小票', 'l', BIG), g0: arrow(146, 92, 98, 132, 'dim'), g1: arrow(214, 92, 262, 132, 'dim'), a: tile(20, 138, 150, 60, '机器 1 ？', '', BIG), b: tile(190, 138, 150, 60, '机器 2 ？', '', BIG) } },
+    { say: '[a:软硬件要求]：它靠什么，就放在[a:有什么]的机器上。', en: '[a:hardware and software support] it **requires**', draw: { t: label(180, 44, '“打小票”要靠打印机', 'a', BIG), ...mac('a', 18, '机器 1', 'dim'), a0: tile(32, 98, 118, 36, '屏幕', '', W), a1: label(91, 168, '没有打印机 ✕', 'bad', BIG), ...mac('b', 196, '机器 2', 'a'), b0: tile(210, 98, 118, 36, '打印机', 'a', W), b1: tile(210, 146, 118, 36, '打小票 ✓', 'ok', { ...W, wait: 400 }) } },
+    { say: '[b:可用性]：要[b:一直能用]，就放在[b:不止一台]上。', en: '[b:high availability]: **more than one platform**', draw: { ...mac('a', 18, '机器 1：坏了', 'bad'), a0: tile(32, 108, 118, 50, '下单', 'dim', BIG), ax: label(91, 184, '✕', 'bad', BIG), ...mac('b', 196, '机器 2', 'b'), b0: tile(210, 108, 118, 50, '下单', 'b', BIG), bx: label(269, 184, '还能用 ✓', 'ok', BIG) } },
+    { say: '[ok:通信多]：两个部件老在来往，就放[ok:同一台]，或离得近。', en: '[ok:heavy traffic]: **same platform**, **reduce delay**', draw: { mc0: box(60, 66, 240, 130, '同一台机器', 'ok'), a: tile(76, 108, 76, 50, '订单', 'ok', BIG), b: tile(208, 108, 76, 50, '厨房', 'ok', BIG), ...each('g', seq(3), i => arrow(i % 2 ? 204 : 156, 118 + i * 15, i % 2 ? 156 : 204, 118 + i * 15, 'ok', { wait: i * 200 })), t: label(180, 226, '来往得快，少等', 'ok', BIG) } },
+    { say: '方向相反：[b:高可用，多放几台]；[ok:通信多，放一起]。', en: '[b:more than one] | [ok:same or close together]', draw: { t0: label(88, 48, '一直能用', 'b', BIG), ...each('k', seq(2), i => tile(25 + i * 68, 106, 50, 56, '下单', 'b', W)), ...each('j', seq(2), i => box(18 + i * 68, 82, 64, 92, `${i + 1}`, 'b')), t1: label(88, 208, '一样的，放两台', 'b', BIG), l: line(180, 40, 180, 230, 'dim'), t2: label(270, 48, '来往很多', 'ok', BIG), s: box(200, 82, 142, 92, '1', 'ok'), s0: tile(208, 106, 58, 56, '订单', 'ok', W), s1: tile(276, 106, 58, 56, '厨房', 'ok', W), t3: label(270, 208, '两个，放一台', 'ok', BIG) } },
+    { say: '看清题目给的是哪个条件。', en: '**3** things to look at', draw: cue([['requires\nhardware', '放在有支持的机器', 'hardware, software support', 'a'], ['must keep\nworking', '放不止一台', 'more than one platform', 'b'], ['heavy traffic,\ndelay', '放同一台，或离得近', 'same or close together', 'ok']], { w: 118 }) },
+  ],
+  after: 5, at: { 'q23.0': 3, 'q23.1': 2 },
+};
+
+// ---- 开源开发 ----
+export const n18 = {
+  cover: [1, '20 26 320 236'],
+  frames: [
+    { say: '第一点：[ok:公开源代码]，用户看得到。', en: 'the [ok:source code is published]', draw: { b: box(24, 60, 180, 160, '点餐系统的源代码', 'ok'), ...each('c', seq(3), i => tile(38, 90 + i * 42, 152, 34, ['total = 0', 'for food in order:', '  total += price'][i], 'ok', D)), g: arrow(270, 140, 212, 140, 'ok'), a: disc(306, 140, 32, 'Aina', '') } },
+    { say: '第二点：请[b:志愿者]来，一起开发。', en: '[b:volunteers are invited] to take part', draw: { s: tile(116, 112, 128, 60, '源代码', 'ok', BIG), ...each('p', seq(4), i => disc([54, 306, 54, 306][i], [66, 66, 218, 218][i], 30, ['Aina', 'Raj', 'Wei', 'Siti'][i], 'b', { wait: i * 200 })), ...each('g', seq(4), i => arrow([82, 278, 82, 278][i], [82, 82, 202, 202][i], [112, 248, 112, 248][i], [110, 110, 174, 174][i], 'b', { wait: i * 200 })), t: label(180, 238, '改好的，交回来', 'b', BIG) } },
+    { say: '靠[a:互联网]找人。很多志愿者，自己也是[a:用户]。', en: 'the **Internet**; many are also [a:users]', draw: { a: disc(66, 134, 38, 'Aina', 'a'), g0: arrow(108, 116, 220, 90, 'a'), t0: label(158, 86, '天天用它', 'a', BIG), g1: arrow(108, 152, 220, 180, 'b'), t1: label(152, 194, '也帮忙改它', 'b', BIG), s: tile(228, 68, 116, 134, '点餐系统', 'ok', BIG) } },
+    { say: '来源是一个组织。它说：代码不该[bad:专有]，用户能看、能改。', en: '**Free Software Foundation**: not [bad:proprietary]', draw: { o: tile(60, 44, 240, 46, 'Free Software Foundation', 'l', W), g: arrow(180, 94, 180, 118, 'dim'), a: tile(24, 126, 146, 60, '专有的\n锁起来，看不到', 'bad', W), b: tile(190, 126, 146, 60, '公开的\n能看，能改', 'ok', W), x: label(97, 212, '不该这样 ✕', 'bad', BIG), v: label(263, 212, '该这样 ✓', 'ok', BIG) } },
+    { say: '有名的开源产品，认得这 4 个。', en: '**Linux**, **Java**, **Apache**, **mySQL**', draw: { ...each('k', seq(4), i => tile(24 + (i % 2) * 162, 60 + Math.floor(i / 2) * 88, 150, 72, ['Linux\n操作系统', 'Java', 'Apache\n网页服务器', 'mySQL\n数据库管理系统'][i], 'ok', { ...W, wait: i * 200 })) } },
+    { say: '[bad:proprietary] 和 [ok:open source] 正好相反。', en: '[ok:open source] ↔ [bad:proprietary]', draw: cue([['published,\nvolunteers', '开源', 'open source', 'ok'], ['proprietary', '专有，不公开', 'the opposite', 'bad']], { w: 122 }) },
+  ],
+  after: 5, at: { 'q24.0': 1, 'q24.1': 4 },
+};
+
+// ---- 要不要开源，怎么赚钱 ----
+export const n19 = {
+  cover: [2, '8 40 344 200'],
+  frames: [
+    { say: '先问两个问题。问 1：产品要不要[a:用]开源的部件？', en: '**make use of** open source [a:components]?', draw: { s: box(170, 60, 176, 160, '我们的点餐系统', ''), s0: tile(186, 92, 144, 44, '自己写的', '', W), s1: tile(186, 152, 144, 44, '放进来吗？', 'a', W), a: tile(14, 152, 104, 44, '开源的部件', 'ok', W), g: arrow(124, 174, 180, 174, 'a') } },
+    { say: '问 2：自己的软件，要不要用开源的[b:方式来开发]？', en: 'develop it with an open source [b:approach]?', draw: { a: tile(110, 44, 140, 46, '我们自己的代码', '', W), g0: arrow(146, 96, 98, 138, 'dim'), g1: arrow(214, 96, 262, 138, 'dim'), b: tile(22, 144, 146, 60, '关起来\n自己人写', 'dim', W), c: tile(192, 144, 146, 60, '公开\n请志愿者一起写', 'b', W), t: label(180, 236, '选哪一边？', 'b', BIG) } },
+    { say: '开源公司怎么赚钱？卖[ok:支持服务]，不靠卖软件。', en: 'they sell [ok:support], **not the product**', draw: { a: tile(20, 100, 120, 80, '软件本身', 'dim', BIG), at: label(80, 208, '不靠它赚钱', 'dim', BIG), l: line(162, 56, 162, 228, 'dim'), ...each('k', seq(3), i => tile(184, 62 + i * 48, 160, 38, ['帮你装', '坏了帮你修', '教你怎么用'][i], 'ok', { ...W, wait: i * 200 })), bt: label(264, 228, '收这些的钱', 'ok', BIG) } },
+    { say: '他们相信，有[l:社区]参与，会更便宜、更快，还带来用户。', en: '[l:community]: **cheaper**, **quicker**, **users**', draw: { c: disc(66, 142, 42, '社区', 'l'), ...each('g', seq(3), i => arrow(112, [126, 142, 158][i], 172, [86, 142, 198][i], 'l')), ...each('k', seq(3), i => tile(180, 64 + i * 56, 160, 44, ['开发更便宜', '开发更快', '多一批用户'][i], 'ok', { ...W, wait: i * 200 })) } },
+    { say: '问靠什么赚钱：选[ok:支持服务]，不选卖许可证。', en: '[ok:selling support], not selling licences', draw: { a: tile(24, 78, 236, 52, 'selling support', 'ok', BIG), b: tile(24, 154, 236, 52, 'selling licences', 'dim', BIG), v: label(300, 109, '✓', 'ok', BIG), x: label(300, 185, '✕', 'bad', BIG) } },
+  ],
+  after: 4, at: { 'q25.0': 2 },
+};
+
+// ---- 开源不等于随便用 ----
+export const n20 = {
+  cover: [2, '10 44 340 196'],
+  frames: [
+    { say: '代码[ok:拿得到]，不等于[bad:想怎么用就怎么用]。', en: '**freely available** is not **no rules**', draw: { a: tile(20, 90, 146, 66, '免费拿到代码', 'ok', W), at: label(93, 188, '可以 ✓', 'ok', BIG), m: label(180, 128, '≠', '', BIG), b: tile(194, 90, 146, 66, '随便用', 'bad', W), bt: label(267, 188, '不一定 ✕', 'bad', BIG) } },
+    { say: '法律上，代码还是[a:开发者]的。', en: 'legally, the [a:developer still owns the code]', draw: { w: disc(52, 134, 36, 'Wei', 'a'), wt: label(52, 192, '开发者', 'a', BIG), l: line(92, 134, 124, 134, 'a'), c: tile(128, 104, 100, 60, '日历部件', 'a', W), ct: label(178, 192, '是 Wei 的', 'a', BIG), g: arrow(234, 134, 262, 134, 'dim'), r: disc(302, 134, 34, 'Raj', ''), rt: label(302, 192, '只是拿来用', 'dim', BIG) } },
+    { say: '他可以写[b:许可证]，定下[b:有法律效力]的条件。', en: 'a licence with [b:legally binding conditions]', draw: { w: disc(46, 142, 32, 'Wei', 'a'), g: arrow(84, 142, 112, 142, 'b'), p: box(120, 50, 224, 184, '许可证', 'b'), ...each('k', seq(3), i => tile(134, 80 + i * 48, 196, 38, ['要写上我的名字', '改了要告诉别人', '不能说是你写的'][i], 'b', { ...W, wait: i * 250 })) } },
+    { say: '有的人主张：用了它，新系统[b:也要开源]。', en: 'it should **also be open source**', draw: soft('你写的：也要公开', 'b') },
+    { say: '有的人不限制：新系统可以[ok:闭源]，拿去卖。', en: '[ok:proprietary, closed source] systems are allowed', draw: soft('你写的：可以不公开', 'ok') },
+    { say: '拿得到、归谁、什么条件，是三件事。', en: 'match the **words**', draw: cue([['freely available', '拿得到，不是随便用', 'you can get the code', 'ok'], ['owns the code', '还是开发者的', 'the developer', 'a'], ['legally binding\nconditions', '写在许可证里', 'in the licence', 'b']], { w: 128 }) },
+  ],
+  after: 5, at: { 'q26.0': 2 },
+};
