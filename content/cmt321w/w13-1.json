@@ -964,6 +964,10 @@
       "id": "w19",
       "kind": "word",
       "en": "encrypted",
+      "forms": [
+        "encryption",
+        "encrypt"
+      ],
       "zh": "加密的"
     },
     {

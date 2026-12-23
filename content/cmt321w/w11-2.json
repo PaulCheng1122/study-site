@@ -1924,6 +1924,16 @@
         "strongly"
       ],
       "zh": "强的"
+    },
+    {
+      "id": "t49",
+      "en": "relational DBMS",
+      "abbr": "RDBMS",
+      "forms": [
+        "RDBMS",
+        "relational database management system"
+      ],
+      "zh": "关系数据库管理系统：用表来存数据"
     }
   ],
   "questions": [

@@ -1895,6 +1895,18 @@
       "kind": "word",
       "en": "chance",
       "zh": "机会；可能性"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "composite",
+      "zh": "复合的：几部分拼成的"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "context",
+      "zh": "背景、上下文"
     }
   ],
   "questions": [

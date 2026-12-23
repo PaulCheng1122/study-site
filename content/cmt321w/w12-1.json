@@ -1416,7 +1416,8 @@
         "automated",
         "automates",
         "automating",
-        "automatically"
+        "automatically",
+        "automatic"
       ],
       "zh": "使自动化"
     },
@@ -2164,6 +2165,12 @@
       "kind": "word",
       "en": "dirty",
       "zh": "脏的：有错误的"
+    },
+    {
+      "id": "w107",
+      "kind": "word",
+      "en": "surrogate",
+      "zh": "代替的、代理的"
     }
   ],
   "questions": [
