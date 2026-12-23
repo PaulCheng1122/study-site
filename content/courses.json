@@ -127,7 +127,8 @@
           "label": "第 9 章 ②",
           "en": "Software Evolution: Assessment, Maintenance, Reengineering and Refactoring",
           "zh": "评估旧系统、3 种维护、维护预测、再工程、重构、坏味道",
-          "source": "Lecture 9，第 31–68 页"
+          "source": "Lecture 9，第 31–68 页",
+          "scenes": true
         },
         {
           "id": "ch10-1",
