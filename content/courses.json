@@ -68,7 +68,8 @@
         {
           "name": "第 10 章",
           "zh": "项目管理",
-          "en": "Project management"
+          "en": "Project management",
+          "pic": "ch10-1/n08"
         },
         {
           "name": "第 11 章",
@@ -135,7 +136,8 @@
           "label": "第 10 章 ①",
           "en": "Project Management: Success Criteria and Risk Management",
           "zh": "项目管理、4 条成功标准、风险分类、风险管理 4 步、3 种对策",
-          "source": "Lecture 10，第 1–32 页"
+          "source": "Lecture 10，第 1–32 页",
+          "scenes": true
         },
         {
           "id": "ch10-2",
