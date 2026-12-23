@@ -144,7 +144,8 @@
           "label": "第 10 章 ②",
           "en": "Managing People and Teamwork",
           "zh": "管人、激励、团队",
-          "source": "Lecture 10，第 33–62 页"
+          "source": "Lecture 10，第 33–62 页",
+          "scenes": true
         },
         {
           "id": "ch11-1",
