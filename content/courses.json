@@ -161,7 +161,8 @@
           "label": "第 11 章 ②",
           "en": "Scheduling, Gantt Charts, and Cost Estimation",
           "zh": "排进度、WBS、甘特图、监控进展、估算、COCOMO",
-          "source": "Lecture 11，第 27–59 页"
+          "source": "Lecture 11，第 27–59 页",
+          "scenes": true
         },
         {
           "id": "ch12-1",
