@@ -50,7 +50,8 @@
         {
           "name": "第 7 章",
           "zh": "设计和实现",
-          "en": "Design and implementation"
+          "en": "Design and implementation",
+          "pic": "ch07-1/n04"
         },
         {
           "name": "第 8 章",
@@ -84,7 +85,8 @@
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",
           "zh": "设计和实现、面向对象设计的 5 件事、设计模型、接口",
-          "source": "Lecture 7，第 1–28 页"
+          "source": "Lecture 7，第 1–28 页",
+          "scenes": true
         },
         {
           "id": "ch07-2",
