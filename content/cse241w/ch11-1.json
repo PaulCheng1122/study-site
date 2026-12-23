@@ -1,0 +1,3176 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "项目规划是什么",
+      "en": "project planning",
+      "pages": "1–4",
+      "level": "should",
+      "gist": "把活**拆开、分下去**，再提前想好**可能出的问题**怎么办。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Project planning",
+          "zh": "把工作拆成小块，分给组员；预料问题，先准备好办法。",
+          "en": "You **break down** the work, **assign** the parts to people, **anticipate** problems and prepare **tentative solutions**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "计划书在项目**一开始**就写。",
+              "en": "The **project plan** is made at the **start** of a project."
+            },
+            {
+              "zh": "用处一：告诉**团队和客户**，活打算怎么做。",
+              "en": "It tells the team and the customers **how the work will be done**."
+            },
+            {
+              "zh": "用处二：拿来对照，看**做到哪了**。",
+              "en": "It helps people **assess progress**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这一章分三块：**规划**、**排进度**、**估算**。"
+        },
+        {
+          "type": "trap",
+          "text": "**tentative** solutions 是“**暂时的**、先准备着的”办法，不是最后定下来的。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "项目刚启动时的计划",
+      "en": "project startup planning",
+      "pages": "5",
+      "level": "should",
+      "gist": "这时**需求**知道得多一点了，但还**没有设计**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要细到能决定**预算**和**用多少人**。",
+              "en": "It needs **enough detail** to decide the **budget** and the **staffing**."
+            },
+            {
+              "zh": "它是**分配资源**的依据。",
+              "en": "It is the **basis** for **resource allocation**."
+            },
+            {
+              "zh": "还要写清楚**怎么监控**项目。",
+              "en": "It should also define **project monitoring mechanisms**."
+            },
+            {
+              "zh": "项目往前走，计划就要**经常改**：进度、成本、风险都要改。",
+              "en": "The schedule, the **cost estimate** and the risks are **regularly revised**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "启动时**还没有**设计和实现的信息。选项说“根据详细设计来写启动计划”，是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "项目经理做 3 件事",
+      "en": "role of the project manager",
+      "pages": "6",
+      "level": "extra",
+      "gist": "**拆活、想问题、备办法**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "break down the work",
+              "zh": "拆成小块，分给组员"
+            },
+            {
+              "en": "anticipate problems",
+              "zh": "想到可能出什么问题"
+            },
+            {
+              "en": "prepare tentative solutions",
+              "zh": "先准备好办法"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "经理的事是**分配**（assign）工作，不是自己把活全做了。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "3 个时候要做规划",
+      "en": "project planning stages",
+      "pages": "7",
+      "level": "must",
+      "basis": "列表 · 按顺序",
+      "recall": {
+        "ask": "项目规划在哪 3 个时候做？各做什么？",
+        "zh": "**投标时**：看资源够不够，给客户报价。**启动时**：分角色、分阶段、分资源。**定期**：按实际进展改计划。",
+        "keys": [
+          {
+            "zh": "给客户的报价",
+            "en": "quotation"
+          },
+          {
+            "zh": "定期的",
+            "en": "periodic"
+          }
+        ]
+      },
+      "gist": "**投标时 → 启动时 → 之后定期**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Planning",
+              "name": "投标时",
+              "zh": "去**抢合同**：资源够不够？给客户**报价**。",
+              "en": "You **bid for a contract**, check that there are **sufficient resources**, and prepare the **quotation**."
+            },
+            {
+              "term": "Project startup",
+              "name": "启动时",
+              "zh": "定**谁做什么**，把项目分成几段，**分资源**。",
+              "en": "You assign **roles**, split the project into **increments or phases**, and **allocate resources**."
+            },
+            {
+              "term": "Periodic planning",
+              "name": "定期规划",
+              "zh": "按**实际进展**改计划、改进度、改估算。",
+              "en": "You **update** the plan, the schedule and the estimates from **real progress**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**报价**（quotation）在投标时，不在启动时。启动的时候，合同已经拿到了。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "计划驱动开发",
+      "en": "plan-driven development",
+      "pages": "8",
+      "level": "should",
+      "gist": "先把整个过程**详细计划好**，再照着做。这是**传统**做法。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Plan-driven development",
+          "zh": "开发过程事先详细计划好。也叫 plan-based。",
+          "en": "The **development process** is **planned in detail** before the work begins."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "来自**工程项目管理**，管**大型**软件项目的传统办法。",
+              "en": "It comes from **engineering project management** and is the **traditional** way for **large** projects."
+            },
+            {
+              "zh": "计划书写 4 样：做什么、**谁做**、**进度**、交出什么。",
+              "en": "The plan records the work, **who** does it, the **schedule** and the **work products**."
+            },
+            {
+              "zh": "经理用它**做决定**，也用它**量进度**。",
+              "en": "Managers use it for **decision making** and for **measuring progress**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "计划驱动**也会改计划**，只是改起来麻烦，不是“一个字都不能改”。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "计划驱动：好处和坏处",
+      "en": "pros and cons of plan-driven development",
+      "pages": "9",
+      "level": "must",
+      "basis": "对照 · 常考的优缺点",
+      "recall": {
+        "ask": "计划驱动开发有什么好处、什么坏处？",
+        "zh": "好处：能考虑**公司的事**（人手等）；**开工前**发现问题和依赖。坏处：早写的计划要改；假设变了要**返工**；后期的改动**不灵活**。",
+        "keys": [
+          {
+            "zh": "返工",
+            "en": "rework"
+          },
+          {
+            "zh": "任务之间的依赖",
+            "en": "dependencies",
+            "alt": [
+              "dependency"
+            ]
+          }
+        ]
+      },
+      "gist": "好处：**问题早发现**。坏处：**一变就要返工**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "pros",
+              "zh": "好处",
+              "items": [
+                {
+                  "term": "Organizational issues",
+                  "name": "公司的事能提前考虑",
+                  "zh": "比如**有没有人手**、别的项目。",
+                  "en": "It takes **organizational issues**, like **availability of staff**, into account."
+                },
+                {
+                  "term": "Early discovery",
+                  "name": "问题早发现",
+                  "zh": "开工**之前**就看到问题和依赖。",
+                  "en": "People **discover** problems and **dependencies** before the project begins."
+                }
+              ]
+            },
+            {
+              "en": "cons",
+              "zh": "坏处",
+              "items": [
+                {
+                  "term": "Early plans need revision",
+                  "name": "早写的计划常要改",
+                  "zh": "**需求**会变，开发和使用的**环境**也会变。",
+                  "en": "**Changing requirements** or **environments** force a **revision** of the early plan."
+                },
+                {
+                  "term": "Rework",
+                  "name": "要返工",
+                  "zh": "当初的**假设**变了，就得重做。",
+                  "en": "If the **assumptions** change, there is **rework**."
+                },
+                {
+                  "term": "Less flexible",
+                  "name": "不灵活",
+                  "zh": "越到**后面**，越难改。",
+                  "en": "It is **less flexible** when **late changes** come."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“开工前就发现问题”是**计划驱动**的好处，不是敏捷的。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "敏捷规划",
+      "en": "agile planning",
+      "pages": "10",
+      "level": "should",
+      "gist": "**一小块一小块**做；下一块做什么，**边做边定**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "敏捷是**反复**的：软件分成**增量**，一块块交给客户。",
+              "en": "Agile is **iterative**: software reaches the customer in **increments**."
+            },
+            {
+              "zh": "每一块有什么功能，**不事先定死**。",
+              "en": "The **functionality** of each increment is **not planned in advance**."
+            },
+            {
+              "zh": "放什么进去，看两样：**进展**和**客户觉得什么最要紧**。",
+              "en": "Two things decide it: **progress** and the **customer's priorities**."
+            },
+            {
+              "zh": "客户的想法会变，所以计划要**灵活**。",
+              "en": "Priorities change, so a **flexible plan** can **accommodate** the changes."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "敏捷**不是没有计划**，而是计划**灵活**、分两步做（看下一张）。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "敏捷分两步规划",
+      "en": "agile planning: two stages",
+      "pages": "11",
+      "level": "must",
+      "basis": "对照 · 常考",
+      "recall": {
+        "ask": "敏捷规划分哪两步？各看多远？",
+        "zh": "**发布规划**：往前看几个月，定这次发布有哪些功能。**迭代规划**：只看下一个增量，2–4 周。",
+        "keys": [
+          {
+            "zh": "看几个月的那一步",
+            "en": "release planning",
+            "alt": [
+              "release"
+            ]
+          },
+          {
+            "zh": "看 2–4 周的那一步",
+            "en": "iteration planning",
+            "alt": [
+              "iteration"
+            ]
+          }
+        ]
+      },
+      "gist": "**发布规划**看几个月，**迭代规划**看几周。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Release planning",
+              "name": "发布规划",
+              "zh": "往前看**几个月**，定这一次发布要有哪些**功能**。",
+              "en": "It **looks ahead** for **several months** and picks the **features** of a **release**."
+            },
+            {
+              "term": "Iteration planning",
+              "name": "迭代规划",
+              "zh": "看得**近**，只计划**下一个增量**，一般 **2–4 周**。",
+              "en": "It has a **shorter term** view: the **next increment**, about **2–4 weeks** of work."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "“明年 3 月的版本要有在线付款”是发布规划。“这两周先做登录页面”是迭代规划。"
+        },
+        {
+          "type": "trap",
+          "text": "看**时间长短**就分得出：months → release；weeks → iteration。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "什么时候用哪一种",
+      "en": "plan-driven or agile",
+      "pages": "12",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "什么项目适合计划驱动？什么项目适合敏捷？",
+        "zh": "计划驱动：大型的、关系到安全的；要**认证**的；**几家公司或几个地方**一起做的。敏捷：**中小型**的；业务**变得快**的。",
+        "keys": [
+          {
+            "zh": "认证",
+            "en": "certification"
+          },
+          {
+            "zh": "协调",
+            "en": "coordination",
+            "alt": [
+              "coordinate"
+            ]
+          }
+        ]
+      },
+      "gist": "**大、要紧、要认证**的用计划驱动；**小、变得快**的用敏捷。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "方法",
+            "用在哪"
+          ],
+          "rows": [
+            [
+              {
+                "en": "plan-driven",
+                "zh": "计划驱动"
+              },
+              {
+                "en": "large, safety-critical or security-critical systems",
+                "zh": "大型的、关系到安全的系统"
+              }
+            ],
+            [
+              {
+                "en": "plan-driven",
+                "zh": "计划驱动"
+              },
+              {
+                "en": "systems requiring certification",
+                "zh": "要拿认证的系统"
+              }
+            ],
+            [
+              {
+                "en": "plan-driven",
+                "zh": "计划驱动"
+              },
+              {
+                "en": "multi-company or multi-site projects",
+                "zh": "几家公司、几个地方一起做，要协调"
+              }
+            ],
+            [
+              {
+                "en": "agile",
+                "zh": "敏捷"
+              },
+              {
+                "en": "small to medium-size systems",
+                "zh": "中小型系统"
+              }
+            ],
+            [
+              {
+                "en": "agile",
+                "zh": "敏捷"
+              },
+              {
+                "en": "rapidly changing business environments",
+                "zh": "业务变得很快"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到“几家公司一起做”，选**计划驱动**：人分散，要靠计划来**协调**（coordination）。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "计划书里的 7 个部分",
+      "en": "sections of a project plan",
+      "pages": "13",
+      "level": "must",
+      "basis": "列表",
+      "recall": {
+        "ask": "项目计划书有哪 7 个部分？",
+        "zh": "引言；项目组织；风险分析；硬件和软件资源；**工作分解**；**项目进度**；监控和汇报的办法。",
+        "keys": [
+          {
+            "zh": "拆成哪些活动",
+            "en": "work breakdown"
+          },
+          {
+            "zh": "什么时候做、谁来做",
+            "en": "project schedule",
+            "alt": [
+              "schedule"
+            ]
+          }
+        ]
+      },
+      "gist": "计划书说清 3 样：有什么**资源**，活怎么**拆**，**时间**怎么排。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Introduction",
+              "name": "引言：目标和限制"
+            },
+            {
+              "term": "Project organization",
+              "name": "项目组织：谁在组里、各做什么"
+            },
+            {
+              "term": "Risk analysis",
+              "name": "风险分析"
+            },
+            {
+              "term": "Hardware and software resource requirements",
+              "name": "要用的硬件和软件"
+            },
+            {
+              "term": "Work breakdown",
+              "name": "工作分解：拆成哪些活动"
+            },
+            {
+              "term": "Project schedule",
+              "name": "项目进度：先后、时间、谁来做"
+            },
+            {
+              "term": "Monitoring and reporting mechanisms",
+              "name": "怎么监控、怎么汇报"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**work breakdown** 说的是“有哪些活动”，**project schedule** 说的是“什么时候做、谁做”。题目最爱换着问。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "另外 5 份补充计划",
+      "en": "project plan supplements",
+      "pages": "14",
+      "level": "should",
+      "gist": "除了主计划，还可以有 **5 份**专门的计划。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Configuration management plan",
+              "name": "配置管理计划",
+              "zh": "怎么管**版本和改动**。",
+              "en": "It holds the **configuration management procedures** and structures."
+            },
+            {
+              "term": "Deployment plan",
+              "name": "部署计划",
+              "zh": "怎么装到**客户那边**，要不要配硬件。",
+              "en": "It covers how the software goes into the **customer's environment**."
+            },
+            {
+              "term": "Maintenance plan",
+              "name": "维护计划",
+              "zh": "**预测**以后维护要多少钱、多少力气。",
+              "en": "It **predicts** the maintenance **costs** and **effort**."
+            },
+            {
+              "term": "Quality plan",
+              "name": "质量计划",
+              "zh": "质量上的**步骤和标准**。",
+              "en": "It lists the **quality procedures** and **standards**."
+            },
+            {
+              "term": "Validation plan",
+              "name": "确认计划",
+              "zh": "怎么**确认系统做对了**：方法、资源、时间。",
+              "en": "It gives the approach, **resources** and schedule for **system validation**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**deployment** 是“装过去”，**maintenance** 是“装好以后一直照顾”。看题干说的是哪一段时间。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "计划一定会变",
+      "en": "the planning process",
+      "pages": "15",
+      "level": "should",
+      "gist": "规划是**反复做**的，不是写一次就完。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "项目**启动**时写第一份计划，从这里开始。",
+              "en": "It starts with an **initial project plan** in the startup phase."
+            },
+            {
+              "zh": "计划**一定会变**。",
+              "en": "Plan **changes** are **inevitable**."
+            },
+            {
+              "zh": "知道得越多，越要**回头改**：需求、进度、风险。",
+              "en": "New information means you **revise** the requirements, the schedule and the risks."
+            },
+            {
+              "zh": "公司的**业务目标**变了，可能**所有项目**都要重新计划。",
+              "en": "If **business goals** change, projects may have to be **re-planned**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**inevitable** 是“避免不了的”。“计划做得好，就不会变”是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "立项：4 件事",
+      "en": "identify the problem and obtain approval",
+      "pages": "16–17",
+      "level": "should",
+      "gist": "**看清问题 → 算一算 → 看风险 → 请客户点头**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Identify the problem",
+              "zh": "问题是什么，系统管多大范围"
+            },
+            {
+              "en": "Quantify approval factors",
+              "zh": "估时间、花费、好处"
+            },
+            {
+              "en": "Determine risk and feasibility",
+              "zh": "有什么风险，做不做得成"
+            },
+            {
+              "en": "Review and obtain approval",
+              "zh": "和客户一起看，拿到批准"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "一个项目有 6 个核心过程，立项是**第 1 个**。它的力气主要花在**第一轮迭代**。"
+        },
+        {
+          "type": "trap",
+          "text": "**scope**（范围）在第 1 步定，不是在排进度的时候才定。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "项目为什么会开始",
+      "en": "why projects start",
+      "pages": "18",
+      "level": "should",
+      "gist": "3 种原因：**抓机会、解决问题、外面要求**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Respond to an opportunity",
+              "name": "抓住机会",
+              "zh": "公司**主动**的，想比对手强。",
+              "en": "It is a **strategic initiative** that can give a **competitive advantage**."
+            },
+            {
+              "term": "Resolve a problem",
+              "name": "解决问题",
+              "zh": "老是出毛病，或者用户的需要**没满足**。",
+              "en": "**Operational issues** keep coming up, or **user needs** are not met."
+            },
+            {
+              "term": "Respond to an external directive",
+              "name": "外面的要求",
+              "zh": "**法律、税务规定**变了，不做不行。",
+              "en": "New **legislation**, or changes in **tax laws**, make it necessary."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看**谁推动**：自己想赢 → opportunity；用户在抱怨 → problem；政府规定 → external directive。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "系统愿景文档",
+      "en": "System Vision Document",
+      "pages": "19",
+      "level": "should",
+      "gist": "一份短文档，说清 3 样：**问题、能力、好处**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Problem description",
+              "name": "问题描述",
+              "zh": "遇到什么问题，**打算怎么解决**。",
+              "en": "It states the **problem** and the **idea** for a solution."
+            },
+            {
+              "term": "System capabilities",
+              "name": "系统能力",
+              "zh": "新系统**能做什么**。帮忙定**范围**。",
+              "en": "It lists what the system can do and **helps define the scope**."
+            },
+            {
+              "term": "Business benefits",
+              "name": "业务好处",
+              "zh": "公司能得到什么。",
+              "en": "It lists the **benefits** for the organization, both **tangible** and **intangible**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**tangible** 的好处能算成钱；**intangible** 的算不出来，比如客户更满意。第 10 章的 intangible 说的是软件“看不见摸不着”，是同一个词。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "估时间，估花费",
+      "en": "estimated time and cost",
+      "pages": "20–23",
+      "level": "should",
+      "gist": "花费分两种：**开发**时一次花掉的，和**以后每年**都要花的。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "估什么",
+            "里面有什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "time",
+                "zh": "时间"
+              },
+              {
+                "en": "subsystems, iterations, final testing",
+                "zh": "一个个子系统要几轮、几周，加上最后的测试"
+              }
+            ],
+            [
+              {
+                "en": "development cost",
+                "zh": "开发的钱"
+              },
+              {
+                "en": "salaries, equipment, training, licenses",
+                "zh": "工资、设备、培训、许可证……"
+              }
+            ],
+            [
+              {
+                "en": "support cost",
+                "zh": "以后每年的钱"
+              },
+              {
+                "en": "hosting, programming, help desk",
+                "zh": "托管、改程序、帮助台"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**help desk**、**hosting** 年年要付，是 recurring（一再发生的），不算开发成本。**training** 算在开发里。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "新系统带来的好处",
+      "en": "estimated benefits",
+      "pages": "24",
+      "level": "extra",
+      "gist": "好处就两类：**多赚**，和**少花、少亏**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "earn more",
+              "zh": "多赚",
+              "items": [
+                {
+                  "term": "Open up new markets",
+                  "name": "打开新市场"
+                },
+                {
+                  "term": "Increase market share",
+                  "name": "市场占得更多"
+                },
+                {
+                  "term": "Enhance cross-sales",
+                  "name": "让老客户多买别的"
+                }
+              ]
+            },
+            {
+              "en": "spend and lose less",
+              "zh": "少花、少亏",
+              "items": [
+                {
+                  "term": "Reduce staff",
+                  "name": "少用人，做得更快"
+                },
+                {
+                  "term": "Decrease operating expenses",
+                  "name": "日常开销少"
+                },
+                {
+                  "term": "Reduce error rates",
+                  "name": "出错少"
+                },
+                {
+                  "term": "Reduce bad accounts",
+                  "name": "收不回来的账少"
+                },
+                {
+                  "term": "Reduce inventory losses",
+                  "name": "货物损失少"
+                },
+                {
+                  "term": "Collect receivables faster",
+                  "name": "更快收到钱"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**receivables** 是“别人欠你、该收回来的钱”，不是“收到的货”。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "做不做得成：看 4 样",
+      "en": "risk and feasibility",
+      "pages": "25",
+      "level": "must",
+      "basis": "列表 · 对照",
+      "recall": {
+        "ask": "判断项目做不做得成，要看哪 4 样？",
+        "zh": "**组织**：合不合公司文化。**技术**：团队会不会用。**资源**：人和东西有没有。**进度**：时间够不够。",
+        "keys": [
+          {
+            "zh": "做不做得成（可行性）",
+            "en": "feasibility"
+          },
+          {
+            "zh": "缺人、缺东西的那一样",
+            "en": "resource",
+            "alt": [
+              "resources"
+            ]
+          }
+        ]
+      },
+      "gist": "**组织、技术、资源、进度**，一样一样问。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Organizational",
+              "name": "组织",
+              "zh": "合不合**公司的文化**？会不会有坏影响？",
+              "en": "Does the system fit the **organizational culture**?"
+            },
+            {
+              "term": "Technological",
+              "name": "技术",
+              "zh": "用这种**技术**，团队做得出来吗？有没有培训？",
+              "en": "Can the team **build** it with the **technology**? Is there **training**?"
+            },
+            {
+              "term": "Resource",
+              "name": "资源",
+              "zh": "要的东西有没有？**有本事的人**有没有？",
+              "en": "Are the resources and the **skilled people** **available**?"
+            },
+            {
+              "term": "Schedule",
+              "name": "进度",
+              "zh": "**这么点时间**做得完吗？截止日能不能动？",
+              "en": "Can it be built in the **time** available? Is the **deadline fixed**?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“没有会的人”：缺**人** → resource；人有，但**新技术不会** → technological。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "请大家点头",
+      "en": "obtain approval",
+      "pages": "26",
+      "level": "extra",
+      "gist": "**高层批准**，相关的人都要**知道自己该做什么**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**执行委员会**先看，再批准。",
+              "en": "The **executive committee** reviews and approves the project."
+            },
+            {
+              "zh": "**特别大**的项目，还要**董事会**批准。",
+              "en": "For **very large** projects, the **board** must approve too."
+            },
+            {
+              "zh": "**相关的人**要明白，大家指望他们做什么。",
+              "en": "**Stakeholders** need to know **what is expected** of them."
+            },
+            {
+              "zh": "**信息部门**要准备人手和支持；整个公司也该知道这个项目。",
+              "en": "The **IS department** plans **staffing and support**, and everyone should be **aware** of the project."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不是每个项目都要董事会批，**very large** 的才要。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "project planning",
+      "zh": "项目规划",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "project plan",
+      "zh": "项目计划书",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "break down",
+      "forms": [
+        "breaking down",
+        "breaks down",
+        "broken down"
+      ],
+      "zh": "拆开、拆成小块",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "tentative solution",
+      "forms": [
+        "tentative"
+      ],
+      "zh": "暂时的办法"
+    },
+    {
+      "id": "t05",
+      "en": "startup planning",
+      "forms": [
+        "project startup",
+        "startup plan",
+        "startup"
+      ],
+      "zh": "启动时的规划"
+    },
+    {
+      "id": "t06",
+      "en": "resource allocation",
+      "zh": "分配资源"
+    },
+    {
+      "id": "t07",
+      "en": "staffing",
+      "zh": "用多少人、安排人手"
+    },
+    {
+      "id": "t08",
+      "en": "cost estimate",
+      "forms": [
+        "estimated cost"
+      ],
+      "zh": "成本估算"
+    },
+    {
+      "id": "t09",
+      "en": "monitoring mechanism",
+      "zh": "监控的办法"
+    },
+    {
+      "id": "t10",
+      "en": "bid",
+      "forms": [
+        "bidding",
+        "bids"
+      ],
+      "zh": "投标、抢合同",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "quotation",
+      "zh": "报价",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "sufficient resources",
+      "zh": "够用的资源"
+    },
+    {
+      "id": "t13",
+      "en": "periodic planning",
+      "forms": [
+        "periodic"
+      ],
+      "zh": "定期规划",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "plan-driven development",
+      "forms": [
+        "plan-based"
+      ],
+      "zh": "计划驱动开发",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "work product",
+      "zh": "工作产出：交出来的东西"
+    },
+    {
+      "id": "t16",
+      "en": "dependency",
+      "forms": [
+        "dependencies"
+      ],
+      "zh": "依赖：谁要等谁先做完",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "late change",
+      "zh": "后期的改动"
+    },
+    {
+      "id": "t18",
+      "en": "agile planning",
+      "zh": "敏捷规划",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "iteration planning",
+      "zh": "迭代规划：看 2–4 周",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "customer's priority",
+      "forms": [
+        "customer's priorities"
+      ],
+      "zh": "客户觉得最要紧的"
+    },
+    {
+      "id": "t23",
+      "en": "security-critical",
+      "zh": "关系到信息安全的"
+    },
+    {
+      "id": "t24",
+      "en": "certification",
+      "zh": "认证",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "multi-company",
+      "zh": "几家公司一起的"
+    },
+    {
+      "id": "t26",
+      "en": "multi-site",
+      "zh": "几个地方一起的"
+    },
+    {
+      "id": "t27",
+      "en": "coordination",
+      "zh": "协调（名词）：让大家配合好",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "project organization",
+      "zh": "项目组织：组里有谁、什么角色"
+    },
+    {
+      "id": "t29",
+      "en": "work breakdown",
+      "zh": "工作分解：拆成哪些活动",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "project schedule",
+      "zh": "项目进度：什么时候做、谁做",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "resource requirement",
+      "zh": "要用的资源"
+    },
+    {
+      "id": "t32",
+      "en": "reporting mechanism",
+      "zh": "汇报的办法"
+    },
+    {
+      "id": "t33",
+      "en": "project plan supplement",
+      "forms": [
+        "supplementary plan"
+      ],
+      "zh": "项目的补充计划"
+    },
+    {
+      "id": "t34",
+      "en": "configuration management plan",
+      "zh": "配置管理计划",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "deployment plan",
+      "zh": "部署计划",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "maintenance plan",
+      "zh": "维护计划",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "quality plan",
+      "zh": "质量计划",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "validation plan",
+      "zh": "确认计划",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "business goal",
+      "zh": "业务目标"
+    },
+    {
+      "id": "t41",
+      "en": "obtain approval",
+      "forms": [
+        "obtains approval",
+        "obtaining approval"
+      ],
+      "zh": "拿到批准",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "quantify",
+      "zh": "用数字算出来"
+    },
+    {
+      "id": "t43",
+      "en": "scope",
+      "zh": "范围：管哪些、不管哪些",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "feasibility",
+      "zh": "可行性：做不做得成",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "opportunity to win",
+      "zh": "能赢的机会"
+    },
+    {
+      "id": "t46",
+      "en": "competitive advantage",
+      "zh": "比对手强的地方"
+    },
+    {
+      "id": "t47",
+      "en": "external directive",
+      "forms": [
+        "directive"
+      ],
+      "zh": "外面来的要求"
+    },
+    {
+      "id": "t48",
+      "en": "legislation",
+      "zh": "法律、立法"
+    },
+    {
+      "id": "t49",
+      "en": "System Vision Document",
+      "zh": "系统愿景文档：问题、能力、好处",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "system capability",
+      "forms": [
+        "system capabilities",
+        "capabilities",
+        "capability"
+      ],
+      "zh": "系统能做什么"
+    },
+    {
+      "id": "t51",
+      "en": "business benefit",
+      "zh": "业务好处"
+    },
+    {
+      "id": "t53",
+      "en": "development cost",
+      "zh": "开发成本"
+    },
+    {
+      "id": "t54",
+      "en": "support cost",
+      "forms": [
+        "cost of support"
+      ],
+      "zh": "支持成本"
+    },
+    {
+      "id": "t55",
+      "en": "recurring",
+      "zh": "一再发生的、年年都有的"
+    },
+    {
+      "id": "t56",
+      "en": "help desk",
+      "zh": "帮助台：帮用户解决问题"
+    },
+    {
+      "id": "t57",
+      "en": "hosting",
+      "zh": "托管：把系统放在服务器上"
+    },
+    {
+      "id": "t58",
+      "en": "market share",
+      "zh": "市场份额"
+    },
+    {
+      "id": "t59",
+      "en": "enhance cross-sales",
+      "forms": [
+        "enhancing cross-sales",
+        "cross-sales"
+      ],
+      "zh": "让老客户多买别的"
+    },
+    {
+      "id": "t60",
+      "en": "receivables",
+      "zh": "该收回来的钱"
+    },
+    {
+      "id": "t61",
+      "en": "inventory",
+      "zh": "存货"
+    },
+    {
+      "id": "t62",
+      "en": "organizational feasibility",
+      "zh": "组织可行性"
+    },
+    {
+      "id": "t63",
+      "en": "technological feasibility",
+      "forms": [
+        "technological"
+      ],
+      "zh": "技术可行性"
+    },
+    {
+      "id": "t64",
+      "en": "resource feasibility",
+      "zh": "资源可行性"
+    },
+    {
+      "id": "t65",
+      "en": "schedule feasibility",
+      "zh": "进度可行性"
+    },
+    {
+      "id": "t66",
+      "en": "executive committee",
+      "zh": "执行委员会"
+    },
+    {
+      "id": "t67",
+      "en": "board",
+      "zh": "董事会"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "still missing",
+      "zh": "还缺着"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "still",
+      "zh": "还、仍然"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "revise",
+      "forms": [
+        "revised"
+      ],
+      "zh": "改、修订"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "revision",
+      "zh": "修改（名词）"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "go wrong",
+      "zh": "出问题"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "list",
+      "forms": [
+        "lists"
+      ],
+      "zh": "列出；清单"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "next month",
+      "zh": "下个月"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "win",
+      "forms": [
+        "won"
+      ],
+      "zh": "赢得、拿下"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "role",
+      "forms": [
+        "roles"
+      ],
+      "zh": "角色"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "phase",
+      "forms": [
+        "phases"
+      ],
+      "zh": "一段、阶段"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "actual",
+      "zh": "实际的"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "adjust",
+      "forms": [
+        "adjusts"
+      ],
+      "zh": "调整"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "traditional",
+      "zh": "传统的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "invent",
+      "forms": [
+        "invented"
+      ],
+      "zh": "发明"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "decision making",
+      "zh": "做决定"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "discovery",
+      "zh": "发现（名词）"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "turn out to be",
+      "forms": [
+        "turns out to be"
+      ],
+      "zh": "结果是"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "react",
+      "forms": [
+        "reacts"
+      ],
+      "zh": "反应、应对"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "in advance",
+      "zh": "事先"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "content",
+      "zh": "内容"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "flexible",
+      "zh": "灵活的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "accommodate",
+      "zh": "容得下"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "look ahead",
+      "forms": [
+        "looks ahead"
+      ],
+      "zh": "往前看"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "upper limit",
+      "zh": "上限"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "country",
+      "forms": [
+        "countries"
+      ],
+      "zh": "国家"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "nuclear power station",
+      "zh": "核电站"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "medical",
+      "zh": "医疗的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "certificate of quality",
+      "zh": "质量证书"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "flight",
+      "zh": "飞行"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "official",
+      "zh": "正式的、官方的"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "neither",
+      "zh": "两个都不"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "either",
+      "zh": "两个里随便一个"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "fast-changing",
+      "zh": "变得很快的"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "rapidly",
+      "zh": "很快地"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "objective",
+      "forms": [
+        "objectives"
+      ],
+      "zh": "目标、目的"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "divide",
+      "forms": [
+        "divides"
+      ],
+      "zh": "分开"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "order of",
+      "zh": "……的先后"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "introduction",
+      "zh": "引言、介绍"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "predict how much",
+      "zh": "预测要多少"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "after delivery",
+      "zh": "交付以后"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "once",
+      "zh": "一次；一旦"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "client",
+      "zh": "客户"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "equally",
+      "zh": "同样多地"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "iteration",
+      "forms": [
+        "iterations"
+      ],
+      "zh": "一轮、一次迭代"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "strategic initiative",
+      "zh": "公司主动做的大计划"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "happier",
+      "zh": "更开心的"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "rent",
+      "zh": "租金"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "decrease",
+      "zh": "减少、下降"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "expense",
+      "forms": [
+        "expenses"
+      ],
+      "zh": "开销"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "holiday",
+      "zh": "假期"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "fixed deadline",
+      "forms": [
+        "deadline fixed"
+      ],
+      "zh": "定死的截止日"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "face to face",
+      "zh": "面对面"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "dislike",
+      "zh": "不喜欢"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "used to",
+      "zh": "习惯了"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "in doubt",
+      "zh": "有疑问、不确定"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "cloud platform",
+      "zh": "云平台"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "approve",
+      "forms": [
+        "approves",
+        "approved"
+      ],
+      "zh": "批准"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "board member",
+      "zh": "董事"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "increment",
+      "forms": [
+        "increments"
+      ],
+      "zh": "增量：一次交出的一小块"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "approval",
+      "zh": "批准（名词）"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "besides",
+      "zh": "除了……以外还"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "buy",
+      "forms": [
+        "buying"
+      ],
+      "zh": "买"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "change",
+      "forms": [
+        "changes",
+        "changing"
+      ],
+      "zh": "改变；改动"
+    },
+    {
+      "id": "w100",
+      "kind": "word",
+      "en": "contract",
+      "zh": "合同"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "core process",
+      "zh": "核心过程"
+    },
+    {
+      "id": "w102",
+      "kind": "word",
+      "en": "estimate",
+      "forms": [
+        "estimates",
+        "estimated"
+      ],
+      "zh": "估计、估算"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "faster",
+      "zh": "更快"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "idea",
+      "zh": "想法、点子"
+    },
+    {
+      "id": "w106",
+      "kind": "word",
+      "en": "interest",
+      "zh": "兴趣"
+    },
+    {
+      "id": "w108",
+      "kind": "word",
+      "en": "obtain",
+      "forms": [
+        "obtaining"
+      ],
+      "zh": "拿到"
+    },
+    {
+      "id": "w109",
+      "kind": "word",
+      "en": "open up",
+      "forms": [
+        "opening up"
+      ],
+      "zh": "打开、开出"
+    },
+    {
+      "id": "w111",
+      "kind": "word",
+      "en": "ready",
+      "zh": "准备好的"
+    },
+    {
+      "id": "w112",
+      "kind": "word",
+      "en": "office",
+      "zh": "办公室"
+    },
+    {
+      "id": "w113",
+      "kind": "word",
+      "en": "resolve",
+      "forms": [
+        "resolves"
+      ],
+      "zh": "解决掉"
+    },
+    {
+      "id": "w114",
+      "kind": "word",
+      "en": "section",
+      "forms": [
+        "sections"
+      ],
+      "zh": "一部分、一节"
+    },
+    {
+      "id": "w115",
+      "kind": "word",
+      "en": "shopping",
+      "zh": "购物"
+    },
+    {
+      "id": "w116",
+      "kind": "word",
+      "en": "take into account",
+      "forms": [
+        "takes into account",
+        "into account"
+      ],
+      "zh": "考虑进去"
+    },
+    {
+      "id": "w117",
+      "kind": "word",
+      "en": "pros and cons",
+      "forms": [
+        "pros",
+        "cons"
+      ],
+      "zh": "好处和坏处"
+    },
+    {
+      "id": "w118",
+      "kind": "word",
+      "en": "initial",
+      "zh": "最初的"
+    },
+    {
+      "id": "w119",
+      "kind": "word",
+      "en": "measure progress",
+      "forms": [
+        "measuring progress"
+      ],
+      "zh": "量进度"
+    },
+    {
+      "id": "w120",
+      "kind": "word",
+      "en": "pick",
+      "forms": [
+        "picks"
+      ],
+      "zh": "挑"
+    },
+    {
+      "id": "w122",
+      "kind": "word",
+      "en": "shorter",
+      "zh": "更短的"
+    },
+    {
+      "id": "w123",
+      "kind": "word",
+      "en": "higher",
+      "zh": "更高的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Which activity is part of project planning?",
+        "zh": "下面哪一项是项目规划要做的？"
+      },
+      "options": [
+        {
+          "en": "Preparing tentative solutions to possible problems",
+          "zh": "给可能出的问题先准备好办法",
+          "why": "对。预料问题 + **先备好办法**。"
+        },
+        {
+          "en": "Writing the final code for the most difficult component",
+          "zh": "写最难的那个部件的最终代码",
+          "why": "这是**实现**，不是规划。"
+        },
+        {
+          "en": "Testing the finished system with real customers",
+          "zh": "和真的客户一起测试做好的系统",
+          "why": "这是**测试**，在后面。"
+        },
+        {
+          "en": "Repairing faults after the software is delivered",
+          "zh": "软件交付以后修毛病",
+          "why": "这是**维护**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "规划 = 拆活、分活、**预料问题、备办法**。",
+      "pages": "4",
+      "topic": "项目规划",
+      "variants": [
+        {
+          "stem": {
+            "en": "Besides explaining how the work will be done, what else is a project plan used for?",
+            "zh": "项目计划除了说明活怎么做，还有什么用？"
+          },
+          "options": [
+            {
+              "en": "To assess progress",
+              "zh": "看做到哪了",
+              "why": "对。拿计划来**对照进展**。"
+            },
+            {
+              "en": "To replace the requirements document",
+              "zh": "代替需求文档",
+              "why": "两份东西，不能互相代替。"
+            },
+            {
+              "en": "To hide problems from the customer",
+              "zh": "不让客户知道有问题",
+              "why": "反了：计划是用来和客户**沟通**的。"
+            },
+            {
+              "en": "To store the source code",
+              "zh": "存放源代码",
+              "why": "计划书里没有代码。"
+            }
+          ],
+          "answer": 0,
+          "explain": "两个用处：**沟通** + **看进展**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "At the project startup stage, which information is usually still missing?",
+        "zh": "在项目启动阶段，通常还缺哪一种信息？"
+      },
+      "options": [
+        {
+          "en": "Design information",
+          "zh": "设计的信息",
+          "why": "对。需求知道得多一点了，**设计和实现**还没有。"
+        },
+        {
+          "en": "Any information about the requirements",
+          "zh": "任何关于需求的信息",
+          "why": "这时候对需求**已经了解得更多**了。any 说得太满。"
+        },
+        {
+          "en": "The name of the customer",
+          "zh": "客户是谁",
+          "why": "合同都拿到了，当然知道客户是谁。"
+        },
+        {
+          "en": "The reason for the project",
+          "zh": "为什么要做这个项目",
+          "why": "立项的时候就知道了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "启动时：知道**需求**，还没有**设计、实现**。",
+      "pages": "5",
+      "topic": "启动计划",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why does a startup plan need enough detail?",
+            "zh": "启动计划为什么要写得够细？"
+          },
+          "options": [
+            {
+              "en": "To decide the budget and staffing",
+              "zh": "为了决定预算和用多少人",
+              "why": "对。它是**分配资源**的依据。"
+            },
+            {
+              "en": "To make later changes impossible",
+              "zh": "为了以后不能再改",
+              "why": "反了：计划要**经常改**。"
+            },
+            {
+              "en": "To describe every class and method in the design",
+              "zh": "为了写清设计里的每一个类和方法",
+              "why": "这时候还没有设计。"
+            },
+            {
+              "en": "To replace the monitoring of the project",
+              "zh": "为了不用再监控项目",
+              "why": "反了：计划里还要写**怎么监控**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**budget and staffing** 要靠它来定。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "A project manager lists what could go wrong next month. Which part of the role is this?",
+        "zh": "项目经理列出下个月可能出什么问题。这是他的哪一件事？"
+      },
+      "options": [
+        {
+          "en": "Anticipating problems",
+          "zh": "预料问题",
+          "why": "对。anticipate = **提前想到**。"
+        },
+        {
+          "en": "Breaking down the work",
+          "zh": "拆分工作",
+          "why": "拆分说的是把活变成小块。"
+        },
+        {
+          "en": "Preparing tentative solutions",
+          "zh": "准备好办法",
+          "why": "这是**下一步**。题干只列了问题，没说怎么办。"
+        },
+        {
+          "en": "Obtaining customer approval",
+          "zh": "拿到客户的批准",
+          "why": "这是立项的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "拆活 → **预料问题** → 备办法。",
+      "pages": "6",
+      "topic": "项目经理的角色"
+    },
+    {
+      "id": "q04",
+      "note": "n04",
+      "stem": {
+        "en": "A company wants to win a contract, so it prepares a price for the customer. Which planning stage is this?",
+        "zh": "一家公司想拿下一份合同，所以给客户准备报价。这是哪一个规划阶段？"
+      },
+      "options": [
+        {
+          "en": "Planning, before the contract is won",
+          "zh": "规划：拿到合同以前",
+          "why": "对。**投标、报价**都在这时候。"
+        },
+        {
+          "en": "Project startup, when team roles are assigned",
+          "zh": "项目启动：分配团队角色的时候",
+          "why": "启动时**合同已经有了**。"
+        },
+        {
+          "en": "Periodic planning, when progress is known",
+          "zh": "定期规划：知道进展的时候",
+          "why": "项目还没开始，没有进展可看。"
+        },
+        {
+          "en": "Iteration planning, for the next two weeks",
+          "zh": "迭代规划：计划接下来两周",
+          "why": "这是敏捷里的一步，不在这 3 个阶段里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**bidding + quotation** → planning。",
+      "pages": "7",
+      "topic": "3 个规划阶段",
+      "variants": [
+        {
+          "stem": {
+            "en": "After two months, a manager uses the real speed of the team to correct the estimates. Which planning stage is this?",
+            "zh": "过了两个月，经理用团队真实的速度来修正估算。这是哪一个规划阶段？"
+          },
+          "options": [
+            {
+              "en": "Periodic planning",
+              "zh": "定期规划",
+              "why": "对。用**实际的经验**改估算。"
+            },
+            {
+              "en": "Project startup",
+              "zh": "项目启动",
+              "why": "启动时也会改进估算，但那时还没有**真实的速度**可看。"
+            },
+            {
+              "en": "Planning for the bid",
+              "zh": "投标规划",
+              "why": "早就过了。"
+            },
+            {
+              "en": "Release testing",
+              "zh": "发布测试",
+              "why": "这不是规划阶段。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**actual development experience** → periodic planning。"
+        },
+        {
+          "stem": {
+            "en": "In which stage are team roles assigned and the project broken into phases?",
+            "zh": "在哪一个阶段分配团队角色、把项目分成几段？"
+          },
+          "options": [
+            {
+              "en": "Project startup",
+              "zh": "项目启动",
+              "why": "对。**角色、阶段、资源**都在启动时定。"
+            },
+            {
+              "en": "Periodic planning",
+              "zh": "定期规划",
+              "why": "这时是**调整**，不是第一次分。"
+            },
+            {
+              "en": "Bidding",
+              "zh": "投标",
+              "why": "投标时只看**资源够不够**，报个价。"
+            },
+            {
+              "en": "Deployment",
+              "zh": "部署",
+              "why": "部署是装到客户那边。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**roles + phases + resources** → startup。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n05",
+      "stem": {
+        "en": "Which statement describes plan-driven development?",
+        "zh": "哪一句说的是计划驱动开发？"
+      },
+      "options": [
+        {
+          "en": "The process is planned in detail at the beginning.",
+          "zh": "一开始就把过程详细计划好。",
+          "why": "对。**planned in detail**。"
+        },
+        {
+          "en": "The content of each increment is decided during development.",
+          "zh": "每个增量放什么，开发的时候再定。",
+          "why": "这是**敏捷**。"
+        },
+        {
+          "en": "There are no documents, and the team only talks to the customer.",
+          "zh": "没有文档，团队只和客户谈。",
+          "why": "两种方法都不是这样。"
+        },
+        {
+          "en": "It was invented for small web applications.",
+          "zh": "它是为小型网站发明的。",
+          "why": "反了：它是管**大型**项目的传统办法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "计划驱动 = **先详细计划**，再照着做。",
+      "pages": "8",
+      "topic": "计划驱动开发",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which item is NOT usually recorded in a plan-driven project plan?",
+            "zh": "下面哪一样，通常不会写进计划驱动的项目计划里？"
+          },
+          "options": [
+            {
+              "en": "The salary wishes of the customer",
+              "zh": "客户想要多少工资",
+              "why": "对。计划里没有这个。"
+            },
+            {
+              "en": "Who will do the work",
+              "zh": "谁来做",
+              "why": "有。计划写**谁做**。"
+            },
+            {
+              "en": "The development schedule",
+              "zh": "开发进度",
+              "why": "有。"
+            },
+            {
+              "en": "The work products",
+              "zh": "要交出的东西",
+              "why": "有。"
+            }
+          ],
+          "answer": 0,
+          "explain": "计划记 4 样：**活、谁做、进度、产出**。NOT 题：先把有的划掉。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n06",
+      "stem": {
+        "en": "Which is an advantage of plan-driven development?",
+        "zh": "哪一个是计划驱动开发的好处？"
+      },
+      "options": [
+        {
+          "en": "Dependencies are found before the work starts.",
+          "zh": "开工以前就发现依赖关系。",
+          "why": "对。问题和依赖**早发现**。"
+        },
+        {
+          "en": "Late changes to the requirements are easy to handle.",
+          "zh": "后期改需求很容易处理。",
+          "why": "反了：后期的改动**不灵活**，这是坏处。"
+        },
+        {
+          "en": "The plan never needs revision after the first version.",
+          "zh": "第一版以后，计划就不用改了。",
+          "why": "反了：早写的计划**常要改**。never 说得太满。"
+        },
+        {
+          "en": "Customers receive a new increment every two weeks.",
+          "zh": "客户每两周收到一个新的增量。",
+          "why": "这是**敏捷**的做法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "好处：考虑公司的事；**开工前**发现问题和依赖。",
+      "pages": "9",
+      "topic": "计划驱动的优缺点",
+      "variants": [
+        {
+          "stem": {
+            "en": "Halfway through a plan-driven project, an early assumption turns out to be wrong. What is the likely result?",
+            "zh": "计划驱动的项目做到一半，发现当初的一个假设是错的。最可能怎样？"
+          },
+          "options": [
+            {
+              "en": "Rework",
+              "zh": "返工",
+              "why": "对。**假设变了** → 返工。"
+            },
+            {
+              "en": "A shorter schedule",
+              "zh": "进度变短",
+              "why": "要重做，只会变长。"
+            },
+            {
+              "en": "Fewer dependencies",
+              "zh": "依赖变少",
+              "why": "假设错了，和依赖多少没有关系。"
+            },
+            {
+              "en": "A higher market share",
+              "zh": "市场占得更多",
+              "why": "这是新系统的好处，和这里没关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**if assumptions change → rework**。"
+        },
+        {
+          "stem": {
+            "en": "Which problem belongs to plan-driven development?",
+            "zh": "哪一个是计划驱动开发的问题？"
+          },
+          "options": [
+            {
+              "en": "It reacts badly to late changes.",
+              "zh": "后期一有改动，就很难应付。",
+              "why": "对。**less flexible to late changes**。"
+            },
+            {
+              "en": "It cannot consider the availability of staff.",
+              "zh": "它没法考虑有没有人手。",
+              "why": "反了：能考虑人手，正是它的**好处**。"
+            },
+            {
+              "en": "It finds potential problems only at the end.",
+              "zh": "它到最后才发现问题。",
+              "why": "反了：它在**开工前**就能发现。"
+            },
+            {
+              "en": "It cannot be used for large systems.",
+              "zh": "它不能用在大型系统上。",
+              "why": "反了：它就是给**大型**项目用的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "坏处：要改计划、返工、**不灵活**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n07",
+      "stem": {
+        "en": "In agile planning, what decides the content of the next increment?",
+        "zh": "敏捷规划里，下一个增量放什么，由什么来定？"
+      },
+      "options": [
+        {
+          "en": "Progress and the customer's priorities",
+          "zh": "进展，和客户觉得什么最要紧",
+          "why": "对。看这**两样**。"
+        },
+        {
+          "en": "The plan that was approved at the start of the project",
+          "zh": "项目开始时批准的那份计划",
+          "why": "这是**计划驱动**的想法。敏捷不事先定死。"
+        },
+        {
+          "en": "The personal interests of the programmers in the team",
+          "zh": "组里程序员自己的兴趣",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "The number of pages in the requirements document",
+          "zh": "需求文档有多少页",
+          "why": "页数和放什么没关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**progress + customer's priorities**。",
+      "pages": "10",
+      "topic": "敏捷规划",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is a flexible plan useful in agile development?",
+            "zh": "敏捷开发里，灵活的计划为什么有用？"
+          },
+          "options": [
+            {
+              "en": "The customer's needs change.",
+              "zh": "客户的需要会变。",
+              "why": "对。计划要**容得下变化**。"
+            },
+            {
+              "en": "The team does not like to plan.",
+              "zh": "团队不喜欢做计划。",
+              "why": "敏捷**有计划**，不是不计划。"
+            },
+            {
+              "en": "The software has no users yet.",
+              "zh": "软件还没有用户。",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "The budget has no upper limit.",
+              "zh": "预算没有上限。",
+              "why": "预算总是有限的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**priorities change** → 计划要灵活。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n08",
+      "stem": {
+        "en": "A team decides which features the version in six months should have. Which planning stage is this?",
+        "zh": "团队在决定六个月以后的版本要有哪些功能。这是哪一步规划？"
+      },
+      "options": [
+        {
+          "en": "Release planning",
+          "zh": "发布规划",
+          "why": "对。看**几个月**，定这次发布的功能。"
+        },
+        {
+          "en": "Iteration planning",
+          "zh": "迭代规划",
+          "why": "迭代只看**下一个增量**，2–4 周。"
+        },
+        {
+          "en": "Validation planning",
+          "zh": "确认规划",
+          "why": "validation plan 是补充计划，不是敏捷的两步。"
+        },
+        {
+          "en": "Startup planning",
+          "zh": "启动规划",
+          "why": "启动是另一张图里的阶段。题干说的是**版本的功能**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**months** → release planning。",
+      "trap": "先看时间长短：months 还是 weeks。",
+      "pages": "11",
+      "topic": "敏捷的两步规划",
+      "variants": [
+        {
+          "stem": {
+            "en": "On Monday, a team plans the work for the next three weeks. Which planning stage is this?",
+            "zh": "星期一，团队在计划接下来三周的工作。这是哪一步规划？"
+          },
+          "options": [
+            {
+              "en": "Iteration planning",
+              "zh": "迭代规划",
+              "why": "对。**2–4 周**，下一个增量。"
+            },
+            {
+              "en": "Release planning",
+              "zh": "发布规划",
+              "why": "发布看的是**几个月**。"
+            },
+            {
+              "en": "Periodic planning",
+              "zh": "定期规划",
+              "why": "那是按进展改计划，不是敏捷的两步。"
+            },
+            {
+              "en": "Deployment planning",
+              "zh": "部署规划",
+              "why": "部署是装到客户那边。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**weeks** → iteration planning。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n09",
+      "stem": {
+        "en": "Three companies in different countries build one system together. Which approach fits better, and why?",
+        "zh": "三家不同国家的公司一起做一个系统。哪种方法更合适，为什么？"
+      },
+      "options": [
+        {
+          "en": "Plan-driven, because coordination is needed",
+          "zh": "计划驱动，因为需要协调",
+          "why": "对。**几家公司、几个地方** → 要靠计划协调。"
+        },
+        {
+          "en": "Agile, because three companies are always small",
+          "zh": "敏捷，因为三家公司都一定很小",
+          "why": "题干没说小。always 说得太满。"
+        },
+        {
+          "en": "Agile, because no plan can cover different countries",
+          "zh": "敏捷，因为没有计划能管到不同国家",
+          "why": "反了：越分散，越要**计划**。"
+        },
+        {
+          "en": "Plan-driven, because it needs no communication",
+          "zh": "计划驱动，因为它不用沟通",
+          "why": "方法对了，理由错了。计划就是用来**沟通**的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**multi-company / multi-site** → plan-driven。",
+      "trap": "有两个条件：方法要对，**理由**也要对。",
+      "pages": "12",
+      "topic": "选哪种方法",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which project fits agile development best?",
+            "zh": "哪一个项目最适合敏捷开发？"
+          },
+          "options": [
+            {
+              "en": "A small shopping app in a fast-changing market",
+              "zh": "市场变得很快的小型购物 app",
+              "why": "对。**小** + **变得快**。"
+            },
+            {
+              "en": "A control system for a nuclear power station",
+              "zh": "核电站的控制系统",
+              "why": "**关系到安全** → 计划驱动。"
+            },
+            {
+              "en": "A large medical system that needs certification",
+              "zh": "要认证的大型医疗系统",
+              "why": "**要认证** → 计划驱动。"
+            },
+            {
+              "en": "A system built by four companies at six sites",
+              "zh": "四家公司在六个地方一起做的系统",
+              "why": "**要协调** → 计划驱动。"
+            }
+          ],
+          "answer": 0,
+          "explain": "agile：**small to medium** + **rapidly changing**。"
+        },
+        {
+          "stem": {
+            "en": "A new flight control system must get an official certificate before use. Which approach fits better?",
+            "zh": "一个新的飞行控制系统，要拿到正式的证书才能用。哪种方法更合适？"
+          },
+          "options": [
+            {
+              "en": "Plan-driven",
+              "zh": "计划驱动",
+              "why": "对。**关系到安全**、**要认证**。"
+            },
+            {
+              "en": "Agile",
+              "zh": "敏捷",
+              "why": "敏捷适合中小型、变得快的系统。"
+            },
+            {
+              "en": "Either one of the two",
+              "zh": "两个随便选一个",
+              "why": "**关系到安全**、要认证的，偏向计划驱动。"
+            },
+            {
+              "en": "Neither of the two",
+              "zh": "两个都不行",
+              "why": "反了：这种系统最需要计划。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**safety-critical + certification** → plan-driven。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n10",
+      "stem": {
+        "en": "Which section of a project plan shows the order of the activities and who does them?",
+        "zh": "项目计划的哪一部分，写了活动的先后和谁来做？"
+      },
+      "options": [
+        {
+          "en": "Project schedule",
+          "zh": "项目进度",
+          "why": "对。**依赖、时间、谁来做**。"
+        },
+        {
+          "en": "Work breakdown",
+          "zh": "工作分解",
+          "why": "很像，但它只说**有哪些活动**，不说什么时候做。"
+        },
+        {
+          "en": "Project organization",
+          "zh": "项目组织",
+          "why": "它说的是**组里有谁、什么角色**，不是活动的先后。"
+        },
+        {
+          "en": "Introduction",
+          "zh": "引言",
+          "why": "引言写**目标和限制**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "schedule = 先后 + 时间 + **谁做**。",
+      "pages": "13",
+      "topic": "计划书的 7 个部分",
+      "variants": [
+        {
+          "stem": {
+            "en": "Where in a project plan do you find the project's objectives and limits, such as the budget?",
+            "zh": "项目的目标，还有预算这样的限制，写在计划书的哪里？"
+          },
+          "options": [
+            {
+              "en": "Introduction",
+              "zh": "引言",
+              "why": "对。**目标 + 限制**（预算、时间）。"
+            },
+            {
+              "en": "Risk analysis",
+              "zh": "风险分析",
+              "why": "这里写可能出的事。"
+            },
+            {
+              "en": "Project schedule",
+              "zh": "项目进度",
+              "why": "这里写时间和先后。"
+            },
+            {
+              "en": "Work breakdown",
+              "zh": "工作分解",
+              "why": "这里写有哪些活动。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**objectives + constraints** → introduction。"
+        },
+        {
+          "stem": {
+            "en": "Which section divides the project into activities, each with its inputs and outputs?",
+            "zh": "哪一部分把项目分成一个个活动，还写明每个活动的输入和输出？"
+          },
+          "options": [
+            {
+              "en": "Work breakdown",
+              "zh": "工作分解",
+              "why": "对。拆成**活动**。"
+            },
+            {
+              "en": "Project schedule",
+              "zh": "项目进度",
+              "why": "它在拆好的活动上**加时间和人**。"
+            },
+            {
+              "en": "Project organization",
+              "zh": "项目组织",
+              "why": "它分的是**人**，不是活动。"
+            },
+            {
+              "en": "Monitoring and reporting mechanisms",
+              "zh": "监控和汇报的办法",
+              "why": "它说的是怎么汇报。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**into activities** → work breakdown。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n11",
+      "stem": {
+        "en": "Which supplementary plan predicts how much effort the system will need after delivery?",
+        "zh": "哪一份补充计划，会预测系统交付以后还要花多少力气？"
+      },
+      "options": [
+        {
+          "en": "Maintenance plan",
+          "zh": "维护计划",
+          "why": "对。预测维护的**需要、花费、力气**。"
+        },
+        {
+          "en": "Deployment plan",
+          "zh": "部署计划",
+          "why": "部署只管**装过去**那一段。"
+        },
+        {
+          "en": "Validation plan",
+          "zh": "确认计划",
+          "why": "它管的是系统**做得对不对**。"
+        },
+        {
+          "en": "Quality plan",
+          "zh": "质量计划",
+          "why": "它写质量的步骤和标准。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**after delivery + effort** → maintenance plan。",
+      "pages": "14",
+      "topic": "补充计划",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team must install the system and new servers at the customer's office. Which plan covers this?",
+            "zh": "团队要在客户的办公室装好系统和新的服务器。哪一份计划管这件事？"
+          },
+          "options": [
+            {
+              "en": "Deployment plan",
+              "zh": "部署计划",
+              "why": "对。软件和**硬件**装到客户那边。"
+            },
+            {
+              "en": "Configuration management plan",
+              "zh": "配置管理计划",
+              "why": "它管**版本和改动**，不是安装。"
+            },
+            {
+              "en": "Maintenance plan",
+              "zh": "维护计划",
+              "why": "维护是装好**以后**的事。"
+            },
+            {
+              "en": "Validation plan",
+              "zh": "确认计划",
+              "why": "它管怎么确认系统做对了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**customer's environment** → deployment plan。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n12",
+      "stem": {
+        "en": "Which statement about project plans is correct?",
+        "zh": "关于项目计划，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "Changes to the plan cannot be avoided.",
+          "zh": "计划的改动避免不了。",
+          "why": "对。**inevitable**。"
+        },
+        {
+          "en": "A good plan is written once and then stays the same.",
+          "zh": "好的计划写一次，以后都不变。",
+          "why": "反了：规划是**反复**做的。"
+        },
+        {
+          "en": "Only the customer is allowed to change a plan.",
+          "zh": "只有客户可以改计划。",
+          "why": "课件没有这么说。only 说得太满。"
+        },
+        {
+          "en": "Business goals have no effect on project plans.",
+          "zh": "业务目标对项目计划没有影响。",
+          "why": "有影响：目标变了，可能**所有项目**都要重新计划。"
+        }
+      ],
+      "answer": 0,
+      "explain": "规划是 **iterative** 的，改动 **inevitable**。",
+      "pages": "15",
+      "topic": "规划的过程"
+    },
+    {
+      "id": "q13",
+      "note": "n13",
+      "stem": {
+        "en": "What is the FIRST activity when a team identifies the problem and obtains approval?",
+        "zh": "团队要看清问题、拿到批准。第一件事是什么？"
+      },
+      "options": [
+        {
+          "en": "Define the business problem and the scope",
+          "zh": "弄清业务问题，定好范围",
+          "why": "对。先知道**要解决什么**。"
+        },
+        {
+          "en": "Estimate the time, the cost and the benefits",
+          "zh": "估时间、花费和好处",
+          "why": "这是**第 2 步**。先知道做什么，才能估。"
+        },
+        {
+          "en": "Assess the risks and the feasibility",
+          "zh": "评估风险，看做不做得成",
+          "why": "这是**第 3 步**。"
+        },
+        {
+          "en": "Review the project with the client",
+          "zh": "和客户一起看这个项目",
+          "why": "这是**最后一步**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**问题 → 估算 → 风险 → 批准**。",
+      "pages": "16–17",
+      "topic": "立项的 4 件事",
+      "variants": [
+        {
+          "stem": {
+            "en": "In which iteration is most of the work of this first core process done?",
+            "zh": "这第一个核心过程，大部分的活在哪一轮迭代做？"
+          },
+          "options": [
+            {
+              "en": "The first iteration",
+              "zh": "第一轮",
+              "why": "对。图上**第 1 轮**最高，后面很低。"
+            },
+            {
+              "en": "The last iteration",
+              "zh": "最后一轮",
+              "why": "最后一轮主要是**系统测试和部署**。"
+            },
+            {
+              "en": "Every iteration equally",
+              "zh": "每一轮都一样多",
+              "why": "图上不一样高：第 1 轮最多。"
+            },
+            {
+              "en": "The one after delivery",
+              "zh": "交付以后的那一轮",
+              "why": "它在**最前面**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "立项的力气集中在**第 1 轮**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n14",
+      "stem": {
+        "en": "The government changes the tax rules, so every shop must change its billing system. Why does this project start?",
+        "zh": "政府改了税务规定，所以每家店都要改开账单的系统。这个项目为什么开始？"
+      },
+      "options": [
+        {
+          "en": "To respond to an external directive",
+          "zh": "应对外面的要求",
+          "why": "对。**税法、规定**是外面来的。"
+        },
+        {
+          "en": "To respond to an opportunity",
+          "zh": "抓住机会",
+          "why": "机会是公司**自己想赢**，这里是不得不做。"
+        },
+        {
+          "en": "To resolve an operational problem",
+          "zh": "解决运作上的问题",
+          "why": "系统本来没坏，是**规定**变了。"
+        },
+        {
+          "en": "To reduce the size of the team",
+          "zh": "减少团队的人数",
+          "why": "题干没有说到人数。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**tax laws / regulations** → external directive。",
+      "pages": "18",
+      "topic": "项目开始的原因",
+      "variants": [
+        {
+          "stem": {
+            "en": "Customers complain every week that the booking page stops working. Why would a new project start?",
+            "zh": "客户每个星期都抱怨预订页面坏掉。新项目会因为什么而开始？"
+          },
+          "options": [
+            {
+              "en": "To resolve a problem",
+              "zh": "解决问题",
+              "why": "对。**老是出毛病**，用户的需要没满足。"
+            },
+            {
+              "en": "To respond to an opportunity",
+              "zh": "抓住机会",
+              "why": "不是为了赢对手，是有东西坏了。"
+            },
+            {
+              "en": "To respond to an external directive",
+              "zh": "应对外面的要求",
+              "why": "客户是外面的人，容易选它。但 directive 指的是**法律、规定**。"
+            },
+            {
+              "en": "To obtain approval from the board",
+              "zh": "拿到董事会的批准",
+              "why": "这是立项的步骤，不是原因。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**operational issues keep coming up** → problem。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n15",
+      "stem": {
+        "en": "Which part of a System Vision Document helps to define the scope?",
+        "zh": "系统愿景文档的哪一部分，帮忙定范围？"
+      },
+      "options": [
+        {
+          "en": "System capabilities",
+          "zh": "系统能力",
+          "why": "对。写清**能做什么**，范围就出来了。"
+        },
+        {
+          "en": "Business benefits",
+          "zh": "业务好处",
+          "why": "它说公司**能得到什么**。"
+        },
+        {
+          "en": "Problem description",
+          "zh": "问题描述",
+          "why": "它说遇到什么问题。"
+        },
+        {
+          "en": "Project schedule",
+          "zh": "项目进度",
+          "why": "它不在这份文档里，是计划书的一部分。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**capabilities** → scope。",
+      "pages": "19",
+      "topic": "系统愿景文档",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is an INTANGIBLE benefit of a new system?",
+            "zh": "下面哪一个，是新系统带来的算不成钱的好处？"
+          },
+          "options": [
+            {
+              "en": "Customers feel happier",
+              "zh": "客户更开心",
+              "why": "对。很难算成**多少钱**。"
+            },
+            {
+              "en": "Office rent falls by 10%",
+              "zh": "办公室租金少了 10%",
+              "why": "租金能算成钱 → tangible。"
+            },
+            {
+              "en": "Fewer paid working hours are needed",
+              "zh": "要付钱的工时变少",
+              "why": "工时能算成钱 → tangible。"
+            },
+            {
+              "en": "Sales rise by RM 20,000 a month",
+              "zh": "每月销量多 2 万马币",
+              "why": "直接是钱 → tangible。"
+            }
+          ],
+          "answer": 0,
+          "explain": "tangible 能算成钱；**intangible** 算不出来。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n16",
+      "stem": {
+        "en": "Which cost is a recurring cost of support, not a development cost?",
+        "zh": "哪一笔是以后每年都要付的支持成本，不是开发成本？"
+      },
+      "options": [
+        {
+          "en": "The help desk",
+          "zh": "帮助台",
+          "why": "对。用户**一直**要有人帮，年年付。"
+        },
+        {
+          "en": "Buying equipment for the developers",
+          "zh": "给开发人员买设备",
+          "why": "开发时买一次。"
+        },
+        {
+          "en": "Training before the system starts",
+          "zh": "系统启用前的培训",
+          "why": "课件把培训算在**开发成本**里。"
+        },
+        {
+          "en": "Salaries of the project team",
+          "zh": "项目团队的工资",
+          "why": "这是开发成本里**最大**的一笔。"
+        }
+      ],
+      "answer": 0,
+      "explain": "support：**hosting、programming、help desk**。",
+      "trap": "看它是“花一次”，还是“年年花”。",
+      "pages": "22–23",
+      "topic": "估算花费"
+    },
+    {
+      "id": "q17",
+      "note": "n17",
+      "stem": {
+        "en": "A new system checks each order automatically, so staff make fewer mistakes. Which benefit is this?",
+        "zh": "新系统自动检查每张订单，员工出错少了。这是哪一种好处？"
+      },
+      "options": [
+        {
+          "en": "Reducing error rates",
+          "zh": "降低出错率",
+          "why": "对。**自动检查** → 错误少。"
+        },
+        {
+          "en": "Opening up new markets",
+          "zh": "打开新市场",
+          "why": "没有说到新的客户、新的地方。"
+        },
+        {
+          "en": "Collecting receivables faster",
+          "zh": "更快收回欠款",
+          "why": "没有说到收钱。"
+        },
+        {
+          "en": "Enhancing cross-sales",
+          "zh": "让老客户多买别的",
+          "why": "看到 order 容易联想，但题干说的是**错误**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**automated validation** → 出错少。",
+      "pages": "24",
+      "topic": "新系统的好处"
+    },
+    {
+      "id": "q18",
+      "note": "n18",
+      "stem": {
+        "en": "The team has enough people, but nobody has ever used the new cloud platform. Which kind of risk is this?",
+        "zh": "团队人手够，但谁都没用过这个新的云平台。这是哪一种风险？"
+      },
+      "options": [
+        {
+          "en": "Technological",
+          "zh": "技术",
+          "why": "对。人有，但**技术不会**。要问：有没有培训？"
+        },
+        {
+          "en": "Resource",
+          "zh": "资源",
+          "why": "题干说**人手够**，所以不是缺人。"
+        },
+        {
+          "en": "Schedule",
+          "zh": "进度",
+          "why": "没有说到时间。"
+        },
+        {
+          "en": "Organizational",
+          "zh": "组织",
+          "why": "没有说到公司文化。"
+        }
+      ],
+      "answer": 0,
+      "explain": "人够、**技术不会** → technological。",
+      "trap": "题干特意写了 enough people，就是为了排除 resource。",
+      "pages": "25",
+      "topic": "4 种可行性",
+      "variants": [
+        {
+          "stem": {
+            "en": "The new system must be ready before a public holiday, and the date cannot move. Which feasibility must the team check?",
+            "zh": "新系统要在公共假期前做好，日期不能动。团队要看哪一种可行性？"
+          },
+          "options": [
+            {
+              "en": "Schedule feasibility",
+              "zh": "进度可行性",
+              "why": "对。**截止日定死了**，时间够不够？"
+            },
+            {
+              "en": "Technological feasibility",
+              "zh": "技术可行性",
+              "why": "没有说到技术难不难。"
+            },
+            {
+              "en": "Resource feasibility",
+              "zh": "资源可行性",
+              "why": "没有说到缺人、缺东西。"
+            },
+            {
+              "en": "Organizational feasibility",
+              "zh": "组织可行性",
+              "why": "没有说到公司文化。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**fixed deadline** → schedule。"
+        },
+        {
+          "stem": {
+            "en": "Staff are used to talking face to face and dislike the idea of a system that replaces meetings. Which feasibility is in doubt?",
+            "zh": "员工习惯了面对面谈，不喜欢用系统来代替开会。哪一种可行性有问题？"
+          },
+          "options": [
+            {
+              "en": "Organizational",
+              "zh": "组织",
+              "why": "对。不合**公司的文化**。"
+            },
+            {
+              "en": "Technological",
+              "zh": "技术",
+              "why": "看到 system 容易选它，但技术没问题，是**人不习惯**。"
+            },
+            {
+              "en": "Resource",
+              "zh": "资源",
+              "why": "没有说到缺人、缺东西。"
+            },
+            {
+              "en": "Schedule",
+              "zh": "进度",
+              "why": "没有说到时间。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**fit the organizational culture?** → organizational。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n19",
+      "stem": {
+        "en": "When must the board also approve a project?",
+        "zh": "什么时候，项目还要董事会批准？"
+      },
+      "options": [
+        {
+          "en": "When the project is very large",
+          "zh": "项目特别大的时候",
+          "why": "对。**very large** 才要董事会。"
+        },
+        {
+          "en": "When the team uses agile methods",
+          "zh": "团队用敏捷方法的时候",
+          "why": "和开发方法没关系。"
+        },
+        {
+          "en": "When the customer asks for a discount",
+          "zh": "客户要求打折的时候",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "Always, before any other person sees the plan",
+          "zh": "任何时候都要，而且要最先看",
+          "why": "一般由**执行委员会**批。always 说得太满。"
+        }
+      ],
+      "answer": 0,
+      "explain": "一般：**executive committee**；特别大：再加 **board**。",
+      "pages": "26",
+      "topic": "拿到批准"
+    }
+  ]
+}

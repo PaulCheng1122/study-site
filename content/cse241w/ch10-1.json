@@ -1031,7 +1031,9 @@
       "id": "t09",
       "en": "anticipate",
       "forms": [
-        "anticipated"
+        "anticipated",
+        "anticipating",
+        "anticipates"
       ],
       "zh": "预料、提前想到",
       "spell": true

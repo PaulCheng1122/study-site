@@ -1289,7 +1289,8 @@
       "kind": "word",
       "en": "prepare",
       "forms": [
-        "preparation"
+        "preparation",
+        "preparing"
       ],
       "zh": "准备"
     },
@@ -1565,6 +1566,9 @@
       "id": "w45",
       "kind": "word",
       "en": "salary",
+      "forms": [
+        "salaries"
+      ],
       "zh": "工资"
     },
     {

@@ -1101,6 +1101,9 @@
       "id": "w08",
       "kind": "word",
       "en": "monitor",
+      "forms": [
+        "monitoring"
+      ],
       "zh": "监视器；监视"
     },
     {
@@ -1874,7 +1877,8 @@
       "forms": [
         "identified",
         "identifying",
-        "identification"
+        "identification",
+        "identifies"
       ],
       "zh": "认出、找出是哪些"
     },
