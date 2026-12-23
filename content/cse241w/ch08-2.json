@@ -5,6 +5,28 @@
       "title": "开发测试分 3 级",
       "en": "development testing",
       "pages": "51–52",
+      "level": "must",
+      "basis": "列表 · 有哪 3 级",
+      "recall": {
+        "ask": "开发测试分哪 3 级？",
+        "zh": "**单元**测试 → **部件**（集成）测试 → **系统**测试。",
+        "keys": [
+          {
+            "zh": "单元测试",
+            "en": "unit testing",
+            "alt": [
+              "unit"
+            ]
+          },
+          {
+            "zh": "系统测试",
+            "en": "system testing",
+            "alt": [
+              "system"
+            ]
+          }
+        ]
+      },
       "gist": "**开发团队自己**做的测试：从**单元**，到**部件**，到**整个系统**。",
       "blocks": [
         {
@@ -41,6 +63,7 @@
       "title": "单元测试",
       "en": "unit testing",
       "pages": "53",
+      "level": "should",
       "gist": "把单个部件**隔离开**来测，目的是**找缺陷**。",
       "blocks": [
         {
@@ -77,6 +100,7 @@
       "title": "一个类要测全，做 3 件事",
       "en": "object class testing",
       "pages": "54–55",
+      "level": "should",
       "gist": "**所有操作**、**所有属性**、**所有状态**，都要测到。",
       "blocks": [
         {
@@ -111,6 +135,7 @@
       "title": "部件测试看接口",
       "en": "component / integration testing",
       "pages": "56",
+      "level": "should",
       "gist": "部件由几个互相来往的对象组成，要证明**接口**照规格工作。",
       "blocks": [
         {
@@ -141,6 +166,29 @@
       "title": "4 种接口",
       "en": "interface types",
       "pages": "57",
+      "level": "must",
+      "basis": "列表 · 有哪 4 种",
+      "recall": {
+        "ask": "部件之间的接口有哪 4 种？",
+        "zh": "按怎么传东西来分：**参数、共享内存、过程、消息**。",
+        "keys": [
+          {
+            "zh": "参数",
+            "en": "parameter",
+            "alt": [
+              "parameter interface",
+              "parameter interfaces"
+            ]
+          },
+          {
+            "zh": "共享内存",
+            "en": "shared memory",
+            "alt": [
+              "shared memory interface"
+            ]
+          }
+        ]
+      },
       "gist": "按**怎么传东西**来分：**参数、共享内存、过程、消息**。",
       "blocks": [
         {
@@ -183,6 +231,28 @@
       "title": "3 种接口错误",
       "en": "interface errors",
       "pages": "58",
+      "level": "must",
+      "basis": "列表 · 有哪 3 种",
+      "recall": {
+        "ask": "接口错误有哪 3 种？",
+        "zh": "**用错了**：参数给错。**想错了**：以为对方会怎样。**时间对不上**：快慢不一样。",
+        "keys": [
+          {
+            "zh": "用错了",
+            "en": "misuse",
+            "alt": [
+              "interface misuse"
+            ]
+          },
+          {
+            "zh": "想错了",
+            "en": "misunderstanding",
+            "alt": [
+              "interface misunderstanding"
+            ]
+          }
+        ]
+      },
       "gist": "**用错了**、**想错了**、**时间对不上**。",
       "blocks": [
         {
@@ -223,6 +293,7 @@
       "title": "测接口的 5 条建议",
       "en": "interface testing guidelines",
       "pages": "59",
+      "level": "should",
       "gist": "专挑**极端、空、会失败、压力大、顺序乱**的情况去试。",
       "blocks": [
         {
@@ -261,6 +332,7 @@
       "title": "系统测试",
       "en": "system testing",
       "pages": "60–61",
+      "level": "should",
       "gist": "把部件合成一个版本来测，重点是部件之间的**交互**。",
       "blocks": [
         {
@@ -295,6 +367,7 @@
       "title": "用例测试",
       "en": "use-case testing",
       "pages": "62",
+      "level": "should",
       "gist": "拿**用例**当系统测试的基础，因为一个用例会带动**好几个部件**。",
       "blocks": [
         {
@@ -321,6 +394,7 @@
       "title": "测试政策",
       "en": "testing policies",
       "pages": "63",
+      "level": "should",
       "gist": "**穷举做不到**，所以先定政策，写明要测到什么程度。",
       "blocks": [
         {
@@ -357,6 +431,7 @@
       "title": "测试用例表怎么写",
       "en": "test case tables",
       "pages": "64–68",
+      "level": "extra",
       "gist": "同一个医疗系统，在 3 级测试里各写一张表，栏目差不多。",
       "blocks": [
         {
@@ -409,6 +484,7 @@
       "title": "发布测试",
       "en": "release testing",
       "pages": "69–70",
+      "level": "should",
       "gist": "测要给**开发团队以外**的人用的版本，目标是相信它**够好了**。",
       "blocks": [
         {
@@ -445,6 +521,28 @@
       "title": "发布测试和系统测试的区别",
       "en": "release testing vs. system testing",
       "pages": "71",
+      "level": "must",
+      "basis": "对照 · 整页对照",
+      "recall": {
+        "ask": "发布测试和系统测试，差在哪？",
+        "zh": "**谁做**：系统测试是开发团队，发布测试是另一个团队。**为什么**：系统测试找 bug，发布测试看合不合需求。",
+        "keys": [
+          {
+            "zh": "做发布测试的团队，是……的",
+            "en": "separate",
+            "alt": [
+              "separate team"
+            ]
+          },
+          {
+            "zh": "发布测试属于哪一类测试",
+            "en": "validation",
+            "alt": [
+              "validation testing"
+            ]
+          }
+        ]
+      },
       "gist": "发布测试是系统测试的**一种**，但**谁来做**、**为什么做**都不同。",
       "blocks": [
         {
@@ -501,6 +599,7 @@
       "title": "发布测试的 3 种做法",
       "en": "requirements-based and scenario testing",
       "pages": "72–76",
+      "level": "should",
       "gist": "**按需求**测、**按场景**测、**测性能**（下一张卡）。",
       "blocks": [
         {
@@ -544,6 +643,28 @@
       "title": "性能测试和压力测试",
       "en": "performance testing and stress testing",
       "pages": "77",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "慢慢加量，和故意超载，各叫什么测试？",
+        "zh": "慢慢加量，直到受不了，是**性能**测试。故意超载，看它怎么坏，是**压力**测试。",
+        "keys": [
+          {
+            "zh": "慢慢加量的",
+            "en": "performance",
+            "alt": [
+              "performance testing"
+            ]
+          },
+          {
+            "zh": "故意超载的",
+            "en": "stress",
+            "alt": [
+              "stress testing"
+            ]
+          }
+        ]
+      },
       "gist": "**性能**：慢慢加量，直到受不了。**压力**：故意**超载**，看它怎么坏。",
       "blocks": [
         {
@@ -587,6 +708,7 @@
       "title": "用户测试",
       "en": "user testing",
       "pages": "78–79",
+      "level": "should",
       "gist": "用户或客户来试，给意见。前面测得再全，这一步**也少不了**。",
       "blocks": [
         {
@@ -619,6 +741,28 @@
       "title": "3 种用户测试",
       "en": "alpha, beta, acceptance",
       "pages": "80",
+      "level": "must",
+      "basis": "列表 · 有哪 3 种",
+      "recall": {
+        "ask": "用户测试有哪 3 种？",
+        "zh": "一种在**开发者那里**试，一种**发给用户**自己试，一种由客户决定**收不收**。",
+        "keys": [
+          {
+            "zh": "发给用户自己试的",
+            "en": "beta",
+            "alt": [
+              "beta testing"
+            ]
+          },
+          {
+            "zh": "决定收不收的",
+            "en": "acceptance",
+            "alt": [
+              "acceptance testing"
+            ]
+          }
+        ]
+      },
       "gist": "**Alpha** 在开发者那里，**beta** 发给用户自己试，**验收**决定收不收。",
       "blocks": [
         {
@@ -655,6 +799,7 @@
       "title": "验收测试的 6 步",
       "en": "acceptance testing stages",
       "pages": "81",
+      "level": "should",
       "gist": "先定**标准**，最后**收下或拒绝**。",
       "blocks": [
         {
@@ -706,6 +851,7 @@
       "title": "整章的要点",
       "en": "key points",
       "pages": "82–83",
+      "level": "extra",
       "gist": "简答题常考的 5 句话。",
       "blocks": [
         {
@@ -1623,6 +1769,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n04",
       "stem": {
         "en": "What is the focus of component testing?",
         "zh": "部件测试的重点是什么？"
@@ -1682,12 +1829,14 @@
             }
           ],
           "answer": 2,
-          "explain": "**Development testing** = 开发团队自己做的所有测试。"
+          "explain": "**Development testing** = 开发团队自己做的所有测试。",
+          "note": "n01"
         }
       ]
     },
     {
       "id": "q02",
+      "note": "n01",
       "stem": {
         "en": "A developer tests one method alone, without connecting it to the other parts. Which level is this?",
         "zh": "开发者单独测一个方法，不和别的部分连起来。这是哪一级？"
@@ -1722,6 +1871,7 @@
     {
       "id": "q03",
       "type": "gap",
+      "note": "n02",
       "stem": {
         "en": "Unit testing means testing individual components in ______.",
         "zh": "单元测试就是把单个部件______开来测。"
@@ -1736,6 +1886,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "A tester has called every operation of a class and has set and read all its attributes. What is still missing for complete coverage?",
         "zh": "测试员调用了一个类的每个操作，也设置、读取了所有属性。要测全，还缺什么？"
@@ -1801,6 +1952,7 @@
     },
     {
       "id": "q05",
+      "note": "n05",
       "stem": {
         "en": "Two functions read and write the same block of memory. Which type of interface is this?",
         "zh": "两个函数读写同一块内存。这是哪种接口？"
@@ -1866,6 +2018,7 @@
     },
     {
       "id": "q06",
+      "note": "n06",
       "stem": {
         "en": "A component calls another one but passes the width and the height in the wrong order. Which interface error is this?",
         "zh": "一个部件调用另一个，但把宽和高的顺序传反了。这是哪种接口错误？"
@@ -1962,6 +2115,7 @@
     },
     {
       "id": "q07",
+      "note": "n07",
       "stem": {
         "en": "Which guideline is suggested for testing interfaces in shared memory systems?",
         "zh": "对共享内存系统的接口测试，建议怎么做？"
@@ -1995,6 +2149,7 @@
     },
     {
       "id": "q08",
+      "note": "n08",
       "stem": {
         "en": "What does the emergent behaviour of a system mean?",
         "zh": "系统的 emergent behaviour 是什么意思？"
@@ -2030,6 +2185,7 @@
     {
       "id": "q09",
       "type": "gap",
+      "note": "n08",
       "stem": {
         "en": "System testing focuses on the ______ between components.",
         "zh": "系统测试的重点是部件之间的______。"
@@ -2045,6 +2201,7 @@
     },
     {
       "id": "q10",
+      "note": "n09",
       "stem": {
         "en": "Why are use cases a good basis for system testing?",
         "zh": "为什么用例适合当系统测试的基础？"
@@ -2078,6 +2235,7 @@
     },
     {
       "id": "q11",
+      "note": "n10",
       "stem": {
         "en": "Why does a company define testing policies?",
         "zh": "公司为什么要定测试政策？"
@@ -2111,6 +2269,7 @@
     },
     {
       "id": "q12",
+      "note": "n11",
       "stem": {
         "en": "A test case checks that data entered on one page appears correctly on the next page. At which level is it?",
         "zh": "一个测试用例检查：在一页输入的数据，在下一页显示正确。它是哪一级的？"
@@ -2144,6 +2303,7 @@
     },
     {
       "id": "q13",
+      "note": "n12",
       "stem": {
         "en": "Whom should release testing convince that the system is good enough?",
         "zh": "发布测试要说服谁，系统已经够好了？"
@@ -2209,6 +2369,7 @@
     },
     {
       "id": "q14",
+      "note": "n13",
       "stem": {
         "en": "How does release testing differ from the system testing done by developers?",
         "zh": "发布测试和开发者做的系统测试有什么不同？"
@@ -2238,10 +2399,43 @@
       "answer": 3,
       "explain": "**谁做**：另一个团队。**为什么做**：看符不符合需求（validation），不是找 bug（defect）。",
       "pages": "71",
-      "topic": "发布测试和系统测试"
+      "topic": "发布测试和系统测试",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is the main aim of release testing?",
+            "zh": "发布测试最主要是为了什么？"
+          },
+          "options": [
+            {
+              "en": "To check that the system meets its requirements",
+              "zh": "看系统合不合需求",
+              "why": "对。它属于**确认测试**。"
+            },
+            {
+              "en": "To find as many bugs as possible in every single component",
+              "zh": "在每个部件里尽量多找 bug",
+              "why": "找 bug 是**开发团队**做系统测试的目的。"
+            },
+            {
+              "en": "To teach the users how to work with the system",
+              "zh": "教用户怎么用系统",
+              "why": "这是培训，不是测试。"
+            },
+            {
+              "en": "To decide the price of the next version",
+              "zh": "决定下一版卖多少钱",
+              "why": "和测试没关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "release testing → **meets the requirements**；system testing → **discover bugs**。"
+        }
+      ]
     },
     {
       "id": "q15",
+      "note": "n14",
       "stem": {
         "en": "A tester writes a realistic story about a teacher who logs in, enters marks and prints a report, then takes test cases from it. Which approach is this?",
         "zh": "测试员写了一个真实的故事：老师登录、输入分数、打印报告，再从里面写出测试用例。这是哪种做法？"
@@ -2307,6 +2501,7 @@
     },
     {
       "id": "q16",
+      "note": "n15",
       "stem": {
         "en": "Engineers send ten times more traffic than planned to a website on purpose, to see how it fails. What is this called?",
         "zh": "工程师故意给网站发计划量十倍的访问，看它怎么失效。这叫什么？"
@@ -2373,6 +2568,7 @@
     {
       "id": "q17",
       "type": "gap",
+      "note": "n15",
       "stem": {
         "en": "A test that deliberately overloads the system is called ______ testing.",
         "zh": "故意让系统超载的测试，叫______测试。"
@@ -2387,6 +2583,7 @@
     },
     {
       "id": "q18",
+      "note": "n16",
       "stem": {
         "en": "Why is user testing needed even after full system and release testing?",
         "zh": "系统测试和发布测试都做全了，为什么还要用户测试？"
@@ -2420,6 +2617,7 @@
     },
     {
       "id": "q19",
+      "note": "n17",
       "stem": {
         "en": "A game company lets thousands of players download an early version and report problems from home. Which user testing is this?",
         "zh": "一家游戏公司让几千个玩家下载早期版本，在家里报告问题。这是哪种用户测试？"
@@ -2515,6 +2713,7 @@
     },
     {
       "id": "q20",
+      "note": "n18",
       "stem": {
         "en": "Which is the first stage of the acceptance testing process?",
         "zh": "验收测试过程的第一步是什么？"
@@ -2581,6 +2780,7 @@
     {
       "id": "q21",
       "type": "gap",
+      "note": "n18",
       "stem": {
         "en": "The first stage of acceptance testing is to define acceptance ______.",
         "zh": "验收测试第一步：定好验收______。"
@@ -2595,6 +2795,7 @@
     },
     {
       "id": "q22",
+      "note": "n19",
       "stem": {
         "en": "What is the main advantage of automated tests?",
         "zh": "自动化测试的主要好处是什么？"

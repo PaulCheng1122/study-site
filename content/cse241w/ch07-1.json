@@ -5,6 +5,7 @@
       "title": "设计和实现是什么",
       "en": "design and implementation",
       "pages": "1–3",
+      "level": "should",
       "gist": "这个阶段做出**能运行的**软件。**设计**找部件和关系，**实现**把设计写成程序。",
       "blocks": [
         {
@@ -48,6 +49,7 @@
       "title": "自己做，还是买现成的",
       "en": "build or buy, COTS",
       "pages": "4",
+      "level": "should",
       "gist": "很多领域能买到**现成系统（COTS）**，改一改就能用，可能更便宜、更快。",
       "blocks": [
         {
@@ -71,6 +73,7 @@
       "title": "面向对象设计：什么时候值得",
       "en": "object-oriented design process",
       "pages": "5–6",
+      "level": "should",
       "gist": "要做很多**系统模型**，很花工夫。**小系统**不一定划算，**大系统**很有用。",
       "blocks": [
         {
@@ -125,6 +128,26 @@
       "title": "面向对象设计的 5 件事",
       "en": "process stages",
       "pages": "7",
+      "level": "must",
+      "basis": "绿字 · 按顺序",
+      "recall": {
+        "ask": "面向对象设计有哪 5 件事？按顺序说。",
+        "zh": "**环境 → 架构 → 对象 → 模型 → 接口**。先看外面，最后定接口。",
+        "keys": [
+          {
+            "zh": "第 1 件看的：系统的环境",
+            "en": "context"
+          },
+          {
+            "zh": "最后定的东西",
+            "en": "interfaces",
+            "alt": [
+              "interface",
+              "object interfaces"
+            ]
+          }
+        ]
+      },
       "gist": "从外到内：**环境 → 架构 → 对象 → 模型 → 接口**。",
       "blocks": [
         {
@@ -167,6 +190,7 @@
       "title": "为什么先看系统的环境",
       "en": "system context and interactions",
       "pages": "8",
+      "level": "should",
       "gist": "先弄清软件和**外部环境**的关系，再决定功能、结构和**边界**。",
       "blocks": [
         {
@@ -197,6 +221,29 @@
       "title": "环境模型和交互模型",
       "en": "context model and interaction model",
       "pages": "9–10",
+      "level": "must",
+      "basis": "绿字 · 对照",
+      "recall": {
+        "ask": "环境模型和交互模型，各画什么？",
+        "zh": "**环境模型**：周围有哪些别的系统，是**结构**。**交互模型**：系统和环境怎么来往，是**动态**。",
+        "keys": [
+          {
+            "zh": "环境（模型）",
+            "en": "context",
+            "alt": [
+              "system context",
+              "context model"
+            ]
+          },
+          {
+            "zh": "交互（模型）",
+            "en": "interaction",
+            "alt": [
+              "interaction model"
+            ]
+          }
+        ]
+      },
       "gist": "**环境模型**：周围有哪些系统，是**结构**。**交互模型**：怎么来往，是**动态**。",
       "blocks": [
         {
@@ -233,6 +280,7 @@
       "title": "气象站的用例",
       "en": "weather station use cases",
       "pages": "11–12",
+      "level": "extra",
       "gist": "用例图就是一种**交互模型**：两个**外部系统**当 actor，各连几个用例。",
       "blocks": [
         {
@@ -276,6 +324,7 @@
       "title": "架构设计",
       "en": "architectural design",
       "pages": "13–15",
+      "level": "should",
       "gist": "弄清交互以后，找出**主要部件**和它们的交互，再用**架构模式**来组织。",
       "blocks": [
         {
@@ -306,6 +355,7 @@
       "title": "找出对象类",
       "en": "object class identification",
       "pages": "16",
+      "level": "should",
       "gist": "找对象类**很难**，没有万能公式，要**反复做**好几遍。",
       "blocks": [
         {
@@ -336,6 +386,28 @@
       "title": "找对象类的 4 种方法",
       "en": "approaches to identification",
       "pages": "17",
+      "level": "must",
+      "basis": "绿字 · 有哪 4 种",
+      "recall": {
+        "ask": "找对象类有哪 4 种方法？",
+        "zh": "**语法法**：从文字里圈名词。**实物**：看得见的东西。**行为法**：谁参加哪个行为。**场景分析**：从场景里找。",
+        "keys": [
+          {
+            "zh": "看文字、圈名词的那种",
+            "en": "grammatical",
+            "alt": [
+              "grammatical approach"
+            ]
+          },
+          {
+            "zh": "看得见摸得着的（东西）",
+            "en": "tangible",
+            "alt": [
+              "tangible things"
+            ]
+          }
+        ]
+      },
       "gist": "从**语法**、**实物**、**行为**、**场景**四个方向去找。",
       "blocks": [
         {
@@ -378,6 +450,7 @@
       "title": "气象站的对象类",
       "en": "weather station object classes",
       "pages": "18–19",
+      "level": "extra",
       "gist": "例子用的是“**实物**”那种方法：从硬件和数据里找出 5 个类。",
       "blocks": [
         {
@@ -441,6 +514,30 @@
       "title": "设计模型分两种",
       "en": "structural and dynamic models",
       "pages": "20",
+      "level": "must",
+      "basis": "绿字 · 对照",
+      "recall": {
+        "ask": "设计模型分哪两种？各画什么？",
+        "zh": "一种画**静态**的结构，一种画对象之间的**动态交互**。",
+        "keys": [
+          {
+            "zh": "画静态样子的那种",
+            "en": "structural",
+            "alt": [
+              "structural model",
+              "structural models"
+            ]
+          },
+          {
+            "zh": "画对象之间交互的那种",
+            "en": "dynamic",
+            "alt": [
+              "dynamic model",
+              "dynamic models"
+            ]
+          }
+        ]
+      },
       "gist": "**结构**模型看**静态**的样子，**动态**模型看对象之间的**交互**。",
       "blocks": [
         {
@@ -473,6 +570,30 @@
       "title": "设计模型的例子",
       "en": "examples of design models",
       "pages": "21",
+      "level": "must",
+      "basis": "绿字 · 有哪 3 种",
+      "recall": {
+        "ask": "3 种主要的设计模型是什么？",
+        "zh": "**子系统模型**：怎么分组。**时序模型**：交互的先后。**状态机模型**：一个对象的状态变化。",
+        "keys": [
+          {
+            "zh": "看先后的：时序（模型）",
+            "en": "sequence",
+            "alt": [
+              "sequence model",
+              "sequence models"
+            ]
+          },
+          {
+            "zh": "看状态变化的：状态机（模型）",
+            "en": "state machine",
+            "alt": [
+              "state machine model",
+              "state machine models"
+            ]
+          }
+        ]
+      },
       "gist": "3 种主要的：**子系统**（分组）、**时序**（先后）、**状态机**（状态变化）。",
       "blocks": [
         {
@@ -521,6 +642,7 @@
       "title": "子系统模型用“包”来画",
       "en": "subsystem models and packages",
       "pages": "22",
+      "level": "should",
       "gist": "画出设计怎么分成**逻辑上相关**的几组对象，UML 里用 **package**。",
       "blocks": [
         {
@@ -540,6 +662,7 @@
       "title": "时序图怎么读",
       "en": "sequence models",
       "pages": "23–24",
+      "level": "should",
       "gist": "**横着**是对象，**竖着**是时间，从上往下读。",
       "blocks": [
         {
@@ -594,6 +717,7 @@
       "title": "状态图",
       "en": "state diagrams",
       "pages": "25–26",
+      "level": "should",
       "gist": "画对象收到不同的**服务请求**时怎么反应、触发哪些**状态转换**。",
       "blocks": [
         {
@@ -624,6 +748,7 @@
       "title": "定好对象的接口",
       "en": "interface specification",
       "pages": "27–28",
+      "level": "should",
       "gist": "接口先定好，各个对象和部件就能**同时（in parallel）**设计。",
       "blocks": [
         {
@@ -2529,6 +2654,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "Which sentence describes software implementation?",
         "zh": "哪一句说的是软件实现？"
@@ -2594,6 +2720,7 @@
     },
     {
       "id": "q02",
+      "note": "n01",
       "stem": {
         "en": "How are design activities and implementation activities related?",
         "zh": "设计活动和实现活动是什么关系？"
@@ -2628,6 +2755,7 @@
     {
       "id": "q03",
       "type": "gap",
+      "note": "n01",
       "stem": {
         "en": "Design and implementation is the stage where an ______ software system is developed.",
         "zh": "设计和实现这个阶段，要开发出一个______的软件系统。（能运行的）"
@@ -2642,6 +2770,7 @@
     },
     {
       "id": "q04",
+      "note": "n02",
       "stem": {
         "en": "A clinic buys a ready-made booking system and adapts it to its own needs. What does the design work mainly deal with now?",
         "zh": "一家诊所买了现成的预约系统，再改成适合自己的。这时设计主要在处理什么？"
@@ -2677,6 +2806,7 @@
     {
       "id": "q05",
       "type": "gap",
+      "note": "n02",
       "stem": {
         "en": "A ready-made system that you can buy and adapt is called an off-the-______ system.",
         "zh": "可以买来再调整的现成系统，叫 off-the-______ system。"
@@ -2691,6 +2821,7 @@
     },
     {
       "id": "q06",
+      "note": "n03",
       "stem": {
         "en": "Four groups in different cities are building one large system. Why should they make design models?",
         "zh": "4 个小组在不同城市一起做一个大系统。为什么应该做设计模型？"
@@ -2756,6 +2887,7 @@
     },
     {
       "id": "q07",
+      "note": "n04",
       "stem": {
         "en": "Which of these is NOT a common activity in object-oriented design processes?",
         "zh": "哪一项不是面向对象设计过程的共同活动？"
@@ -2823,6 +2955,7 @@
     {
       "id": "q08",
       "type": "gap",
+      "note": "n04",
       "stem": {
         "en": "The last common activity in object-oriented design is to specify object ______.",
         "zh": "面向对象设计的最后一件共同活动：定好对象的______。"
@@ -2838,6 +2971,7 @@
     },
     {
       "id": "q09",
+      "note": "n05",
       "stem": {
         "en": "Designers must decide whether payment is handled by their own system or by the bank's system. What are they setting?",
         "zh": "设计者要决定：付款由自己的系统处理，还是由银行的系统处理。他们在定什么？"
@@ -2871,6 +3005,7 @@
     },
     {
       "id": "q10",
+      "note": "n06",
       "stem": {
         "en": "Which model is structural and shows the other systems around the system being developed?",
         "zh": "哪种模型是结构模型，画出正在开发的系统周围有哪些其他系统？"
@@ -2938,6 +3073,7 @@
     {
       "id": "q11",
       "type": "gap",
+      "note": "n06",
       "stem": {
         "en": "An interaction model is a ______ model, because it shows what happens while the system is being used.",
         "zh": "交互模型是一种______模型，因为它画的是系统在使用时发生的事。"
@@ -2952,6 +3088,7 @@
     },
     {
       "id": "q12",
+      "note": "n07",
       "stem": {
         "en": "In the weather station use case diagram, what are the two actors?",
         "zh": "气象站的用例图里，两个 actor 是什么？"
@@ -3018,6 +3155,7 @@
     },
     {
       "id": "q13",
+      "note": "n07",
       "stem": {
         "en": "In a use case description, the weather information system asks the station to send its data. Which field records this?",
         "zh": "用例描述里，“气象信息系统要求气象站发送数据”写在哪一栏？"
@@ -3051,6 +3189,7 @@
     },
     {
       "id": "q14",
+      "note": "n08",
       "stem": {
         "en": "How do the subsystems of the weather station communicate?",
         "zh": "气象站的子系统怎么通信？"
@@ -3116,6 +3255,7 @@
     },
     {
       "id": "q15",
+      "note": "n09",
       "stem": {
         "en": "Which statement about identifying object classes is correct?",
         "zh": "关于找对象类，哪个说法对？"
@@ -3150,6 +3290,7 @@
     {
       "id": "q16",
       "type": "gap",
+      "note": "n09",
       "stem": {
         "en": "Object identification is an ______ process: you repeat it, because the first result is rarely right.",
         "zh": "找对象是一个______的过程：要重复做，因为第一次的结果很少是对的。"
@@ -3164,6 +3305,7 @@
     },
     {
       "id": "q17",
+      "note": "n10",
       "stem": {
         "en": "A designer reads the written description of a library system and marks the words that could become objects. Which approach is this?",
         "zh": "设计者读图书馆系统的文字描述，标出可以变成对象的词。这是哪种方法？"
@@ -3259,6 +3401,7 @@
     },
     {
       "id": "q18",
+      "note": "n11",
       "stem": {
         "en": "Which weather station class encapsulates the summarized data from the instruments?",
         "zh": "气象站的哪个类把仪器的汇总数据装在里面？"
@@ -3292,6 +3435,7 @@
     },
     {
       "id": "q19",
+      "note": "n12",
       "stem": {
         "en": "Which pair is matched correctly?",
         "zh": "哪一对配得对？"
@@ -3359,6 +3503,7 @@
     {
       "id": "q20",
       "type": "gap",
+      "note": "n12",
       "stem": {
         "en": "The two kinds of design models are structural models and ______ models.",
         "zh": "设计模型有两种：结构模型和______模型。"
@@ -3373,6 +3518,7 @@
     },
     {
       "id": "q21",
+      "note": "n13",
       "stem": {
         "en": "You want to show how one order object moves from Paid to Shipped when events happen. Which model fits best?",
         "zh": "你想画出：发生事件时，一个订单对象怎么从“已付款”变成“已发货”。哪种模型最合适？"
@@ -3438,6 +3584,7 @@
     },
     {
       "id": "q22",
+      "note": "n14",
       "stem": {
         "en": "Which UML construct is used to draw subsystem models?",
         "zh": "画子系统模型用 UML 的哪种东西？"
@@ -3471,6 +3618,7 @@
     },
     {
       "id": "q23",
+      "note": "n15",
       "stem": {
         "en": "In a sequence diagram, how is time shown?",
         "zh": "时序图里，时间怎么表示？"
@@ -3536,6 +3684,7 @@
     },
     {
       "id": "q24",
+      "note": "n16",
       "stem": {
         "en": "Do all objects in a system need a state diagram?",
         "zh": "系统里的每个对象都要画状态图吗？"
@@ -3601,6 +3750,7 @@
     },
     {
       "id": "q25",
+      "note": "n17",
       "stem": {
         "en": "Why should object interfaces be specified early?",
         "zh": "为什么要早点定好对象的接口？"

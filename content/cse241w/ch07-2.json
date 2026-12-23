@@ -5,6 +5,22 @@
       "title": "设计模式是什么",
       "en": "design pattern",
       "pages": "29–31",
+      "level": "must",
+      "basis": "绿字 · 定义",
+      "recall": {
+        "ask": "设计模式重复用的是什么？",
+        "zh": "重复用的是**抽象知识**：一个问题，和它的解法。不是复制代码。",
+        "keys": [
+          {
+            "zh": "抽象的",
+            "en": "abstract"
+          },
+          {
+            "zh": "知识",
+            "en": "knowledge"
+          }
+        ]
+      },
       "gist": "把**问题和解法**的抽象知识记下来，让别人在别的地方**再用一次**。",
       "blocks": [
         {
@@ -45,6 +61,28 @@
       "title": "一个模式要写 4 样",
       "en": "pattern elements",
       "pages": "32",
+      "level": "must",
+      "basis": "绿字 · 有哪 4 样",
+      "recall": {
+        "ask": "写一个设计模式，要写哪 4 样？",
+        "zh": "**名字、问题、解法、后果**。",
+        "keys": [
+          {
+            "zh": "后果",
+            "en": "consequences",
+            "alt": [
+              "consequence"
+            ]
+          },
+          {
+            "zh": "解法",
+            "en": "solution",
+            "alt": [
+              "solution description"
+            ]
+          }
+        ]
+      },
       "gist": "**名字、问题、解法、后果**，缺一不可。",
       "blocks": [
         {
@@ -87,6 +125,7 @@
       "title": "观察者模式：用在什么时候",
       "en": "the Observer pattern",
       "pages": "33–34",
+      "level": "should",
       "gist": "同一份**状态**要用**好几种样子**显示，状态一变，全部跟着变。",
       "blocks": [
         {
@@ -127,6 +166,7 @@
       "title": "观察者模式的 4 个角色",
       "en": "Subject and Observer",
       "pages": "35, 37",
+      "level": "should",
       "gist": "两个**抽象**的（Subject、Observer），两个**具体**的，具体的**继承**抽象的。",
       "blocks": [
         {
@@ -177,6 +217,7 @@
       "title": "观察者模式的后果",
       "en": "consequences of the Observer pattern",
       "pages": "35–36",
+      "level": "should",
       "gist": "好处：两边**耦合很低**。代价：显示**难优化**，还可能**白白更新**。",
       "blocks": [
         {
@@ -207,6 +248,28 @@
       "title": "4 个设计问题，配 4 个模式",
       "en": "design problems and patterns",
       "pages": "38",
+      "level": "must",
+      "basis": "对照 · 看问题选模式",
+      "recall": {
+        "ask": "课件讲了哪 4 个模式？各解决什么问题？",
+        "zh": "**观察者**：状态变了，通知别人。**外观**：把一堆接口整理成一个。**迭代器**：一个个取出来。**装饰器**：运行时加功能。",
+        "keys": [
+          {
+            "zh": "状态变了就通知别人",
+            "en": "Observer",
+            "alt": [
+              "observer pattern"
+            ]
+          },
+          {
+            "zh": "运行时加功能",
+            "en": "Decorator",
+            "alt": [
+              "decorator pattern"
+            ]
+          }
+        ]
+      },
       "gist": "看到问题，要能想到对应的模式。",
       "blocks": [
         {
@@ -249,6 +312,7 @@
       "title": "实现阶段要注意的 3 件事",
       "en": "implementation issues",
       "pages": "39–40",
+      "level": "should",
       "gist": "不讲怎么写代码，讲 3 件：**复用、配置管理、主机–目标开发**。",
       "blocks": [
         {
@@ -285,6 +349,7 @@
       "title": "为什么要复用",
       "en": "reuse",
       "pages": "41",
+      "level": "should",
       "gist": "以前几乎**从零写**；**成本**和**进度**的压力，让这条路越来越走不通。",
       "blocks": [
         {
@@ -332,6 +397,28 @@
       "title": "复用的 4 个层次",
       "en": "reuse levels",
       "pages": "42–43",
+      "level": "must",
+      "basis": "绿字 · 有哪 4 层",
+      "recall": {
+        "ask": "复用有哪 4 个层次？从小到大。",
+        "zh": "**抽象层**：只用知识。**对象层**：用库里的对象。**部件层**：用一组类。**系统层**：用整个系统。",
+        "keys": [
+          {
+            "zh": "只用知识的那层",
+            "en": "abstraction",
+            "alt": [
+              "abstraction level"
+            ]
+          },
+          {
+            "zh": "用一组类的那层：部件",
+            "en": "component",
+            "alt": [
+              "component level"
+            ]
+          }
+        ]
+      },
       "gist": "从小到大：**抽象层（只用知识）、对象层、部件层、系统层**。",
       "blocks": [
         {
@@ -374,6 +461,7 @@
       "title": "复用也要花钱",
       "en": "reuse costs",
       "pages": "44",
+      "level": "should",
       "gist": "4 种成本：**找、买、改、合**。",
       "blocks": [
         {
@@ -408,6 +496,7 @@
       "title": "配置管理是什么",
       "en": "configuration management",
       "pages": "45",
+      "level": "should",
       "gist": "管理一个**一直在变**的软件系统，让大家能一起做而不乱。",
       "blocks": [
         {
@@ -444,6 +533,25 @@
       "title": "配置管理的 3 项活动",
       "en": "configuration management activities",
       "pages": "46",
+      "level": "must",
+      "basis": "绿字 · 有哪 3 项",
+      "recall": {
+        "ask": "配置管理有哪 3 项活动？",
+        "zh": "**版本管理**：记住每个部件的版本。**系统集成**：哪些版本拼成一个系统。**问题跟踪**：谁在修哪个 bug。",
+        "keys": [
+          {
+            "zh": "版本管理",
+            "en": "version management",
+            "alt": [
+              "version"
+            ]
+          },
+          {
+            "zh": "问题跟踪",
+            "en": "problem tracking"
+          }
+        ]
+      },
       "gist": "**版本管理、系统集成、问题跟踪**。",
       "blocks": [
         {
@@ -480,6 +588,7 @@
       "title": "配置管理工具怎么配合",
       "en": "configuration management tool interaction",
       "pages": "47",
+      "level": "extra",
       "gist": "图里 4 种**活动**（圆角框）把几种**东西**（方框）连起来。",
       "blocks": [
         {
@@ -542,6 +651,22 @@
       "title": "主机–目标开发",
       "en": "host-target development",
       "pages": "48–49",
+      "level": "must",
+      "basis": "对照 · 最常对调",
+      "recall": {
+        "ask": "主机和目标机，各用来做什么？",
+        "zh": "在**主机**上开发，下载到**目标机**上运行。",
+        "keys": [
+          {
+            "zh": "主机",
+            "en": "host"
+          },
+          {
+            "zh": "目标机",
+            "en": "target"
+          }
+        ]
+      },
       "gist": "在**主机（host）**上开发，下载到**目标机（target）**上运行。",
       "blocks": [
         {
@@ -597,6 +722,7 @@
       "title": "开发平台上的 5 种工具",
       "en": "development platform tools",
       "pages": "50",
+      "level": "extra",
       "gist": "**写和编译、调试、画图、测试、项目支持**。",
       "blocks": [
         {
@@ -645,6 +771,7 @@
       "title": "集成开发环境 IDE",
       "en": "integrated development environment",
       "pages": "51",
+      "level": "should",
       "gist": "把一组工具放进**同一个框架和界面**里，就是 IDE。",
       "blocks": [
         {
@@ -677,6 +804,7 @@
       "title": "部件放在哪台机器上",
       "en": "deployment factors",
       "pages": "52",
+      "level": "should",
       "gist": "看 3 件事：**软硬件要求、可用性要求、通信量**。",
       "blocks": [
         {
@@ -713,6 +841,7 @@
       "title": "开源开发",
       "en": "open source development",
       "pages": "53–55",
+      "level": "should",
       "gist": "**公开源代码**，请**志愿者**一起来开发。",
       "blocks": [
         {
@@ -749,6 +878,7 @@
       "title": "要不要开源，怎么赚钱",
       "en": "open source issues and business",
       "pages": "56–57",
+      "level": "should",
       "gist": "先问两个问题；开源公司赚的是**支持服务**的钱，不是卖软件的钱。",
       "blocks": [
         {
@@ -783,6 +913,7 @@
       "title": "开源不等于随便用",
       "en": "open source licensing",
       "pages": "58",
+      "level": "should",
       "gist": "代码能拿到，但仍然**属于开发者**，他可以用**许可证**定条件。",
       "blocks": [
         {
@@ -817,6 +948,22 @@
       "title": "三种许可证",
       "en": "GPL, LGPL and BSD",
       "pages": "59",
+      "level": "must",
+      "basis": "对照 · 3 种许可证",
+      "recall": {
+        "ask": "GPL、LGPL、BSD，差在哪？",
+        "zh": "**GPL** 最严：用了它，你的软件也要开源。**LGPL** 放宽一点：只是连过去，自己的可以不公开。**BSD** 最松：改了也不用公开。",
+        "keys": [
+          {
+            "zh": "GPL 那种：你也要开源",
+            "en": "reciprocal"
+          },
+          {
+            "zh": "BSD 那种：不用公开",
+            "en": "non-reciprocal"
+          }
+        ]
+      },
       "gist": "**GPL** 最严，**LGPL** 放宽一点，**BSD** 最松。",
       "blocks": [
         {
@@ -860,6 +1007,7 @@
       "title": "管好用到的许可证",
       "en": "license management",
       "pages": "60",
+      "level": "extra",
       "gist": "用了开源部件，公司要**记录、看懂、跟进、教育、审计、参与**。",
       "blocks": [
         {
@@ -914,6 +1062,7 @@
       "title": "整章的要点",
       "en": "key points",
       "pages": "61–62",
+      "level": "extra",
       "gist": "这一章串起来 5 句话，简答题常从这里出。",
       "blocks": [
         {
@@ -2538,6 +2687,7 @@
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "What is reused when a team applies a design pattern?",
         "zh": "一个团队用设计模式时，重复使用的是什么？"
@@ -2572,6 +2722,7 @@
     {
       "id": "q02",
       "type": "gap",
+      "note": "n01",
       "stem": {
         "en": "A design pattern describes a common problem and the essence of its ______.",
         "zh": "设计模式描述一个常见的问题，和它的______的精髓。"
@@ -2586,6 +2737,7 @@
     },
     {
       "id": "q03",
+      "note": "n02",
       "stem": {
         "en": "Which of the following is NOT one of the four elements of a design pattern?",
         "zh": "哪一项不是设计模式的 4 个要素之一？"
@@ -2651,6 +2803,7 @@
     },
     {
       "id": "q04",
+      "note": "n02",
       "stem": {
         "en": "The solution description of a pattern is best described as",
         "zh": "模式里的“解法描述”，最准确的说法是"
@@ -2685,6 +2838,7 @@
     {
       "id": "q05",
       "type": "gap",
+      "note": "n02",
       "stem": {
         "en": "The four elements of a pattern are name, problem description, solution description and ______.",
         "zh": "模式的 4 个要素：名字、问题描述、解法描述和______。"
@@ -2700,6 +2854,7 @@
     },
     {
       "id": "q06",
+      "note": "n03",
       "stem": {
         "en": "A stock app shows the same prices as a table, a line chart and a bar chart. When a price changes, all three must update. Which pattern fits?",
         "zh": "一个股票应用用表格、折线图、柱状图显示同样的价格。价格一变，三个都要更新。用哪个模式？"
@@ -2733,6 +2888,7 @@
     },
     {
       "id": "q07",
+      "note": "n04",
       "stem": {
         "en": "In the Observer pattern, where is the state that has to be displayed kept?",
         "zh": "观察者模式里，要显示的状态保存在哪里？"
@@ -2798,6 +2954,7 @@
     },
     {
       "id": "q08",
+      "note": "n05",
       "stem": {
         "en": "Which is a drawback of the Observer pattern?",
         "zh": "哪一项是观察者模式的坏处？"
@@ -2831,6 +2988,7 @@
     },
     {
       "id": "q09",
+      "note": "n06",
       "stem": {
         "en": "A team wants to give a messy group of related objects one clean and simple interface. Which pattern fits?",
         "zh": "一个团队想给一堆杂乱的相关对象，做一个干净简单的接口。用哪个模式？"
@@ -2926,6 +3084,7 @@
     },
     {
       "id": "q10",
+      "note": "n07",
       "stem": {
         "en": "Which three implementation issues does the course focus on?",
         "zh": "课上重点讲实现阶段的哪 3 件事？"
@@ -2991,6 +3150,7 @@
     },
     {
       "id": "q11",
+      "note": "n08",
       "stem": {
         "en": "Why did building most software from scratch become unviable?",
         "zh": "为什么大多数软件都从零写，变得行不通了？"
@@ -3024,6 +3184,7 @@
     },
     {
       "id": "q12",
+      "note": "n09",
       "stem": {
         "en": "A team follows a well-known architectural pattern but writes all the code itself. At which level is it reusing?",
         "zh": "一个团队照着有名的架构模式来做，但代码全部自己写。这是哪一层的复用？"
@@ -3121,6 +3282,7 @@
     {
       "id": "q13",
       "type": "gap",
+      "note": "n09",
       "stem": {
         "en": "Reusing collections of objects and object classes, such as a framework, happens at the ______ level.",
         "zh": "复用一组对象和对象类（比如一个框架），属于______层。"
@@ -3135,6 +3297,7 @@
     },
     {
       "id": "q14",
+      "note": "n10",
       "stem": {
         "en": "A team has bought a component from one company and must connect it to code it has just written. Which reuse cost is this?",
         "zh": "一个团队买了某公司的部件，要接到自己刚写的代码上。这是哪种复用成本？"
@@ -3168,6 +3331,7 @@
     },
     {
       "id": "q15",
+      "note": "n11",
       "stem": {
         "en": "What does configuration management deal with?",
         "zh": "配置管理处理的是什么？"
@@ -3201,6 +3365,7 @@
     },
     {
       "id": "q16",
+      "note": "n12",
       "stem": {
         "en": "Users report a bug, and everybody in the team can see who is fixing it. Which activity supports this?",
         "zh": "用户报告了一个 bug，团队里每个人都看得到谁在修。这是哪项活动支持的？"
@@ -3297,6 +3462,7 @@
     {
       "id": "q17",
       "type": "gap",
+      "note": "n12",
       "stem": {
         "en": "Recording the different versions of every software component is called ______ management.",
         "zh": "记录软件部件的不同版本，叫______管理。"
@@ -3311,6 +3477,7 @@
     },
     {
       "id": "q18",
+      "note": "n13",
       "stem": {
         "en": "In the diagram of configuration management tools, which activity receives change proposals?",
         "zh": "配置管理工具的图里，哪项活动接收变更提议？"
@@ -3344,6 +3511,7 @@
     },
     {
       "id": "q19",
+      "note": "n14",
       "stem": {
         "en": "In host-target development, which statement is correct?",
         "zh": "关于主机–目标开发，哪句对？"
@@ -3411,6 +3579,7 @@
     {
       "id": "q20",
       "type": "gap",
+      "note": "n14",
       "stem": {
         "en": "The computer on which the finished software is executed is called the ______ system.",
         "zh": "做好的软件在哪台电脑上运行，那台就叫______系统。"
@@ -3425,6 +3594,7 @@
     },
     {
       "id": "q21",
+      "note": "n15",
       "stem": {
         "en": "JUnit is an example of which kind of development platform tool?",
         "zh": "JUnit 是哪一种开发平台工具？"
@@ -3458,6 +3628,7 @@
     },
     {
       "id": "q22",
+      "note": "n16",
       "stem": {
         "en": "What is an integrated development environment (IDE)?",
         "zh": "什么是集成开发环境（IDE）？"
@@ -3491,6 +3662,7 @@
     },
     {
       "id": "q23",
+      "note": "n17",
       "stem": {
         "en": "Two components send each other thousands of messages per second. Where should they be deployed?",
         "zh": "两个部件每秒互相发几千条消息。应该放在哪里？"
@@ -3556,6 +3728,7 @@
     },
     {
       "id": "q24",
+      "note": "n18",
       "stem": {
         "en": "Which feature defines open source development?",
         "zh": "开源开发的特点是哪一个？"
@@ -3621,6 +3794,7 @@
     },
     {
       "id": "q25",
+      "note": "n19",
       "stem": {
         "en": "How do many open source companies earn money?",
         "zh": "很多开源公司怎么赚钱？"
@@ -3654,6 +3828,7 @@
     },
     {
       "id": "q26",
+      "note": "n20",
       "stem": {
         "en": "Open source code is freely available. What does this mean legally?",
         "zh": "开源代码可以自由拿到。这在法律上是什么意思？"
@@ -3687,6 +3862,7 @@
     },
     {
       "id": "q27",
+      "note": "n21",
       "stem": {
         "en": "A company uses a component under the GPL in its new product. What must the company do?",
         "zh": "一家公司在新产品里用了 GPL 许可的部件。它必须做什么？"
@@ -3783,6 +3959,7 @@
     {
       "id": "q28",
       "type": "gap",
+      "note": "n21",
       "stem": {
         "en": "Because software that uses GPL code must also be open source, the GPL is called a ______ licence.",
         "zh": "用了 GPL 代码的软件也必须开源，所以 GPL 叫做______的许可证。"
@@ -3797,6 +3974,7 @@
     },
     {
       "id": "q29",
+      "note": "n22",
       "stem": {
         "en": "When should a company find out how an open source component is licensed?",
         "zh": "公司应该什么时候弄清一个开源部件的许可证？"
@@ -3830,6 +4008,7 @@
     },
     {
       "id": "q30",
+      "note": "n23",
       "stem": {
         "en": "Which statement matches the summary of this topic?",
         "zh": "哪句话符合这个主题的总结？"

@@ -5,6 +5,7 @@
       "title": "测试是什么",
       "en": "software testing",
       "pages": "1–5",
+      "level": "should",
       "gist": "用**人造数据**运行程序，看它做得对不对，在上线**之前**找出缺陷。",
       "blocks": [
         {
@@ -39,6 +40,7 @@
       "title": "测试的两个目标",
       "en": "validation testing and defect testing",
       "pages": "6–7",
+      "level": "should",
       "gist": "**确认测试**：证明它**符合需求**。**缺陷测试**：想办法**找出毛病**。",
       "blocks": [
         {
@@ -86,6 +88,26 @@
       "title": "错误、缺陷、失效",
       "en": "error, defect, failure",
       "pages": "8–10",
+      "level": "must",
+      "basis": "对照 · 三个长得像的词",
+      "recall": {
+        "ask": "人犯的错、软件里的毛病、运行时的坏表现，各叫什么？",
+        "zh": "人犯的是 **error**，软件里留下的是 **defect**，运行时看得到的是 **failure**。",
+        "keys": [
+          {
+            "zh": "软件里的毛病",
+            "en": "defect",
+            "alt": [
+              "fault",
+              "bug"
+            ]
+          },
+          {
+            "zh": "运行时的坏表现",
+            "en": "failure"
+          }
+        ]
+      },
       "gist": "**人**犯错（error），**软件**里有毛病（defect），**运行时**表现不对（failure）。",
       "blocks": [
         {
@@ -129,6 +151,7 @@
       "title": "三者怎么连起来",
       "en": "error → defect → failure",
       "pages": "11–12",
+      "level": "should",
       "gist": "人犯错 → 软件里留下缺陷 → 运行到那里，**外面**才看得到失效。",
       "blocks": [
         {
@@ -176,6 +199,7 @@
       "title": "测试的完整定义",
       "en": "what is software testing",
       "pages": "13",
+      "level": "extra",
       "gist": "整个生命周期里，**静态和动态**的活动都算测试，为了 3 件事。",
       "blocks": [
         {
@@ -210,6 +234,22 @@
       "title": "确认和验证",
       "en": "validation and verification",
       "pages": "14–15",
+      "level": "must",
+      "basis": "对照 · 两个 V",
+      "recall": {
+        "ask": "确认和验证，各问什么问题？",
+        "zh": "**确认**：做的是不是客户要的？**验证**：照规格做对了没有？",
+        "keys": [
+          {
+            "zh": "确认：是不是客户要的",
+            "en": "validation"
+          },
+          {
+            "zh": "验证：照规格做对没有",
+            "en": "verification"
+          }
+        ]
+      },
       "gist": "**确认**：做的是不是客户要的？**验证**：照规格做对了没有？",
       "blocks": [
         {
@@ -249,6 +289,7 @@
       "title": "测试用例",
       "en": "test cases",
       "pages": "16–17",
+      "level": "should",
       "gist": "一个用例写清 4 样：**输入、运行前的条件、预期结果、运行后的条件**。",
       "blocks": [
         {
@@ -291,6 +332,28 @@
       "title": "静态测试和动态测试",
       "en": "static vs. dynamic",
       "pages": "18–19",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "不运行就测，和运行起来测，各叫什么？",
+        "zh": "不运行、靠看的是**静态**测试；运行起来、看表现的是**动态**测试。",
+        "keys": [
+          {
+            "zh": "不运行的",
+            "en": "static",
+            "alt": [
+              "static testing"
+            ]
+          },
+          {
+            "zh": "运行起来的",
+            "en": "dynamic",
+            "alt": [
+              "dynamic testing"
+            ]
+          }
+        ]
+      },
       "gist": "**静态**：不运行，靠看。**动态**：运行起来，看它怎么表现。",
       "blocks": [
         {
@@ -345,6 +408,7 @@
       "title": "静态测试为了什么",
       "en": "static test",
       "pages": "20–21",
+      "level": "should",
       "gist": "主要目标是**预防缺陷**：越早发现，越不影响后面，越不用大改。",
       "blocks": [
         {
@@ -381,6 +445,7 @@
       "title": "人来看，还是工具来查",
       "en": "reviews/inspections and static analysis",
       "pages": "22",
+      "level": "should",
       "gist": "静态测试有两种：**人工**的审查，**自动**的静态分析。",
       "blocks": [
         {
@@ -437,6 +502,7 @@
       "title": "软件审查",
       "en": "software inspections",
       "pages": "23–25",
+      "level": "should",
       "gist": "**人**看源表示找异常和缺陷，**不用运行**系统。",
       "blocks": [
         {
@@ -471,6 +537,22 @@
       "title": "审查做不到的事",
       "en": "inspections and testing",
       "pages": "26",
+      "level": "must",
+      "basis": "对照 · 能和不能",
+      "recall": {
+        "ask": "软件审查做不到哪几件事？",
+        "zh": "看不出是不是**客户真正要的**，也查不了**性能**和**可用性**。所以审查和测试两个都要用。",
+        "keys": [
+          {
+            "zh": "性能",
+            "en": "performance"
+          },
+          {
+            "zh": "可用性：好不好用",
+            "en": "usability"
+          }
+        ]
+      },
       "gist": "审查和测试**互补**，不对立。V&V 里**两个都要用**。",
       "blocks": [
         {
@@ -521,6 +603,7 @@
       "title": "测试用例从哪里来",
       "en": "test design techniques",
       "pages": "27, 29",
+      "level": "should",
       "gist": "动态测试的用例有 3 种来源：**规格、代码结构、经验**。",
       "blocks": [
         {
@@ -557,6 +640,7 @@
       "title": "测试过程的 4 步",
       "en": "software testing process",
       "pages": "28",
+      "level": "should",
       "gist": "**设计用例 → 准备数据 → 运行程序 → 比对结果**，每步都有产出。",
       "blocks": [
         {
@@ -628,6 +712,28 @@
       "title": "黑盒和白盒",
       "en": "black-box vs. white-box",
       "pages": "30–34",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "黑盒和白盒，差在哪？",
+        "zh": "**黑盒**：不看程序里面，照规格设计用例。**白盒**：看着代码结构设计用例。",
+        "keys": [
+          {
+            "zh": "不看里面的那种",
+            "en": "black-box",
+            "alt": [
+              "black box"
+            ]
+          },
+          {
+            "zh": "看代码结构的那种",
+            "en": "white-box",
+            "alt": [
+              "white box"
+            ]
+          }
+        ]
+      },
       "gist": "区别只有一个：设计用例时，**看不看**程序里面。",
       "blocks": [
         {
@@ -695,6 +801,7 @@
       "title": "等价类划分",
       "en": "equivalence partitioning (EP)",
       "pages": "35–36",
+      "level": "should",
       "gist": "把取值范围切成几**类**，同一类的值表现一样，每类**挑一个**来测。",
       "blocks": [
         {
@@ -727,6 +834,22 @@
       "title": "等价类怎么切：4 条规则",
       "en": "EP procedure",
       "pages": "37–38, 41–48",
+      "level": "must",
+      "basis": "规则 · 辅导课也练",
+      "recall": {
+        "ask": "取值有最小和最大，要切成几类？列出几个值、处理都一样呢？",
+        "zh": "有最小和最大：**1 个有效，2 个无效**。列出几个值、处理一样：**1 个有效，1 个无效**。",
+        "keys": [
+          {
+            "zh": "有效的",
+            "en": "valid"
+          },
+          {
+            "zh": "无效的",
+            "en": "invalid"
+          }
+        ]
+      },
       "gist": "先看规格给的是哪种条件，再决定切成几类。",
       "blocks": [
         {
@@ -741,21 +864,30 @@
                 "en": "an area of validity",
                 "zh": "一个有效范围"
               },
-              "**1 有效 + 2 无效**"
+              {
+                "en": "1 valid + 2 invalid",
+                "zh": "1 有效 + 2 无效"
+              }
             ],
             [
               {
                 "en": "a min and a max value",
                 "zh": "最小值和最大值"
               },
-              "**1 有效 + 2 无效**"
+              {
+                "en": "1 valid + 2 invalid",
+                "zh": "1 有效 + 2 无效"
+              }
             ],
             [
               {
                 "en": "a number of values not treated separately",
                 "zh": "几个值，处理方式一样"
               },
-              "**1 有效 + 1 无效**"
+              {
+                "en": "1 valid + 1 invalid",
+                "zh": "1 有效 + 1 无效"
+              }
             ],
             [
               {
@@ -785,6 +917,7 @@
       "title": "覆盖率怎么算",
       "en": "equivalence class coverage",
       "pages": "39–40",
+      "level": "should",
       "gist": "测过的类 ÷ 定义的类 × 100%，可以当**停止测试**的标准。",
       "blocks": [
         {
@@ -808,6 +941,7 @@
       "title": "等价类划分的好处",
       "en": "notes on EP",
       "pages": "49–50",
+      "level": "extra",
       "gist": "用**最少**的测试，照顾到**每一类**。",
       "blocks": [
         {
@@ -1064,6 +1198,9 @@
     {
       "id": "t35",
       "en": "review",
+      "forms": [
+        "reviewing"
+      ],
       "zh": "审查：人来看"
     },
     {
@@ -2045,11 +2182,18 @@
         "versus"
       ],
       "zh": "和……对比"
+    },
+    {
+      "id": "w105",
+      "kind": "word",
+      "en": "branch",
+      "zh": "分支：代码分岔的地方"
     }
   ],
   "questions": [
     {
       "id": "q01",
+      "note": "n01",
       "stem": {
         "en": "A test team ran 5,000 tests and all of them passed. What can the team conclude?",
         "zh": "测试团队跑了 5,000 个测试，全部通过。他们能得出什么结论？"
@@ -2085,6 +2229,7 @@
     {
       "id": "q02",
       "type": "gap",
+      "note": "n01",
       "stem": {
         "en": "Testing can reveal the presence of errors, but not their ______.",
         "zh": "测试能查出错误的存在，但不能证明错误______。"
@@ -2099,6 +2244,7 @@
     },
     {
       "id": "q03",
+      "note": "n02",
       "stem": {
         "en": "A tester types negative ages and very long names to make a form crash. Which kind of testing is this?",
         "zh": "测试员输入负数的年龄、特别长的名字，想让表单崩溃。这是哪种测试？"
@@ -2164,6 +2310,7 @@
     },
     {
       "id": "q04",
+      "note": "n03",
       "stem": {
         "en": "A programmer misreads a rule and types < instead of <=. Later the shop gives a customer the wrong discount. What is the wrong symbol in the code?",
         "zh": "程序员看错规则，把 <= 打成 <。后来商店给客人算错了折扣。代码里那个错的符号是什么？"
@@ -2261,6 +2408,7 @@
     {
       "id": "q05",
       "type": "gap",
+      "note": "n03",
       "stem": {
         "en": "When a person does something that leads to an incorrect result, this human action is called an ______.",
         "zh": "人做的、产生不正确结果的动作，叫______。"
@@ -2275,6 +2423,7 @@
     },
     {
       "id": "q06",
+      "note": "n03",
       "stem": {
         "en": "Which pair of words are synonyms in software testing?",
         "zh": "软件测试里，哪一对词是同义词？"
@@ -2308,6 +2457,7 @@
     },
     {
       "id": "q07",
+      "note": "n04",
       "stem": {
         "en": "A program contains a defect, but no failure has ever been seen. Is this possible?",
         "zh": "一个程序里有缺陷，但从来没有看到失效。可能吗？"
@@ -2341,6 +2491,7 @@
     },
     {
       "id": "q08",
+      "note": "n05",
       "stem": {
         "en": "Which statement about software testing is correct?",
         "zh": "关于软件测试，哪句对？"
@@ -2374,6 +2525,7 @@
     },
     {
       "id": "q09",
+      "note": "n06",
       "stem": {
         "en": "An app does exactly what its specification says, but the customers say it is not what they need. What is the situation?",
         "zh": "一个应用完全照规格做，可是客户说这不是他们要的。这是什么情况？"
@@ -2440,6 +2592,7 @@
     {
       "id": "q10",
       "type": "gap",
+      "note": "n06",
       "stem": {
         "en": "“Are we building the right product?” is the question asked by ______.",
         "zh": "“我们在做对的产品吗？”是______问的问题。（一个词）"
@@ -2455,6 +2608,7 @@
     {
       "id": "q11",
       "type": "gap",
+      "note": "n06",
       "stem": {
         "en": "V&V should give people confidence that a system is fit for ______.",
         "zh": "V&V 要让人有信心，相信系统适合______。"
@@ -2469,6 +2623,7 @@
     },
     {
       "id": "q12",
+      "note": "n07",
       "stem": {
         "en": "Which item is NOT part of a test case?",
         "zh": "哪一项不是测试用例的一部分？"
@@ -2534,6 +2689,7 @@
     },
     {
       "id": "q13",
+      "note": "n08",
       "stem": {
         "en": "Which of these is a dynamic test?",
         "zh": "哪一个是动态测试？"
@@ -2564,10 +2720,43 @@
       "explain": "分界线只有一条：**有没有运行程序（execution）**。",
       "trap": "“用了工具”不等于动态。看**程序**有没有跑。",
       "pages": "18–19, 22",
-      "topic": "静态和动态"
+      "topic": "静态和动态",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is done WITHOUT running the program?",
+            "zh": "下面哪一件“不用”运行程序？"
+          },
+          "options": [
+            {
+              "en": "Reviewing a design document",
+              "zh": "审查设计文档",
+              "why": "对。靠人**看**，不运行，是静态测试。"
+            },
+            {
+              "en": "Trying extreme input values",
+              "zh": "试极端的输入值",
+              "why": "要把值放进程序里**跑**，是动态测试。"
+            },
+            {
+              "en": "Measuring the response time",
+              "zh": "量反应时间",
+              "why": "要**跑起来**才量得到，是动态测试。"
+            },
+            {
+              "en": "Watching how the program behaves",
+              "zh": "看程序怎么表现",
+              "why": "看表现就要运行，是**动态**测试。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**靠看** → 静态；**跑起来** → 动态。"
+        }
+      ]
     },
     {
       "id": "q14",
+      "note": "n09",
       "stem": {
         "en": "What is the main goal of static testing?",
         "zh": "静态测试的主要目标是什么？"
@@ -2602,6 +2791,7 @@
     {
       "id": "q15",
       "type": "gap",
+      "note": "n09",
       "stem": {
         "en": "The main goal of static testing is defect ______.",
         "zh": "静态测试的主要目标是缺陷______。"
@@ -2616,6 +2806,7 @@
     },
     {
       "id": "q16",
+      "note": "n10",
       "stem": {
         "en": "Requirements are written in ordinary English sentences. Which static technique can check them?",
         "zh": "需求是用普通英文句子写的。哪种静态办法能检查它们？"
@@ -2649,6 +2840,7 @@
     },
     {
       "id": "q17",
+      "note": "n12",
       "stem": {
         "en": "Which of the following can a software inspection NOT check?",
         "zh": "哪一项是软件审查查不了的？"
@@ -2708,12 +2900,14 @@
             }
           ],
           "answer": 3,
-          "explain": "审查**不用运行**，所以**没做完的版本**也能审，不用多花钱。"
+          "explain": "审查**不用运行**，所以**没做完的版本**也能审，不用多花钱。",
+          "note": "n11"
         }
       ]
     },
     {
       "id": "q18",
+      "note": "n12",
       "stem": {
         "en": "How are inspections and testing related?",
         "zh": "审查和测试是什么关系？"
@@ -2747,6 +2941,7 @@
     },
     {
       "id": "q19",
+      "note": "n13",
       "stem": {
         "en": "Test cases are written from the code structure. What is another name for this technique?",
         "zh": "测试用例是照代码结构写的。这种技术的另一个名字是什么？"
@@ -2812,6 +3007,7 @@
     },
     {
       "id": "q20",
+      "note": "n14",
       "stem": {
         "en": "In the software testing process, what does the step “run program with test data” produce?",
         "zh": "测试过程里，“用测试数据运行程序”这一步产出什么？"
@@ -2878,6 +3074,7 @@
     {
       "id": "q21",
       "type": "gap",
+      "note": "n14",
       "stem": {
         "en": "In the last step of the testing process, the test results are compared to the test ______.",
         "zh": "测试过程的最后一步，拿测试结果和测试______比对。"
@@ -2892,6 +3089,7 @@
     },
     {
       "id": "q22",
+      "note": "n15",
       "stem": {
         "en": "In black-box testing, where are the point of control and the point of observation?",
         "zh": "黑盒测试里，控制点和观察点在哪里？"
@@ -2921,10 +3119,43 @@
       "answer": 3,
       "explain": "黑盒：**PoC、PoO 都在外面**，只能选输入、看输出。",
       "pages": "30–34",
-      "topic": "黑盒和白盒"
+      "topic": "黑盒和白盒",
+      "variants": [
+        {
+          "stem": {
+            "en": "A tester studies the code and chooses inputs that make every branch run. Which kind of testing is this?",
+            "zh": "测试员研究代码，挑一些输入，让每个分支都跑到。这是哪一种测试？"
+          },
+          "options": [
+            {
+              "en": "White-box testing",
+              "zh": "白盒测试",
+              "why": "对。**看着代码结构**来挑输入。"
+            },
+            {
+              "en": "Black-box testing",
+              "zh": "黑盒测试",
+              "why": "黑盒**不看**程序里面。"
+            },
+            {
+              "en": "Acceptance testing",
+              "zh": "验收测试",
+              "why": "验收是客户决定收不收。"
+            },
+            {
+              "en": "Static analysis",
+              "zh": "静态分析",
+              "why": "他读了代码，可是最后还是要**运行**程序。"
+            }
+          ],
+          "answer": 0,
+          "explain": "用例从**代码结构**来 → white-box。"
+        }
+      ]
     },
     {
       "id": "q23",
+      "note": "n17",
       "stem": {
         "en": "An online form accepts a quantity from 5 to 20. How many equivalence classes should be defined?",
         "zh": "网上表单接受的数量是 5 到 20。应该定义几个等价类？"
@@ -2991,6 +3222,7 @@
     },
     {
       "id": "q24",
+      "note": "n16",
       "stem": {
         "en": "Why is one test value enough for each equivalence class?",
         "zh": "为什么每个等价类测一个值就够？"
@@ -3024,6 +3256,7 @@
     },
     {
       "id": "q25",
+      "note": "n18",
       "stem": {
         "en": "A tester defined 8 equivalence classes and tested 6 of them. What is the equivalence class coverage?",
         "zh": "测试员定义了 8 个等价类，测了 6 个。等价类覆盖率是多少？"
@@ -3089,6 +3322,7 @@
     },
     {
       "id": "q26",
+      "note": "n19",
       "stem": {
         "en": "Which statement about equivalence partitioning is correct?",
         "zh": "关于等价类划分，哪句对？"
