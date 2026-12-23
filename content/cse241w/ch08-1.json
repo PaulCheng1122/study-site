@@ -1020,8 +1020,7 @@
       "id": "t29",
       "en": "static testing",
       "forms": [
-        "static test",
-        "static"
+        "static test"
       ],
       "zh": "静态测试：不运行程序",
       "spell": true
@@ -1290,7 +1289,8 @@
       "en": "prepare",
       "forms": [
         "preparation",
-        "preparing"
+        "preparing",
+        "prepared"
       ],
       "zh": "准备"
     },
@@ -1299,7 +1299,9 @@
       "kind": "word",
       "en": "compare",
       "forms": [
-        "compared"
+        "compared",
+        "comparing",
+        "compares"
       ],
       "zh": "比对"
     },
@@ -1405,7 +1407,9 @@
       "kind": "word",
       "en": "establish",
       "forms": [
-        "establishing"
+        "establishing",
+        "established",
+        "establishes"
       ],
       "zh": "建立"
     },
@@ -1425,6 +1429,9 @@
       "id": "w22",
       "kind": "word",
       "en": "detect",
+      "forms": [
+        "detected"
+      ],
       "zh": "发现"
     },
     {
@@ -1557,6 +1564,9 @@
       "id": "w43",
       "kind": "word",
       "en": "accurate",
+      "forms": [
+        "accurately"
+      ],
       "zh": "准确的"
     },
     {

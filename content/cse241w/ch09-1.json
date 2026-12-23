@@ -1328,9 +1328,6 @@
     {
       "id": "t32",
       "en": "increasing complexity",
-      "forms": [
-        "complexity"
-      ],
       "zh": "复杂度增加：越改越乱",
       "spell": true
     },
@@ -1366,9 +1363,6 @@
     {
       "id": "t37",
       "en": "organizational stability",
-      "forms": [
-        "stability"
-      ],
       "zh": "组织稳定：开发速度差不多不变"
     },
     {
@@ -1907,7 +1901,7 @@
       "forms": [
         "risk"
       ],
-      "zh": "有风险的"
+      "zh": "风险；有风险的"
     },
     {
       "id": "w51",
@@ -2305,6 +2299,12 @@
       "kind": "word",
       "en": "age",
       "zh": "年龄"
+    },
+    {
+      "id": "w112",
+      "kind": "word",
+      "en": "complexity",
+      "zh": "复杂度：有多复杂"
     }
   ],
   "questions": [
@@ -3265,7 +3265,7 @@
         }
       ],
       "answer": 0,
-      "explain": "**速度**不变 → organizational **stability**；**每版改动量**不变 → conservation of **familiarity**。",
+      "explain": "**速度**不变 → **organizational stability**；**每版改动量**不变 → conservation of **familiarity**。",
       "trap": "两条都说“差不多不变”，先看清**什么**不变。",
       "pages": "16–17",
       "topic": "Lehman 定律",

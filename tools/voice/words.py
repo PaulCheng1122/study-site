@@ -23,7 +23,7 @@ def slug(s):
 
 
 # 缩写怎么念。没写的全大写词，一个字母一个字母念
-AS_WORD = {'OLAP': 'oh-lap', 'ROLAP': 'roh-lap', 'MOLAP': 'moh-lap', 'WOLAP': 'woh-lap', 'HOLAP': 'hoh-lap', 'ROWA': 'roh-wah', 'COCOMO': 'koh-koh-moh',
+AS_WORD = {'OLAP': 'oh-lap', 'ROLAP': 'roh-lap', 'MOLAP': 'moh-lap', 'WOLAP': 'woh-lap', 'HOLAP': 'hoh-lap', 'ROWA': 'roh-wah', 'COCOMO': 'koh-koh-moh', 'IEEE': 'I triple E',
            'ACID': 'acid', 'COTS': 'cots', 'ANSI': 'ann-see', 'SPARC': 'spark', 'ROLLUP': 'roll up', 'CUBE': 'cube', 'REF': 'reff',
            'GROUP': 'group', 'BY': 'by', 'TRUE': 'true', 'FALSE': 'false', 'NOT': 'not', 'GIVEN': 'given', 'I/O': 'I O', 'IO': 'I O'}
 

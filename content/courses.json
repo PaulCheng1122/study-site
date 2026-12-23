@@ -138,6 +138,20 @@
           "en": "Scheduling, Gantt Charts, and Cost Estimation",
           "zh": "排进度、WBS、甘特图、监控进展、估算、COCOMO",
           "source": "Lecture 11，第 27–59 页"
+        },
+        {
+          "id": "ch12-1",
+          "label": "第 12 章 ①",
+          "en": "Quality Management: SQM, SQA, and Quality Standards",
+          "zh": "质量管理、SQA、过程图、结对编程、产品和过程标准、ISO 9001",
+          "source": "Lecture 12，第 1–29 页"
+        },
+        {
+          "id": "ch12-2",
+          "label": "第 12 章 ②",
+          "en": "ISO/IEC 9126, Software Measurement, and Software Analytics",
+          "zh": "ISO/IEC 9126 的质量特征、软件度量、动态和静态指标、测试指标、软件分析学",
+          "source": "Lecture 12，第 30–63 页"
         }
       ]
     },

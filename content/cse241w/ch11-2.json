@@ -1581,6 +1581,9 @@
       "id": "w40",
       "kind": "word",
       "en": "miss",
+      "forms": [
+        "missed"
+      ],
       "zh": "漏掉"
     },
     {
@@ -1732,6 +1735,10 @@
       "id": "w74",
       "kind": "word",
       "en": "measure",
+      "forms": [
+        "measured",
+        "measures"
+      ],
       "zh": "量；衡量的东西"
     },
     {
@@ -1849,7 +1856,8 @@
       "en": "evaluate",
       "forms": [
         "evaluating",
-        "evaluates"
+        "evaluates",
+        "evaluated"
       ],
       "zh": "评价"
     },

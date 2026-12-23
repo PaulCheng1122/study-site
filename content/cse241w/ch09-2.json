@@ -1415,11 +1415,6 @@
     {
       "id": "t30",
       "en": "maintenance prediction",
-      "forms": [
-        "prediction",
-        "predict",
-        "predicting"
-      ],
       "zh": "维护预测",
       "spell": true
     },
@@ -1448,9 +1443,6 @@
     {
       "id": "t35",
       "en": "complexity metric",
-      "forms": [
-        "metric"
-      ],
       "zh": "复杂度度量：看代码复不复杂",
       "spell": true
     },
@@ -2231,6 +2223,16 @@
         "cheapest"
       ],
       "zh": "便宜的"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "predict",
+      "forms": [
+        "prediction",
+        "predicting"
+      ],
+      "zh": "预测"
     }
   ],
   "questions": [

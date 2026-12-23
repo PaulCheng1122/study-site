@@ -1189,6 +1189,9 @@
     {
       "id": "t42",
       "en": "quantify",
+      "forms": [
+        "quantified"
+      ],
       "zh": "用数字算出来"
     },
     {
@@ -1771,7 +1774,8 @@
       "en": "change",
       "forms": [
         "changes",
-        "changing"
+        "changing",
+        "changed"
       ],
       "zh": "改变；改动"
     },

@@ -1397,9 +1397,10 @@
       "kind": "word",
       "en": "agreed",
       "forms": [
-        "agree"
+        "agree",
+        "agreeing"
       ],
-      "zh": "约好的"
+      "zh": "约好的；同意"
     },
     {
       "id": "w03",

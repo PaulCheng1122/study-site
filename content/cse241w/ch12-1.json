@@ -1,0 +1,3613 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "软件质量管理，管什么",
+      "en": "software quality management (SQM)",
+      "pages": "1–5",
+      "level": "should",
+      "gist": "保证做出来的软件**适合它的用途**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software quality management (SQM)",
+          "zh": "保证软件适合用。",
+          "en": "It makes sure that the software is **fit for purpose**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "满足**用户的需要**。",
+              "en": "It meets the **needs of its users**."
+            },
+            {
+              "zh": "跑得**快**，也**靠得住**。",
+              "en": "It runs **efficiently and reliably**."
+            },
+            {
+              "zh": "**按时**交，**不超预算**。",
+              "en": "It is **on time** and **within budget**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 4 页是漫画：修一个 bug 就发一次奖金，结果大家自己写 bug 来修。"
+        },
+        {
+          "type": "trap",
+          "text": "质量不只是“没有 bug”。**晚交、超预算**，也算没管好。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "两个层面：组织和项目",
+      "en": "organizational level and project level",
+      "pages": "6",
+      "level": "must",
+      "basis": "对照 · 两个层面",
+      "recall": {
+        "ask": "质量管理有两个层面，各做什么？",
+        "zh": "**组织层面**：定过程和标准，给一个框架。**项目层面**：照着用、查有没有照做、写质量计划。",
+        "keys": [
+          {
+            "zh": "组织的",
+            "en": "organizational",
+            "alt": [
+              "organisational"
+            ]
+          },
+          {
+            "zh": "项目层面写的那份东西",
+            "en": "quality plan"
+          }
+        ]
+      },
+      "gist": "**组织**定标准，**项目**照着用，再写一份质量计划。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Organizational level",
+              "zh": "组织层面",
+              "items": [
+                {
+                  "term": "Processes and standards",
+                  "name": "定过程和标准",
+                  "zh": "整个公司都用这一套。",
+                  "en": "It sets up **organizational processes and standards**."
+                },
+                {
+                  "term": "Framework",
+                  "name": "给一个框架",
+                  "zh": "有了它，才做得出高质量的软件。",
+                  "en": "It gives all projects a **common framework** for good software."
+                }
+              ]
+            },
+            {
+              "en": "Project level",
+              "zh": "项目层面",
+              "items": [
+                {
+                  "term": "Apply",
+                  "name": "照着用",
+                  "zh": "把定好的质量过程用到这个项目里。",
+                  "en": "It **applies** the quality processes."
+                },
+                {
+                  "term": "Check",
+                  "name": "查有没有照做",
+                  "zh": "计划好的过程，真的在做吗？",
+                  "en": "It checks that the **planned processes** are **followed**."
+                },
+                {
+                  "term": "Quality plan",
+                  "name": "写质量计划",
+                  "zh": "写明质量目标、用哪些过程和标准。",
+                  "en": "The **quality plan** gives the **quality goals**, processes and standards."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**质量计划**是**项目**写的；**标准**是**组织**定的。两个最容易站错边。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "查质量的人，要独立",
+      "en": "independence of the quality team",
+      "pages": "7",
+      "level": "should",
+      "gist": "质量团队要**和开发团队分开**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "对开发过程做**独立的检查**。",
+              "en": "They make an **independent check** of the development process."
+            },
+            {
+              "zh": "看交出来的东西，合不合**组织的标准和目标**。",
+              "en": "They check the **deliverables** against **organizational standards** and goals."
+            },
+            {
+              "zh": "分开以后，看软件才**客观**。",
+              "en": "Being separate gives them an **objective view**."
+            },
+            {
+              "zh": "汇报质量时，**不偏向**开发的人。",
+              "en": "They report **without development bias**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“独立”是**和开发团队分开**。课件没有说要请公司外面的人。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "和开发同时走",
+      "en": "quality management runs in parallel",
+      "pages": "8",
+      "level": "should",
+      "gist": "开发走一步，质量管理就**跟着查一步**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Standards and procedures",
+              "zh": "先有：标准和步骤"
+            },
+            {
+              "en": "Quality plan",
+              "zh": "再有：质量计划"
+            },
+            {
+              "en": "Quality review reports",
+              "zh": "然后每一步都出：质量检查报告"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "开发有 5 站：需求、设计、实现、测试、发布。每一站的东西都送去查。",
+              "en": "Quality activities happen at **defined stages**, from requirements to **release**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**不是**等软件写完才查。第一份需求出来以前，标准和质量计划就已经有了。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "质量计划写什么",
+      "en": "what a quality plan does",
+      "pages": "9",
+      "level": "should",
+      "gist": "写清楚要**什么样的质量**、**怎么评**。要**短**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Desired quality",
+              "name": "想要的质量",
+              "zh": "产品要做到什么样，哪几个**质量属性**最重要。",
+              "en": "It defines the **desired** product quality and the **key quality attributes**."
+            },
+            {
+              "term": "Assessment",
+              "name": "怎么评",
+              "zh": "用什么过程来评质量。",
+              "en": "It says how quality is **assessed**."
+            },
+            {
+              "term": "Standards",
+              "name": "用哪些标准",
+              "zh": "先用**组织的标准**；有需要才加新的。",
+              "en": "It names the **organizational standards**, and **new standards** if required."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "质量计划**越短越好**（short and succinct）。写得太长，没有人会读。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "质量计划书的 5 部分",
+      "en": "quality plan structure",
+      "pages": "9",
+      "level": "extra",
+      "gist": "**产品、产品计划、过程、目标、风险**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Product introduction",
+              "name": "产品介绍"
+            },
+            {
+              "term": "Product plans",
+              "name": "产品计划"
+            },
+            {
+              "term": "Process descriptions",
+              "name": "过程说明"
+            },
+            {
+              "term": "Quality goals",
+              "name": "质量目标"
+            },
+            {
+              "term": "Risks and risk management",
+              "name": "风险和风险管理"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "里面有**风险**，没有源代码，也没有测试结果。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "大系统和小系统，管法不同",
+      "en": "scope of quality management",
+      "pages": "10",
+      "level": "should",
+      "gist": "大系统靠**文档**，小系统靠**质量文化**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "大而复杂",
+            "比较小"
+          ],
+          "rows": [
+            [
+              {
+                "en": "quality management is very important",
+                "zh": "质量管理非常重要"
+              },
+              {
+                "en": "less documentation",
+                "zh": "文档少一些"
+              }
+            ],
+            [
+              {
+                "en": "documentation: a record of progress",
+                "zh": "文档记下进展"
+              },
+              {
+                "en": "focus on a quality culture",
+                "zh": "重点是养成质量文化"
+              }
+            ],
+            [
+              {
+                "en": "the team can change, the work goes on",
+                "zh": "换了人，也接得上"
+              },
+              {
+                "en": "everyone cares about quality",
+                "zh": "大家都在意质量"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "用**敏捷**开发时，这些管质量的办法也要跟着变（evolve）：敏捷不想在写文档上花太多时间。"
+        },
+        {
+          "type": "trap",
+          "text": "小系统是文档**少一些**，不是**不用管**质量。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "“符合规格就是好”？有麻烦",
+      "en": "quality = meeting the specification",
+      "pages": "11",
+      "level": "should",
+      "gist": "规格本身常常**不全**、**写不清**，所以光符合规格不够。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Tension",
+              "name": "两边要的不一样",
+              "zh": "客户要**快、可靠**；开发的人要**好改、能复用**。",
+              "en": "**Customers** want **efficiency** and **reliability**. **Developers** want **maintainability** and **reusability**."
+            },
+            {
+              "term": "Hard to specify",
+              "name": "很难写清楚",
+              "zh": "有些质量要求，说不明白。",
+              "en": "It is **hard to specify** some quality requirements."
+            },
+            {
+              "term": "Incomplete or inconsistent",
+              "name": "不全，或者自相矛盾",
+              "zh": "规格常常就是这样。",
+              "en": "Software specifications are often **incomplete** or **inconsistent**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "所以重点可以放在**适不适合用**（fitness for purpose），而不是只看符不符合规格。"
+        },
+        {
+          "type": "trap",
+          "text": "**maintainability、reusability** 是**开发的人**要的；**efficiency、reliability** 是**客户**要的。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "适不适合用？问 6 句",
+      "en": "is the software fit for purpose?",
+      "pages": "12",
+      "level": "should",
+      "gist": "**测过、可靠、够快、好用、结构清楚、守标准**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Tested",
+              "name": "好好测过没有"
+            },
+            {
+              "term": "Dependable",
+              "name": "够不够可靠，能不能拿去用"
+            },
+            {
+              "term": "Performance",
+              "name": "平常用起来，速度行不行"
+            },
+            {
+              "term": "Usable",
+              "name": "好不好用"
+            },
+            {
+              "term": "Well-structured, understandable",
+              "name": "结构清不清楚，看不看得懂"
+            },
+            {
+              "term": "Standards followed",
+              "name": "写代码、写文档，有没有守标准"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "最后两句看的是**代码和做法**，不是用户看得到的东西。它们也算在里面。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "用户最受不了什么",
+      "en": "non-functional characteristics",
+      "pages": "13",
+      "level": "should",
+      "gist": "好不好用，主要看**非功能特征**：慢和不稳最让人受不了。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "少一个功能，用户会**想办法绕过去**。",
+              "en": "Users **work around** missing functions."
+            },
+            {
+              "zh": "**不可靠**、**太慢**，用户忍不了。",
+              "en": "Users **cannot tolerate** software that is **unreliable** or **too slow**."
+            },
+            {
+              "zh": "它们决定用户**做不做得成**想做的事。",
+              "en": "**Non-functional** attributes affect whether users can **achieve their goals**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "直觉会选“缺功能最糟”。课件说的正好相反：**缺功能能绕，慢和不稳不能忍**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "用过程保证质量：一张流程图",
+      "en": "process-based quality",
+      "pages": "14",
+      "level": "must",
+      "basis": "过程图",
+      "recall": {
+        "ask": "评出来质量不行，接下来走哪两步？质量行呢？",
+        "zh": "不行：**改进过程**，再回去**做产品**。行：把过程**定成标准**。",
+        "keys": [
+          {
+            "zh": "质量不行时，对过程做什么",
+            "en": "improve",
+            "alt": [
+              "improve process",
+              "improve the process"
+            ]
+          },
+          {
+            "zh": "质量行时，对过程做什么",
+            "en": "standardize",
+            "alt": [
+              "standardise",
+              "standardize process",
+              "standardize the process"
+            ]
+          }
+        ]
+      },
+      "gist": "做出来先评。**不好就改过程**，好了就把过程**定成标准**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Define process",
+              "zh": "定过程"
+            },
+            {
+              "en": "Develop product",
+              "zh": "做产品"
+            },
+            {
+              "en": "Assess product quality",
+              "zh": "评产品质量"
+            },
+            {
+              "en": "Quality OK?",
+              "zh": "质量行吗？"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "结果",
+            "接下来"
+          ],
+          "rows": [
+            [
+              {
+                "en": "No",
+                "zh": "不行"
+              },
+              {
+                "en": "Improve process, then develop product again",
+                "zh": "改进过程，再回去做产品"
+              }
+            ],
+            [
+              {
+                "en": "Yes",
+                "zh": "行"
+              },
+              {
+                "en": "Standardize process",
+                "zh": "把这个过程定成标准"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不行的时候，改的是**过程**，不是直接改产品。改完回到**做产品**，不是回到**定过程**。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "过程好，产品就一定好吗",
+      "en": "process and product quality",
+      "pages": "14–15",
+      "level": "should",
+      "gist": "不一定。两者的关系**很复杂**，还没弄明白。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Individual skills",
+              "name": "个人的本事",
+              "zh": "设计软件是**创作**，人的技术和经验影响很大。",
+              "en": "Design is a **creative process**, so **skills and experience** matter a lot."
+            },
+            {
+              "term": "Novelty",
+              "name": "东西太新",
+              "zh": "没人做过的应用，难保证质量。",
+              "en": "The **novelty** of an application is an **external factor**."
+            },
+            {
+              "term": "Commercial pressure",
+              "name": "赶着卖",
+              "zh": "要**早点上市**，质量会受影响。",
+              "en": "**Commercial pressure** for an **early release** also affects quality."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "新不新、赶不赶，是**外部因素**：不管用什么过程，都会影响质量。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "质量管理的 4 类活动",
+      "en": "SQM activities",
+      "pages": "16",
+      "level": "must",
+      "basis": "列表 · 4 类活动",
+      "recall": {
+        "ask": "质量管理有哪 4 类活动？",
+        "zh": "**计划**、**保证**（SQA，看过程）、**控制**（SQC，查东西）、**过程改进**（SPI）。",
+        "keys": [
+          {
+            "zh": "SQA 里的 A",
+            "en": "assurance"
+          },
+          {
+            "zh": "SQC 里的 C",
+            "en": "control"
+          }
+        ]
+      },
+      "gist": "**计划、保证、控制、改进**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Software quality planning",
+              "name": "质量计划",
+              "zh": "选标准、定目标、估要花多少力气。",
+              "en": "It chooses the **standards**, sets **quality goals** and estimates the **effort**."
+            },
+            {
+              "term": "Software quality assurance",
+              "name": "质量保证",
+              "zh": "看**过程**合不合适。",
+              "en": "It assesses whether the **processes** are **adequate**.",
+              "abbr": "SQA"
+            },
+            {
+              "term": "Software quality control",
+              "name": "质量控制",
+              "zh": "拿**具体的东西**来查：文档、程序，半成品也查。",
+              "en": "It examines **specific artifacts**, both **intermediate** and **final** products.",
+              "abbr": "SQC"
+            },
+            {
+              "term": "Software process improvement",
+              "name": "过程改进",
+              "zh": "让过程更有效、更省力。",
+              "en": "It improves the **effectiveness** and **efficiency** of the process.",
+              "abbr": "SPI"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**SQA 看过程，SQC 看东西**。题目说“检查一份文档合不合标准”，是 SQC。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "SQA 不是测试",
+      "en": "SQA is not testing",
+      "pages": "17",
+      "level": "must",
+      "basis": "定义 · 课件第一句就强调",
+      "recall": {
+        "ask": "SQA 是测试吗？它主要看什么？",
+        "zh": "**不是**测试。它规定并评估软件**过程**够不够好，拿出**证据**，让人有信心。",
+        "keys": [
+          {
+            "zh": "够不够好、合不合适（名词）",
+            "en": "adequacy",
+            "alt": [
+              "adequate"
+            ]
+          },
+          {
+            "zh": "它看的是什么",
+            "en": "process",
+            "alt": [
+              "processes",
+              "software process",
+              "software processes"
+            ]
+          }
+        ]
+      },
+      "gist": "SQA 看**过程合不合适**，让人对做出来的软件**有信心**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software quality assurance (SQA)",
+          "zh": "一组活动：规定过程该怎样，再看它够不够好。",
+          "en": "It **defines** the software **processes** and **assesses** their **adequacy**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它拿出**证据**，让人相信这样做出来的软件质量行。",
+              "en": "It gives **evidence** and builds **confidence** in the process."
+            },
+            {
+              "zh": "**产品**和**开发过程**，它都关心。",
+              "en": "It is concerned with both the **product** and the **development process**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到“SQA 就是测试”，一定是**错**的。测试是运行软件找错，SQA 看的是整套做法。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "过程质量，产品质量",
+      "en": "process quality and product quality",
+      "pages": "18",
+      "level": "extra",
+      "gist": "**过程**影响**产品**，产品影响**大家觉得好不好**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Software process",
+              "zh": "过程"
+            },
+            {
+              "en": "Product characteristics",
+              "zh": "产品的特征"
+            },
+            {
+              "en": "Quality seen by stakeholders",
+              "zh": "相关的人觉得好不好"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "产品质量：半成品也要评，而且**从头到尾都在评**。",
+              "en": "**Intermediate work products** are **evaluated throughout** the process."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不是只评**最后**的软件。需求、设计这些**中间的产出**也要评。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "SQA 计划里有什么",
+      "en": "the SQA plan",
+      "pages": "19",
+      "level": "extra",
+      "gist": "用什么**标准**，怎么**查**，出了问题怎么**报和改**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "管这个项目的文档、**标准**、做法、约定。",
+              "en": "Documents, **standards**, practices and **conventions**."
+            },
+            {
+              "zh": "怎么**检查、盯着**，保证真的照做。",
+              "en": "How they are **checked and monitored**."
+            },
+            {
+              "zh": "用什么**度量**和统计办法。",
+              "en": "**Measures** and **statistical techniques**."
+            },
+            {
+              "zh": "怎么**报告问题**、怎么**纠正**。",
+              "en": "**Problem reporting** and **corrective action**."
+            },
+            {
+              "zh": "要用的**工具**、**培训**和 SQA 报告。",
+              "en": "**Tools**, **training** and SQA reports."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "SQA 计划写的是**怎么查、怎么管**，不是软件的功能清单。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "SQA 的两类任务",
+      "en": "analytical and constructive tasks",
+      "pages": "20",
+      "level": "must",
+      "basis": "列表 · 只有两样",
+      "recall": {
+        "ask": "SQA 的两类任务是什么？",
+        "zh": "**分析类**：评估、验证产品合不合要求。**建设类**：开发时用技术和组织的办法，保证要求能满足。",
+        "keys": [
+          {
+            "zh": "分析类的",
+            "en": "analytical"
+          },
+          {
+            "zh": "建设类的",
+            "en": "constructive"
+          }
+        ]
+      },
+      "gist": "一类**查**，一类**防**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Analytical tasks",
+              "name": "分析类：查",
+              "zh": "评软件、验软件，看它**合不合要求**。",
+              "en": "They **evaluate and verify** the **conformity** of the product to the requirements."
+            },
+            {
+              "term": "Constructive tasks",
+              "name": "建设类：防",
+              "zh": "**开发的时候**就用技术和组织上的办法，保证做得到要求。",
+              "en": "They apply **technical and organizational means** **during development**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "写完以后测一遍、查一遍，是**分析类**。开工前先定好写法、给组员培训，是**建设类**。"
+        },
+        {
+          "type": "trap",
+          "text": "**constructive** 不是“盖房子”。看时间：已经有东西可以查 → 分析类；**一边做一边保证** → 建设类。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "3 条好习惯",
+      "en": "shared good practice",
+      "pages": "21",
+      "level": "should",
+      "gist": "**提交前先查、别弄坏系统、看到就修**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Check before check-in",
+              "name": "提交前先查",
+              "zh": "自己找组员看过代码，再放进系统。",
+              "en": "Programmers **organize their own code reviews** before the code goes in."
+            },
+            {
+              "term": "Never break the build",
+              "name": "别弄坏整个系统",
+              "zh": "改动要和**整个系统**一起测过。",
+              "en": "Test the changes against the **whole system** first."
+            },
+            {
+              "term": "Fix problems when you see them",
+              "name": "看到就修",
+              "zh": "别人的代码有毛病，**直接改**。",
+              "en": "Fix them **directly**, even in **someone else's** code."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第 3 条：**不用**退回给原来写的人。选项写“退回去等他改”，是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "结对编程的好处",
+      "en": "pair programming",
+      "pages": "22–23",
+      "level": "should",
+      "gist": "**两个人一起写**，写的时候就一直有人在看。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**两个人**一起负责写这段代码。",
+              "en": "**Two people** are **responsible** for the code together."
+            },
+            {
+              "zh": "每个人写的，都**一直被另一个人检查**。",
+              "en": "Code is **constantly examined and reviewed**."
+            },
+            {
+              "zh": "两个人都把程序**懂得很透**。",
+              "en": "Both get a **deep knowledge** of the program."
+            },
+            {
+              "zh": "能找到**正式审查**找不到的 bug。",
+              "en": "It can find bugs that **formal inspections** miss."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不是一个人写、另一个人等写完再看。是**一起写**，边写边查。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "结对编程的 3 个弱点",
+      "en": "pair programming weaknesses",
+      "pages": "24",
+      "level": "should",
+      "gist": "**一起想错、怕拖慢、不好意思说**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Mutual misunderstandings",
+              "name": "一起想错",
+              "zh": "两个人对要求有**同样的误会**，越讨论越信。",
+              "en": "Both make the **same mistake** about the requirements. Talking may **reinforce** it."
+            },
+            {
+              "term": "Pair reputation",
+              "name": "怕拖慢，丢面子",
+              "zh": "不想**拖慢项目**，所以不太去找错。",
+              "en": "They are **reluctant to look for errors**, so as not to **slow down** the project."
+            },
+            {
+              "term": "Working relationships",
+              "name": "太熟，不好意思说",
+              "zh": "关系好，不愿**批评**搭档。",
+              "en": "Close partners are **reluctant to criticize** each other."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "后两个都是“不愿意”。因为**进度** → pair reputation；因为**关系** → working relationships。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "产品标准，过程标准",
+      "en": "product standards and process standards",
+      "pages": "25–26",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "产品标准和过程标准，差在哪？",
+        "zh": "产品标准说产品**该长什么样**（what），比如编码标准。过程标准说**该怎么做**（how），比如设计和验证的过程。",
+        "keys": [
+          {
+            "zh": "管“长什么样”的是哪种标准",
+            "en": "product",
+            "alt": [
+              "product standard",
+              "product standards"
+            ]
+          },
+          {
+            "zh": "管“怎么做”的是哪种标准",
+            "en": "process",
+            "alt": [
+              "process standard",
+              "process standards"
+            ]
+          }
+        ]
+      },
+      "gist": "产品标准管**长什么样**，过程标准管**怎么做**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "产品标准",
+            "过程标准"
+          ],
+          "rows": [
+            [
+              {
+                "en": "apply to the software product",
+                "zh": "管软件产品"
+              },
+              {
+                "en": "apply to the development process",
+                "zh": "管开发过程"
+              }
+            ],
+            [
+              {
+                "en": "WHAT it should look like",
+                "zh": "该长什么样"
+              },
+              {
+                "en": "HOW it should be developed",
+                "zh": "该怎么做出来"
+              }
+            ],
+            [
+              {
+                "en": "requirements document structure",
+                "zh": "需求文档的结构"
+              },
+              {
+                "en": "specification, design and validation processes",
+                "zh": "写规格、设计、验证的过程"
+              }
+            ],
+            [
+              {
+                "en": "documentation standards",
+                "zh": "文档标准"
+              },
+              {
+                "en": "process support tools",
+                "zh": "过程用的工具"
+              }
+            ],
+            [
+              {
+                "en": "coding standards: comment headers",
+                "zh": "编码标准，比如注释怎么写"
+              },
+              {
+                "en": "required development documents",
+                "zh": "开发时必须写哪些文档"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两边都有“文档”。文档**怎么排、长什么样** → 产品标准；开发时**要写哪几份** → 过程标准。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "质量的两个定义",
+      "en": "definitions of software quality",
+      "pages": "27",
+      "level": "should",
+      "gist": "一个说**符合要求和需要**，一个说**一组特征**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "IEEE 610",
+              "name": "看符合到什么程度",
+              "zh": "系统、部件、过程，有多**符合要求**，多**符合用户的需要**。",
+              "en": "Quality is **the degree to which** something **meets** the requirements and the **user needs**."
+            },
+            {
+              "term": "ISO/IEC 9126",
+              "name": "看一组特征",
+              "zh": "用**一组特征**来描述和评价质量，特征还能再分成**子特征**。",
+              "en": "Quality is **a set of characteristics**, and each can be split into **sub-characteristics**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **degree** 选 IEEE 610；看到 **set of characteristics** 选 ISO/IEC 9126。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "ISO 9001 是什么",
+      "en": "ISO 9001 standards framework",
+      "pages": "28",
+      "level": "should",
+      "gist": "一套国际标准，教**组织**怎么建立**质量管理体系**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "可以用来搭**质量管理体系**。",
+              "en": "It is a basis for **quality management systems**."
+            },
+            {
+              "zh": "设计、开发、维护产品的**组织**都能用，**软件也行**。",
+              "en": "It is for **organizations** that make products, **including software**."
+            },
+            {
+              "zh": "它是一个**框架**：讲通用的原则和过程。",
+              "en": "It is a **standards framework** with **general quality principles**."
+            },
+            {
+              "zh": "组织自己的标准和步骤，写进**质量手册**。",
+              "en": "Standards and procedures go into a **quality manual**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**ISO 9001** 管**组织怎么做事**；**ISO/IEC 9126** 描述**软件的特征**。看到 9001 别选“软件特征”。"
+        }
+      ]
+    },
+    {
+      "id": "n24",
+      "title": "ISO 9001 的核心过程",
+      "en": "ISO 9001 core processes",
+      "pages": "29",
+      "level": "must",
+      "basis": "图里有老师标的绿字",
+      "recall": {
+        "ask": "ISO 9001 的核心过程分哪两组？怎么认？",
+        "zh": "**产品交付过程**：做出并交付产品。**支持过程**：帮着管好交付，**不直接做产品**，名字都带 management。",
+        "keys": [
+          {
+            "zh": "“交付”那一组",
+            "en": "product delivery",
+            "alt": [
+              "delivery",
+              "product delivery processes"
+            ]
+          },
+          {
+            "zh": "“支持”那一组",
+            "en": "supporting",
+            "alt": [
+              "supporting processes"
+            ]
+          }
+        ]
+      },
+      "gist": "一组**做出产品**，一组**在旁边支持**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Product delivery processes",
+              "zh": "产品交付过程：5 个",
+              "items": [
+                {
+                  "term": "Business acquisition",
+                  "name": "接到生意"
+                },
+                {
+                  "term": "Design and development",
+                  "name": "设计和开发"
+                },
+                {
+                  "term": "Test",
+                  "name": "测试"
+                },
+                {
+                  "term": "Production and delivery",
+                  "name": "生产和交付"
+                },
+                {
+                  "term": "Service and support",
+                  "name": "服务和支持"
+                }
+              ]
+            },
+            {
+              "en": "Supporting processes",
+              "zh": "支持过程：4 个",
+              "items": [
+                {
+                  "term": "Business management",
+                  "name": "业务管理"
+                },
+                {
+                  "term": "Supplier management",
+                  "name": "供应商管理"
+                },
+                {
+                  "term": "Inventory management",
+                  "name": "库存管理"
+                },
+                {
+                  "term": "Configuration management",
+                  "name": "配置管理"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "4 个支持过程的名字，后面都是 **management**。**Service and support** 有 support 这个字，却是**产品交付**那边的。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "software quality management",
+      "abbr": "SQM",
+      "forms": [
+        "quality management",
+        "SQM"
+      ],
+      "zh": "软件质量管理：保证软件适合用",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "organizational level",
+      "zh": "组织层面：整个公司"
+    },
+    {
+      "id": "t03",
+      "en": "project level",
+      "zh": "项目层面：一个项目"
+    },
+    {
+      "id": "t04",
+      "en": "quality goal",
+      "zh": "质量目标",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "common framework",
+      "zh": "共同的框架"
+    },
+    {
+      "id": "t06",
+      "en": "standards framework",
+      "zh": "一套标准的框架"
+    },
+    {
+      "id": "t07",
+      "en": "quality team",
+      "zh": "质量团队：专门查质量的人"
+    },
+    {
+      "id": "t08",
+      "en": "independent check",
+      "forms": [
+        "independent"
+      ],
+      "zh": "独立的检查",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "objective view",
+      "zh": "客观的看法",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "bias",
+      "zh": "偏向、偏心",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "standards and procedures",
+      "zh": "标准和步骤"
+    },
+    {
+      "id": "t12",
+      "en": "quality review report",
+      "zh": "质量检查报告"
+    },
+    {
+      "id": "t13",
+      "en": "quality activity",
+      "forms": [
+        "quality activities"
+      ],
+      "zh": "质量活动"
+    },
+    {
+      "id": "t14",
+      "en": "quality attribute",
+      "zh": "质量属性：快、稳、好改这些",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "succinct",
+      "zh": "短而清楚的",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "process description",
+      "zh": "过程说明"
+    },
+    {
+      "id": "t17",
+      "en": "quality documentation",
+      "zh": "质量文档"
+    },
+    {
+      "id": "t18",
+      "en": "quality culture",
+      "zh": "质量文化：大家都在意质量",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "fitness for purpose",
+      "zh": "适不适合用",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "reusability",
+      "zh": "可复用性：能不能拿去再用",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "inconsistent",
+      "zh": "自相矛盾的",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "non-functional characteristic",
+      "zh": "非功能特征：快不快、稳不稳",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "work around",
+      "zh": "想办法绕过去",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "tolerate",
+      "zh": "忍受",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "unreliable",
+      "zh": "不可靠的",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "process-based",
+      "forms": [
+        "process-based quality"
+      ],
+      "zh": "基于过程的：靠过程保证质量",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "standardize",
+      "forms": [
+        "standardise",
+        "standardized"
+      ],
+      "zh": "定成标准",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "improve process",
+      "forms": [
+        "improve the process"
+      ],
+      "zh": "改进过程",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "creative process",
+      "zh": "创作的过程",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "novelty",
+      "zh": "新奇、没人做过",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "external factor",
+      "zh": "外部因素",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "commercial pressure",
+      "zh": "赶着卖的压力",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "software quality planning",
+      "forms": [
+        "quality planning"
+      ],
+      "zh": "软件质量计划：选标准、定目标",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "software quality assurance",
+      "abbr": "SQA",
+      "forms": [
+        "quality assurance",
+        "SQA"
+      ],
+      "zh": "软件质量保证：看过程合不合适",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "software quality control",
+      "abbr": "SQC",
+      "forms": [
+        "quality control",
+        "SQC"
+      ],
+      "zh": "软件质量控制：拿具体的东西来查",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "software process improvement",
+      "abbr": "SPI",
+      "forms": [
+        "process improvement",
+        "SPI"
+      ],
+      "zh": "软件过程改进",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "artifact",
+      "zh": "做出来的一件东西：文档、程序",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "intermediate",
+      "forms": [
+        "intermediate work product",
+        "intermediate product"
+      ],
+      "zh": "中间的、半成品的",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "adequacy",
+      "zh": "够不够好、合不合适",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "evidence",
+      "zh": "证据",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "SQA plan",
+      "zh": "SQA 计划：用什么标准、怎么查"
+    },
+    {
+      "id": "t42",
+      "en": "convention",
+      "zh": "大家约定好的写法"
+    },
+    {
+      "id": "t43",
+      "en": "statistical technique",
+      "zh": "统计办法"
+    },
+    {
+      "id": "t44",
+      "en": "problem reporting",
+      "zh": "报告问题"
+    },
+    {
+      "id": "t45",
+      "en": "analytical task",
+      "forms": [
+        "analytical"
+      ],
+      "zh": "分析类任务：拿东西来查",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "constructive task",
+      "forms": [
+        "constructive"
+      ],
+      "zh": "建设类任务：开发时先保证",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "conformity",
+      "zh": "符合的程度",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "technical and organizational means",
+      "zh": "技术上和组织上的办法"
+    },
+    {
+      "id": "t49",
+      "en": "good practice",
+      "zh": "好习惯、好做法"
+    },
+    {
+      "id": "t50",
+      "en": "check-in",
+      "forms": [
+        "check in",
+        "checked in"
+      ],
+      "zh": "把代码提交进系统",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "break the build",
+      "zh": "把整个系统弄坏",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "code review",
+      "zh": "代码检查",
+      "spell": true
+    },
+    {
+      "id": "t53",
+      "en": "pair programming",
+      "zh": "结对编程：两个人一起写",
+      "spell": true
+    },
+    {
+      "id": "t54",
+      "en": "formal inspection",
+      "zh": "正式审查",
+      "spell": true
+    },
+    {
+      "id": "t55",
+      "en": "mutual misunderstanding",
+      "forms": [
+        "mutual"
+      ],
+      "zh": "一起想错",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "pair reputation",
+      "forms": [
+        "reputation"
+      ],
+      "zh": "怕拖慢进度、丢面子",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "working relationship",
+      "zh": "一起做事的关系",
+      "spell": true
+    },
+    {
+      "id": "t58",
+      "en": "product standard",
+      "zh": "产品标准：该长什么样",
+      "spell": true
+    },
+    {
+      "id": "t59",
+      "en": "process standard",
+      "zh": "过程标准：该怎么做",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "coding standard",
+      "zh": "编码标准：代码怎么写",
+      "spell": true
+    },
+    {
+      "id": "t61",
+      "en": "comment header",
+      "zh": "程序开头的注释"
+    },
+    {
+      "id": "t62",
+      "en": "documentation standard",
+      "zh": "文档标准"
+    },
+    {
+      "id": "t63",
+      "en": "support tool",
+      "zh": "辅助用的工具"
+    },
+    {
+      "id": "t64",
+      "en": "ISO 9001",
+      "zh": "教组织管质量的国际标准",
+      "spell": true
+    },
+    {
+      "id": "t65",
+      "en": "ISO 9126",
+      "forms": [
+        "ISO/IEC 9126"
+      ],
+      "zh": "描述软件质量特征的标准",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "IEEE 610",
+      "zh": "一个词汇标准：质量看符合的程度"
+    },
+    {
+      "id": "t67",
+      "en": "sub-characteristic",
+      "zh": "子特征",
+      "spell": true
+    },
+    {
+      "id": "t68",
+      "en": "quality management system",
+      "zh": "质量管理体系",
+      "spell": true
+    },
+    {
+      "id": "t69",
+      "en": "quality manual",
+      "zh": "质量手册",
+      "spell": true
+    },
+    {
+      "id": "t70",
+      "en": "product delivery process",
+      "forms": [
+        "product delivery processes",
+        "product delivery"
+      ],
+      "zh": "产品交付过程",
+      "spell": true
+    },
+    {
+      "id": "t71",
+      "en": "supporting process",
+      "forms": [
+        "supporting processes"
+      ],
+      "zh": "支持过程：不直接做产品",
+      "spell": true
+    },
+    {
+      "id": "t72",
+      "en": "business acquisition",
+      "zh": "接到生意",
+      "spell": true
+    },
+    {
+      "id": "t73",
+      "en": "supplier management",
+      "zh": "供应商管理",
+      "spell": true
+    },
+    {
+      "id": "t74",
+      "en": "inventory management",
+      "zh": "库存管理",
+      "spell": true
+    },
+    {
+      "id": "t75",
+      "en": "business management",
+      "zh": "业务管理",
+      "spell": true
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "meet the specification",
+      "forms": [
+        "meeting the specification"
+      ],
+      "zh": "符合规格"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "answer",
+      "forms": [
+        "answers"
+      ],
+      "zh": "答案；回答"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "continue",
+      "zh": "接着做"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "criticize",
+      "forms": [
+        "criticise"
+      ],
+      "zh": "批评"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "reluctant",
+      "zh": "不太愿意的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "deep",
+      "forms": [
+        "deeply"
+      ],
+      "zh": "深的"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "easily",
+      "forms": [
+        "easy"
+      ],
+      "zh": "容易地"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "efficiently",
+      "zh": "又快又省地"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "fast",
+      "zh": "快"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "format",
+      "zh": "格式"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "fixed format",
+      "zh": "固定的格式"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "friend",
+      "zh": "朋友"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "guide",
+      "zh": "指南"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "in a hurry",
+      "forms": [
+        "hurry"
+      ],
+      "zh": "很急"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "hurt",
+      "zh": "伤心；受伤"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "team leader",
+      "forms": [
+        "leader"
+      ],
+      "zh": "组长"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "older",
+      "zh": "旧一些的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "partner",
+      "zh": "搭档"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "phrase",
+      "zh": "短语"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "sentence",
+      "zh": "句子"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "complete the sentence",
+      "zh": "把句子填完整"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "skip",
+      "zh": "跳过、省掉"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "strange",
+      "zh": "奇怪的"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "sure",
+      "zh": "肯定的"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "teammate",
+      "zh": "组员"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "throughout",
+      "zh": "从头到尾"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "wasted",
+      "forms": [
+        "waste"
+      ],
+      "zh": "浪费掉的"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "weakness",
+      "forms": [
+        "weaknesses"
+      ],
+      "zh": "弱点"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "achieve",
+      "zh": "达到、做到"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "concerned with",
+      "zh": "关心、管的是"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "constantly",
+      "zh": "一直、不停地"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "degree",
+      "zh": "程度"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "desired",
+      "zh": "想要的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "someone else",
+      "zh": "别人"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "independence",
+      "zh": "独立"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "monitored",
+      "zh": "被盯着的"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "principle",
+      "zh": "原则"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "reinforce",
+      "zh": "让它更牢固"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "reliably",
+      "zh": "可靠地、稳稳地"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "responsible",
+      "zh": "负责的"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "verify",
+      "zh": "验证"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "reviewed",
+      "zh": "检查过的"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "listing",
+      "zh": "列出来"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "What does software quality management mainly make sure of?",
+        "zh": "软件质量管理主要保证什么？"
+      },
+      "options": [
+        {
+          "en": "The software is fit for purpose.",
+          "zh": "软件适合它的用途。",
+          "why": "对。**fit for purpose**：满足用户的需要。"
+        },
+        {
+          "en": "The software has as many functions as possible.",
+          "zh": "软件的功能越多越好。",
+          "why": "功能多，不等于适合用。"
+        },
+        {
+          "en": "The software is written in the newest language.",
+          "zh": "软件用最新的语言写。",
+          "why": "用什么语言，和这个定义没关系。"
+        },
+        {
+          "en": "The software is cheaper than other products.",
+          "zh": "软件比别的产品便宜。",
+          "why": "课件说的是**不超预算**，不是卖得便宜。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**SQM → fit for purpose**，还要按时、不超预算。",
+      "pages": "5",
+      "topic": "SQM 的定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "A clinic system works well, but it was delivered one year late. How does quality management see this?",
+            "zh": "一个诊所系统很好用，可是晚了一年才交。从质量管理来看，这算什么？"
+          },
+          "options": [
+            {
+              "en": "It is a problem, because time matters too.",
+              "zh": "有问题，因为时间也算。",
+              "why": "对。**on time** 也是质量管理要顾的。"
+            },
+            {
+              "en": "It is fine, because the system works well.",
+              "zh": "没事，因为系统好用。",
+              "why": "只看了一半。**按时、不超预算**也要顾。"
+            },
+            {
+              "en": "It is fine, because clinics are never in a hurry.",
+              "zh": "没事，因为诊所从来不急。",
+              "why": "课件没有这么说。never 要小心。"
+            },
+            {
+              "en": "It is a problem only if the users find a bug.",
+              "zh": "用户发现 bug 才算有问题。",
+              "why": "质量不只是没有 bug。"
+            }
+          ],
+          "answer": 0,
+          "explain": "好用、可靠，还要 **on time** 和 **within budget**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "A company writes one set of standards that all its projects must use. Which level of quality management is this?",
+        "zh": "一家公司写了一套标准，所有项目都要用。这是质量管理的哪个层面？"
+      },
+      "options": [
+        {
+          "en": "The organizational level",
+          "zh": "组织层面",
+          "why": "对。给**整个公司**定过程和标准。"
+        },
+        {
+          "en": "The project level",
+          "zh": "项目层面",
+          "why": "项目层面是**照着用**，不是给大家定标准。"
+        },
+        {
+          "en": "The component level",
+          "zh": "部件层面",
+          "why": "质量管理没有分这一层。"
+        },
+        {
+          "en": "The user level",
+          "zh": "用户层面",
+          "why": "质量管理没有分这一层。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**给所有项目定标准** → organizational level。",
+      "pages": "6",
+      "topic": "两个层面",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is done at the PROJECT level?",
+            "zh": "下面哪一件是在“项目”层面做的？"
+          },
+          "options": [
+            {
+              "en": "Writing a quality plan",
+              "zh": "写质量计划",
+              "why": "对。**每个项目**写自己的质量计划。"
+            },
+            {
+              "en": "Setting standards for the whole company",
+              "zh": "给全公司定标准",
+              "why": "这是**组织**层面。"
+            },
+            {
+              "en": "Giving all projects a common framework",
+              "zh": "给所有项目一个共同的框架",
+              "why": "这是**组织**层面。"
+            },
+            {
+              "en": "Changing the standards of other companies",
+              "zh": "改别的公司的标准",
+              "why": "课件没有这一项。"
+            }
+          ],
+          "answer": 0,
+          "explain": "项目层面：**照着用、查有没有照做、写 quality plan**。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "Why should the quality team be separate from the development team?",
+        "zh": "质量团队为什么要和开发团队分开？"
+      },
+      "options": [
+        {
+          "en": "To take an objective view",
+          "zh": "为了看得客观",
+          "why": "对。**objective view**，不带偏向。"
+        },
+        {
+          "en": "To write the code faster than the developers",
+          "zh": "为了比开发的人写得更快",
+          "why": "质量团队不是来写代码的。"
+        },
+        {
+          "en": "To let the developers skip all their own tests",
+          "zh": "让开发的人不用自己测试",
+          "why": "课件没有这么说。all 要小心。"
+        },
+        {
+          "en": "To keep problems secret from management",
+          "zh": "不让管理层知道有问题",
+          "why": "反了：他们要**汇报**质量。"
+        }
+      ],
+      "answer": 0,
+      "explain": "分开 → **objective view**、**without development bias**。",
+      "pages": "7",
+      "topic": "质量团队"
+    },
+    {
+      "id": "q04",
+      "note": "n04",
+      "stem": {
+        "en": "When do quality activities take place in a project?",
+        "zh": "项目里，质量活动什么时候做？"
+      },
+      "options": [
+        {
+          "en": "At each stage of development",
+          "zh": "开发的每一个阶段",
+          "why": "对。和开发**同时走**（in parallel）。"
+        },
+        {
+          "en": "Only after the software has been released",
+          "zh": "只在软件发布以后",
+          "why": "太晚了。每一站的东西都要查。"
+        },
+        {
+          "en": "Only before the requirements are written",
+          "zh": "只在写需求以前",
+          "why": "那时只有标准和计划，后面还要一直查。"
+        },
+        {
+          "en": "Only when a customer reports a problem",
+          "zh": "只在客户说有问题的时候",
+          "why": "不是等出事才查。"
+        }
+      ],
+      "answer": 0,
+      "explain": "质量管理和开发**并行**：需求、设计、实现、测试、发布，站站都查。",
+      "trap": "三个错的选项都有 **only**。质量活动不是只做一次。",
+      "pages": "8",
+      "topic": "和开发并行",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the quality management process, which output comes FIRST?",
+            "zh": "质量管理的过程里，哪一样产出“最先”有？"
+          },
+          "options": [
+            {
+              "en": "Standards and procedures",
+              "zh": "标准和步骤",
+              "why": "对。先有**标准**，才知道照什么查。"
+            },
+            {
+              "en": "The quality plan",
+              "zh": "质量计划",
+              "why": "它是**第二个**：照着标准来写。"
+            },
+            {
+              "en": "Quality review reports",
+              "zh": "质量检查报告",
+              "why": "要有东西可以查，才写得出报告。"
+            },
+            {
+              "en": "The final release",
+              "zh": "最后的发布版本",
+              "why": "这是**开发**那条线的产出。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**标准 → 质量计划 → 检查报告**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n05",
+      "stem": {
+        "en": "What should a good quality plan look like?",
+        "zh": "好的质量计划应该是什么样？"
+      },
+      "options": [
+        {
+          "en": "Short and clear, so that people read it",
+          "zh": "短而清楚，大家才会读",
+          "why": "对。写得太长，**没有人会读**。"
+        },
+        {
+          "en": "As long as possible, so that nothing is missed",
+          "zh": "越长越好，才不会漏",
+          "why": "反了。长文档多半没人读。"
+        },
+        {
+          "en": "Full of source code, so that developers trust it",
+          "zh": "放满源代码，开发的人才信",
+          "why": "质量计划里没有源代码。"
+        },
+        {
+          "en": "Secret, so that only the managers can see it",
+          "zh": "保密，只有经理能看",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**short and succinct**：短、直接。",
+      "pages": "9",
+      "topic": "质量计划",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which question does a quality plan answer?",
+            "zh": "质量计划回答哪一个问题？"
+          },
+          "options": [
+            {
+              "en": "How will quality be assessed?",
+              "zh": "质量怎么评？",
+              "why": "对。还有：想要什么质量、用哪些标准。"
+            },
+            {
+              "en": "How much will each developer be paid?",
+              "zh": "每个开发的人拿多少钱？",
+              "why": "这不是质量计划的事。"
+            },
+            {
+              "en": "How will the customer install the software?",
+              "zh": "客户怎么安装这个软件？",
+              "why": "这写在用户手册里。"
+            },
+            {
+              "en": "How many copies of the software will be sold?",
+              "zh": "软件会卖出多少份？",
+              "why": "这不是质量计划的事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "质量计划：**要什么质量、怎么评、用什么标准**。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n06",
+      "stem": {
+        "en": "Which of these is a section of a quality plan?",
+        "zh": "下面哪一个是质量计划书里的一部分？"
+      },
+      "options": [
+        {
+          "en": "Risks and risk management",
+          "zh": "风险和风险管理",
+          "why": "对。5 部分里的最后一个。"
+        },
+        {
+          "en": "Source code of the main program",
+          "zh": "主程序的源代码",
+          "why": "代码不放在计划里。"
+        },
+        {
+          "en": "Answers to the users' questions",
+          "zh": "对用户问题的回答",
+          "why": "这是客服或手册的事。"
+        },
+        {
+          "en": "A list of all the bugs that were fixed",
+          "zh": "修好的 bug 的清单",
+          "why": "写计划时，还没有这些。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**产品介绍、产品计划、过程说明、质量目标、风险**。",
+      "pages": "9",
+      "topic": "质量计划的结构"
+    },
+    {
+      "id": "q07",
+      "note": "n07",
+      "stem": {
+        "en": "Three people are building a small app. What should their quality management focus on?",
+        "zh": "三个人在做一个小应用。他们的质量管理，重点应该放在哪里？"
+      },
+      "options": [
+        {
+          "en": "Building a quality culture",
+          "zh": "养成质量文化",
+          "why": "对。小系统靠**文化**，文档少一些。"
+        },
+        {
+          "en": "Writing documents for every small step",
+          "zh": "每一小步都写文档",
+          "why": "小系统需要的文档**更少**。"
+        },
+        {
+          "en": "Hiring a large quality department",
+          "zh": "请一个很大的质量部门",
+          "why": "三个人的小项目用不着。"
+        },
+        {
+          "en": "Nothing, because small apps need no quality",
+          "zh": "不用管，小应用不需要质量",
+          "why": "文档少，**不等于**不管质量。"
+        }
+      ],
+      "answer": 0,
+      "explain": "小系统 → **less documentation + quality culture**。",
+      "pages": "10",
+      "topic": "系统大小",
+      "variants": [
+        {
+          "stem": {
+            "en": "A large system takes eight years to build, and many team members leave. Why is quality documentation useful here?",
+            "zh": "一个大系统要做八年，很多组员中途走了。质量文档在这里有什么用？"
+          },
+          "options": [
+            {
+              "en": "New members can continue the work.",
+              "zh": "新来的人能接着做。",
+              "why": "对。文档**记下进展**，换人也接得上。"
+            },
+            {
+              "en": "It makes the finished system run faster.",
+              "zh": "让做好的系统跑得更快。",
+              "why": "文档不影响速度。"
+            },
+            {
+              "en": "It stops the members from leaving the team.",
+              "zh": "让组员不会离开。",
+              "why": "文档留不住人，它是让**工作接得上**。"
+            },
+            {
+              "en": "The system no longer needs to be tested.",
+              "zh": "系统就不用测试了。",
+              "why": "文档不能代替测试。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**continuity**：团队换了人，开发还能接着走。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n08",
+      "stem": {
+        "en": "Which quality is mainly wanted by DEVELOPERS, not by customers?",
+        "zh": "哪一种质量主要是“开发的人”想要的，不是客户？"
+      },
+      "options": [
+        {
+          "en": "Maintainability",
+          "zh": "可维护性：好不好改",
+          "why": "对。改代码的是**开发的人**。"
+        },
+        {
+          "en": "Efficiency",
+          "zh": "效率：快不快",
+          "why": "用的人才在意快不快，这是**客户**要的。"
+        },
+        {
+          "en": "Reliability",
+          "zh": "可靠性：会不会坏",
+          "why": "这是**客户**要的。"
+        },
+        {
+          "en": "Fast response time",
+          "zh": "反应快",
+          "why": "这属于 efficiency，是**客户**要的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "客户：**efficiency、reliability**。开发的人：**maintainability、reusability**。",
+      "pages": "11",
+      "topic": "符合规格的问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is it not enough to say that quality means meeting the specification?",
+            "zh": "为什么只说“质量就是符合规格”是不够的？"
+          },
+          "options": [
+            {
+              "en": "The specification may be incomplete.",
+              "zh": "规格可能不完整。",
+              "why": "对。规格**不全、自相矛盾**很常见。"
+            },
+            {
+              "en": "Customers never have any requirements.",
+              "zh": "客户从来没有要求。",
+              "why": "错。never 太绝对，客户当然有要求。"
+            },
+            {
+              "en": "Developers are not allowed to read the specification.",
+              "zh": "开发的人不可以看规格。",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "Software can be built only without a specification.",
+              "zh": "没有规格才做得出软件。",
+              "why": "错。only 太绝对。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**incomplete / inconsistent**，还有些要求写不清楚。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n09",
+      "stem": {
+        "en": "Which question does NOT help us to decide whether software is fit for purpose?",
+        "zh": "哪一个问题，“不能”帮我们判断软件适不适合用？"
+      },
+      "options": [
+        {
+          "en": "Is it more expensive than other software?",
+          "zh": "它比别的软件贵吗？",
+          "why": "对。6 个问题里**没有价钱**。"
+        },
+        {
+          "en": "Has it been tested well?",
+          "zh": "它好好测过了吗？",
+          "why": "这是其中一个。"
+        },
+        {
+          "en": "Is it dependable enough to be used?",
+          "zh": "它够不够可靠，能不能拿去用？",
+          "why": "这是其中一个。"
+        },
+        {
+          "en": "Did the programmers follow the coding standards?",
+          "zh": "写程序的人有没有守编码标准？",
+          "why": "这也是其中一个，容易以为不算。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**测过、可靠、够快、好用、结构清楚、守标准**，没有价钱。",
+      "trap": "题目问的是 **NOT**：先找出是的三个。",
+      "pages": "12",
+      "topic": "适不适合用"
+    },
+    {
+      "id": "q10",
+      "note": "n10",
+      "stem": {
+        "en": "Which problem do users accept most easily?",
+        "zh": "哪一种问题，用户最容易接受？"
+      },
+      "options": [
+        {
+          "en": "One function is missing.",
+          "zh": "少了一个功能。",
+          "why": "对。用户会**想办法绕过去**。"
+        },
+        {
+          "en": "The software is very slow.",
+          "zh": "软件很慢。",
+          "why": "**太慢**，用户忍不了。"
+        },
+        {
+          "en": "The software often stops working.",
+          "zh": "软件常常停掉。",
+          "why": "**不可靠**，用户忍不了。"
+        },
+        {
+          "en": "The software gives different results every day.",
+          "zh": "软件每天给的结果都不一样。",
+          "why": "这也是**不可靠**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "缺功能可以 **work around**；慢和不可靠 **cannot tolerate**。",
+      "trap": "直觉会觉得“缺功能”最严重，所以不敢选它。",
+      "pages": "13",
+      "topic": "非功能特征",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does a user's opinion of software quality mostly depend on?",
+            "zh": "用户觉得软件质量好不好，主要看什么？"
+          },
+          "options": [
+            {
+              "en": "Its non-functional characteristics",
+              "zh": "它的非功能特征",
+              "why": "对。比如快不快、稳不稳。"
+            },
+            {
+              "en": "The number of functions that it has",
+              "zh": "它有多少个功能",
+              "why": "功能少一点，用户能绕过去。"
+            },
+            {
+              "en": "The size of the source code",
+              "zh": "源代码有多大",
+              "why": "用户看不到代码。"
+            },
+            {
+              "en": "The number of developers in the team",
+              "zh": "团队有几个开发的人",
+              "why": "用户不在意这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "主观的质量 → **non-functional characteristics**。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n11",
+      "stem": {
+        "en": "A team follows the process-based approach. It assesses its product and finds the quality is not good enough. What is the next step?",
+        "zh": "一个团队用基于过程的办法。评了产品，发现质量不够好。下一步做什么？"
+      },
+      "options": [
+        {
+          "en": "Improve the process",
+          "zh": "改进过程",
+          "why": "对。先改**过程**，再回去做产品。"
+        },
+        {
+          "en": "Standardize the process",
+          "zh": "把过程定成标准",
+          "why": "质量**行**了才走这一步。"
+        },
+        {
+          "en": "Define a new product",
+          "zh": "重新定一个产品",
+          "why": "图里没有这一步。"
+        },
+        {
+          "en": "Release the product to the users",
+          "zh": "把产品发布给用户",
+          "why": "质量还不行，而且图里没有这一步。"
+        }
+      ],
+      "answer": 0,
+      "explain": "No → **improve process** → develop product。Yes → **standardize process**。",
+      "trap": "直觉会想“去改产品”。这个办法改的是**过程**。",
+      "pages": "14",
+      "topic": "流程图",
+      "variants": [
+        {
+          "stem": {
+            "en": "The process has just been improved. Which step follows?",
+            "zh": "过程刚刚改进好。接着是哪一步？"
+          },
+          "options": [
+            {
+              "en": "Develop the product",
+              "zh": "做产品",
+              "why": "对。箭头回到**做产品**。"
+            },
+            {
+              "en": "Define the process",
+              "zh": "定过程",
+              "why": "不用从头再来，箭头不回到这里。"
+            },
+            {
+              "en": "Standardize the process",
+              "zh": "把过程定成标准",
+              "why": "还没评，不知道行不行。"
+            },
+            {
+              "en": "Assess the quality of the product",
+              "zh": "评产品的质量",
+              "why": "要先**再做一次**，才有东西评。"
+            }
+          ],
+          "answer": 0,
+          "explain": "improve process → **develop product** → 再评。"
+        },
+        {
+          "stem": {
+            "en": "The quality of the product is OK. What does the team do with the process?",
+            "zh": "产品的质量行了。团队对这个过程做什么？"
+          },
+          "options": [
+            {
+              "en": "Standardize it",
+              "zh": "把它定成标准",
+              "why": "对。好用的过程，**以后都照着做**。"
+            },
+            {
+              "en": "Improve it",
+              "zh": "改进它",
+              "why": "这是质量**不行**时走的。"
+            },
+            {
+              "en": "Define it again",
+              "zh": "重新定一次",
+              "why": "图里没有这样走。"
+            },
+            {
+              "en": "Stop using it",
+              "zh": "不再用它",
+              "why": "反了，好用当然要留下来。"
+            }
+          ],
+          "answer": 0,
+          "explain": "Yes → **standardize process**。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n12",
+      "stem": {
+        "en": "A team followed a very good process, but the product is still poor. Which reason is possible?",
+        "zh": "团队照着很好的过程做，产品还是不好。哪一个原因说得通？"
+      },
+      "options": [
+        {
+          "en": "There was pressure to release it early.",
+          "zh": "有人催着早点发布。",
+          "why": "对。**赶着上市**是外部因素，用什么过程都会受影响。"
+        },
+        {
+          "en": "A good process always gives a bad product.",
+          "zh": "好的过程一定做出坏的产品。",
+          "why": "错。always 太绝对。"
+        },
+        {
+          "en": "The developers had too much experience.",
+          "zh": "开发的人经验太多。",
+          "why": "经验多只会有帮助。"
+        },
+        {
+          "en": "Software design does not depend on people.",
+          "zh": "软件设计和人没有关系。",
+          "why": "反了：设计是**创作**，很看人。"
+        }
+      ],
+      "answer": 0,
+      "explain": "影响质量的不只是过程：**个人本事、东西太新、赶着上市**。",
+      "pages": "14–15",
+      "topic": "过程和产品",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why do the skills of each person matter so much in software development?",
+            "zh": "软件开发里，每个人的本事为什么这么重要？"
+          },
+          "options": [
+            {
+              "en": "Design is a creative process.",
+              "zh": "设计是创作的过程。",
+              "why": "对。创作就很看**人的技术和经验**。"
+            },
+            {
+              "en": "Developers always work alone.",
+              "zh": "开发的人总是一个人做。",
+              "why": "错。always 太绝对，软件多半是团队做的。"
+            },
+            {
+              "en": "A process can never be written down.",
+              "zh": "过程永远写不下来。",
+              "why": "错。过程可以写下来，ISO 9001 就要求写。"
+            },
+            {
+              "en": "Skilled people do not need any process.",
+              "zh": "有本事的人不需要过程。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**creative process** → skills and experience 影响大。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "note": "n13",
+      "stem": {
+        "en": "Someone checks a design document to see whether it follows the project's standards. Which activity is this?",
+        "zh": "有人检查一份设计文档，看它有没有照项目的标准写。这是哪一类活动？"
+      },
+      "options": [
+        {
+          "en": "Software quality control (SQC)",
+          "zh": "软件质量控制（SQC）",
+          "why": "对。查的是**一件具体的东西**。"
+        },
+        {
+          "en": "Software quality assurance (SQA)",
+          "zh": "软件质量保证（SQA）",
+          "why": "SQA 看的是**过程**合不合适，不是一份文档。"
+        },
+        {
+          "en": "Software quality planning",
+          "zh": "软件质量计划",
+          "why": "计划是**选**标准、定目标，还没开始查。"
+        },
+        {
+          "en": "Software process improvement (SPI)",
+          "zh": "软件过程改进（SPI）",
+          "why": "这里没有要改进过程。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**SQC 查东西**，**SQA 看过程**。",
+      "trap": "看题目里被检查的是什么：一份文档、一个程序 → SQC；一套做法 → SQA。",
+      "pages": "16",
+      "topic": "4 类活动",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team chooses its quality standards and sets its quality goals. Which activity is this?",
+            "zh": "团队在选质量标准、定质量目标。这是哪一类活动？"
+          },
+          "options": [
+            {
+              "en": "Software quality planning",
+              "zh": "软件质量计划",
+              "why": "对。**选标准、定目标、估力气**。"
+            },
+            {
+              "en": "Software quality control (SQC)",
+              "zh": "软件质量控制（SQC）",
+              "why": "SQC 是拿东西来查。"
+            },
+            {
+              "en": "Software quality assurance (SQA)",
+              "zh": "软件质量保证（SQA）",
+              "why": "SQA 是看过程合不合适。"
+            },
+            {
+              "en": "Software process improvement (SPI)",
+              "zh": "软件过程改进（SPI）",
+              "why": "还没有过程可以改进。"
+            }
+          ],
+          "answer": 0,
+          "explain": "选标准、定目标 → **planning**。"
+        },
+        {
+          "stem": {
+            "en": "After three projects, a company changes the way it works so that less time is wasted. Which activity is this?",
+            "zh": "做完三个项目以后，公司改了做事的办法，少浪费时间。这是哪一类活动？"
+          },
+          "options": [
+            {
+              "en": "Software process improvement (SPI)",
+              "zh": "软件过程改进（SPI）",
+              "why": "对。让过程**更有效、更省力**。"
+            },
+            {
+              "en": "Software quality control (SQC)",
+              "zh": "软件质量控制（SQC）",
+              "why": "没有在查某一件东西。"
+            },
+            {
+              "en": "Software quality planning",
+              "zh": "软件质量计划",
+              "why": "不是在选标准、定目标。"
+            },
+            {
+              "en": "Software testing",
+              "zh": "软件测试",
+              "why": "没有在运行软件找错。"
+            }
+          ],
+          "answer": 0,
+          "explain": "改做事的办法 → **process improvement**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n14",
+      "stem": {
+        "en": "Which statement about software quality assurance (SQA) is correct?",
+        "zh": "关于软件质量保证（SQA），哪句话对？"
+      },
+      "options": [
+        {
+          "en": "It is not the same as testing.",
+          "zh": "它和测试不一样。",
+          "why": "对。课件第一句就这么说。"
+        },
+        {
+          "en": "It is another name for testing.",
+          "zh": "它是测试的另一个名字。",
+          "why": "最常见的误会。SQA 看的是**整套过程**。"
+        },
+        {
+          "en": "It looks only at the final product.",
+          "zh": "它只看最后的产品。",
+          "why": "错。**过程和产品**都看。only 要小心。"
+        },
+        {
+          "en": "It starts after the software is released.",
+          "zh": "软件发布以后才开始。",
+          "why": "错。开发的时候就在做。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**SQA is not testing**：看过程合不合适，拿出证据。",
+      "pages": "17",
+      "topic": "SQA 的定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does SQA mainly assess?",
+            "zh": "SQA 主要评估什么？"
+          },
+          "options": [
+            {
+              "en": "Whether the processes are adequate",
+              "zh": "过程够不够好",
+              "why": "对。**adequacy of processes**。"
+            },
+            {
+              "en": "Whether the developers type fast enough",
+              "zh": "开发的人打字够不够快",
+              "why": "这和质量保证没关系。"
+            },
+            {
+              "en": "Whether the software sells better than others",
+              "zh": "软件是不是卖得比别人好",
+              "why": "这是生意，不是质量保证。"
+            },
+            {
+              "en": "Whether every line of code has been executed",
+              "zh": "是不是每一行代码都运行过",
+              "why": "这是**测试**的覆盖率，SQA 不是测试。"
+            }
+          ],
+          "answer": 0,
+          "explain": "SQA → **过程**的 adequacy。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n15",
+      "stem": {
+        "en": "When should intermediate work products, such as a design, be evaluated?",
+        "zh": "设计这样的中间产出，应该什么时候评？"
+      },
+      "options": [
+        {
+          "en": "Throughout the process",
+          "zh": "整个过程里一直评",
+          "why": "对。**从头到尾**都在评。"
+        },
+        {
+          "en": "Only after the final delivery",
+          "zh": "只在最后交付以后",
+          "why": "太晚了。only 要小心。"
+        },
+        {
+          "en": "Only when the customer asks for it",
+          "zh": "客户要求了才评",
+          "why": "不是等人来要。"
+        },
+        {
+          "en": "Never, because they are not finished",
+          "zh": "不用评，因为还没做完",
+          "why": "错。半成品**也要**评。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**intermediate work products → throughout**。",
+      "pages": "18",
+      "topic": "过程质量和产品质量"
+    },
+    {
+      "id": "q16",
+      "note": "n16",
+      "stem": {
+        "en": "What can we find in an SQA plan?",
+        "zh": "SQA 计划里能看到什么？"
+      },
+      "options": [
+        {
+          "en": "How problems are reported",
+          "zh": "问题怎么报告",
+          "why": "对。还有怎么**纠正**。"
+        },
+        {
+          "en": "How much the customer pays each month",
+          "zh": "客户每个月付多少钱",
+          "why": "这写在合同里。"
+        },
+        {
+          "en": "How each function of the software is coded",
+          "zh": "每个功能的代码怎么写",
+          "why": "计划写的是**怎么查、怎么管**。"
+        },
+        {
+          "en": "How to win more customers next year",
+          "zh": "明年怎么多拉客户",
+          "why": "这是生意上的计划。"
+        }
+      ],
+      "answer": 0,
+      "explain": "标准、怎么查、度量、**报告问题和纠正**、工具、培训。",
+      "pages": "19",
+      "topic": "SQA 计划"
+    },
+    {
+      "id": "q17",
+      "note": "n17",
+      "stem": {
+        "en": "Before coding starts, a team leader trains everyone and gives them a coding guide, so that the requirements can be met. Which kind of SQA task is this?",
+        "zh": "写代码以前，组长给大家培训，发一份编码指南，好让软件做得到要求。这是哪一类 SQA 任务？"
+      },
+      "options": [
+        {
+          "en": "A constructive task",
+          "zh": "建设类任务",
+          "why": "对。**开发的时候**就先保证，属于“防”。"
+        },
+        {
+          "en": "An analytical task",
+          "zh": "分析类任务",
+          "why": "分析类是拿东西来**查**。现在还没有东西可以查。"
+        },
+        {
+          "en": "A maintenance task",
+          "zh": "维护任务",
+          "why": "SQA 的两类任务里没有这个。"
+        },
+        {
+          "en": "A management task",
+          "zh": "管理任务",
+          "why": "有 leader 就想到管理。两类任务里没有这个。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**一边做一边保证** → constructive；**做了再查** → analytical。",
+      "pages": "20",
+      "topic": "SQA 的两类任务",
+      "variants": [
+        {
+          "stem": {
+            "en": "Two people check whether a finished module conforms to its requirements. Which kind of SQA task is this?",
+            "zh": "两个人检查一个做好的模块合不合要求。这是哪一类 SQA 任务？"
+          },
+          "options": [
+            {
+              "en": "An analytical task",
+              "zh": "分析类任务",
+              "why": "对。**评估、验证**合不合要求。"
+            },
+            {
+              "en": "A constructive task",
+              "zh": "建设类任务",
+              "why": "建设类是在**开发时**先想办法保证。"
+            },
+            {
+              "en": "A planning task",
+              "zh": "计划任务",
+              "why": "SQA 的两类任务里没有这个。"
+            },
+            {
+              "en": "A delivery task",
+              "zh": "交付任务",
+              "why": "SQA 的两类任务里没有这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "evaluate / verify **conformity** → analytical。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n18",
+      "stem": {
+        "en": "Wei finds a mistake in code that Siti wrote. According to the shared good practices, what should Wei do?",
+        "zh": "Wei 在 Siti 写的代码里看到一个错。照那几条好习惯，Wei 该怎么做？"
+      },
+      "options": [
+        {
+          "en": "Fix it directly",
+          "zh": "直接改好",
+          "why": "对。**看到就修**。"
+        },
+        {
+          "en": "Send it back to Siti and wait",
+          "zh": "退回给 Siti，等着",
+          "why": "课件说**不用**退回给原来写的人。"
+        },
+        {
+          "en": "Leave it for the next release",
+          "zh": "留到下一次发布",
+          "why": "不要放着。"
+        },
+        {
+          "en": "Hide it, so that Siti is not hurt",
+          "zh": "藏起来，免得 Siti 难过",
+          "why": "藏起来，问题还在。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**Fix problems when you see them**：谁看到谁修。",
+      "trap": "“退回给原来写的人”听着有礼貌，但不是课件说的做法。",
+      "pages": "21",
+      "topic": "3 条好习惯",
+      "variants": [
+        {
+          "stem": {
+            "en": "Raj wants to check in his code. What should he do first?",
+            "zh": "Raj 想把代码提交进去。他要先做什么？"
+          },
+          "options": [
+            {
+              "en": "Ask his teammates to review it",
+              "zh": "请组员看一遍",
+              "why": "对。**check before check-in**。"
+            },
+            {
+              "en": "Ask the customer to buy it",
+              "zh": "请客户买下来",
+              "why": "和提交代码没关系。"
+            },
+            {
+              "en": "Delete the older version of the system",
+              "zh": "删掉系统的旧版本",
+              "why": "不要删。"
+            },
+            {
+              "en": "Wait until the whole project is finished",
+              "zh": "等整个项目做完",
+              "why": "不用等，查过就能提交。"
+            }
+          ],
+          "answer": 0,
+          "explain": "提交前先查，而且是**自己去找人**来查。"
+        },
+        {
+          "stem": {
+            "en": "What does “never break the build” ask a developer to do?",
+            "zh": "“别弄坏整个系统”是要开发的人做什么？"
+          },
+          "options": [
+            {
+              "en": "Test the changes with the whole system",
+              "zh": "把改动和整个系统一起测",
+              "why": "对。确定整个系统**还跑得起来**。"
+            },
+            {
+              "en": "Test only the lines that were changed",
+              "zh": "只测改过的那几行",
+              "why": "不够。别的地方可能被它弄坏。only 要小心。"
+            },
+            {
+              "en": "Never change code after the first release",
+              "zh": "第一次发布以后就不改代码",
+              "why": "不是不许改，是改了要**测**。"
+            },
+            {
+              "en": "Build the system only once a year",
+              "zh": "一年只构建一次系统",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "要对着 **whole system** 测。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n19",
+      "stem": {
+        "en": "What is a benefit of pair programming?",
+        "zh": "结对编程有什么好处？"
+      },
+      "options": [
+        {
+          "en": "Both people know the program deeply.",
+          "zh": "两个人都把程序懂得很透。",
+          "why": "对。**deep knowledge**。"
+        },
+        {
+          "en": "Only one person has to understand the program.",
+          "zh": "只要一个人懂程序就行。",
+          "why": "反了，**两个人**都要懂。"
+        },
+        {
+          "en": "The software no longer needs to be tested.",
+          "zh": "软件不用再测试了。",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "The two people never make the same mistake.",
+          "zh": "两个人从来不会犯同一个错。",
+          "why": "错。这正好是它的**弱点**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "一起写、一直有人看、**都懂得很透**。",
+      "pages": "22–23",
+      "topic": "结对编程",
+      "variants": [
+        {
+          "stem": {
+            "en": "How does pair programming compare with formal inspections?",
+            "zh": "结对编程和正式审查比，怎么样？"
+          },
+          "options": [
+            {
+              "en": "It can find bugs that they miss.",
+              "zh": "它能找到审查漏掉的 bug。",
+              "why": "对。因为两个人懂得**更透**。"
+            },
+            {
+              "en": "It can never find any bugs at all.",
+              "zh": "它从来找不到 bug。",
+              "why": "错。never 太绝对。"
+            },
+            {
+              "en": "It finds exactly the same bugs as they do.",
+              "zh": "它找到的 bug 和审查完全一样。",
+              "why": "不一样，它能找到**别的**。"
+            },
+            {
+              "en": "It can start only after an inspection has ended.",
+              "zh": "审查结束以后才能开始。",
+              "why": "它是**写代码的时候**就在做。"
+            }
+          ],
+          "answer": 0,
+          "explain": "审查很难懂得这么深，所以会漏掉一些。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n20",
+      "stem": {
+        "en": "Aina and Raj program as a pair. They both misread the same requirement, and talking about it made them more sure. Which weakness is this?",
+        "zh": "Aina 和 Raj 结对编程。两个人把同一条要求看错了，越讨论还越肯定。这是哪一个弱点？"
+      },
+      "options": [
+        {
+          "en": "Mutual misunderstandings",
+          "zh": "一起想错",
+          "why": "对。讨论反而**加强**了错误。"
+        },
+        {
+          "en": "Pair reputation",
+          "zh": "怕拖慢、丢面子",
+          "why": "那是怕**拖慢进度**，不去找错。"
+        },
+        {
+          "en": "Working relationships",
+          "zh": "太熟，不好意思说",
+          "why": "那是不愿**批评**搭档。"
+        },
+        {
+          "en": "Deep knowledge of the program",
+          "zh": "对程序懂得很透",
+          "why": "这是**好处**，不是弱点。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**同样的误会** → mutual misunderstandings。",
+      "pages": "24",
+      "topic": "结对编程的弱点",
+      "variants": [
+        {
+          "stem": {
+            "en": "A pair sees something strange in the code, but says nothing because looking for errors would slow the project down. Which weakness is this?",
+            "zh": "一对搭档看到代码有点怪，但没有说，因为找错会拖慢项目。这是哪一个弱点？"
+          },
+          "options": [
+            {
+              "en": "Pair reputation",
+              "zh": "怕拖慢、丢面子",
+              "why": "对。原因是**进度**。"
+            },
+            {
+              "en": "Working relationships",
+              "zh": "太熟，不好意思说",
+              "why": "原因要是**关系**才选它。"
+            },
+            {
+              "en": "Mutual misunderstandings",
+              "zh": "一起想错",
+              "why": "他们没有想错，是看到了不说。"
+            },
+            {
+              "en": "Lack of standards",
+              "zh": "没有标准",
+              "why": "不在 3 个弱点里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "怕 **slow down** → pair reputation。"
+        },
+        {
+          "stem": {
+            "en": "Siti sees her partner's mistake. They are good friends, so she does not want to criticize him. Which weakness is this?",
+            "zh": "Siti 看到搭档的错。两个人是好朋友，她不想批评他。这是哪一个弱点？"
+          },
+          "options": [
+            {
+              "en": "Working relationships",
+              "zh": "太熟，不好意思说",
+              "why": "对。原因是**关系**。"
+            },
+            {
+              "en": "Pair reputation",
+              "zh": "怕拖慢、丢面子",
+              "why": "原因要是**进度**才选它。"
+            },
+            {
+              "en": "Mutual misunderstandings",
+              "zh": "一起想错",
+              "why": "她看出来了，没有想错。"
+            },
+            {
+              "en": "Lack of experience",
+              "zh": "没有经验",
+              "why": "不在 3 个弱点里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**reluctant to criticize** → working relationships。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n21",
+      "stem": {
+        "en": "A rule says that every program must start with a comment in a fixed format. What kind of standard is this?",
+        "zh": "有一条规定：每个程序开头都要写一段固定格式的注释。这是哪种标准？"
+      },
+      "options": [
+        {
+          "en": "A product standard",
+          "zh": "产品标准",
+          "why": "对。说的是代码**长什么样**：编码标准。"
+        },
+        {
+          "en": "A process standard",
+          "zh": "过程标准",
+          "why": "过程标准说的是**怎么做**，不是做出来的东西长什么样。"
+        },
+        {
+          "en": "A business standard",
+          "zh": "业务标准",
+          "why": "课件只分产品和过程两种。"
+        },
+        {
+          "en": "A testing standard",
+          "zh": "测试标准",
+          "why": "课件只分产品和过程两种。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**coding standards**（注释怎么写）→ product standards。",
+      "pages": "26",
+      "topic": "两种标准",
+      "variants": [
+        {
+          "stem": {
+            "en": "What do process standards define?",
+            "zh": "过程标准规定什么？"
+          },
+          "options": [
+            {
+              "en": "How the product is developed",
+              "zh": "产品怎么做出来",
+              "why": "对。**how**。"
+            },
+            {
+              "en": "What the product should look like",
+              "zh": "产品该长什么样",
+              "why": "这是**产品标准**（what）。"
+            },
+            {
+              "en": "How much the product should cost",
+              "zh": "产品该花多少钱",
+              "why": "标准不管价钱。"
+            },
+            {
+              "en": "Who is allowed to buy the product",
+              "zh": "谁可以买产品",
+              "why": "标准不管这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "process → **how**；product → **what**。"
+        },
+        {
+          "stem": {
+            "en": "Which of these is a PROCESS standard?",
+            "zh": "下面哪一个是“过程”标准？"
+          },
+          "options": [
+            {
+              "en": "A list of documents that must be written",
+              "zh": "必须写哪些文档的清单",
+              "why": "对。规定开发时**要做什么**。"
+            },
+            {
+              "en": "The structure of a requirements document",
+              "zh": "需求文档的结构",
+              "why": "这是文档**长什么样** → 产品标准。"
+            },
+            {
+              "en": "The format of comments in the source code",
+              "zh": "源代码里注释的格式",
+              "why": "编码标准 → 产品标准。"
+            },
+            {
+              "en": "The language features that code may use, and may not use",
+              "zh": "代码能用、不能用哪些语言功能",
+              "why": "编码标准（语言怎么用）→ 产品标准。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**要写哪几份** → 过程；**长什么样** → 产品。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "note": "n22",
+      "stem": {
+        "en": "Which source describes quality as a set of characteristics that can be split into sub-characteristics?",
+        "zh": "哪一个把质量说成“一组特征，还能再分成子特征”？"
+      },
+      "options": [
+        {
+          "en": "ISO/IEC 9126",
+          "zh": "ISO/IEC 9126",
+          "why": "对。**一组特征**。"
+        },
+        {
+          "en": "IEEE 610",
+          "zh": "IEEE 610",
+          "why": "它说的是**符合的程度**（degree）。"
+        },
+        {
+          "en": "ISO 9001",
+          "zh": "ISO 9001",
+          "why": "它教组织怎么管质量，不描述软件特征。"
+        },
+        {
+          "en": "The SQA plan",
+          "zh": "SQA 计划",
+          "why": "这是一份计划，不是定义。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**set of characteristics** → ISO/IEC 9126；**degree** → IEEE 610。",
+      "pages": "27",
+      "topic": "两个定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which idea belongs to the IEEE 610 definition of quality?",
+            "zh": "哪一个说法属于 IEEE 610 的质量定义？"
+          },
+          "options": [
+            {
+              "en": "How well the system meets user needs",
+              "zh": "系统有多符合用户的需要",
+              "why": "对。看**符合到什么程度**。"
+            },
+            {
+              "en": "How many characteristics the software has",
+              "zh": "软件有几个特征",
+              "why": "特征是 **ISO/IEC 9126** 的说法。"
+            },
+            {
+              "en": "How large the organization has become",
+              "zh": "组织变得多大",
+              "why": "和质量的定义没关系。"
+            },
+            {
+              "en": "How many standards the team has written",
+              "zh": "团队写了多少标准",
+              "why": "和质量的定义没关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**degree**：要求和用户需要，符合了多少。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "note": "n23",
+      "stem": {
+        "en": "What is ISO 9001 used for?",
+        "zh": "ISO 9001 是用来做什么的？"
+      },
+      "options": [
+        {
+          "en": "Building quality management systems",
+          "zh": "建立质量管理体系",
+          "why": "对。给**组织**用的框架。"
+        },
+        {
+          "en": "Listing the six characteristics of software",
+          "zh": "列出软件的六个特征",
+          "why": "这是 **ISO/IEC 9126**。"
+        },
+        {
+          "en": "Testing software without any human help",
+          "zh": "不用人，自动测试软件",
+          "why": "它是标准，不是测试工具。"
+        },
+        {
+          "en": "Comparing the prices of software companies",
+          "zh": "比较软件公司的价钱",
+          "why": "和价钱没关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**9001 管组织怎么做事，9126 描述软件特征**。",
+      "trap": "两个号码长得像。看到 characteristics 就是 9126。",
+      "pages": "28",
+      "topic": "ISO 9001",
+      "variants": [
+        {
+          "stem": {
+            "en": "Under ISO 9001, where should an organization write its own standards and procedures?",
+            "zh": "照 ISO 9001，组织自己的标准和步骤要写在哪里？"
+          },
+          "options": [
+            {
+              "en": "In a quality manual",
+              "zh": "质量手册里",
+              "why": "对。**quality manual**。"
+            },
+            {
+              "en": "In the source code",
+              "zh": "源代码里",
+              "why": "代码里不写这些。"
+            },
+            {
+              "en": "In the user manual of each product",
+              "zh": "每个产品的用户手册里",
+              "why": "用户手册教人怎么用软件。都有 manual，别混。"
+            },
+            {
+              "en": "In the test report of each project",
+              "zh": "每个项目的测试报告里",
+              "why": "测试报告写的是测试结果。"
+            }
+          ],
+          "answer": 0,
+          "explain": "组织的标准和步骤 → **quality manual**。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "note": "n24",
+      "stem": {
+        "en": "Which of these is a SUPPORTING process in ISO 9001?",
+        "zh": "下面哪一个是 ISO 9001 里的“支持”过程？"
+      },
+      "options": [
+        {
+          "en": "Configuration management",
+          "zh": "配置管理",
+          "why": "对。名字带 **management** 的是支持过程。"
+        },
+        {
+          "en": "Service and support",
+          "zh": "服务和支持",
+          "why": "有 support 这个字，却是**产品交付**过程。"
+        },
+        {
+          "en": "Business acquisition",
+          "zh": "接到生意",
+          "why": "这是**产品交付**过程，从接生意开始。"
+        },
+        {
+          "en": "Design and development",
+          "zh": "设计和开发",
+          "why": "这是**产品交付**过程。"
+        }
+      ],
+      "answer": 0,
+      "explain": "支持过程 4 个：业务、供应商、库存、配置，都是 **… management**。",
+      "trap": "**Service and support** 是最大的坑：按字面联想就会选它。",
+      "pages": "29",
+      "topic": "核心过程",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is a PRODUCT DELIVERY process in ISO 9001?",
+            "zh": "下面哪一个是 ISO 9001 里的“产品交付”过程？"
+          },
+          "options": [
+            {
+              "en": "Service and support",
+              "zh": "服务和支持",
+              "why": "对。5 个产品交付过程里的最后一个。"
+            },
+            {
+              "en": "Supplier management",
+              "zh": "供应商管理",
+              "why": "带 **management** → 支持过程。"
+            },
+            {
+              "en": "Inventory management",
+              "zh": "库存管理",
+              "why": "带 **management** → 支持过程。"
+            },
+            {
+              "en": "Business management",
+              "zh": "业务管理",
+              "why": "带 **management** → 支持过程。别和 business acquisition 混。"
+            }
+          ],
+          "answer": 0,
+          "explain": "接生意、设计开发、测试、生产交付、**服务和支持**。"
+        },
+        {
+          "stem": {
+            "en": "What is true about supporting processes?",
+            "zh": "关于支持过程，哪句话对？"
+          },
+          "options": [
+            {
+              "en": "They do not directly make the product.",
+              "zh": "它们不直接做产品。",
+              "why": "对。它们是**让交付做得成、管得住**。"
+            },
+            {
+              "en": "They create the product and deliver it.",
+              "zh": "它们做出产品，再交付。",
+              "why": "这是**产品交付**过程。"
+            },
+            {
+              "en": "They are used only by small companies.",
+              "zh": "只有小公司用。",
+              "why": "课件没有这么说。only 要小心。"
+            },
+            {
+              "en": "They start after the product is retired.",
+              "zh": "产品退役以后才开始。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "绿字：支持过程**不直接**做出产品。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "gap",
+      "note": "n11",
+      "stem": {
+        "en": "Complete the sentence: when the quality is OK, the team will ______ the process, so that everyone works the same way.",
+        "zh": "填空：质量行了，团队就把这个过程“定成标准”，让大家都照着做。"
+      },
+      "answers": [
+        "standardize",
+        "standardise"
+      ],
+      "max": 1,
+      "explain": "**standardize**：定成标准。质量不行时才是 improve。",
+      "trap": "名词是 standard，动词是 standard**ize**。",
+      "pages": "14",
+      "topic": "流程图"
+    },
+    {
+      "id": "q26",
+      "type": "gap",
+      "note": "n01",
+      "stem": {
+        "en": "Complete the phrase: software that meets the needs of its users is fit for ______.",
+        "zh": "填空：满足用户需要的软件，就是“适合用途”的。"
+      },
+      "answers": [
+        "purpose"
+      ],
+      "max": 1,
+      "explain": "**fit for purpose**：适合它的用途。",
+      "trap": "拼写：pur-pose。",
+      "pages": "5",
+      "topic": "SQM 的定义"
+    }
+  ]
+}

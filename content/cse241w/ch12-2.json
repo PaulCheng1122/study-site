@@ -1,0 +1,3889 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "三种质量：看代码、看运行、看用户",
+      "en": "internal, external, quality in use",
+      "pages": "30",
+      "level": "must",
+      "basis": "图里有绿字 · 三个对照",
+      "recall": {
+        "ask": "内部质量、外部质量、使用质量，各看什么？",
+        "zh": "**内部**：代码的静态属性。**外部**：运行时的表现。**使用质量**：满足用户需要的程度。",
+        "keys": [
+          {
+            "zh": "看代码的",
+            "en": "internal",
+            "alt": [
+              "internal quality"
+            ]
+          },
+          {
+            "zh": "看运行表现的",
+            "en": "external",
+            "alt": [
+              "external quality"
+            ]
+          }
+        ]
+      },
+      "gist": "**内部**看代码，**外部**看运行，**使用质量**看用户。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Internal quality",
+              "name": "内部质量",
+              "zh": "代码**本身**的样子，不用运行就看得到。",
+              "en": "It is about the **static properties** of the **code**."
+            },
+            {
+              "term": "External quality",
+              "name": "外部质量",
+              "zh": "软件**跑起来**，表现怎么样。",
+              "en": "It is about the **behaviour** of the software when it is **executed**."
+            },
+            {
+              "term": "Quality in use",
+              "name": "使用质量",
+              "zh": "真的拿去用，**满足用户需要**到什么程度。",
+              "en": "It shows how far the software **meets the needs** of its **users**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "ISO/IEC 9126 分两个模型：**外部和内部质量**共用 6 个特征，**使用质量**有 4 个特征。"
+        },
+        {
+          "type": "trap",
+          "text": "**没运行** → internal；**运行了** → external；**用户拿去做事** → quality in use。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "使用质量：4 个特征",
+      "en": "quality in use characteristics",
+      "pages": "30–31",
+      "level": "must",
+      "basis": "列表 · 有哪 4 样",
+      "recall": {
+        "ask": "使用质量有哪 4 个特征？",
+        "zh": "**有效**（做得对）、**生产率**（花得少）、**安全**（风险小）、**满意**。",
+        "keys": [
+          {
+            "zh": "任务做得准确、完整",
+            "en": "effectiveness"
+          },
+          {
+            "zh": "时间、花费在限度内",
+            "en": "productivity"
+          }
+        ]
+      },
+      "gist": "**做得对、不费钱、不出事、用得满意**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Effectiveness",
+              "name": "有效：做得对",
+              "zh": "任务做得**准确**、**完整**。",
+              "en": "Users finish their tasks with enough **accuracy** and **completeness**."
+            },
+            {
+              "term": "Productivity",
+              "name": "生产率：不浪费",
+              "zh": "**时间、花费**在限度以内。",
+              "en": "Users finish their tasks within the limits of **time** and **cost**."
+            },
+            {
+              "term": "Safety",
+              "name": "安全：不出事",
+              "zh": "对**生命、健康、生意**的风险在限度以内。",
+              "en": "The **risk** to life, health or business stays within limits."
+            },
+            {
+              "term": "Satisfaction",
+              "name": "满意",
+              "zh": "用户**自己觉得**好不好，是主观的。",
+              "en": "It is the **subjective** feeling of the user, in the **context of use**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件两页写得不一样：第 30 页写 **Safety**，第 31 页写 **Security**。解释说的是生命、健康的风险，比较像 safety。两个都要认得。"
+        },
+        {
+          "type": "trap",
+          "text": "**effectiveness** 是做得**对不对**，**productivity** 是花得**多不多**。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "外部和内部质量：6 个特征",
+      "en": "six quality characteristics",
+      "pages": "30, 32–37",
+      "level": "must",
+      "basis": "绿字 · 有哪 6 样",
+      "recall": {
+        "ask": "外部和内部质量有哪 6 个特征？",
+        "zh": "**功能性、可靠性、可用性、效率、可维护性、可移植性**。",
+        "keys": [
+          {
+            "zh": "搬到别的环境",
+            "en": "portability"
+          },
+          {
+            "zh": "改起来花多少力气",
+            "en": "maintainability"
+          }
+        ]
+      },
+      "gist": "**功能、可靠、好用、省、好改、好搬**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Functionality",
+              "name": "功能性",
+              "zh": "该有的功能**有没有**，合不合要求。",
+              "en": "The needed **functions exist** and meet the **specified or implied** requirements."
+            },
+            {
+              "term": "Reliability",
+              "name": "可靠性",
+              "zh": "在一定条件、**一段时间**里，一直稳。",
+              "en": "It can **maintain** its **level of performance** for a **time period**."
+            },
+            {
+              "term": "Usability",
+              "name": "可用性",
+              "zh": "用起来要花**多少力气**，用户觉得怎样。",
+              "en": "It is about the **effort required to use** the software."
+            },
+            {
+              "term": "Efficiency",
+              "name": "效率",
+              "zh": "表现好不好，和**用掉多少设备**比。",
+              "en": "It compares **performance** with the **amount of equipment** used."
+            },
+            {
+              "term": "Maintainability",
+              "name": "可维护性",
+              "zh": "**改**起来要花多少力气。",
+              "en": "It is about the **effort** needed for **changes**."
+            },
+            {
+              "term": "Portability",
+              "name": "可移植性",
+              "zh": "能不能**搬到别的环境**。",
+              "en": "It can be **transferred** to another **environment**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**usability** 和 **maintainability** 都说“花力气”：**用**的力气 → usability，**改**的力气 → maintainability。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "细分 ①：功能性、可靠性",
+      "en": "functionality and reliability",
+      "pages": "32–33",
+      "level": "should",
+      "gist": "功能性看**对不对**，可靠性看**倒不倒**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Functionality",
+              "zh": "功能性",
+              "items": [
+                {
+                  "term": "Suitability",
+                  "name": "功能合不合用"
+                },
+                {
+                  "term": "Accuracy",
+                  "name": "结果准不准"
+                },
+                {
+                  "term": "Interoperability",
+                  "name": "能不能和别的系统一起用"
+                },
+                {
+                  "term": "Security",
+                  "name": "数据安不安全"
+                },
+                {
+                  "term": "Compliance",
+                  "name": "守不守规定"
+                }
+              ]
+            },
+            {
+              "en": "Reliability",
+              "zh": "可靠性",
+              "items": [
+                {
+                  "term": "Maturity",
+                  "name": "够不够成熟"
+                },
+                {
+                  "term": "Fault tolerance",
+                  "name": "出了错，还能不能撑住"
+                },
+                {
+                  "term": "Recoverability",
+                  "name": "坏了，能不能恢复"
+                },
+                {
+                  "term": "Compliance",
+                  "name": "守不守规定"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**security** 在**功能性**下面，不在可靠性下面。**interoperability** 也在功能性，别放到可移植性。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "细分 ②：可用性、效率",
+      "en": "usability and efficiency",
+      "pages": "34–35",
+      "level": "must",
+      "basis": "列表 · 两个最常问的特征",
+      "recall": {
+        "ask": "可用性和效率，下面各分哪几样？",
+        "zh": "**可用性**：看得懂、好学、好操作、好看。**效率**：反应时间、用多少资源。两边都有 compliance。",
+        "keys": [
+          {
+            "zh": "好不好学",
+            "en": "learnability"
+          },
+          {
+            "zh": "用掉多少资源",
+            "en": "resource utilization",
+            "alt": [
+              "resource utilisation"
+            ]
+          }
+        ]
+      },
+      "gist": "可用性看**人**，效率看**时间和资源**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Usability",
+              "zh": "可用性",
+              "items": [
+                {
+                  "term": "Understandability",
+                  "name": "看不看得懂"
+                },
+                {
+                  "term": "Learnability",
+                  "name": "好不好学"
+                },
+                {
+                  "term": "Operability",
+                  "name": "好不好操作"
+                },
+                {
+                  "term": "Attractiveness",
+                  "name": "好不好看"
+                },
+                {
+                  "term": "Compliance",
+                  "name": "守不守规定"
+                }
+              ]
+            },
+            {
+              "en": "Efficiency",
+              "zh": "效率",
+              "items": [
+                {
+                  "term": "Time behavior",
+                  "name": "反应快不快，也写成 performance"
+                },
+                {
+                  "term": "Resource utilization",
+                  "name": "用掉多少资源"
+                },
+                {
+                  "term": "Compliance",
+                  "name": "守不守规定"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 35 页的图把 Efficiency 拼成了 Efficency，少一个 i。考试写 **Efficiency**。"
+        },
+        {
+          "type": "trap",
+          "text": "效率除了 compliance 只有**两样**：**时间、资源**。看到“学、懂、操作、好看”都是可用性。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "细分 ③：可维护性、可移植性",
+      "en": "maintainability and portability",
+      "pages": "36–37",
+      "level": "should",
+      "gist": "可维护性看**改**，可移植性看**搬**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Maintainability",
+              "zh": "可维护性",
+              "items": [
+                {
+                  "term": "Analyzability",
+                  "name": "好不好查出问题"
+                },
+                {
+                  "term": "Changeability",
+                  "name": "好不好改"
+                },
+                {
+                  "term": "Stability",
+                  "name": "改了以后稳不稳"
+                },
+                {
+                  "term": "Testability",
+                  "name": "好不好测"
+                },
+                {
+                  "term": "Compliance",
+                  "name": "守不守规定"
+                }
+              ]
+            },
+            {
+              "en": "Portability",
+              "zh": "可移植性",
+              "items": [
+                {
+                  "term": "Adaptivity",
+                  "name": "能不能适应新环境"
+                },
+                {
+                  "term": "Installability",
+                  "name": "好不好装"
+                },
+                {
+                  "term": "Co-existence",
+                  "name": "能不能和别的软件一起待着"
+                },
+                {
+                  "term": "Replaceability",
+                  "name": "能不能换掉别的软件"
+                },
+                {
+                  "term": "Compliance",
+                  "name": "守不守规定"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**stability** 听着像可靠性，其实在**可维护性**下面。**compliance** 六个特征下面都有，不能靠它来认。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "三种质量，谁影响谁",
+      "en": "influences and depends on",
+      "pages": "38",
+      "level": "must",
+      "basis": "图 · 方向",
+      "recall": {
+        "ask": "内部、外部、使用质量，谁影响谁？",
+        "zh": "**内部**影响**外部**，外部影响**使用质量**。反过来就是“取决于”。",
+        "keys": [
+          {
+            "zh": "影响",
+            "en": "influences",
+            "alt": [
+              "influence"
+            ]
+          },
+          {
+            "zh": "取决于",
+            "en": "depends on",
+            "alt": [
+              "depend on"
+            ]
+          }
+        ]
+      },
+      "gist": "**内部 → 外部 → 使用质量**，一个影响下一个。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Internal quality",
+              "zh": "内部质量"
+            },
+            {
+              "en": "External quality",
+              "zh": "外部质量"
+            },
+            {
+              "en": "Quality in use",
+              "zh": "使用质量"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "往**右**是“影响”。",
+              "en": "Internal quality **influences** external quality, and that influences **quality in use**."
+            },
+            {
+              "zh": "往**左**是“取决于”。",
+              "en": "Quality in use **depends on** external quality, and that depends on **internal quality**."
+            },
+            {
+              "zh": "使用质量还看**在什么情况下用**。",
+              "en": "**Quality in use** also changes with the **contexts of use**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向最容易反。代码先写好，才跑得好；跑得好，用户才用得好。**influences 顺着走，depends on 倒着走**。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "质量是谁说了算",
+      "en": "agreeing on quality",
+      "pages": "39",
+      "level": "extra",
+      "gist": "看**用户和客户**要什么。大家要先**说好**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "质量好不好，看**用户、客户的要求**。",
+              "en": "Quality is **dependent** on what users and customers require."
+            },
+            {
+              "zh": "什么叫质量，要正式**讨论、写清楚**，大家才会同意。",
+              "en": "Stakeholders need to **agree**, so quality must be **formally defined**."
+            },
+            {
+              "zh": "**整个**开发过程都要顾着质量。",
+              "en": "The **entire** development process must be **focused on quality**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不是最后测一下就有质量。是**整个过程**都要顾。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "软件度量是什么",
+      "en": "software measurement",
+      "pages": "40–41",
+      "level": "should",
+      "gist": "给软件的某个属性，**量出一个数**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software measurement",
+          "zh": "给产品或过程的一个属性，量出一个数。",
+          "en": "It gives a **numeric value** to an **attribute** of a product or process."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "有了数，才能**客观地比**不同的技术和过程。",
+              "en": "It allows **objective comparisons** between techniques and processes."
+            },
+            {
+              "zh": "可是大多数公司**还没有好好用**。",
+              "en": "Most organizations still do not use it **systematically**."
+            },
+            {
+              "zh": "这方面**没有几个公认的标准**。",
+              "en": "There are **few established standards**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "别以为度量在公司里很普遍。课件说的是**大多数还没有系统地用**。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "度量指标：能客观量的特征",
+      "en": "software metric",
+      "pages": "42",
+      "level": "should",
+      "gist": "**量得出数**的特征，才是指标。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software metric",
+          "zh": "系统、过程或文档的一个特征，能客观地量出来。",
+          "en": "A **characteristic** that can be **objectively measured**."
+        },
+        {
+          "type": "eg",
+          "text": "代码有几行、做一个部件花了几个**人天**、某个工程师在这个过程上花了多少时间。"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它让软件和过程都变成**数**。",
+              "en": "It lets us **quantify** the software and the **software process**."
+            },
+            {
+              "zh": "产品指标能**预测**，也能找出**不正常的部件**。",
+              "en": "**Product metrics** help with **predictions** and find **anomalous** components."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“代码写得很漂亮”不是指标，因为**量不出来**。关键词是 **objectively**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "指标的两种用法：控制、预测",
+      "en": "control and predictor metrics",
+      "pages": "42",
+      "level": "should",
+      "gist": "一种用来**管过程**，一种用来**猜产品**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "控制指标",
+            "预测指标"
+          ],
+          "rows": [
+            [
+              {
+                "en": "control the software process",
+                "zh": "管过程"
+              },
+              {
+                "en": "predict product attributes",
+                "zh": "猜产品会怎样"
+              }
+            ],
+            [
+              {
+                "en": "linked to the process",
+                "zh": "跟过程有关"
+              },
+              {
+                "en": "linked to the product",
+                "zh": "跟产品有关"
+              }
+            ],
+            [
+              {
+                "en": "days needed to fix a defect",
+                "zh": "修一个错要几天"
+              },
+              {
+                "en": "lines of code in a component",
+                "zh": "一个部件有几行代码"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件正文只写“预测产品属性，或者控制过程”。两个名字在备注里。"
+        },
+        {
+          "type": "trap",
+          "text": "**过程 → control，产品 → predictor**。最后一行的例子是帮你记的，课件没有写。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "量了以后，拿来做什么",
+      "en": "use of measurements",
+      "pages": "43",
+      "level": "should",
+      "gist": "给**整个系统**打分，或者找出**有问题的部件**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Assign a value to quality attributes",
+              "name": "给系统的质量打分",
+              "zh": "量各个部件，再**合起来**，看整个系统好不好改。",
+              "en": "Measure the components, then **aggregate** the numbers to assess an attribute like **maintainability**."
+            },
+            {
+              "term": "Identify sub-standard components",
+              "name": "找出不合格的部件",
+              "zh": "哪个部件和别的**差太多**，就要小心。",
+              "en": "Find **individual components** that **deviate from the norm**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "20 个部件里，19 个的复杂度在 10 左右，有一个是 60。那一个最可能藏着 bug。"
+        },
+        {
+          "type": "trap",
+          "text": "**合起来**看整体 → assign a value；**挑出一个**怪的 → identify sub-standard。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "用指标，先要相信 3 件事",
+      "en": "metrics assumptions",
+      "pages": "44",
+      "level": "should",
+      "gist": "**量得准、有关系、关系验证过**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Measured accurately",
+              "name": "量得准",
+              "zh": "这个属性真的量得准。",
+              "en": "We can **measure** the property **accurately**."
+            },
+            {
+              "term": "A relationship exists",
+              "name": "有关系",
+              "zh": "**能量的**和**想知道的**，两者有关系。",
+              "en": "What we can measure is **related** to what we **want to know**."
+            },
+            {
+              "term": "Formalised and validated",
+              "name": "关系写成公式，验证过",
+              "zh": "不是随口说有关系。",
+              "en": "The relationship is **formalised**, for example as a model, and **validated**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "想知道“好不好改”，可是量不出来，只能量“有几行代码”。那就要先证明：行数和好不好改**真的有关系**。"
+        },
+        {
+          "type": "trap",
+          "text": "我们常常**量得到内部的**，**想知道的却是外部的**。3 条缺一条，数字就没用。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "公司里做度量，有什么问题",
+      "en": "problems with measurement in industry",
+      "pages": "45",
+      "level": "must",
+      "basis": "列表 · 常考的问题",
+      "recall": {
+        "ask": "公司里做软件度量，有哪几个问题？至少说 4 个。",
+        "zh": "**回报**算不出来；没有**标准**；过程没定好；只看**代码**，而现在很多软件是配置出来的；还**多一份工作**。",
+        "keys": [
+          {
+            "zh": "多出来的负担",
+            "en": "overhead"
+          },
+          {
+            "zh": "投资的回报",
+            "en": "return on investment",
+            "alt": [
+              "ROI"
+            ]
+          }
+        ]
+      },
+      "gist": "**算不出回报、没标准、过程乱、只看代码、多花力气**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**算不出**做度量能赚回多少。",
+              "en": "The **return on investment** is **impossible to quantify**."
+            },
+            {
+              "zh": "指标、量法、分析法都**没有标准**。",
+              "en": "There are **no standards** for metrics or analysis."
+            },
+            {
+              "zh": "很多公司的**过程**没有定好，也管不好。",
+              "en": "Many software **processes** are **poorly defined** and **controlled**."
+            },
+            {
+              "zh": "度量多半看**代码**和计划驱动。可是现在很多软件是用 **ERP**、现成软件**配置**出来的。",
+              "en": "Most work is on **code-based metrics**, but now much software is **configured** from **ERP** or **COTS** products."
+            },
+            {
+              "zh": "度量本身**又多一份工作**。",
+              "en": "Measurement **adds overhead** to the work."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "说的是**回报算不出来**，不是“度量一定没有回报”。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "动态指标，静态指标",
+      "en": "dynamic and static metrics",
+      "pages": "46–47",
+      "level": "must",
+      "basis": "对照 · 整页对照表",
+      "recall": {
+        "ask": "动态指标和静态指标，差在哪？",
+        "zh": "**动态**：程序跑的时候量，看效率、可靠性，和质量关系直接。**静态**：从代码、文档量，看复杂度、好不好改，关系是间接的。",
+        "keys": [
+          {
+            "zh": "程序跑的时候量",
+            "en": "dynamic"
+          },
+          {
+            "zh": "间接的（关系）",
+            "en": "indirect"
+          }
+        ]
+      },
+      "gist": "**跑起来**量是动态，**不跑**就量是静态。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "动态指标",
+            "静态指标"
+          ],
+          "rows": [
+            [
+              {
+                "en": "a program in execution",
+                "zh": "程序正在跑"
+              },
+              {
+                "en": "system representations",
+                "zh": "看代码、文档这些"
+              }
+            ],
+            [
+              {
+                "en": "efficiency, reliability",
+                "zh": "快不快、稳不稳"
+              },
+              {
+                "en": "complexity, understandability, maintainability",
+                "zh": "复不复杂、看不看得懂、好不好改"
+              }
+            ],
+            [
+              {
+                "en": "closely related to quality",
+                "zh": "和质量直接有关"
+              },
+              {
+                "en": "indirect relationship",
+                "zh": "和质量只有间接关系"
+              }
+            ],
+            [
+              {
+                "en": "response time, number of failures",
+                "zh": "反应时间、失败几次"
+              },
+              {
+                "en": "must be linked to the property",
+                "zh": "要自己想办法找出关系"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**response time、number of failures** 一定要跑起来才量得到 → dynamic。数代码的长短、复杂度 → static。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "测试指标：3 类",
+      "en": "test metrics",
+      "pages": "48–49",
+      "level": "must",
+      "basis": "列表 · 3 类",
+      "recall": {
+        "ask": "测试指标分哪 3 类？代码覆盖率是哪一类？",
+        "zh": "**基于缺陷、基于测试用例、基于测试对象**。代码覆盖率是**测试对象**那一类。",
+        "keys": [
+          {
+            "zh": "“缺陷”那一类",
+            "en": "defect-based",
+            "alt": [
+              "defect based",
+              "defect"
+            ]
+          },
+          {
+            "zh": "代码覆盖率那一类",
+            "en": "test object-based",
+            "alt": [
+              "test object based",
+              "test object",
+              "object-based"
+            ]
+          }
+        ]
+      },
+      "gist": "数**错**、数**用例**、看**测到多少**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Defect-based metrics",
+              "name": "基于缺陷",
+              "zh": "找到了**几个错**。",
+              "en": "Example: the number of **detected defects**."
+            },
+            {
+              "term": "Test case-based metrics",
+              "name": "基于测试用例",
+              "zh": "计划了、做了**几个用例**。",
+              "en": "Example: the number of **planned test cases**."
+            },
+            {
+              "term": "Test object-based metrics",
+              "name": "基于测试对象",
+              "zh": "被测的软件**覆盖到多少**。",
+              "en": "Example: **code coverage** of statements, decisions and paths."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这些指标用来盯测试的**进度**，也看测试**可不可以结束**。"
+        },
+        {
+          "type": "trap",
+          "text": "**code coverage** 是 **test object**-based，不是 test case-based。看的是**软件**被测到多少，不是用例有几个。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "基于缺陷：看 3 张图",
+      "en": "defect-based metrics",
+      "pages": "50",
+      "level": "should",
+      "gist": "找到几个、修好几个、**越来越多还是越来越少**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Found and fixed defects",
+              "name": "找到的和修好的",
+              "zh": "每周新找到几个，修好几个，还开着几个。",
+              "en": "A chart per week: **new**, **resolved** and **open** defects."
+            },
+            {
+              "term": "Defect types",
+              "name": "错的种类",
+              "zh": "按**严重程度**分：从 low 到 critical。",
+              "en": "Defects are grouped by **severity**."
+            },
+            {
+              "term": "Defect trends",
+              "name": "错的走势",
+              "zh": "每单位时间**失败几次**。",
+              "en": "The **failure rate**: failures **per unit of time**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "测得越久，找到的错**总数**会越多。要看的是**每小时**找到几个，有没有变少。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "基于测试用例：做了多少",
+      "en": "test case-based metrics",
+      "pages": "51",
+      "level": "should",
+      "gist": "用例**写好几成**、**跑了几个**、**过了几个**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "跑了几个，没跑几个。",
+              "en": "How many test cases are **executed** or **not executed**."
+            },
+            {
+              "zh": "用例**准备好**百分之几。",
+              "en": "**Test case preparation**, in **percent**."
+            },
+            {
+              "zh": "测试**环境**准备好百分之几。",
+              "en": "Preparation of the **test environment**, in **percent**."
+            },
+            {
+              "zh": "过了几个，没过几个。",
+              "en": "How many test cases **passed** or **failed**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**测试环境**准备了几成，也算这一类，容易漏。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "基于测试对象，还有别的",
+      "en": "test object-based and other metrics",
+      "pages": "52",
+      "level": "should",
+      "gist": "看**覆盖了多少**，再加上信心、日期、花费。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**覆盖**到多少：需求、代码、风险，还有过没过。",
+              "en": "The **extent of coverage**: requirements, code, risks, with **pass/fail** results."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Confidence",
+              "name": "测试员有多少信心",
+              "zh": "这个是**主观**的。",
+              "en": "The **level of confidence** of testers is **subjective**."
+            },
+            {
+              "term": "Milestones",
+              "name": "里程碑的日期",
+              "zh": "到哪一天，该做完什么。",
+              "en": "The **dates** of the milestones."
+            },
+            {
+              "term": "Testing costs",
+              "name": "测试花费",
+              "zh": "再找一个错要花多少，**值不值得**。",
+              "en": "The **cost** of finding the **next defect**, compared with the **benefit**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "数用例、数错都是客观的。只有**测试员的信心**是主观的。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "会看一份测试数据",
+      "en": "reading test metrics",
+      "pages": "53–54",
+      "level": "extra",
+      "gist": "**写了 = 跑了 + 没跑**；**跑了 = 过 + 没过 + 卡住**。",
+      "blocks": [
+        {
+          "type": "eg",
+          "text": "写了 80 个用例，跑了 50 个：过 35，没过 10，卡住 5。35 + 10 + 5 = 50，还有 30 个没跑。"
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Executed",
+              "name": "跑了"
+            },
+            {
+              "term": "Passed",
+              "name": "过了"
+            },
+            {
+              "term": "Failed",
+              "name": "没过"
+            },
+            {
+              "term": "Blocked",
+              "name": "卡住了，暂时跑不下去"
+            },
+            {
+              "term": "Unexecuted",
+              "name": "还没跑"
+            },
+            {
+              "term": "Deferred",
+              "name": "往后推了"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "找到的错按**严重程度**数：critical、high、medium、low。课件另一张图用 fatal、major、minor。"
+        },
+        {
+          "type": "trap",
+          "text": "**blocked** 不是**没过**，是有东西挡着，跑不完。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "数字会骗人",
+      "en": "measurement ambiguity",
+      "pages": "55",
+      "level": "should",
+      "gist": "只看数字容易**看错**，要看它是在**什么情况**下来的。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "收来的数，要**分析**才知道是什么意思。",
+              "en": "You must **analyze** the data to **understand its meaning**."
+            },
+            {
+              "zh": "很容易**误读**，得出错的结论。",
+              "en": "It is easy to **misinterpret** data and make wrong **inferences**."
+            },
+            {
+              "zh": "还要看数据是在什么**背景**下收的。",
+              "en": "Think about the **context** too: where does the data come from?"
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "用户提的修改要求变多了。可能是软件不好，也可能是软件**很好、用的人多了**。"
+        },
+        {
+          "type": "trap",
+          "text": "看到“数字高，所以一定不好”这种选项，要小心：还没看**背景**。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "软件分析学",
+      "en": "software analytics",
+      "pages": "56, 61",
+      "level": "should",
+      "gist": "**自动分析**大量软件数据，帮人**做更好的决定**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software analytics",
+          "zh": "自动分析大量软件数据，找出里面的关系。",
+          "en": "It is the **automated analysis** of a **large volume** of data about software."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "给谁用：**经理**和**软件工程师**。",
+              "en": "It is for **managers** and **software engineers**."
+            },
+            {
+              "zh": "为了什么：从数据里看出门道，**分享**给大家。",
+              "en": "People **gain and share insight** from their data."
+            },
+            {
+              "zh": "最后：做**更好的决定**。",
+              "en": "The aim is to make **better decisions**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它分析的是**软件的数据**，不是用软件去分析别的生意数据。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "为什么现在做得到",
+      "en": "software analytics enablers",
+      "pages": "57",
+      "level": "should",
+      "gist": "数据会**自动传回来**，**开源代码**谁都能看。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Automated data collection",
+              "name": "自动收集数据",
+              "zh": "产品一边被用，一边传回数据；**出了错**也自动报告。",
+              "en": "When software **fails**, information goes over the **Internet** to the **developer's servers**."
+            },
+            {
+              "term": "Open source software",
+              "name": "开源软件",
+              "zh": "GitHub 这类平台上的代码，可以**自动分析**。",
+              "en": "**Source code** and **repositories** are open to **automated analysis**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "传回来的是**使用和出错的情况**。不是请用户填问卷。"
+        }
+      ]
+    },
+    {
+      "id": "n24",
+      "title": "分析工具要怎么样",
+      "en": "analytics tool use",
+      "pages": "58",
+      "level": "should",
+      "gist": "**好用、快、量得多、能互动**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Easy to use",
+              "name": "好用",
+              "zh": "经理多半**没做过数据分析**。",
+              "en": "Most **managers** are **unlikely** to know much about analysis."
+            },
+            {
+              "term": "Quick and concise",
+              "name": "快，结果要短",
+              "zh": "不要丢出一大堆资料。",
+              "en": "They should give **concise outputs**, not **large volumes** of information."
+            },
+            {
+              "term": "Many measurements",
+              "name": "量得多",
+              "zh": "事先**不知道**会看出什么，所以多量一些。",
+              "en": "Nobody can **predict** which **insights** will **emerge**."
+            },
+            {
+              "term": "Interactive",
+              "name": "能互动",
+              "zh": "让人自己**翻、自己找**。",
+              "en": "Users can **explore** the analyses."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**量**要多，**给人看的结果**要短。两个别混。"
+        }
+      ]
+    },
+    {
+      "id": "n25",
+      "title": "软件分析学，现在到哪了",
+      "en": "status of software analytics",
+      "pages": "59",
+      "level": "should",
+      "gist": "**还不成熟**，效果怎样，**现在说还太早**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**还不成熟**，有什么影响还说不准。",
+              "en": "It is still **immature**. It is **too early** to judge its effect."
+            },
+            {
+              "zh": "知道的东西多半来自**大公司**的数据。",
+              "en": "What we know comes from the data of **large companies**."
+            },
+            {
+              "zh": "那些数据是**软件产品**的，用在**定制软件**上行不行，不清楚。",
+              "en": "It is **unclear** if the tools fit **custom software**."
+            },
+            {
+              "zh": "**小公司**多半不会花钱去收数据。",
+              "en": "**Small companies** are unlikely to **invest** in **data collection**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“已经证明很有效”是错的。看到 **immature**、**too early** 才对。"
+        }
+      ]
+    },
+    {
+      "id": "n26",
+      "title": "这一章收个尾",
+      "en": "key points",
+      "pages": "60–63",
+      "level": "extra",
+      "gist": "**标准**是好做法，**审查**用得最多，**指标**帮你找怪的部件。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "质量管理：错要少，还要达到该有的标准。",
+              "en": "Aim for a **low number of defects** and the **required standards**."
+            },
+            {
+              "zh": "**标准**代表**最好的做法**，是做好软件的底子。",
+              "en": "**Standards** represent **best practice**."
+            },
+            {
+              "zh": "**审查**是评质量时**用得最多**的办法：一群人看有没有守标准。",
+              "en": "**Reviews** are the **most widely used** technique."
+            },
+            {
+              "zh": "指标找出**不正常的部件**，再**仔细查**那一个。",
+              "en": "Metrics point to **anomalous components**, which need **more detailed** analysis."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 62 页是参考书。第 63 页一句名言：质量是**每个人**的责任。"
+        },
+        {
+          "type": "trap",
+          "text": "评质量用得**最多**的是**审查**（reviews），不是软件分析学，也不是指标。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "internal quality",
+      "zh": "内部质量：看代码",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "external quality",
+      "zh": "外部质量：看运行时的表现",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "quality in use",
+      "zh": "使用质量：满足用户需要的程度",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "static property",
+      "forms": [
+        "static properties"
+      ],
+      "zh": "静态属性：不运行就看得到"
+    },
+    {
+      "id": "t05",
+      "en": "context of use",
+      "forms": [
+        "contexts of use"
+      ],
+      "zh": "使用的情况",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "productivity",
+      "zh": "生产率：时间和花费在限度内",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "satisfaction",
+      "zh": "满意：用户主观的感觉",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "completeness",
+      "zh": "完整不完整"
+    },
+    {
+      "id": "t09",
+      "en": "functionality",
+      "zh": "功能性：该有的功能有没有",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "efficiency",
+      "zh": "效率：表现和用掉的资源比",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "level of performance",
+      "zh": "表现的水平"
+    },
+    {
+      "id": "t12",
+      "en": "suitability",
+      "zh": "功能合不合用",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "security",
+      "zh": "数据安不安全",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "maturity",
+      "zh": "够不够成熟",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "fault tolerance",
+      "zh": "出了错还能撑住",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "recoverability",
+      "zh": "坏了能不能恢复",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "learnability",
+      "zh": "好不好学",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "operability",
+      "zh": "好不好操作",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "attractiveness",
+      "zh": "好不好看",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "time behavior",
+      "forms": [
+        "time behaviour"
+      ],
+      "zh": "反应快不快",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "resource utilization",
+      "forms": [
+        "resource utilisation"
+      ],
+      "zh": "用掉多少资源",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "analyzability",
+      "zh": "好不好查出问题",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "changeability",
+      "zh": "好不好改",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "stability",
+      "zh": "稳不稳：改了会不会出乱子",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "testability",
+      "zh": "好不好测",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "adaptivity",
+      "zh": "能不能适应新环境",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "installability",
+      "zh": "好不好装",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "co-existence",
+      "zh": "能不能和别的软件一起待着",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "replaceability",
+      "zh": "能不能换掉别的软件",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "software measurement",
+      "zh": "软件度量：量出一个数",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "numeric value",
+      "zh": "一个数",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "software metric",
+      "forms": [
+        "metric"
+      ],
+      "zh": "度量指标：能客观量的特征",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "product metric",
+      "zh": "产品指标：量软件本身",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "control metric",
+      "zh": "控制指标：管过程",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "predictor metric",
+      "forms": [
+        "predictor"
+      ],
+      "zh": "预测指标：猜产品会怎样",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "anomalous component",
+      "forms": [
+        "anomalous"
+      ],
+      "zh": "不正常的部件",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "sub-standard",
+      "zh": "不合格的",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "deviate from the norm",
+      "forms": [
+        "deviates from the norm"
+      ],
+      "zh": "偏离正常",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "aggregate",
+      "zh": "合起来",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "formalised",
+      "forms": [
+        "formalized"
+      ],
+      "zh": "写成公式、模型的"
+    },
+    {
+      "id": "t41",
+      "en": "validated",
+      "zh": "验证过的",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "return on investment",
+      "zh": "投资的回报",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "metrics program",
+      "zh": "一整套做度量的计划"
+    },
+    {
+      "id": "t44",
+      "en": "code-based metric",
+      "zh": "数代码的指标"
+    },
+    {
+      "id": "t45",
+      "en": "ERP",
+      "forms": [
+        "ERP package",
+        "ERP system"
+      ],
+      "zh": "企业资源计划：大型现成软件"
+    },
+    {
+      "id": "t46",
+      "en": "add overhead",
+      "forms": [
+        "adds overhead"
+      ],
+      "zh": "又多一份工作",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "dynamic metric",
+      "zh": "动态指标：跑起来量",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "static metric",
+      "zh": "静态指标：不跑就量",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "system representation",
+      "zh": "系统的各种表示：代码、文档"
+    },
+    {
+      "id": "t50",
+      "en": "indirect",
+      "zh": "间接的",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "response time",
+      "zh": "反应时间",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "number of failures",
+      "zh": "失败的次数"
+    },
+    {
+      "id": "t53",
+      "en": "test metric",
+      "zh": "测试指标"
+    },
+    {
+      "id": "t54",
+      "en": "defect-based",
+      "zh": "基于缺陷的：数错",
+      "spell": true
+    },
+    {
+      "id": "t55",
+      "en": "test case-based",
+      "zh": "基于测试用例的：数用例",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "test object-based",
+      "zh": "基于测试对象的：看覆盖多少",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "code coverage",
+      "zh": "代码覆盖率",
+      "spell": true
+    },
+    {
+      "id": "t58",
+      "en": "defect trend",
+      "zh": "错的走势"
+    },
+    {
+      "id": "t59",
+      "en": "severity",
+      "zh": "严重程度",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "test environment",
+      "zh": "测试环境"
+    },
+    {
+      "id": "t61",
+      "en": "level of confidence",
+      "zh": "信心有多大"
+    },
+    {
+      "id": "t62",
+      "en": "blocked",
+      "zh": "卡住的、跑不下去的"
+    },
+    {
+      "id": "t63",
+      "en": "deferred",
+      "zh": "往后推的"
+    },
+    {
+      "id": "t64",
+      "en": "measurement ambiguity",
+      "zh": "数字可以有不同的解释"
+    },
+    {
+      "id": "t65",
+      "en": "misinterpret",
+      "zh": "误读",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "inference",
+      "zh": "推出来的结论",
+      "spell": true
+    },
+    {
+      "id": "t67",
+      "en": "software analytics",
+      "forms": [
+        "analytics"
+      ],
+      "zh": "软件分析学：自动分析软件的数据",
+      "spell": true
+    },
+    {
+      "id": "t68",
+      "en": "insight",
+      "zh": "从数据里看出的门道",
+      "spell": true
+    },
+    {
+      "id": "t69",
+      "en": "automated analysis",
+      "zh": "自动分析"
+    },
+    {
+      "id": "t70",
+      "en": "automated data collection",
+      "zh": "自动收集数据"
+    },
+    {
+      "id": "t71",
+      "en": "data collection",
+      "zh": "收集数据"
+    },
+    {
+      "id": "t72",
+      "en": "concise",
+      "zh": "短而清楚",
+      "spell": true
+    },
+    {
+      "id": "t73",
+      "en": "interactive",
+      "zh": "能互动的",
+      "spell": true
+    },
+    {
+      "id": "t74",
+      "en": "immature",
+      "zh": "不成熟的",
+      "spell": true
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "everywhere",
+      "zh": "到处、每个地方"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "industry",
+      "zh": "业界、行业"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "lend",
+      "zh": "借出"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "lie",
+      "forms": [
+        "lies"
+      ],
+      "zh": "骗人"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "nurse",
+      "forms": [
+        "nurses"
+      ],
+      "zh": "护士"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "computer",
+      "zh": "电脑"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "damage",
+      "zh": "损害、损失"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "confident",
+      "zh": "有信心的"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "beauty",
+      "zh": "美、漂亮"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "twice",
+      "zh": "两倍、两次"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "unable",
+      "forms": [
+        "be unable to"
+      ],
+      "zh": "做不到、不能"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "unusual",
+      "zh": "不寻常的"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "weather",
+      "zh": "天气"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "widely",
+      "forms": [
+        "wide"
+      ],
+      "zh": "广泛地"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "worse",
+      "zh": "更差"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "systematically",
+      "zh": "有条理、有计划地"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "Monday",
+      "zh": "星期一"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "Tuesday",
+      "zh": "星期二"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "child",
+      "forms": [
+        "children"
+      ],
+      "zh": "小孩"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "times as long",
+      "zh": "……倍的时间"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "closely",
+      "zh": "紧密地"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "comparison",
+      "zh": "比较"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "dependent on",
+      "forms": [
+        "dependent"
+      ],
+      "zh": "取决于……"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "enabler",
+      "zh": "让事情做得到的条件"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "explore",
+      "zh": "到处看看、自己找"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "feeling",
+      "zh": "感觉"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "formally",
+      "zh": "正式地"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "gain",
+      "zh": "得到"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "implied",
+      "zh": "没有明说、但该有的"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "Internet",
+      "zh": "互联网"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "path",
+      "zh": "路径"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "percent",
+      "zh": "百分之几"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "time period",
+      "forms": [
+        "period"
+      ],
+      "zh": "一段时间"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "repository",
+      "forms": [
+        "repositories"
+      ],
+      "zh": "资料库"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "represent",
+      "zh": "代表着、说明"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "transfer",
+      "forms": [
+        "transferred"
+      ],
+      "zh": "搬过去、转移"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "unclear",
+      "zh": "不清楚的"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "large volume",
+      "forms": [
+        "volume"
+      ],
+      "zh": "一大堆"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "life",
+      "zh": "生命"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "objectively",
+      "zh": "客观地"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "resolved",
+      "zh": "解决掉的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "A tool reads the source code without running it, and counts how complex the code is. Which quality does it look at?",
+        "zh": "一个工具不运行程序，只读源代码，算出代码有多复杂。它看的是哪一种质量？"
+      },
+      "options": [
+        {
+          "en": "Internal quality",
+          "zh": "内部质量",
+          "why": "对。**代码的静态属性**，没有运行。"
+        },
+        {
+          "en": "External quality",
+          "zh": "外部质量",
+          "why": "外部质量要把软件**跑起来**看。"
+        },
+        {
+          "en": "Quality in use",
+          "zh": "使用质量",
+          "why": "使用质量要看**用户**用得怎样。"
+        },
+        {
+          "en": "Process quality",
+          "zh": "过程质量",
+          "why": "看的是代码，不是做事的过程。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**没有运行、看代码** → internal quality。",
+      "pages": "30",
+      "topic": "三种质量",
+      "variants": [
+        {
+          "stem": {
+            "en": "Testers run the software and watch how it behaves. Which quality do they look at?",
+            "zh": "测试员把软件跑起来，看它的表现。他们看的是哪一种质量？"
+          },
+          "options": [
+            {
+              "en": "External quality",
+              "zh": "外部质量",
+              "why": "对。**运行时**的表现。"
+            },
+            {
+              "en": "Internal quality",
+              "zh": "内部质量",
+              "why": "内部质量不用运行，看代码就行。"
+            },
+            {
+              "en": "Quality in use",
+              "zh": "使用质量",
+              "why": "这里是**测试员**在看表现，不是用户拿去做事。"
+            },
+            {
+              "en": "Process quality",
+              "zh": "过程质量",
+              "why": "看的是软件，不是做事的过程。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**executed** → external quality。"
+        },
+        {
+          "stem": {
+            "en": "Nurses use a new system in their daily work. The team asks how well it meets their needs. Which quality is this?",
+            "zh": "护士每天用一个新系统工作。团队想知道它满足了他们多少需要。这是哪一种质量？"
+          },
+          "options": [
+            {
+              "en": "Quality in use",
+              "zh": "使用质量",
+              "why": "对。**真的在用**，看满足多少需要。"
+            },
+            {
+              "en": "Internal quality",
+              "zh": "内部质量",
+              "why": "没有在看代码。"
+            },
+            {
+              "en": "External quality",
+              "zh": "外部质量",
+              "why": "不只是跑起来，重点是**用户的需要**。"
+            },
+            {
+              "en": "Process quality",
+              "zh": "过程质量",
+              "why": "没有在看做事的过程。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**meets the needs of the user** → quality in use。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "Which of these is a characteristic of quality in use?",
+        "zh": "下面哪一个是“使用质量”的特征？"
+      },
+      "options": [
+        {
+          "en": "Productivity",
+          "zh": "生产率",
+          "why": "对。4 个里的一个。"
+        },
+        {
+          "en": "Portability",
+          "zh": "可移植性",
+          "why": "它是**外部和内部质量**的特征。"
+        },
+        {
+          "en": "Reliability",
+          "zh": "可靠性",
+          "why": "它是**外部和内部质量**的特征。"
+        },
+        {
+          "en": "Maintainability",
+          "zh": "可维护性",
+          "why": "它是**外部和内部质量**的特征。"
+        }
+      ],
+      "answer": 0,
+      "explain": "使用质量：**effectiveness、productivity、safety、satisfaction**。",
+      "pages": "30–31",
+      "topic": "使用质量",
+      "variants": [
+        {
+          "stem": {
+            "en": "Users can finish their tasks correctly and completely. Which characteristic of quality in use is this?",
+            "zh": "用户能把任务做得正确、完整。这是使用质量的哪一个特征？"
+          },
+          "options": [
+            {
+              "en": "Effectiveness",
+              "zh": "有效",
+              "why": "对。**accuracy + completeness**。"
+            },
+            {
+              "en": "Productivity",
+              "zh": "生产率",
+              "why": "生产率看的是花了多少**时间和钱**。"
+            },
+            {
+              "en": "Satisfaction",
+              "zh": "满意",
+              "why": "满意是用户自己的**感觉**。"
+            },
+            {
+              "en": "Safety",
+              "zh": "安全",
+              "why": "安全看的是**风险**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "做得**对、全** → effectiveness。"
+        },
+        {
+          "stem": {
+            "en": "Users can finish a booking, but it takes them three times as long as planned. Which characteristic is weak?",
+            "zh": "用户订得成位子，但花的时间是原定的三倍。哪一个特征不好？"
+          },
+          "options": [
+            {
+              "en": "Productivity",
+              "zh": "生产率",
+              "why": "对。**时间、花费**超过限度。"
+            },
+            {
+              "en": "Effectiveness",
+              "zh": "有效",
+              "why": "任务**做成了**，所以不是它。"
+            },
+            {
+              "en": "Safety",
+              "zh": "安全",
+              "why": "没有说到风险。"
+            },
+            {
+              "en": "Functionality",
+              "zh": "功能性",
+              "why": "它不在使用质量的 4 个里，而且功能是有的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**time and cost** → productivity。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "A shop moves its software to a different operating system with very little work. Which characteristic is good?",
+        "zh": "一家店把软件搬到另一个操作系统，几乎没花力气。哪一个特征很好？"
+      },
+      "options": [
+        {
+          "en": "Portability",
+          "zh": "可移植性",
+          "why": "对。**搬到别的环境**。"
+        },
+        {
+          "en": "Usability",
+          "zh": "可用性",
+          "why": "可用性是**用**起来的力气。"
+        },
+        {
+          "en": "Maintainability",
+          "zh": "可维护性",
+          "why": "可维护性是**改**软件的力气。"
+        },
+        {
+          "en": "Functionality",
+          "zh": "功能性",
+          "why": "功能性是该有的功能有没有。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**transferred to another environment** → portability。",
+      "pages": "37",
+      "topic": "6 个特征",
+      "variants": [
+        {
+          "stem": {
+            "en": "New staff need three weeks to learn how to use the system. Which characteristic is weak?",
+            "zh": "新员工要三个星期才学会用这个系统。哪一个特征不好？"
+          },
+          "options": [
+            {
+              "en": "Usability",
+              "zh": "可用性",
+              "why": "对。**用**起来要花很多力气。"
+            },
+            {
+              "en": "Reliability",
+              "zh": "可靠性",
+              "why": "系统没有坏，只是难学。"
+            },
+            {
+              "en": "Maintainability",
+              "zh": "可维护性",
+              "why": "它是**改**软件的力气，不是用。"
+            },
+            {
+              "en": "Portability",
+              "zh": "可移植性",
+              "why": "没有搬到别的环境。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**effort required to use** → usability。"
+        },
+        {
+          "stem": {
+            "en": "Two programs do the same job at the same speed, but one needs four times as much memory. Which characteristic is weak in that program?",
+            "zh": "两个程序做一样的事，速度也一样，其中一个用掉四倍的内存。这个程序哪一个特征不好？"
+          },
+          "options": [
+            {
+              "en": "Efficiency",
+              "zh": "效率",
+              "why": "对。表现一样，**用掉的资源**多得多。"
+            },
+            {
+              "en": "Functionality",
+              "zh": "功能性",
+              "why": "两个做的事一样，功能没问题。"
+            },
+            {
+              "en": "Reliability",
+              "zh": "可靠性",
+              "why": "没有说它会坏。"
+            },
+            {
+              "en": "Usability",
+              "zh": "可用性",
+              "why": "没有说用起来难。"
+            }
+          ],
+          "answer": 0,
+          "explain": "表现和**用掉多少设备**比 → efficiency。"
+        },
+        {
+          "stem": {
+            "en": "Under normal conditions, a system keeps the same level of performance for a whole year. Which characteristic is this?",
+            "zh": "平常的条件下，一个系统整整一年都保持一样的水平。这是哪一个特征？"
+          },
+          "options": [
+            {
+              "en": "Reliability",
+              "zh": "可靠性",
+              "why": "对。**一段时间**里一直稳。"
+            },
+            {
+              "en": "Efficiency",
+              "zh": "效率",
+              "why": "看到 performance 就选它？这里说的是**保持**，不是用多少资源。"
+            },
+            {
+              "en": "Portability",
+              "zh": "可移植性",
+              "why": "没有搬到别的环境。"
+            },
+            {
+              "en": "Maintainability",
+              "zh": "可维护性",
+              "why": "没有说到改软件。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**maintain a level of performance + time period** → reliability。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "note": "n04",
+      "stem": {
+        "en": "Which characteristic does interoperability belong to?",
+        "zh": "互操作性属于哪一个特征？"
+      },
+      "options": [
+        {
+          "en": "Functionality",
+          "zh": "功能性",
+          "why": "对。能和别的系统一起用，算**功能**。"
+        },
+        {
+          "en": "Portability",
+          "zh": "可移植性",
+          "why": "可移植性是**搬**到别的环境，不是和别的系统合作。"
+        },
+        {
+          "en": "Reliability",
+          "zh": "可靠性",
+          "why": "可靠性下面是成熟、容错、可恢复。"
+        },
+        {
+          "en": "Usability",
+          "zh": "可用性",
+          "why": "可用性下面是好懂、好学、好操作、好看。"
+        }
+      ],
+      "answer": 0,
+      "explain": "功能性：**suitability、accuracy、interoperability、security、compliance**。",
+      "pages": "32–33",
+      "topic": "细分 ①",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is a sub-characteristic of reliability?",
+            "zh": "下面哪一个是可靠性的子特征？"
+          },
+          "options": [
+            {
+              "en": "Fault tolerance",
+              "zh": "容错",
+              "why": "对。出了错还能**撑住**。"
+            },
+            {
+              "en": "Learnability",
+              "zh": "易学性",
+              "why": "它在**可用性**下面。"
+            },
+            {
+              "en": "Security",
+              "zh": "安全",
+              "why": "它在**功能性**下面，最容易放错。"
+            },
+            {
+              "en": "Stability",
+              "zh": "稳定性",
+              "why": "听着像可靠，其实在**可维护性**下面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "可靠性：**maturity、fault tolerance、recoverability、compliance**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n05",
+      "stem": {
+        "en": "Which of these is a sub-characteristic of usability?",
+        "zh": "下面哪一个是可用性的子特征？"
+      },
+      "options": [
+        {
+          "en": "Learnability",
+          "zh": "易学性",
+          "why": "对。**好不好学**。"
+        },
+        {
+          "en": "Changeability",
+          "zh": "易改性",
+          "why": "它在**可维护性**下面。"
+        },
+        {
+          "en": "Recoverability",
+          "zh": "可恢复性",
+          "why": "它在**可靠性**下面。"
+        },
+        {
+          "en": "Installability",
+          "zh": "易装性",
+          "why": "它在**可移植性**下面。"
+        }
+      ],
+      "answer": 0,
+      "explain": "可用性：**understandability、learnability、operability、attractiveness、compliance**。",
+      "pages": "34–35",
+      "topic": "细分 ②",
+      "variants": [
+        {
+          "stem": {
+            "en": "A page opens in half a second. Which part of efficiency does this show?",
+            "zh": "一个页面半秒就打开。这说的是效率的哪一部分？"
+          },
+          "options": [
+            {
+              "en": "Time behavior",
+              "zh": "时间表现",
+              "why": "对。**反应快不快**。"
+            },
+            {
+              "en": "Resource utilization",
+              "zh": "资源利用",
+              "why": "它看用掉多少**内存、设备**。"
+            },
+            {
+              "en": "Operability",
+              "zh": "易操作性",
+              "why": "它在可用性下面。"
+            },
+            {
+              "en": "Maturity",
+              "zh": "成熟度",
+              "why": "它在可靠性下面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "反应时间 → **time behavior**。"
+        },
+        {
+          "stem": {
+            "en": "Besides compliance, which two belong to efficiency?",
+            "zh": "除了 compliance，效率下面还有哪两个？"
+          },
+          "options": [
+            {
+              "en": "Time behavior and resource utilization",
+              "zh": "时间表现、资源利用",
+              "why": "对。**时间 + 资源**。"
+            },
+            {
+              "en": "Understandability and attractiveness",
+              "zh": "易懂性、吸引力",
+              "why": "这两个在**可用性**下面。"
+            },
+            {
+              "en": "Suitability and accuracy",
+              "zh": "合用性、准确性",
+              "why": "这两个在**功能性**下面。"
+            },
+            {
+              "en": "Analyzability and testability",
+              "zh": "易分析性、易测性",
+              "why": "这两个在**可维护性**下面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "效率只有**时间**和**资源**，再加 compliance。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n06",
+      "stem": {
+        "en": "Which of these is a sub-characteristic of maintainability?",
+        "zh": "下面哪一个是可维护性的子特征？"
+      },
+      "options": [
+        {
+          "en": "Testability",
+          "zh": "易测性",
+          "why": "对。改完要**好测**。"
+        },
+        {
+          "en": "Replaceability",
+          "zh": "可替换性",
+          "why": "它在**可移植性**下面。"
+        },
+        {
+          "en": "Fault tolerance",
+          "zh": "容错",
+          "why": "它在**可靠性**下面。"
+        },
+        {
+          "en": "Adaptivity",
+          "zh": "适应性",
+          "why": "适应的是新**环境** → 可移植性。"
+        }
+      ],
+      "answer": 0,
+      "explain": "可维护性：**analyzability、changeability、stability、testability、compliance**。",
+      "pages": "36–37",
+      "topic": "细分 ③",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which sub-characteristic appears under ALL six characteristics?",
+            "zh": "哪一个子特征，六个特征下面都有？"
+          },
+          "options": [
+            {
+              "en": "Compliance",
+              "zh": "合规：守不守规定",
+              "why": "对。六个下面都有它。"
+            },
+            {
+              "en": "Security",
+              "zh": "安全",
+              "why": "只在**功能性**下面。"
+            },
+            {
+              "en": "Stability",
+              "zh": "稳定性",
+              "why": "只在**可维护性**下面。"
+            },
+            {
+              "en": "Accuracy",
+              "zh": "准确性",
+              "why": "只在**功能性**下面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "每一组的最后一个都是 **compliance**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n07",
+      "stem": {
+        "en": "Which quality does internal quality influence directly?",
+        "zh": "内部质量直接影响哪一种质量？"
+      },
+      "options": [
+        {
+          "en": "External quality",
+          "zh": "外部质量",
+          "why": "对。代码好，**跑起来**才好。"
+        },
+        {
+          "en": "Quality in use",
+          "zh": "使用质量",
+          "why": "中间隔着**外部质量**，不是直接影响。"
+        },
+        {
+          "en": "Contexts of use",
+          "zh": "使用的情况",
+          "why": "这是用的场合，不受代码影响。"
+        },
+        {
+          "en": "Process quality",
+          "zh": "过程质量",
+          "why": "这张图里没有它。反而是过程影响产品。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**internal → external → quality in use**。",
+      "pages": "38",
+      "topic": "谁影响谁",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement about quality in use is correct?",
+            "zh": "关于使用质量，哪句话对？"
+          },
+          "options": [
+            {
+              "en": "It depends on external quality.",
+              "zh": "它取决于外部质量。",
+              "why": "对。**倒着走**就是 depends on。"
+            },
+            {
+              "en": "It influences internal quality.",
+              "zh": "它影响内部质量。",
+              "why": "方向反了。"
+            },
+            {
+              "en": "It is the same in every context of use.",
+              "zh": "不管在哪里用，它都一样。",
+              "why": "错。使用质量会跟着**使用情况**变。every 要小心。"
+            },
+            {
+              "en": "It is measured by reading the source code.",
+              "zh": "读源代码就能量出它。",
+              "why": "读代码量的是**内部质量**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "quality in use **depends on** external quality。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n08",
+      "stem": {
+        "en": "According to the definitions of quality, whose requirements matter most?",
+        "zh": "照质量的定义，谁的要求最重要？"
+      },
+      "options": [
+        {
+          "en": "The users' and customers'",
+          "zh": "用户和客户的",
+          "why": "对。质量**取决于**他们要什么。"
+        },
+        {
+          "en": "The programmers'",
+          "zh": "写程序的人的",
+          "why": "他们做出软件，但质量不是由他们说了算。"
+        },
+        {
+          "en": "The testers'",
+          "zh": "测试员的",
+          "why": "测试员帮忙查，不是定要求的人。"
+        },
+        {
+          "en": "The competitors'",
+          "zh": "竞争对手的",
+          "why": "课件没有说到他们。"
+        }
+      ],
+      "answer": 0,
+      "explain": "质量看**用户和客户**，而且要先讨论清楚。",
+      "pages": "39",
+      "topic": "质量谁说了算"
+    },
+    {
+      "id": "q09",
+      "note": "n09",
+      "stem": {
+        "en": "What does software measurement do?",
+        "zh": "软件度量是做什么？"
+      },
+      "options": [
+        {
+          "en": "It gives a number to an attribute.",
+          "zh": "给一个属性量出一个数。",
+          "why": "对。**numeric value**。"
+        },
+        {
+          "en": "It finds the bugs and repairs them for the team.",
+          "zh": "帮团队找出 bug 并修好。",
+          "why": "度量只量，不修。"
+        },
+        {
+          "en": "It writes the quality standards.",
+          "zh": "写质量标准。",
+          "why": "标准是组织定的。"
+        },
+        {
+          "en": "It chooses the best developers.",
+          "zh": "挑出最好的开发人员。",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**deriving a numeric value for an attribute**。",
+      "pages": "41",
+      "topic": "软件度量",
+      "variants": [
+        {
+          "stem": {
+            "en": "How is software measurement used in most organizations today?",
+            "zh": "现在大多数组织，软件度量用得怎么样？"
+          },
+          "options": [
+            {
+              "en": "They do not use it systematically.",
+              "zh": "没有系统地用。",
+              "why": "对。大多数**还没有好好用**。"
+            },
+            {
+              "en": "They use it for every decision they make.",
+              "zh": "每个决定都靠它。",
+              "why": "错。every 太绝对。"
+            },
+            {
+              "en": "They use it because the law requires it.",
+              "zh": "法律规定，所以才用。",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "They stopped using it many years ago.",
+              "zh": "很多年前就不用了。",
+              "why": "课件说的是**还没有**系统地用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**few established standards**，大多数公司没有系统地用。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n10",
+      "stem": {
+        "en": "Which of these is a software metric?",
+        "zh": "下面哪一个是软件的度量指标？"
+      },
+      "options": [
+        {
+          "en": "The number of lines in a program",
+          "zh": "一个程序有几行",
+          "why": "对。**数得出来**，客观。"
+        },
+        {
+          "en": "The wish to write better programs",
+          "zh": "想把程序写得更好",
+          "why": "这是愿望，量不出来。"
+        },
+        {
+          "en": "The reason why a customer left",
+          "zh": "客户为什么离开",
+          "why": "这是原因，不是数。"
+        },
+        {
+          "en": "The beauty of the source code",
+          "zh": "源代码有多漂亮",
+          "why": "每个人看法不同，不**客观**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "能**客观地量**，才是 metric。",
+      "pages": "42",
+      "topic": "度量指标",
+      "variants": [
+        {
+          "stem": {
+            "en": "Besides the software itself, what can a software metric describe?",
+            "zh": "除了软件本身，度量指标还能描述什么？"
+          },
+          "options": [
+            {
+              "en": "The development process",
+              "zh": "开发过程",
+              "why": "对。系统、**过程**、文档都行。"
+            },
+            {
+              "en": "The weather in the office",
+              "zh": "办公室的天气",
+              "why": "和软件没关系。"
+            },
+            {
+              "en": "Only the final delivery date",
+              "zh": "只有最后交付的日期",
+              "why": "only 太窄了。"
+            },
+            {
+              "en": "Nothing, only software has metrics",
+              "zh": "没有，只有软件才有指标",
+              "why": "错。**过程和文档**也有。"
+            }
+          ],
+          "answer": 0,
+          "explain": "系统、**过程**、相关文档，三样都行。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n11",
+      "stem": {
+        "en": "A manager tracks how many days the team needs to repair a defect, and uses this number to run the process better. Which kind of metric is this?",
+        "zh": "经理记下团队修一个错要几天，用这个数把过程管得更好。这是哪一种指标？"
+      },
+      "options": [
+        {
+          "en": "A control metric",
+          "zh": "控制指标",
+          "why": "对。用来**管过程**。"
+        },
+        {
+          "en": "A predictor metric",
+          "zh": "预测指标",
+          "why": "预测指标是用来猜**产品**会怎样。"
+        },
+        {
+          "en": "A coverage metric",
+          "zh": "覆盖指标",
+          "why": "没有说到测到多少。"
+        },
+        {
+          "en": "A business metric",
+          "zh": "业务指标",
+          "why": "课件没有这一种。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**过程 → control；产品 → predictor**。",
+      "pages": "42",
+      "topic": "两种用法",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team uses the size of a component to guess how hard it will be to maintain. Which kind of metric is this?",
+            "zh": "团队用一个部件的大小，来猜它以后有多难维护。这是哪一种指标？"
+          },
+          "options": [
+            {
+              "en": "A predictor metric",
+              "zh": "预测指标",
+              "why": "对。**猜产品**的属性。"
+            },
+            {
+              "en": "A control metric",
+              "zh": "控制指标",
+              "why": "控制指标是管**过程**的。"
+            },
+            {
+              "en": "A progress metric",
+              "zh": "进度指标",
+              "why": "没有说到进度。"
+            },
+            {
+              "en": "A dynamic metric",
+              "zh": "动态指标",
+              "why": "部件的大小不用运行就看得到，不是动态。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**predict product attributes** → predictor。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n12",
+      "stem": {
+        "en": "A team measures all its components. One of them is far more complex than the others. What did measurement help the team to do?",
+        "zh": "团队量了所有的部件，发现有一个比别的复杂得多。度量帮团队做了什么？"
+      },
+      "options": [
+        {
+          "en": "Identify a sub-standard component",
+          "zh": "找出不合格的部件",
+          "why": "对。它**偏离正常**（deviates from the norm）。"
+        },
+        {
+          "en": "Give one value to the whole system",
+          "zh": "给整个系统一个分数",
+          "why": "那要把所有的数**合起来**。"
+        },
+        {
+          "en": "Predict the date of the next release",
+          "zh": "预测下一次发布的日期",
+          "why": "没有说到日期。"
+        },
+        {
+          "en": "Choose the standards for the next project",
+          "zh": "给下一个项目选标准",
+          "why": "没有说到选标准。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**挑出一个怪的** → identify sub-standard components。",
+      "pages": "43",
+      "topic": "度量的两种用途",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team measures every component and combines the numbers, to judge how easy the whole system is to maintain. What is the team doing?",
+            "zh": "团队量了每个部件，再把数合起来，看整个系统好不好维护。团队在做什么？"
+          },
+          "options": [
+            {
+              "en": "Assigning a value to a quality attribute",
+              "zh": "给一个质量属性打分",
+              "why": "对。**aggregate** 以后看整个系统。"
+            },
+            {
+              "en": "Looking for one component that is unusual in some way",
+              "zh": "找一个有点不一样的部件",
+              "why": "这里是看**整个系统**，不是挑一个。"
+            },
+            {
+              "en": "Testing whether each component can run",
+              "zh": "测试每个部件能不能跑",
+              "why": "这是测试，不是度量。"
+            },
+            {
+              "en": "Improving the process of the whole company",
+              "zh": "改进全公司的过程",
+              "why": "没有说到改过程。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**合起来看整体** → assign a value。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "note": "n13",
+      "stem": {
+        "en": "We can count the comments in a program, but we want to know how easy it is to understand. What do we have to assume?",
+        "zh": "我们数得出程序里有几条注释，但想知道的是它好不好懂。我们要先假设什么？"
+      },
+      "options": [
+        {
+          "en": "The two things are related.",
+          "zh": "这两件事有关系。",
+          "why": "对。**能量的**和**想知道的**要有关系。"
+        },
+        {
+          "en": "The two things are exactly the same.",
+          "zh": "这两件事完全一样。",
+          "why": "不用一样，**有关系**就行。exactly 太绝对。"
+        },
+        {
+          "en": "Comments are impossible to count.",
+          "zh": "注释数不出来。",
+          "why": "题目说数得出来。"
+        },
+        {
+          "en": "Users will read all the comments.",
+          "zh": "用户会读所有的注释。",
+          "why": "用户看不到注释。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 个假设：**量得准、有关系、关系验证过**。",
+      "pages": "44",
+      "topic": "指标的 3 个假设",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is an assumption behind software metrics?",
+            "zh": "下面哪一个是用指标之前的假设？"
+          },
+          "options": [
+            {
+              "en": "The relationship has been validated.",
+              "zh": "这个关系已经验证过。",
+              "why": "对。写成公式或模型，还要**验证**。"
+            },
+            {
+              "en": "Every property can be measured directly.",
+              "zh": "每个属性都能直接量。",
+              "why": "错。很多想知道的**量不到**，才要靠关系。every 要小心。"
+            },
+            {
+              "en": "Larger programs always have better quality.",
+              "zh": "程序越大，质量总是越好。",
+              "why": "课件没有这么说。always 要小心。"
+            },
+            {
+              "en": "Measurement does not need any tools at all.",
+              "zh": "度量完全不用工具。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**formalised and validated**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n14",
+      "stem": {
+        "en": "Which of these is a problem with software measurement in industry?",
+        "zh": "下面哪一个是业界做软件度量的问题？"
+      },
+      "options": [
+        {
+          "en": "It adds extra work to the process.",
+          "zh": "它让过程多一份工作。",
+          "why": "对。**overhead**。"
+        },
+        {
+          "en": "It has too many standards to follow.",
+          "zh": "要守的标准太多。",
+          "why": "反了：**没有**标准。"
+        },
+        {
+          "en": "All processes are already well controlled.",
+          "zh": "所有过程都已经管得很好。",
+          "why": "反了：很多过程**没有定好**。"
+        },
+        {
+          "en": "It can only be used after delivery.",
+          "zh": "只能在交付以后用。",
+          "why": "课件没有这么说。only 要小心。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**算不出回报、没标准、过程乱、只看代码、overhead**。",
+      "pages": "45",
+      "topic": "度量的问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "A manager wants to know exactly how much money a metrics program will bring back. What is the problem?",
+            "zh": "经理想知道，做一套度量到底能赚回多少钱。问题在哪里？"
+          },
+          "options": [
+            {
+              "en": "The return cannot be quantified.",
+              "zh": "回报算不出来。",
+              "why": "对。**impossible to quantify the return**。"
+            },
+            {
+              "en": "The return is always zero.",
+              "zh": "回报总是零。",
+              "why": "课件说的是**算不出**，不是没有。always 要小心。"
+            },
+            {
+              "en": "The return is the same for all companies.",
+              "zh": "每家公司的回报都一样。",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "The return is known only by the customer.",
+              "zh": "只有客户知道回报。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**算不出来 ≠ 没有回报**。"
+        },
+        {
+          "stem": {
+            "en": "A company builds its new system by configuring an ERP package, and writes almost no code. Why are traditional metrics less useful here?",
+            "zh": "一家公司用配置 ERP 的办法做新系统，几乎不写代码。传统的指标为什么在这里不太有用？"
+          },
+          "options": [
+            {
+              "en": "They are mostly based on code.",
+              "zh": "它们多半看代码。",
+              "why": "对。**code-based metrics**，没有代码就没东西量。"
+            },
+            {
+              "en": "They are mostly based on user interviews.",
+              "zh": "它们多半靠访问用户。",
+              "why": "反了，它们多半看**代码**。"
+            },
+            {
+              "en": "They work only for very small systems.",
+              "zh": "它们只适合很小的系统。",
+              "why": "课件没有这么说。only 要小心。"
+            },
+            {
+              "en": "They were invented for ERP packages.",
+              "zh": "它们是给 ERP 发明的。",
+              "why": "反了，它们碰到 ERP 才不好用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "现在很多软件是**配置**出来的，可是指标还在数代码。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n15",
+      "stem": {
+        "en": "A team measures the response time while the program is running. What kind of metric is this?",
+        "zh": "团队在程序跑的时候，量它的反应时间。这是哪一种指标？"
+      },
+      "options": [
+        {
+          "en": "A dynamic metric",
+          "zh": "动态指标",
+          "why": "对。**跑起来**才量得到。"
+        },
+        {
+          "en": "A static metric",
+          "zh": "静态指标",
+          "why": "静态指标**不用运行**，看代码和文档。"
+        },
+        {
+          "en": "A process metric",
+          "zh": "过程指标",
+          "why": "量的是程序，不是做事的过程。"
+        },
+        {
+          "en": "A control metric",
+          "zh": "控制指标",
+          "why": "控制指标是用来管过程的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**program in execution** → dynamic。",
+      "pages": "46–47",
+      "topic": "动态和静态",
+      "variants": [
+        {
+          "stem": {
+            "en": "A tool measures the length of each method in the source code. What kind of metric is this?",
+            "zh": "一个工具量源代码里每个方法有多长。这是哪一种指标？"
+          },
+          "options": [
+            {
+              "en": "A static metric",
+              "zh": "静态指标",
+              "why": "对。没有运行，看的是**代码**。"
+            },
+            {
+              "en": "A dynamic metric",
+              "zh": "动态指标",
+              "why": "动态指标要把程序**跑起来**。"
+            },
+            {
+              "en": "A defect-based metric",
+              "zh": "基于缺陷的指标",
+              "why": "没有在数错。"
+            },
+            {
+              "en": "A process metric",
+              "zh": "过程指标",
+              "why": "量的是代码，不是过程。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**system representations** → static。"
+        },
+        {
+          "stem": {
+            "en": "Which statement about static metrics is correct?",
+            "zh": "关于静态指标，哪句话对？"
+          },
+          "options": [
+            {
+              "en": "Their link to quality attributes is indirect.",
+              "zh": "它们和质量属性的关系是间接的。",
+              "why": "对。要自己**找出关系**。"
+            },
+            {
+              "en": "They are collected while the program is running.",
+              "zh": "它们在程序跑的时候收集。",
+              "why": "这是**动态**指标。"
+            },
+            {
+              "en": "They show directly how reliable the system is in daily use.",
+              "zh": "它们直接显示系统平常有多可靠。",
+              "why": "可靠性是**动态**指标看的，而且静态的关系是间接的。"
+            },
+            {
+              "en": "They count the failures during execution.",
+              "zh": "它们数运行时失败几次。",
+              "why": "数失败要跑起来 → **动态**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "static → **indirect**；dynamic → **closely related**。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n16",
+      "stem": {
+        "en": "Which kind of test metric is code coverage?",
+        "zh": "代码覆盖率是哪一类测试指标？"
+      },
+      "options": [
+        {
+          "en": "Test object-based",
+          "zh": "基于测试对象",
+          "why": "对。看**被测的软件**测到多少。"
+        },
+        {
+          "en": "Test case-based",
+          "zh": "基于测试用例",
+          "why": "最容易选错。这一类数的是**用例**有几个。"
+        },
+        {
+          "en": "Defect-based",
+          "zh": "基于缺陷",
+          "why": "这一类数的是**错**。"
+        },
+        {
+          "en": "Cost-based",
+          "zh": "基于花费",
+          "why": "3 类里没有这个。"
+        }
+      ],
+      "answer": 0,
+      "explain": "测试对象 = **被测的那个软件**。",
+      "pages": "48–49",
+      "topic": "3 类测试指标",
+      "variants": [
+        {
+          "stem": {
+            "en": "A report says that 120 test cases are planned for next week. Which kind of test metric is this?",
+            "zh": "报告说，下星期计划了 120 个测试用例。这是哪一类测试指标？"
+          },
+          "options": [
+            {
+              "en": "Test case-based",
+              "zh": "基于测试用例",
+              "why": "对。数的是**用例**。"
+            },
+            {
+              "en": "Test object-based",
+              "zh": "基于测试对象",
+              "why": "这一类看软件**测到多少**。"
+            },
+            {
+              "en": "Defect-based",
+              "zh": "基于缺陷",
+              "why": "没有在数错。"
+            },
+            {
+              "en": "Time-based",
+              "zh": "基于时间",
+              "why": "看到 week 就想到时间？3 类里没有这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**planned test cases** → test case-based。"
+        },
+        {
+          "stem": {
+            "en": "The team found 14 defects on Monday and 9 on Tuesday. Which kind of test metric is this?",
+            "zh": "团队星期一找到 14 个错，星期二找到 9 个。这是哪一类测试指标？"
+          },
+          "options": [
+            {
+              "en": "Defect-based",
+              "zh": "基于缺陷",
+              "why": "对。数的是**错**。"
+            },
+            {
+              "en": "Test case-based",
+              "zh": "基于测试用例",
+              "why": "没有在数用例。"
+            },
+            {
+              "en": "Test object-based",
+              "zh": "基于测试对象",
+              "why": "没有说到覆盖率。"
+            },
+            {
+              "en": "Date-based",
+              "zh": "基于日期",
+              "why": "3 类里没有这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**detected defects** → defect-based。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "note": "n17",
+      "stem": {
+        "en": "A chart shows the number of failures per hour of testing, week after week. What does it show?",
+        "zh": "一张图画出每测试一小时失败几次，一周一周往下排。它显示的是什么？"
+      },
+      "options": [
+        {
+          "en": "The defect trend",
+          "zh": "错的走势",
+          "why": "对。**每单位时间**失败几次。"
+        },
+        {
+          "en": "The severity of each defect",
+          "zh": "每个错有多严重",
+          "why": "严重程度要按 low 到 critical 分。"
+        },
+        {
+          "en": "The number of planned test cases",
+          "zh": "计划了几个用例",
+          "why": "图上是失败次数，不是用例。"
+        },
+        {
+          "en": "The confidence of the testers",
+          "zh": "测试员有多少信心",
+          "why": "信心是主观的，不是这样画的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**failures per unit of time** → failure rate，看走势。",
+      "pages": "50",
+      "topic": "基于缺陷的指标"
+    },
+    {
+      "id": "q18",
+      "note": "n18",
+      "stem": {
+        "en": "Which of these is a test case-based metric?",
+        "zh": "下面哪一个是基于测试用例的指标？"
+      },
+      "options": [
+        {
+          "en": "80% of the test cases are prepared",
+          "zh": "用例准备好了 80%",
+          "why": "对。**preparation (%)**。"
+        },
+        {
+          "en": "12 defects are still open",
+          "zh": "还有 12 个错没解决",
+          "why": "数错 → **defect-based**。"
+        },
+        {
+          "en": "70% of the code is covered",
+          "zh": "代码覆盖到 70%",
+          "why": "看软件测到多少 → **test object-based**。"
+        },
+        {
+          "en": "Testers feel sure about the product",
+          "zh": "测试员对产品有信心",
+          "why": "这是主观的，算在**其他**里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看百分比后面是什么：**用例**的 80%，还是**代码**的 70%。",
+      "pages": "51",
+      "topic": "基于测试用例的指标"
+    },
+    {
+      "id": "q19",
+      "note": "n19",
+      "stem": {
+        "en": "Which of these measures is SUBJECTIVE?",
+        "zh": "下面哪一个是“主观”的？"
+      },
+      "options": [
+        {
+          "en": "How confident the testers feel",
+          "zh": "测试员觉得有多少信心",
+          "why": "对。看**人的感觉**。"
+        },
+        {
+          "en": "How many test cases have failed",
+          "zh": "有几个用例没过",
+          "why": "数得出来，**客观**。"
+        },
+        {
+          "en": "How much of the code is covered",
+          "zh": "代码覆盖到多少",
+          "why": "算得出来，**客观**。"
+        },
+        {
+          "en": "How much the testing has cost",
+          "zh": "测试花了多少钱",
+          "why": "有账可查，**客观**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**level of confidence** 是主观的，其他都数得出来。",
+      "pages": "52",
+      "topic": "其他指标",
+      "variants": [
+        {
+          "stem": {
+            "en": "Finding the next defect will cost more than the damage it could do. What does this tell the manager?",
+            "zh": "再找下一个错要花的钱，比那个错会造成的损失还多。这告诉经理什么？"
+          },
+          "options": [
+            {
+              "en": "More testing may not be worth the cost.",
+              "zh": "再测下去，可能不值得。",
+              "why": "对。**花费和好处**要拿来比。"
+            },
+            {
+              "en": "The software has no more defects at all.",
+              "zh": "软件完全没有错了。",
+              "why": "错。只是再找**不划算**，不是没有错。"
+            },
+            {
+              "en": "The testers have to start again from zero.",
+              "zh": "测试员要从头再来。",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "The code coverage must be wrong.",
+              "zh": "代码覆盖率一定算错了。",
+              "why": "花费和覆盖率是两件事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "测试花费要和**好处**（benefit）比。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n20",
+      "stem": {
+        "en": "A team wrote 80 test cases and executed 50 of them. 35 passed, 10 failed, and the others were blocked. How many were blocked?",
+        "zh": "团队写了 80 个用例，跑了 50 个。过了 35 个，没过 10 个，其他的卡住了。卡住几个？"
+      },
+      "options": [
+        {
+          "en": "5",
+          "zh": "5 个",
+          "why": "对。50 − 35 − 10 = **5**。"
+        },
+        {
+          "en": "30",
+          "zh": "30 个",
+          "why": "80 − 50 = 30 是**没跑**的，不是卡住的。"
+        },
+        {
+          "en": "15",
+          "zh": "15 个",
+          "why": "50 − 35 = 15，忘了减掉**没过**的 10 个。"
+        },
+        {
+          "en": "45",
+          "zh": "45 个",
+          "why": "35 + 10 = 45 是**有结果**的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**跑了 = 过 + 没过 + 卡住**。",
+      "pages": "53",
+      "topic": "看测试数据"
+    },
+    {
+      "id": "q21",
+      "note": "n21",
+      "stem": {
+        "en": "An app gets twice as many error reports this month. What should the team do first?",
+        "zh": "这个月，一个应用收到的错误报告多了一倍。团队应该先做什么？"
+      },
+      "options": [
+        {
+          "en": "Look at the context of the data",
+          "zh": "看数据是在什么情况下来的",
+          "why": "对。也许只是**用的人多了**一倍。"
+        },
+        {
+          "en": "Decide that the app has become worse",
+          "zh": "认定应用变差了",
+          "why": "太快下结论，这就是**误读**。"
+        },
+        {
+          "en": "Stop collecting error reports",
+          "zh": "不再收错误报告",
+          "why": "不收就更不知道了。"
+        },
+        {
+          "en": "Remove the newest functions at once",
+          "zh": "马上拿掉最新的功能",
+          "why": "还不知道原因，先别动。"
+        }
+      ],
+      "answer": 0,
+      "explain": "数字要配**背景**（context）一起看。",
+      "pages": "55",
+      "topic": "数字会骗人"
+    },
+    {
+      "id": "q22",
+      "note": "n22",
+      "stem": {
+        "en": "What is the main aim of software analytics?",
+        "zh": "软件分析学最主要是为了什么？"
+      },
+      "options": [
+        {
+          "en": "To help people make better decisions",
+          "zh": "帮人做更好的决定",
+          "why": "对。从数据里看出门道，再**决定**。"
+        },
+        {
+          "en": "To write source code without developers",
+          "zh": "不用人就写出源代码",
+          "why": "它分析数据，不写代码。"
+        },
+        {
+          "en": "To replace all the reviews in a project",
+          "zh": "取代项目里所有的审查",
+          "why": "课件没有这么说。all 要小心。"
+        },
+        {
+          "en": "To sell the data of the users to others",
+          "zh": "把用户的数据卖给别人",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**gain and share insight → better decisions**。",
+      "pages": "56",
+      "topic": "软件分析学",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who is software analytics made for?",
+            "zh": "软件分析学是给谁用的？"
+          },
+          "options": [
+            {
+              "en": "Managers and software engineers",
+              "zh": "经理和软件工程师",
+              "why": "对。两种人都用。"
+            },
+            {
+              "en": "Only the customers of the product",
+              "zh": "只有产品的客户",
+              "why": "only 要小心。"
+            },
+            {
+              "en": "Only the people who test software",
+              "zh": "只有测试的人",
+              "why": "only 要小心。"
+            },
+            {
+              "en": "Banks that lend money to companies",
+              "zh": "借钱给公司的银行",
+              "why": "和软件数据没关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**managers and software engineers**。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "note": "n23",
+      "stem": {
+        "en": "What makes software analytics possible today?",
+        "zh": "现在为什么做得到软件分析？"
+      },
+      "options": [
+        {
+          "en": "Products send data back automatically.",
+          "zh": "产品会自动把数据传回来。",
+          "why": "对。出错的情况也会传回来。"
+        },
+        {
+          "en": "Users write a long report every day.",
+          "zh": "用户每天写一份长报告。",
+          "why": "是**自动**收集，不靠用户写。"
+        },
+        {
+          "en": "Software does not fail any more.",
+          "zh": "软件不会再出错了。",
+          "why": "错。就是因为会出错，才有数据。"
+        },
+        {
+          "en": "All companies share their secrets.",
+          "zh": "所有公司都公开自己的秘密。",
+          "why": "公开的是**开源**软件。all 要小心。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**automated collection + open source**。",
+      "pages": "57",
+      "topic": "做得到的原因",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is open source software useful for software analytics?",
+            "zh": "开源软件对软件分析有什么用？"
+          },
+          "options": [
+            {
+              "en": "Its source code can be analyzed by tools.",
+              "zh": "它的源代码可以用工具分析。",
+              "why": "对。代码**公开**，能自动分析。"
+            },
+            {
+              "en": "It never has any defects in it.",
+              "zh": "它从来没有错。",
+              "why": "错。never 太绝对。"
+            },
+            {
+              "en": "It is written only by large companies.",
+              "zh": "它只由大公司来写。",
+              "why": "课件没有这么说。only 要小心。"
+            },
+            {
+              "en": "It can be used only on one computer.",
+              "zh": "它只能在一台电脑上用。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "代码和**资料库**都是公开的。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "note": "n24",
+      "stem": {
+        "en": "Why should analytics tools be easy to use?",
+        "zh": "分析工具为什么要好用？"
+      },
+      "options": [
+        {
+          "en": "Managers may have no experience with analysis.",
+          "zh": "经理可能没做过分析。",
+          "why": "对。用的人**不是**分析专家。"
+        },
+        {
+          "en": "Difficult tools always give wrong numbers.",
+          "zh": "难用的工具总是给错的数。",
+          "why": "难用不等于算错。always 要小心。"
+        },
+        {
+          "en": "The tools are used only by small children.",
+          "zh": "这些工具只给小孩用。",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "Easy tools do not need any data at all.",
+          "zh": "好用的工具完全不用数据。",
+          "why": "没有数据就没得分析。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**easy to use、快而短、量得多、能互动**。",
+      "pages": "58",
+      "topic": "分析工具",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why should an analytics tool measure as many things as possible?",
+            "zh": "分析工具为什么要尽量多量一些东西？"
+          },
+          "options": [
+            {
+              "en": "Nobody knows which insight will appear.",
+              "zh": "没有人知道会看出什么。",
+              "why": "对。事先**猜不到**，所以多量。"
+            },
+            {
+              "en": "Managers like to read very long reports.",
+              "zh": "经理喜欢看很长的报告。",
+              "why": "反了：给人看的结果要**短**。"
+            },
+            {
+              "en": "More numbers make the software run faster.",
+              "zh": "数字越多，软件跑得越快。",
+              "why": "度量不会让软件变快。"
+            },
+            {
+              "en": "Each number is paid for by the customer.",
+              "zh": "每个数字都由客户付钱。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**impossible to predict** 会看出什么。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "note": "n25",
+      "stem": {
+        "en": "Which statement describes the status of software analytics?",
+        "zh": "哪句话说的是软件分析学现在的情况？"
+      },
+      "options": [
+        {
+          "en": "It is still immature.",
+          "zh": "它还不成熟。",
+          "why": "对。效果怎样，**现在说还太早**。"
+        },
+        {
+          "en": "It has been proved to work everywhere.",
+          "zh": "已经证明到处都有效。",
+          "why": "错。**too early to say**。"
+        },
+        {
+          "en": "It is used mostly by small companies.",
+          "zh": "多半是小公司在用。",
+          "why": "反了，数据多半来自**大公司**。"
+        },
+        {
+          "en": "It has replaced software testing.",
+          "zh": "它已经取代了软件测试。",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**immature、too early、大公司的数据**。",
+      "pages": "59",
+      "topic": "现在的情况",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why may a small company be unable to use software analytics?",
+            "zh": "小公司为什么可能用不了软件分析？"
+          },
+          "options": [
+            {
+              "en": "It is unlikely to pay for data collection.",
+              "zh": "它多半不会花钱去收数据。",
+              "why": "对。没有数据就**没法分析**。"
+            },
+            {
+              "en": "It is not allowed to use open source.",
+              "zh": "它不可以用开源软件。",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "Its software never has any failures.",
+              "zh": "它的软件从来不出错。",
+              "why": "never 太绝对。"
+            },
+            {
+              "en": "Its developers cannot read numbers.",
+              "zh": "它的开发人员看不懂数字。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**invest in data collection**：小公司多半不投。"
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "note": "n26",
+      "stem": {
+        "en": "Which technique is used most widely to assess software quality?",
+        "zh": "评软件质量，用得最多的是哪一种办法？"
+      },
+      "options": [
+        {
+          "en": "Reviews",
+          "zh": "审查",
+          "why": "对。一群人查有没有**守标准**。"
+        },
+        {
+          "en": "Software analytics",
+          "zh": "软件分析学",
+          "why": "它**还不成熟**。"
+        },
+        {
+          "en": "Dynamic metrics",
+          "zh": "动态指标",
+          "why": "大多数公司还没有系统地做度量。"
+        },
+        {
+          "en": "Pair programming",
+          "zh": "结对编程",
+          "why": "课件没有说它用得最多。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**reviews → most widely used**。",
+      "pages": "60",
+      "topic": "总结",
+      "variants": [
+        {
+          "stem": {
+            "en": "A product metric shows that one component is unusual. What should the team do next?",
+            "zh": "一个产品指标显示，有一个部件不正常。团队接下来该做什么？"
+          },
+          "options": [
+            {
+              "en": "Analyze it in more detail",
+              "zh": "更仔细地分析它",
+              "why": "对。指标只是**指出来**，还要查。"
+            },
+            {
+              "en": "Delete it from the system",
+              "zh": "从系统里删掉它",
+              "why": "还不知道是不是真的有问题。"
+            },
+            {
+              "en": "Ignore it, because metrics lie",
+              "zh": "不理它，因为指标会骗人",
+              "why": "指标就是用来提醒你去看的。"
+            },
+            {
+              "en": "Change all the other components",
+              "zh": "把别的部件都改掉",
+              "why": "有问题的可能是**这一个**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "anomalous component → **more detailed analysis**。"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "type": "gap",
+      "note": "n03",
+      "stem": {
+        "en": "Complete the sentence: if software can be moved easily from one environment to another, its ______ is good.",
+        "zh": "填空：软件如果很容易搬到别的环境，它的“可移植性”就很好。"
+      },
+      "answers": [
+        "portability"
+      ],
+      "max": 1,
+      "explain": "**portability**：可移植性，搬到别的环境。",
+      "trap": "拼写：port-ability，前面和 portable 一样。",
+      "pages": "37",
+      "topic": "6 个特征"
+    },
+    {
+      "id": "q28",
+      "type": "gap",
+      "note": "n15",
+      "stem": {
+        "en": "Complete the sentence: metrics that are collected while the program is running are called ______ metrics.",
+        "zh": "填空：程序跑的时候收集的指标，叫“动态”指标。"
+      },
+      "answers": [
+        "dynamic"
+      ],
+      "max": 1,
+      "explain": "**dynamic**：跑起来量。不跑就量的是 static。",
+      "trap": "拼写：dy-nam-ic，中间是 y 和 a。",
+      "pages": "46",
+      "topic": "动态和静态"
+    }
+  ]
+}

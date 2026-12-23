@@ -903,9 +903,6 @@
     {
       "id": "t36",
       "en": "dynamic model",
-      "forms": [
-        "dynamic"
-      ],
       "zh": "动态模型：对象之间的交互",
       "spell": true
     },
@@ -1553,7 +1550,7 @@
       "forms": [
         "commented"
       ],
-      "zh": "评论、意见"
+      "zh": "评论、意见；代码里的注释"
     },
     {
       "id": "w71",
@@ -2515,6 +2512,18 @@
       "kind": "word",
       "en": "formula",
       "zh": "公式"
+    },
+    {
+      "id": "w186",
+      "kind": "word",
+      "en": "dynamic",
+      "zh": "动态的：跑起来才有"
+    },
+    {
+      "id": "w187",
+      "kind": "word",
+      "en": "static",
+      "zh": "静态的：不用跑就有"
     }
   ],
   "questions": [
