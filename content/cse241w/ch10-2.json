@@ -1,0 +1,3495 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "管人，为什么要紧",
+      "en": "managing people",
+      "pages": "33–34",
+      "level": "should",
+      "gist": "人是公司**最重要的资产**。管不好人，项目很容易失败。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**人**是一个组织最重要的资产。",
+              "en": "People are the most important **assets** that an organisation has."
+            },
+            {
+              "zh": "经理的活，说到底都是**和人打交道**。",
+              "en": "A manager's tasks are **people-oriented**."
+            },
+            {
+              "zh": "不懂人，就**管不成**。",
+              "en": "Without **some understanding of people**, management will fail."
+            },
+            {
+              "zh": "人管得差，是项目失败的**一个重要原因**。",
+              "en": "**Poor people management** contributes to **project failure**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "课件说的是“一个重要原因”（an important contributor），不是“唯一的原因”。看到 the only cause，就要怀疑。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "管人要做到的 4 点",
+      "en": "people management factors",
+      "pages": "35–36",
+      "level": "must",
+      "basis": "列表 · 老师出过课堂练习",
+      "recall": {
+        "ask": "经理管人，要做到哪 4 点？",
+        "zh": "**一致**：不偏心。**尊重**：每个人会的不一样，都有机会出力。**包容**：让所有人参与，听意见。**诚实**：好坏都照实说。",
+        "keys": [
+          {
+            "zh": "一致，不偏心",
+            "en": "consistency"
+          },
+          {
+            "zh": "包容，听大家的意见",
+            "en": "inclusion"
+          }
+        ]
+      },
+      "gist": "**一致、尊重、包容、诚实**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Consistency",
+              "name": "一致",
+              "zh": "对每个人**差不多一样**，不偏心，不歧视。",
+              "en": "Everyone is **treated in a comparable way**: no **favourites**, no **discrimination**."
+            },
+            {
+              "term": "Respect",
+              "name": "尊重",
+              "zh": "每个人会的**不一样**，都有机会出力。",
+              "en": "People have **different skills**. Each of them gets the **opportunity to contribute**."
+            },
+            {
+              "term": "Inclusion",
+              "name": "包容",
+              "zh": "让**所有人参与**，意见都考虑到。",
+              "en": "**Involve** everyone, and **consider** their **views**."
+            },
+            {
+              "term": "Honesty",
+              "name": "诚实",
+              "zh": "哪里顺、哪里不顺，都**照实说**。",
+              "en": "Be **honest**: share the good news and also what is **going badly**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "最容易混的是 **respect** 和 **inclusion**：说到“每个人会的不一样”，是 respect；说到“听大家的意见”，是 inclusion。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "激励是什么",
+      "en": "motivation",
+      "pages": "37",
+      "level": "should",
+      "gist": "把**工作**和**工作环境**安排好，让人愿意好好干。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Motivation",
+          "zh": "安排好工作和工作环境，鼓励大家把活干好。",
+          "en": "A manager **organizes** the work and the **working environment** so that people are **encouraged** to work **effectively**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "没有动力的人：对手上的活**没兴趣**。",
+              "en": "Without motivation, people are **not interested** in their work."
+            },
+            {
+              "zh": "干得**慢**，更容易**出错**。",
+              "en": "They **work slowly** and are more likely to **make mistakes**."
+            },
+            {
+              "zh": "也不会为团队、公司的**大目标**出力。",
+              "en": "The **broader goals** of the team get little **contribution** from them."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "激励不等于**发钱**。课件的说法是安排好“工作”和“工作环境”。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "动力从 3 种需要来",
+      "en": "types of motivation",
+      "pages": "38",
+      "level": "should",
+      "gist": "动力从哪来：**基本需要、个人需要、社交需要**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Basic needs",
+              "name": "基本需要",
+              "zh": "**吃的、睡觉**这些。",
+              "en": "For example, **food** and **sleep**."
+            },
+            {
+              "term": "Personal needs",
+              "name": "个人需要",
+              "zh": "**被尊重**、**自尊**。",
+              "en": "For example, **respect** and **self-esteem**."
+            },
+            {
+              "term": "Social needs",
+              "name": "社交需要",
+              "zh": "**被大家接受**，是组里的一员。",
+              "en": "For example, being **accepted** as part of a group."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“被尊重”属于 **personal**，“被大家接受”属于 **social**。两个都和别人有关，别看到“别人”就选 social。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "需求层次：5 层",
+      "en": "human needs hierarchy",
+      "pages": "39",
+      "level": "must",
+      "basis": "图 · 列表",
+      "recall": {
+        "ask": "需求层次从最下面到最上面，是哪 5 层？",
+        "zh": "**生理、安全、社交、尊重、自我实现**。",
+        "keys": [
+          {
+            "zh": "最下面：生理",
+            "en": "physiological"
+          },
+          {
+            "zh": "最上面：自我实现",
+            "en": "self-realization",
+            "alt": [
+              "self-realisation"
+            ]
+          }
+        ]
+      },
+      "gist": "从下到上：**生理 → 安全 → 社交 → 尊重 → 自我实现**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "从上到下",
+            "工作里的样子"
+          ],
+          "rows": [
+            [
+              {
+                "en": "self-realization",
+                "zh": "自我实现（最上面）"
+              },
+              {
+                "en": "training, career development",
+                "zh": "培训、有挑战的活、职业发展"
+              }
+            ],
+            [
+              {
+                "en": "esteem",
+                "zh": "尊重"
+              },
+              {
+                "en": "praise for achievements",
+                "zh": "做得好，有人夸"
+              }
+            ],
+            [
+              {
+                "en": "social",
+                "zh": "社交"
+              },
+              {
+                "en": "friendly team culture",
+                "zh": "团队友好、有沟通"
+              }
+            ],
+            [
+              {
+                "en": "safety",
+                "zh": "安全"
+              },
+              {
+                "en": "job security, stable leadership",
+                "zh": "工作稳定、领导稳定"
+              }
+            ],
+            [
+              {
+                "en": "physiological",
+                "zh": "生理（最下面）"
+              },
+              {
+                "en": "comfortable workspace, enough rest",
+                "zh": "工位舒服、休息够、设备合适"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**safety** 在公司里说的是“工作稳不稳”（job security），不是“会不会受伤”。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "软件团队里，要管上面 3 层",
+      "en": "need satisfaction",
+      "pages": "40",
+      "level": "should",
+      "gist": "生理和安全，在软件团队里**一般不成问题**。要花心思的是上面 3 层。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Social",
+              "name": "社交",
+              "zh": "给**一起用的地方**，让大家能**随便聊**。好处：有信任，更好合作。",
+              "en": "Provide **communal facilities** and allow **informal communications**. This **builds trust**."
+            },
+            {
+              "term": "Esteem",
+              "name": "尊重",
+              "zh": "**认可**做出的成绩，给**合适的奖励**。好处：更有动力，为工作骄傲。",
+              "en": "Give **recognition** of achievements and **appropriate rewards**. This increases **pride in work**."
+            },
+            {
+              "term": "Self-realization",
+              "name": "自我实现",
+              "zh": "给**培训**，给**责任**。好处：觉得有意义，动力长久。",
+              "en": "Offer **training** and **responsibility**. This gives **meaning** and **long-term motivation**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**奖励、表扬** → esteem；**培训、责任** → self-realization。升你当负责人，给的是“责任”，算自我实现。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "3 种人，3 种动力",
+      "en": "personality types",
+      "pages": "41–42",
+      "level": "must",
+      "basis": "对照",
+      "recall": {
+        "ask": "员工按动力分，有哪 3 种人？各为了什么？",
+        "zh": "**看重任务**：工作本身。**看重来往**：和同事在一起。**看重自己**：个人成功，工作只是手段。",
+        "keys": [
+          {
+            "zh": "看重和同事来往的",
+            "en": "interaction-oriented",
+            "alt": [
+              "interaction oriented"
+            ]
+          },
+          {
+            "zh": "为自己的成功",
+            "en": "self-oriented",
+            "alt": [
+              "self oriented"
+            ]
+          }
+        ]
+      },
+      "gist": "为**活**来的，为**人**来的，为**自己**来的。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Task-oriented",
+              "name": "看重任务的人",
+              "zh": "动力是**工作本身**。",
+              "en": "They are **motivated by the work** they do."
+            },
+            {
+              "term": "Interaction-oriented",
+              "name": "看重来往的人",
+              "zh": "动力是**同事**：喜欢和大家在一起。",
+              "en": "What moves them is the **presence and actions of co-workers**."
+            },
+            {
+              "term": "Self-oriented",
+              "name": "看重自己的人",
+              "zh": "动力是**个人成功**。工作只是**手段**。",
+              "en": "They want **personal success and recognition**; work is only a **means to an end**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "需求层次把动力说得**太简单**了（over-simplification），所以还要看是哪一种人。"
+        },
+        {
+          "type": "trap",
+          "text": "都很努力，看**为了什么**：喜欢这个活本身 → task；喜欢和这些人一起 → interaction；为了升职、赚钱、出名 → self。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "这 3 种人怎么带",
+      "en": "how to handle them",
+      "pages": "43",
+      "level": "should",
+      "gist": "给**安静**，给**人**，给**看得见的责任**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "task-oriented",
+              "zh": "看重任务",
+              "items": [
+                {
+                  "term": "Clear tasks and autonomy",
+                  "name": "任务说清楚，让他自己做主"
+                },
+                {
+                  "term": "Quiet time",
+                  "name": "给安静的时间"
+                },
+                {
+                  "term": "Private recognition",
+                  "name": "私下、或在技术会议上夸"
+                }
+              ]
+            },
+            {
+              "en": "interaction-oriented",
+              "zh": "看重来往",
+              "items": [
+                {
+                  "term": "Scrum Master, presenter",
+                  "name": "让他主持、讲给大家听"
+                },
+                {
+                  "term": "Planning meetings",
+                  "name": "叫他参加计划会议"
+                },
+                {
+                  "term": "Pair programming",
+                  "name": "结对编程、一起找 bug"
+                }
+              ]
+            },
+            {
+              "en": "self-oriented",
+              "zh": "看重自己",
+              "items": [
+                {
+                  "term": "Visible responsibilities",
+                  "name": "给看得见的责任"
+                },
+                {
+                  "term": "Tasks linked to rewards",
+                  "name": "任务和奖励连在一起"
+                },
+                {
+                  "term": "Fairness",
+                  "name": "保证公平，别让他压过别人"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "都要**认可**，做法不同：task 型**私下**夸就好，self 型要让**大家看得见**。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "动力会变，也不只靠自己",
+      "en": "motivation balance",
+      "pages": "44–45",
+      "level": "extra",
+      "gist": "每个人**3 种动力都有**，比例会变；身边的人也会影响。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "一个人的动力里，**3 种都有一点**。",
+              "en": "Each person has **elements of each class**."
+            },
+            {
+              "zh": "比例会跟着**个人情况**和**外面的事**变。",
+              "en": "The **balance can change** with **personal circumstances** and **external events**."
+            },
+            {
+              "zh": "动力也来自**团队**和**文化**，不只来自自己。",
+              "en": "A **group** and its **culture** motivate people too."
+            },
+            {
+              "zh": "很多人去上班，是因为**一起工作的人**。",
+              "en": "People go to work because of the people they **work with**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "别把人看死：“一个人只有一种类型，一辈子不变”是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "软件是一群人做的",
+      "en": "teamwork",
+      "pages": "46–49",
+      "level": "should",
+      "gist": "大多数软件**一个人做不完**，所以大家怎么相处很要紧。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "软件工程多半是**一群人**的活。",
+              "en": "Most software engineering is a **group activity**."
+            },
+            {
+              "zh": "好的团队**团结**，有**团队精神**：想自己成功，也想团队成功。",
+              "en": "Good groups are **cohesive** and show **team spirit**."
+            },
+            {
+              "zh": "成员之间**怎么互动**，很大程度决定团队**做得好不好**。",
+              "en": "**Group performance** depends a lot on **group interaction**, its **key determinant**."
+            },
+            {
+              "zh": "**选谁进组**，能选的不多：有什么人，就尽量用好。",
+              "en": "There is **limited flexibility** in **group composition**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "团队精神不是“放弃自己的目标”。团队的成功和**个人目标**，两样都是动力。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "团结的团队，4 个好处",
+      "en": "group cohesiveness",
+      "pages": "50",
+      "level": "must",
+      "basis": "列表",
+      "recall": {
+        "ask": "一个团队很团结，有哪 4 个好处？",
+        "zh": "自己定**质量标准**；**互相学**，熟悉彼此的工作；**知识共享**，有人走也接得上；一起**重构、改进**。",
+        "keys": [
+          {
+            "zh": "有人走了也接得上",
+            "en": "continuity"
+          },
+          {
+            "zh": "整理代码、不断改进",
+            "en": "refactoring",
+            "alt": [
+              "refactor"
+            ]
+          }
+        ]
+      },
+      "gist": "团结的团队里，大家觉得**团队比个人重要**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Own quality standards",
+              "name": "自己定质量标准",
+              "zh": "标准是**组员自己**定的。",
+              "en": "The members can **develop** the group's **quality standards** themselves."
+            },
+            {
+              "term": "Learn from each other",
+              "name": "互相学",
+              "zh": "熟悉**彼此的工作**，不会因为不懂就不敢碰。",
+              "en": "They learn **each other's work**, so **inhibitions caused by ignorance** go down."
+            },
+            {
+              "term": "Knowledge is shared",
+              "name": "知识共享",
+              "zh": "有人走了，工作**接得上**。",
+              "en": "**Continuity** is kept when a **member leaves**."
+            },
+            {
+              "term": "Continual improvement",
+              "name": "不断改进",
+              "zh": "**一起**重构、修问题，不管是谁写的。",
+              "en": "**Refactoring** is encouraged. People fix problems **collectively**, whoever wrote the code."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“有人走了也接得上”，是因为**知识共享**，不是因为文档写得多。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "团队好不好，看 3 样",
+      "en": "the effectiveness of a team",
+      "pages": "51",
+      "level": "must",
+      "basis": "列表 · 总结页又写了一次",
+      "recall": {
+        "ask": "一个团队做得好不好，看哪 3 样？",
+        "zh": "组里的**人**（各种人都要有）；团队怎么**组织**；技术和管理上的**沟通**。",
+        "keys": [
+          {
+            "zh": "团队怎么安排",
+            "en": "organization",
+            "alt": [
+              "organisation"
+            ]
+          },
+          {
+            "zh": "沟通",
+            "en": "communications",
+            "alt": [
+              "communication"
+            ]
+          }
+        ]
+      },
+      "gist": "**人、组织、沟通**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "The people in the group",
+              "name": "组里的人",
+              "zh": "要有**各种各样**的人：谈客户、写代码、测试、写文档。",
+              "en": "You need a **mix of people**, because the activities are **diverse**."
+            },
+            {
+              "term": "The group organization",
+              "name": "怎么组织",
+              "zh": "让每个人**发挥所长**，任务按预期做完。",
+              "en": "All members can use the **best of their abilities**, and tasks finish as **expected**."
+            },
+            {
+              "term": "Communications",
+              "name": "沟通",
+              "zh": "**技术**上的、**管理**上的都要通。组里要通，和**外面的人**也要通。",
+              "en": "**Technical and managerial communications** must be good, inside the team and with other **stakeholders**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "别漏了“和外面的人”。沟通不只是组员之间，还有和**利益相关者**（stakeholders）。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "选人：理想和现实",
+      "en": "selecting and assembling a team",
+      "pages": "52–53",
+      "level": "should",
+      "gist": "想要**技能和性格都平衡**，但常常**没得选**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "理想：**技术**和**性格**搭配好，大家合得来。",
+              "en": "A good mix has a **balance** of **technical skills** and also of **personalities**."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Budget",
+              "name": "预算",
+              "zh": "请不起**工资高**的人。",
+              "en": "The budget may not cover **highly-paid staff**."
+            },
+            {
+              "term": "Experience",
+              "name": "经验",
+              "zh": "有经验的人**没空**，或者找不到。",
+              "en": "People with the right **experience** may not be **available**."
+            },
+            {
+              "term": "Employee skills",
+              "name": "培养人",
+              "zh": "公司想**借这个项目练新人**。",
+              "en": "The organisation may want to **develop employee skills**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "请不到理想的人，3 个原因里有一个是**公司自己愿意的**：想培养员工。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "全是同一种人，会怎样",
+      "en": "group composition",
+      "pages": "54",
+      "level": "should",
+      "gist": "3 种人都要有。**全是同一种**，就会出问题。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "全是…",
+            "结果"
+          ],
+          "rows": [
+            [
+              {
+                "en": "task-oriented",
+                "zh": "看重任务"
+              },
+              {
+                "en": "everyone does their own thing",
+                "zh": "各做各的"
+              }
+            ],
+            [
+              {
+                "en": "self-oriented",
+                "zh": "看重自己"
+              },
+              {
+                "en": "everyone wants to be the boss",
+                "zh": "人人想当老大"
+              }
+            ],
+            [
+              {
+                "en": "interaction-oriented",
+                "zh": "看重来往"
+              },
+              {
+                "en": "too much chatting",
+                "zh": "聊得多，做得少"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "不容易做到：软件工程师**多半是看重任务**的。",
+              "en": "Software engineers are often **task-oriented**."
+            },
+            {
+              "zh": "所以**看重来往**的人很宝贵：看得出矛盾，也能化解。",
+              "en": "**Interaction-oriented** people can **detect and defuse tensions**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“聊太多”的那种人，恰好也是能**化解矛盾**的人。题目问缺点还是优点，要看清楚。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "怎么组织，会影响什么",
+      "en": "group organization",
+      "pages": "55",
+      "level": "extra",
+      "gist": "影响 3 样：**怎么做决定、怎么传消息、怎么和外面打交道**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Technical leader",
+              "name": "项目经理要不要兼技术负责人？"
+            },
+            {
+              "term": "Technical decisions",
+              "name": "重大技术决定，谁参加、怎么定？"
+            },
+            {
+              "term": "External stakeholders",
+              "name": "和外面的人、公司高层，怎么打交道？"
+            },
+            {
+              "term": "Not co-located",
+              "name": "不在同一个地方的人，怎么融进来？"
+            },
+            {
+              "term": "Knowledge sharing",
+              "name": "知识怎么在组里传开？"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**co-located** 是“在同一个地方上班”。not co-located = 分在不同的地方。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "小组、大项目、敏捷",
+      "en": "group structure",
+      "pages": "56",
+      "level": "should",
+      "gist": "小组**不拘形式**；大项目可以**分层**；敏捷**一定不拘形式**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "哪种",
+            "怎么组织"
+          ],
+          "rows": [
+            [
+              {
+                "en": "small groups",
+                "zh": "小组"
+              },
+              {
+                "en": "informal, no rigid structure",
+                "zh": "不拘形式，没有死板的结构"
+              }
+            ],
+            [
+              {
+                "en": "large projects",
+                "zh": "大项目"
+              },
+              {
+                "en": "hierarchical structure",
+                "zh": "分层：不同的组管不同的子项目"
+              }
+            ],
+            [
+              {
+                "en": "agile",
+                "zh": "敏捷"
+              },
+              {
+                "en": "always an informal group",
+                "zh": "总是不拘形式的小组"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "敏捷为什么不要正式结构？因为正式结构会**妨碍**（inhibit）交换信息。inhibit 是“妨碍”，不是“带来”。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "不拘形式的团队怎么运作",
+      "en": "informal groups",
+      "pages": "57",
+      "level": "should",
+      "gist": "决定**一起做**，活**一起分**。组长只管对外。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Consensus",
+              "name": "达成一致",
+              "zh": "影响系统的决定，**大家都同意**才算。",
+              "en": "The whole group **comes to a consensus** on decisions."
+            },
+            {
+              "term": "Group leader",
+              "name": "组长",
+              "zh": "是团队**对外的窗口**，**不派活**。",
+              "en": "The leader is the **external interface** and does **not allocate** work items."
+            },
+            {
+              "term": "Tasks",
+              "name": "任务",
+              "zh": "一起商量，按**能力和经验**分。",
+              "en": "Tasks go to people **according to ability and experience**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这样做有个条件：组员**都有经验、都能干**（experienced and competent）。全是新人就行不通。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "沟通：要说什么，有什么用",
+      "en": "group communications",
+      "pages": "58",
+      "level": "extra",
+      "gist": "没有好的沟通，就没有好的合作。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要互相说 3 样：工作做到哪了、**设计决定**、以前的决定有什么**改动**。",
+              "en": "People **exchange information** on **work status**, **design decisions** and **changes** to earlier ones."
+            },
+            {
+              "zh": "还有一个好处：沟通多了更**理解**对方，团队更**团结**。",
+              "en": "It **promotes understanding**, so **group cohesion** gets stronger."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**cohesion** 在这里是“团队团结”。第 7 章也有 cohesion，说的是“一个模块里的东西是不是一件事”。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "影响沟通的 5 样",
+      "en": "factors that influence communications",
+      "pages": "59",
+      "level": "must",
+      "basis": "列表",
+      "recall": {
+        "ask": "团队沟通得好不好，受哪 5 样影响？",
+        "zh": "**人数**（越多越难）；**结构**（不拘形式的更好）；**成员**（性格不同、有男有女更好）；工作的**地方**；沟通的**渠道**。",
+        "keys": [
+          {
+            "zh": "人数",
+            "en": "size"
+          },
+          {
+            "zh": "沟通的渠道",
+            "en": "channel",
+            "alt": [
+              "channels"
+            ]
+          }
+        ]
+      },
+      "gist": "**人数、结构、成员、环境、渠道**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Group size",
+              "name": "人数",
+              "zh": "人**越多**，越**难**沟通。",
+              "en": "In a **larger** group, it is **harder** to **communicate**."
+            },
+            {
+              "term": "Group structure",
+              "name": "结构",
+              "zh": "**不拘形式**的，比**分层**的好。",
+              "en": "**Informally structured** groups do better than **hierarchical** ones."
+            },
+            {
+              "term": "Group composition",
+              "name": "成员",
+              "zh": "**性格不同**的好；**有男有女**比单一性别好。",
+              "en": "It helps to have **different personality types** and a **mixed** group, not a **single-sex** one."
+            },
+            {
+              "term": "Physical work environment",
+              "name": "工作的地方",
+              "zh": "地方安排得好，大家**更愿意聊**。",
+              "en": "Good **workplace organisation** can **encourage** communications."
+            },
+            {
+              "term": "Communication channels",
+              "name": "沟通渠道",
+              "zh": "用**会议系统**这类工具。",
+              "en": "**Conferencing systems** can **facilitate** communications."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "方向别看反：人**多**不是更好沟通，而是**更难**；**分层**不是更清楚，而是**更差**。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "这一章收个尾",
+      "en": "key points",
+      "pages": "60–62",
+      "level": "extra",
+      "gist": "管人 = **选对人**，再把**团队**和**环境**安排好。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "人的动力来自：和人来往、**上级和同事的认可**、有**发展机会**。",
+              "en": "People are motivated by **interaction**, by **recognition** from **management and peers**, and by chances for **personal development**."
+            },
+            {
+              "zh": "开发小组要**小**、要**团结**。",
+              "en": "A development group works best when it is **fairly small** and **cohesive**."
+            },
+            {
+              "zh": "沟通还受一样影响：成员的**地位**。",
+              "en": "The **status** of group members also influences communications."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "总结页说影响沟通的有**成员地位**，第 59 页那张表里没有，两边都要认得。第 60 页是课堂活动，没有新内容。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "people management",
+      "zh": "管人",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "people-oriented",
+      "zh": "以人为主的、和人打交道的"
+    },
+    {
+      "id": "t03",
+      "en": "consistency",
+      "zh": "一致：不偏心",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "respect",
+      "forms": [
+        "respected"
+      ],
+      "zh": "尊重",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "inclusion",
+      "zh": "包容：让所有人参与",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "honesty",
+      "zh": "诚实：好坏都照实说",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "favourite",
+      "forms": [
+        "favorite"
+      ],
+      "zh": "偏爱的人"
+    },
+    {
+      "id": "t08",
+      "en": "discrimination",
+      "zh": "歧视"
+    },
+    {
+      "id": "t09",
+      "en": "motivation",
+      "forms": [
+        "motivate",
+        "motivated",
+        "motivates",
+        "motivating"
+      ],
+      "zh": "激励；动力",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "basic need",
+      "zh": "基本需要：吃、睡"
+    },
+    {
+      "id": "t12",
+      "en": "personal need",
+      "zh": "个人需要：被尊重、自尊"
+    },
+    {
+      "id": "t13",
+      "en": "social need",
+      "forms": [
+        "social"
+      ],
+      "zh": "社交需要：被大家接受",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "self-esteem",
+      "zh": "自尊"
+    },
+    {
+      "id": "t15",
+      "en": "human needs hierarchy",
+      "forms": [
+        "needs hierarchy"
+      ],
+      "zh": "需求层次：5 层的金字塔",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "physiological",
+      "zh": "生理的",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "safety need",
+      "zh": "安全需要：工作稳不稳",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "esteem",
+      "zh": "尊重（需求层次的第 4 层）",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "self-realization",
+      "forms": [
+        "self-realisation"
+      ],
+      "zh": "自我实现",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "job security",
+      "zh": "工作稳定，不怕丢工作"
+    },
+    {
+      "id": "t21",
+      "en": "communal facility",
+      "forms": [
+        "communal facilities",
+        "communal"
+      ],
+      "zh": "大家一起用的地方"
+    },
+    {
+      "id": "t22",
+      "en": "informal communication",
+      "zh": "随便聊、不正式的沟通"
+    },
+    {
+      "id": "t23",
+      "en": "recognition",
+      "forms": [
+        "recognise",
+        "recognize"
+      ],
+      "zh": "认可、表扬",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "reward",
+      "zh": "奖励",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "personality type",
+      "forms": [
+        "personality",
+        "personalities"
+      ],
+      "zh": "性格类型",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "task-oriented",
+      "zh": "看重任务的",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "interaction-oriented",
+      "zh": "看重和人来往的",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "self-oriented",
+      "zh": "看重自己成功的",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "means to an end",
+      "zh": "只是手段，不是目的"
+    },
+    {
+      "id": "t30",
+      "en": "autonomy",
+      "zh": "自己做主"
+    },
+    {
+      "id": "t31",
+      "en": "teamwork",
+      "zh": "团队合作",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "team spirit",
+      "zh": "团队精神"
+    },
+    {
+      "id": "t33",
+      "en": "group interaction",
+      "zh": "组员之间的互动"
+    },
+    {
+      "id": "t34",
+      "en": "group composition",
+      "forms": [
+        "composition"
+      ],
+      "zh": "团队由哪些人组成",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "group cohesiveness",
+      "forms": [
+        "group cohesion",
+        "cohesiveness"
+      ],
+      "zh": "团队有多团结",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "continuity",
+      "zh": "连续：有人走了也接得上",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "inhibition",
+      "zh": "顾虑、不敢碰"
+    },
+    {
+      "id": "t38",
+      "en": "ignorance",
+      "zh": "不懂、不知道"
+    },
+    {
+      "id": "t39",
+      "en": "effectiveness",
+      "zh": "效果好不好",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "group organization",
+      "forms": [
+        "group organisation"
+      ],
+      "zh": "团队怎么组织",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "technical leader",
+      "zh": "技术负责人"
+    },
+    {
+      "id": "t42",
+      "en": "co-located",
+      "zh": "在同一个地方上班的"
+    },
+    {
+      "id": "t43",
+      "en": "hierarchical",
+      "forms": [
+        "hierarchy"
+      ],
+      "zh": "分层的、一级管一级的",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "informal group",
+      "forms": [
+        "informal",
+        "informally"
+      ],
+      "zh": "不拘形式的团队",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "sub-project",
+      "zh": "子项目"
+    },
+    {
+      "id": "t46",
+      "en": "consensus",
+      "zh": "一致意见：大家都同意",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "external interface",
+      "zh": "对外的窗口"
+    },
+    {
+      "id": "t48",
+      "en": "allocate",
+      "forms": [
+        "allocates",
+        "allocated"
+      ],
+      "zh": "分配",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "competent",
+      "zh": "能干的、胜任的"
+    },
+    {
+      "id": "t50",
+      "en": "group communications",
+      "zh": "团队沟通",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "group size",
+      "zh": "团队人数"
+    },
+    {
+      "id": "t52",
+      "en": "group structure",
+      "zh": "团队的结构"
+    },
+    {
+      "id": "t53",
+      "en": "single-sex",
+      "zh": "只有一种性别的"
+    },
+    {
+      "id": "t54",
+      "en": "workplace",
+      "zh": "工作的地方"
+    },
+    {
+      "id": "t55",
+      "en": "communication channel",
+      "forms": [
+        "channel"
+      ],
+      "zh": "沟通的渠道",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "conferencing system",
+      "zh": "开会用的系统，比如视频会议"
+    },
+    {
+      "id": "t57",
+      "en": "status of group members",
+      "zh": "组员的地位"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "comparable",
+      "zh": "差不多的、比得上的"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "opportunity",
+      "forms": [
+        "opportunities"
+      ],
+      "zh": "机会"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "contribute",
+      "forms": [
+        "contributes",
+        "contribution"
+      ],
+      "zh": "出力、有贡献"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "view",
+      "forms": [
+        "views"
+      ],
+      "zh": "看法、意见"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "honest",
+      "zh": "诚实的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "encourage",
+      "forms": [
+        "encouraged"
+      ],
+      "zh": "鼓励"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "effectively",
+      "zh": "有效地、好好地"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "sleep",
+      "zh": "睡觉"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "career",
+      "zh": "职业"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "achievement",
+      "zh": "成绩、成就"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "praise",
+      "zh": "夸、表扬"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "friendly",
+      "zh": "友好的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "comfortable",
+      "zh": "舒服的"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "leadership",
+      "zh": "领导"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "pride",
+      "zh": "骄傲"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "responsibility",
+      "forms": [
+        "responsibilities"
+      ],
+      "zh": "责任"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "meaning",
+      "zh": "意义；意思"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "long-term",
+      "zh": "长久的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "chat",
+      "forms": [
+        "chatting"
+      ],
+      "zh": "聊天"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "prize",
+      "zh": "奖品"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "course",
+      "zh": "课程"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "enjoy",
+      "forms": [
+        "enjoys"
+      ],
+      "zh": "喜欢、享受"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "co-worker",
+      "forms": [
+        "co-workers"
+      ],
+      "zh": "同事"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "over-simplification",
+      "zh": "说得太简单"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "promotion",
+      "zh": "升职"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "famous",
+      "zh": "出名的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "quiet",
+      "zh": "安静的、话少的"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "fairness",
+      "zh": "公平"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "present in",
+      "zh": "在……上讲"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "title",
+      "zh": "头衔；标题"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "certificate",
+      "zh": "证书"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "circumstance",
+      "zh": "处境、个人情况"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "cannot finish",
+      "zh": "做不完"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "performance of a group",
+      "zh": "团队的表现"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "determinant",
+      "zh": "决定……的东西"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "flexibility",
+      "zh": "灵活、有余地"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "ideal",
+      "zh": "理想的"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "prefer",
+      "zh": "更喜欢"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "cohesive group",
+      "zh": "很团结、抱成一团的组"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "without trouble",
+      "zh": "顺利地"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "collectively",
+      "zh": "一起、集体地"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "ignore",
+      "zh": "不管、忽略"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "mix",
+      "zh": "混合、各种都有"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "diverse",
+      "zh": "各种各样的"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "ability",
+      "forms": [
+        "abilities"
+      ],
+      "zh": "能力"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "weak",
+      "forms": [
+        "weakest"
+      ],
+      "zh": "弱的"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "junior",
+      "zh": "新手的、级别低的"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "highly-paid",
+      "zh": "工资高的"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "angry",
+      "zh": "生气的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "notice",
+      "zh": "留意到"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "calm down",
+      "forms": [
+        "calm things down"
+      ],
+      "zh": "让……平静下来"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "defuse",
+      "zh": "化解"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "tension",
+      "zh": "紧张、矛盾"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "balance",
+      "zh": "平衡、比例"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "probably made of",
+      "zh": "多半由……组成"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "integrate people",
+      "zh": "让人融进来"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "take part in",
+      "forms": [
+        "takes part in"
+      ],
+      "zh": "参加"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "raise a question",
+      "zh": "带来一个问题"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "formal",
+      "zh": "正式的"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "inhibit",
+      "forms": [
+        "inhibits"
+      ],
+      "zh": "妨碍"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "responsible for",
+      "zh": "负责"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "guidance",
+      "zh": "指导"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "random",
+      "zh": "随机的"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "strengthen",
+      "forms": [
+        "strengthens"
+      ],
+      "zh": "加强"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "promote understanding",
+      "forms": [
+        "promotes understanding",
+        "promote",
+        "promotes"
+      ],
+      "zh": "让人更理解"
+    },
+    {
+      "id": "w103",
+      "kind": "word",
+      "en": "mixed",
+      "zh": "混合的；有男有女的"
+    },
+    {
+      "id": "w104",
+      "kind": "word",
+      "en": "strict",
+      "zh": "严格的"
+    },
+    {
+      "id": "w105",
+      "kind": "word",
+      "en": "facilitate",
+      "zh": "让……更容易"
+    },
+    {
+      "id": "w107",
+      "kind": "word",
+      "en": "harder",
+      "zh": "更难"
+    },
+    {
+      "id": "w108",
+      "kind": "word",
+      "en": "peer",
+      "zh": "同事、同级的人"
+    },
+    {
+      "id": "w109",
+      "kind": "word",
+      "en": "fairly",
+      "zh": "比较、相当"
+    },
+    {
+      "id": "w110",
+      "kind": "word",
+      "en": "development opportunity",
+      "zh": "发展机会"
+    },
+    {
+      "id": "w112",
+      "kind": "word",
+      "en": "reduce the number",
+      "zh": "减少数量"
+    },
+    {
+      "id": "w113",
+      "kind": "word",
+      "en": "thank",
+      "forms": [
+        "thanks"
+      ],
+      "zh": "感谢"
+    },
+    {
+      "id": "w114",
+      "kind": "word",
+      "en": "monthly",
+      "zh": "每个月的"
+    },
+    {
+      "id": "w115",
+      "kind": "word",
+      "en": "city",
+      "zh": "城市"
+    },
+    {
+      "id": "w117",
+      "kind": "word",
+      "en": "lose their job",
+      "zh": "丢工作"
+    },
+    {
+      "id": "w118",
+      "kind": "word",
+      "en": "cohesive",
+      "zh": "团结的、抱成一团的"
+    },
+    {
+      "id": "w119",
+      "kind": "word",
+      "en": "care about",
+      "forms": [
+        "care"
+      ],
+      "zh": "在乎、关心"
+    },
+    {
+      "id": "w120",
+      "kind": "word",
+      "en": "deadline",
+      "zh": "截止时间"
+    },
+    {
+      "id": "w121",
+      "kind": "word",
+      "en": "forget",
+      "zh": "忘记"
+    },
+    {
+      "id": "w122",
+      "kind": "word",
+      "en": "interesting",
+      "zh": "有意思的"
+    },
+    {
+      "id": "w123",
+      "kind": "word",
+      "en": "interested",
+      "zh": "感兴趣的"
+    },
+    {
+      "id": "w124",
+      "kind": "word",
+      "en": "itself",
+      "zh": "它本身"
+    },
+    {
+      "id": "w125",
+      "kind": "word",
+      "en": "limited",
+      "zh": "有限的、不多的"
+    },
+    {
+      "id": "w126",
+      "kind": "word",
+      "en": "learn",
+      "zh": "学"
+    },
+    {
+      "id": "w127",
+      "kind": "word",
+      "en": "mean",
+      "zh": "意思是"
+    },
+    {
+      "id": "w128",
+      "kind": "word",
+      "en": "offer",
+      "zh": "给、提供"
+    },
+    {
+      "id": "w129",
+      "kind": "word",
+      "en": "personal",
+      "zh": "个人的"
+    },
+    {
+      "id": "w130",
+      "kind": "word",
+      "en": "physical",
+      "zh": "看得见摸得着的、实体的"
+    },
+    {
+      "id": "w131",
+      "kind": "word",
+      "en": "public",
+      "zh": "公开的"
+    },
+    {
+      "id": "w132",
+      "kind": "word",
+      "en": "safety",
+      "zh": "安全、稳妥"
+    },
+    {
+      "id": "w133",
+      "kind": "word",
+      "en": "silence",
+      "zh": "安静、没有声音"
+    },
+    {
+      "id": "w134",
+      "kind": "word",
+      "en": "topic",
+      "zh": "主题"
+    },
+    {
+      "id": "w135",
+      "kind": "word",
+      "en": "talk",
+      "zh": "讲话、演讲"
+    },
+    {
+      "id": "w136",
+      "kind": "word",
+      "en": "make sure",
+      "zh": "保证、确保"
+    },
+    {
+      "id": "w137",
+      "kind": "word",
+      "en": "engineer",
+      "forms": [
+        "engineering"
+      ],
+      "zh": "工程师"
+    },
+    {
+      "id": "w138",
+      "kind": "word",
+      "en": "appropriate",
+      "zh": "恰当的、合适的"
+    },
+    {
+      "id": "w139",
+      "kind": "word",
+      "en": "assemble a team",
+      "forms": [
+        "assembling a team",
+        "assembling"
+      ],
+      "zh": "组建团队"
+    },
+    {
+      "id": "w140",
+      "kind": "word",
+      "en": "badly",
+      "zh": "不好地"
+    },
+    {
+      "id": "w142",
+      "kind": "word",
+      "en": "external",
+      "zh": "外面的、对外的"
+    },
+    {
+      "id": "w143",
+      "kind": "word",
+      "en": "managerial",
+      "zh": "管理上的"
+    },
+    {
+      "id": "w144",
+      "kind": "word",
+      "en": "slowly",
+      "zh": "慢慢地"
+    },
+    {
+      "id": "w145",
+      "kind": "word",
+      "en": "stronger",
+      "zh": "更强的"
+    },
+    {
+      "id": "w146",
+      "kind": "word",
+      "en": "workspace",
+      "zh": "工位、工作的地方"
+    },
+    {
+      "id": "w147",
+      "kind": "word",
+      "en": "chance",
+      "forms": [
+        "chances"
+      ],
+      "zh": "机会、可能"
+    },
+    {
+      "id": "w148",
+      "kind": "word",
+      "en": "earlier",
+      "zh": "以前的、更早的"
+    },
+    {
+      "id": "w149",
+      "kind": "word",
+      "en": "already",
+      "zh": "已经"
+    },
+    {
+      "id": "w150",
+      "kind": "word",
+      "en": "software team",
+      "zh": "软件团队"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Which statement about managing people is correct?",
+        "zh": "关于管人，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "Poor people management contributes to project failure.",
+          "zh": "人管得差，会让项目容易失败。",
+          "why": "对。课件说它是**一个重要原因**。"
+        },
+        {
+          "en": "Poor people management is the only cause of project failure.",
+          "zh": "人管得差，是项目失败的唯一原因。",
+          "why": "**only** 说得太满。它只是其中一个重要原因。"
+        },
+        {
+          "en": "Technical tools are the most important assets of an organisation.",
+          "zh": "技术工具是组织最重要的资产。",
+          "why": "最重要的资产是**人**，不是工具。"
+        },
+        {
+          "en": "A manager with strong technical skills does not need to understand people.",
+          "zh": "技术很强的经理，不需要懂人。",
+          "why": "反了。不懂人，就**管不成**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "经理的活是 **people-oriented** 的，不懂人就管不好。",
+      "trap": "看到 only、does not need 这种说得很满的词，先怀疑。",
+      "pages": "34",
+      "topic": "管人为什么重要"
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "A manager always gives the interesting work to two friends in the team. Which people management factor is missing?",
+        "zh": "一个经理总把有意思的活给组里的两个朋友。这里缺了哪一个管人的因素？"
+      },
+      "options": [
+        {
+          "en": "Consistency",
+          "zh": "一致",
+          "why": "对。**偏心**（favourites），没有对大家一样。"
+        },
+        {
+          "en": "Honesty",
+          "zh": "诚实",
+          "why": "题干没说经理隐瞒了什么。"
+        },
+        {
+          "en": "Inclusion",
+          "zh": "包容",
+          "why": "inclusion 说的是让大家参与、听意见。这里的问题是**偏心**。"
+        },
+        {
+          "en": "Motivation",
+          "zh": "激励",
+          "why": "motivation 不在这 4 个因素里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**no favourites** → consistency。",
+      "pages": "35",
+      "topic": "管人的 4 个因素",
+      "variants": [
+        {
+          "stem": {
+            "en": "The project is three weeks late, but the manager tells the team that everything is fine. Which people management factor is missing?",
+            "zh": "项目晚了三周，经理却对团队说一切都好。这里缺了哪一个管人的因素？"
+          },
+          "options": [
+            {
+              "en": "Honesty",
+              "zh": "诚实",
+              "why": "对。哪里不顺也要**照实说**。"
+            },
+            {
+              "en": "Respect",
+              "zh": "尊重",
+              "why": "respect 说的是每个人会的不一样，都有机会出力。"
+            },
+            {
+              "en": "Consistency",
+              "zh": "一致",
+              "why": "他对大家说的都一样，没有偏心。"
+            },
+            {
+              "en": "Inclusion",
+              "zh": "包容",
+              "why": "题干没有说谁的意见被忽略。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**what is going badly** 也要说 → honesty。"
+        },
+        {
+          "stem": {
+            "en": "Before choosing a new tool, a manager asks every member, also the quiet ones, what they think. Which people management factor does this show?",
+            "zh": "选新工具之前，经理问了每一个组员的想法，不爱说话的也问了。这体现了哪一个管人的因素？"
+          },
+          "options": [
+            {
+              "en": "Inclusion",
+              "zh": "包容",
+              "why": "对。**所有人都参与**，意见都考虑到。"
+            },
+            {
+              "en": "Respect",
+              "zh": "尊重",
+              "why": "很像，但 respect 的重点是**每个人会的不一样**，都有机会出力。这里说的是听意见。"
+            },
+            {
+              "en": "Honesty",
+              "zh": "诚实",
+              "why": "没有说到好消息、坏消息。"
+            },
+            {
+              "en": "Consistency",
+              "zh": "一致",
+              "why": "没有说到偏心、歧视。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**people's views are considered** → inclusion。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "note": "n02",
+      "stem": {
+        "en": "A tester cannot write code, but the manager values the tester's skills and gives the tester a real part of the project. Which factor is this?",
+        "zh": "一个测试员不会写代码，但经理看重他会的东西，让他真正负责项目的一部分。这是哪一个因素？"
+      },
+      "options": [
+        {
+          "en": "Respect",
+          "zh": "尊重",
+          "why": "对。**会的不一样**，也有机会出力。"
+        },
+        {
+          "en": "Consistency",
+          "zh": "一致",
+          "why": "consistency 的重点是不偏心、不歧视。题干说的是**技能不同**。"
+        },
+        {
+          "en": "Honesty",
+          "zh": "诚实",
+          "why": "没有说到照实讲项目情况。"
+        },
+        {
+          "en": "Inclusion",
+          "zh": "包容",
+          "why": "很像，但 inclusion 的重点是**听意见**。这里说的是技能不同。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**different skills** + **a chance to contribute** → respect。",
+      "trap": "respect 看“技能不同”，inclusion 看“意见有没有人听”。",
+      "pages": "35",
+      "topic": "管人的 4 个因素"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "What does motivation mean for a project manager?",
+        "zh": "对项目经理来说，激励是什么意思？"
+      },
+      "options": [
+        {
+          "en": "Organizing work and its environment so that people work well",
+          "zh": "安排好工作和环境，让大家好好干",
+          "why": "对。安排的是**工作**和**工作环境**。"
+        },
+        {
+          "en": "Paying higher salaries to everyone who finishes a task before the deadline",
+          "zh": "给每个提前做完任务的人加工资",
+          "why": "激励不等于**发钱**。钱只是奖励的一种。"
+        },
+        {
+          "en": "Checking every day that nobody in the team makes a mistake",
+          "zh": "每天检查，保证组里没人出错",
+          "why": "这是监督，不是激励。"
+        },
+        {
+          "en": "Choosing people who already have the right technical skills",
+          "zh": "挑本来就有合适技能的人",
+          "why": "这是**选人**，不是激励。"
+        }
+      ],
+      "answer": 0,
+      "explain": "激励 = 安排好 **work** 和 **working environment**。",
+      "pages": "37",
+      "topic": "激励",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is a likely result when people are NOT motivated?",
+            "zh": "人没有动力，最可能出现哪一种情况？"
+          },
+          "options": [
+            {
+              "en": "They make more mistakes.",
+              "zh": "他们出错更多。",
+              "why": "对。干得**慢**，更容易**出错**。"
+            },
+            {
+              "en": "They finish early but forget the documents.",
+              "zh": "他们提前做完，但忘了写文档。",
+              "why": "没动力的人干得**慢**，不会提前。"
+            },
+            {
+              "en": "They care more about the goals of the organization.",
+              "zh": "他们更关心公司的目标。",
+              "why": "反了：他们不会为**大目标**出力。"
+            },
+            {
+              "en": "They ask for more difficult work.",
+              "zh": "他们要求做更难的活。",
+              "why": "反了：他们对手上的活**没兴趣**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "没动力 → 慢、容易错、不管大目标。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n04",
+      "stem": {
+        "en": "A new programmer wants to feel accepted by the rest of the group. Which type of need is this?",
+        "zh": "一个新来的程序员想被组里的人接受。这是哪一种需要？"
+      },
+      "options": [
+        {
+          "en": "Social needs",
+          "zh": "社交需要",
+          "why": "对。**被接受、是组里的一员** → social。"
+        },
+        {
+          "en": "Personal needs",
+          "zh": "个人需要",
+          "why": "personal 是**被尊重**、**自尊**。"
+        },
+        {
+          "en": "Basic needs",
+          "zh": "基本需要",
+          "why": "basic 是**吃的、睡觉**。"
+        },
+        {
+          "en": "Safety needs",
+          "zh": "安全需要",
+          "why": "safety 是另一张图（需求层次）里的，说的是工作稳不稳。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**accepted as part of a group** → social needs。",
+      "trap": "“被尊重”是 personal，“被接受”是 social。",
+      "pages": "38",
+      "topic": "3 种需要"
+    },
+    {
+      "id": "q06",
+      "note": "n05",
+      "stem": {
+        "en": "In the human needs hierarchy, which needs are at the top?",
+        "zh": "在需求层次里，最上面是哪一种需要？"
+      },
+      "options": [
+        {
+          "en": "Self-realization needs",
+          "zh": "自我实现的需要",
+          "why": "对。最上面是**自我实现**：培训、挑战、发展。"
+        },
+        {
+          "en": "Esteem needs",
+          "zh": "尊重的需要",
+          "why": "尊重在**第二高**，上面还有一层。"
+        },
+        {
+          "en": "Social needs",
+          "zh": "社交的需要",
+          "why": "社交在**正中间**。"
+        },
+        {
+          "en": "Physiological needs",
+          "zh": "生理的需要",
+          "why": "这是**最下面**一层。"
+        }
+      ],
+      "answer": 0,
+      "explain": "从下到上：physiological → safety → social → esteem → **self-realization**。",
+      "pages": "39",
+      "topic": "需求层次",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the human needs hierarchy, which needs come directly ABOVE safety needs?",
+            "zh": "在需求层次里，安全需要的上面一层是什么？"
+          },
+          "options": [
+            {
+              "en": "Social needs",
+              "zh": "社交的需要",
+              "why": "对。safety 上面是 **social**。"
+            },
+            {
+              "en": "Physiological needs",
+              "zh": "生理的需要",
+              "why": "它在 safety 的**下面**。"
+            },
+            {
+              "en": "Esteem needs",
+              "zh": "尊重的需要",
+              "why": "esteem 在 social 的上面，隔了一层。"
+            },
+            {
+              "en": "Self-realization needs",
+              "zh": "自我实现的需要",
+              "why": "它在最上面，隔了两层。"
+            }
+          ],
+          "answer": 0,
+          "explain": "生理 → 安全 → **社交** → 尊重 → 自我实现。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "A company tells its developers that nobody will lose their job this year. Which level of the needs hierarchy does this meet?",
+        "zh": "公司告诉开发人员，今年谁都不会丢工作。这满足了需求层次的哪一层？"
+      },
+      "options": [
+        {
+          "en": "Safety needs",
+          "zh": "安全需要",
+          "why": "对。**工作稳定**（job security）→ safety。"
+        },
+        {
+          "en": "Physiological needs",
+          "zh": "生理需要",
+          "why": "生理说的是舒服的工位、休息、设备。"
+        },
+        {
+          "en": "Esteem needs",
+          "zh": "尊重需要",
+          "why": "尊重说的是做得好、有人夸。"
+        },
+        {
+          "en": "Social needs",
+          "zh": "社交需要",
+          "why": "社交说的是团队友好、有沟通。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**job security** → safety needs。",
+      "trap": "safety 不是“会不会受伤”，是“工作稳不稳”。",
+      "pages": "39",
+      "topic": "需求层次"
+    },
+    {
+      "id": "q08",
+      "note": "n06",
+      "stem": {
+        "en": "A manager sends a developer to a training course on a new programming language. Which need does this mainly satisfy?",
+        "zh": "经理送一个开发人员去上新编程语言的培训课。这主要满足哪一种需要？"
+      },
+      "options": [
+        {
+          "en": "Self-realization",
+          "zh": "自我实现",
+          "why": "对。**培训**、**责任** → 自我实现。"
+        },
+        {
+          "en": "Esteem",
+          "zh": "尊重",
+          "why": "esteem 靠**认可成绩**、**奖励**。"
+        },
+        {
+          "en": "Social",
+          "zh": "社交",
+          "why": "social 靠一起用的地方、随便聊天。"
+        },
+        {
+          "en": "Safety",
+          "zh": "安全",
+          "why": "safety 是工作稳不稳。软件团队里一般不成问题。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**training** → self-realization。",
+      "pages": "40",
+      "topic": "怎么满足需要",
+      "variants": [
+        {
+          "stem": {
+            "en": "The company opens a shared coffee room where developers can chat. Which need does this mainly satisfy?",
+            "zh": "公司开了一间大家共用的咖啡室，开发人员可以在里面聊天。这主要满足哪一种需要？"
+          },
+          "options": [
+            {
+              "en": "Social",
+              "zh": "社交",
+              "why": "对。**一起用的地方** + **随便聊** → social。"
+            },
+            {
+              "en": "Physiological",
+              "zh": "生理",
+              "why": "有咖啡，容易想到吃喝。但题干的重点是**共用、聊天**。"
+            },
+            {
+              "en": "Self-realization",
+              "zh": "自我实现",
+              "why": "自我实现靠培训、责任。"
+            },
+            {
+              "en": "Esteem",
+              "zh": "尊重",
+              "why": "尊重靠认可和奖励。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**communal facilities** → social。别被 coffee 带去“生理”。"
+        },
+        {
+          "stem": {
+            "en": "At the monthly meeting, a manager thanks a tester for good work and gives a small prize. Which need does this mainly satisfy?",
+            "zh": "每月开会时，经理感谢一个测试员做得好，还给了一份小奖品。这主要满足哪一种需要？"
+          },
+          "options": [
+            {
+              "en": "Esteem",
+              "zh": "尊重",
+              "why": "对。**认可成绩** + **奖励** → esteem。"
+            },
+            {
+              "en": "Social",
+              "zh": "社交",
+              "why": "在会上发生，但重点是**表扬**，不是聊天。"
+            },
+            {
+              "en": "Self-realization",
+              "zh": "自我实现",
+              "why": "自我实现靠培训和责任，不是奖品。"
+            },
+            {
+              "en": "Safety",
+              "zh": "安全",
+              "why": "没有说到工作稳不稳。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**recognition + rewards** → esteem。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n06",
+      "stem": {
+        "en": "In software development groups, which needs are usually NOT an issue?",
+        "zh": "在软件开发团队里，哪些需要通常不成问题？"
+      },
+      "options": [
+        {
+          "en": "Physiological and safety needs",
+          "zh": "生理和安全的需要",
+          "why": "对。最下面**两层**一般都满足了。"
+        },
+        {
+          "en": "Social and esteem needs",
+          "zh": "社交和尊重的需要",
+          "why": "这两层正是经理**要花心思**的。"
+        },
+        {
+          "en": "Esteem and self-realization needs",
+          "zh": "尊重和自我实现的需要",
+          "why": "这两层也要花心思。"
+        },
+        {
+          "en": "Social and self-realization needs",
+          "zh": "社交和自我实现的需要",
+          "why": "这两层也要花心思。"
+        }
+      ],
+      "answer": 0,
+      "explain": "下面两层不成问题，上面**三层**（social、esteem、self-realization）才要管。",
+      "pages": "40",
+      "topic": "怎么满足需要"
+    },
+    {
+      "id": "q10",
+      "note": "n07",
+      "stem": {
+        "en": "Farid works hard because he wants a promotion and a famous name. He does not care much about the work itself. Which personality type is he?",
+        "zh": "Farid 很努力，因为他想升职、想出名。他不太在乎工作本身。他是哪一种人？"
+      },
+      "options": [
+        {
+          "en": "Self-oriented",
+          "zh": "看重自己",
+          "why": "对。动力是**个人成功**，工作只是**手段**。"
+        },
+        {
+          "en": "Task-oriented",
+          "zh": "看重任务",
+          "why": "很努力，容易选它。但 task 型的动力是**工作本身**，题干说他不在乎。"
+        },
+        {
+          "en": "Interaction-oriented",
+          "zh": "看重来往",
+          "why": "没有说到同事。"
+        },
+        {
+          "en": "Change-oriented",
+          "zh": "看重变化",
+          "why": "课件里没有这一种。"
+        }
+      ],
+      "answer": 0,
+      "explain": "工作是 **means to an end** → self-oriented。",
+      "trap": "都写“很努力”，要看**为了什么**。",
+      "pages": "42",
+      "topic": "3 种性格类型",
+      "variants": [
+        {
+          "stem": {
+            "en": "Lina likes going to work because she enjoys being with her co-workers. Which personality type is she?",
+            "zh": "Lina 喜欢上班，因为她喜欢和同事在一起。她是哪一种人？"
+          },
+          "options": [
+            {
+              "en": "Interaction-oriented",
+              "zh": "看重来往",
+              "why": "对。动力是**同事**。"
+            },
+            {
+              "en": "Self-oriented",
+              "zh": "看重自己",
+              "why": "她喜欢的是和人在一起，不是自己的成功。"
+            },
+            {
+              "en": "Task-oriented",
+              "zh": "看重任务",
+              "why": "她喜欢的不是活本身。"
+            },
+            {
+              "en": "Customer-oriented",
+              "zh": "看重客户",
+              "why": "课件里没有这一种。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**co-workers** → interaction-oriented。"
+        },
+        {
+          "stem": {
+            "en": "Which people are motivated by the work itself?",
+            "zh": "哪一种人的动力是工作本身？"
+          },
+          "options": [
+            {
+              "en": "Task-oriented people",
+              "zh": "看重任务的人",
+              "why": "对。做这份活，**就是为了活本身**。"
+            },
+            {
+              "en": "Self-oriented people",
+              "zh": "看重自己的人",
+              "why": "他们把工作当**手段**，目的是自己的成功。"
+            },
+            {
+              "en": "Interaction-oriented people",
+              "zh": "看重来往的人",
+              "why": "他们的动力是**同事**。"
+            },
+            {
+              "en": "All software managers",
+              "zh": "所有软件经理",
+              "why": "课件没有这么说。all 说得太满。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**the work itself** → task-oriented。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n08",
+      "stem": {
+        "en": "How should a manager handle a task-oriented developer?",
+        "zh": "经理该怎么带一个看重任务的开发人员？"
+      },
+      "options": [
+        {
+          "en": "Give clear tasks and quiet time",
+          "zh": "任务说清楚，给安静的时间",
+          "why": "对。还要让他**自己做主**。"
+        },
+        {
+          "en": "Ask for a talk in every meeting",
+          "zh": "让他每次开会都上台讲",
+          "why": "这适合**看重来往**的人。"
+        },
+        {
+          "en": "Offer a public title and link each task to a reward",
+          "zh": "给公开的头衔，每个任务都配奖励",
+          "why": "这适合**看重自己**的人。"
+        },
+        {
+          "en": "Make sure that the developer never works alone",
+          "zh": "保证他从来不一个人干活",
+          "why": "反了：他喜欢**安静**、专心做。never 也说得太满。"
+        }
+      ],
+      "answer": 0,
+      "explain": "task 型：**clear tasks、autonomy、quiet time**。",
+      "pages": "43",
+      "topic": "怎么带 3 种人",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which job fits an interaction-oriented person best?",
+            "zh": "哪一份活最适合看重来往的人？"
+          },
+          "options": [
+            {
+              "en": "Scrum Master",
+              "zh": "Scrum Master（主持敏捷会议的人）",
+              "why": "对。能和人**来往**的角色。"
+            },
+            {
+              "en": "Fixing old code alone",
+              "zh": "一个人修旧代码",
+              "why": "一个人做，没有来往。这更像 **task** 型喜欢的。"
+            },
+            {
+              "en": "Working only for a certificate",
+              "zh": "只为了拿证书去干活",
+              "why": "为了证书是 **self** 型。"
+            },
+            {
+              "en": "Writing reports in silence",
+              "zh": "安安静静地写报告",
+              "why": "安静是 **task** 型要的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "看重来往 → 主持、讲解、结对编程。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n09",
+      "stem": {
+        "en": "Which statement about individual motivation is correct?",
+        "zh": "关于一个人的动力，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "The balance of the three types can change over time.",
+          "zh": "3 种动力的比例会随着时间变。",
+          "why": "对。会跟着**个人情况**和**外面的事**变。"
+        },
+        {
+          "en": "Each person has exactly one type, and it never changes.",
+          "zh": "每个人只有一种类型，而且永远不变。",
+          "why": "每个人**3 种都有一点**。never 说得太满。"
+        },
+        {
+          "en": "The culture of a group has no effect on motivation.",
+          "zh": "团队的文化对动力没有影响。",
+          "why": "有影响：人也被**团队和文化**激励。"
+        },
+        {
+          "en": "People are motivated only by their personal goals.",
+          "zh": "人只被自己的目标激励。",
+          "why": "还有**一起工作的人**。only 说得太满。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 种都有，**比例会变**，团队和文化也有影响。",
+      "pages": "44",
+      "topic": "动力的平衡"
+    },
+    {
+      "id": "q13",
+      "note": "n10",
+      "stem": {
+        "en": "Why is most software engineering a group activity?",
+        "zh": "为什么软件工程多半是一群人的活？"
+      },
+      "options": [
+        {
+          "en": "One person cannot finish most projects in time.",
+          "zh": "大多数项目，一个人没法按时做完。",
+          "why": "对。看**进度**就知道，一个人做不完。"
+        },
+        {
+          "en": "One person is not allowed to own the source code.",
+          "zh": "不允许一个人拥有源代码。",
+          "why": "课件没有说到代码归谁。"
+        },
+        {
+          "en": "Groups always write code with fewer mistakes than one person.",
+          "zh": "一群人写的代码，错误总是比一个人少。",
+          "why": "课件没有这么说。always 说得太满。"
+        },
+        {
+          "en": "Customers prefer to talk to many different people.",
+          "zh": "客户喜欢和很多不同的人谈。",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "不是小玩具的项目，**一个人做不完**。",
+      "pages": "48",
+      "topic": "团队工作",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does 'flexibility in group composition is limited' mean for a manager?",
+            "zh": "“选谁进组，余地不大”，对经理来说是什么意思？"
+          },
+          "options": [
+            {
+              "en": "Use the available people as well as possible",
+              "zh": "把现有的人尽量用好",
+              "why": "对。没得挑，就**尽力用好现有的人**。"
+            },
+            {
+              "en": "Change the members of the group every week",
+              "zh": "每周换一次组员",
+              "why": "反了：能换的余地**不大**。"
+            },
+            {
+              "en": "Let the customer decide who joins the group",
+              "zh": "让客户决定谁进组",
+              "why": "课件没有说到客户来选人。"
+            },
+            {
+              "en": "Stop the project until the ideal people are free",
+              "zh": "先停下项目，等理想的人有空",
+              "why": "课件说的是用现有的人，不是等。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**do the best with available people**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n11",
+      "stem": {
+        "en": "A key programmer leaves a cohesive group, but the work goes on without trouble. Which advantage of cohesiveness explains this?",
+        "zh": "一个关键的程序员离开了一个团结的团队，但工作照样顺利。这是团结的哪一个好处？"
+      },
+      "options": [
+        {
+          "en": "Knowledge is shared.",
+          "zh": "知识是共享的。",
+          "why": "对。别人也懂，所以**接得上**（continuity）。"
+        },
+        {
+          "en": "The group sets its own quality standards.",
+          "zh": "团队自己定质量标准。",
+          "why": "这也是好处，但和“有人走了”没关系。"
+        },
+        {
+          "en": "Refactoring is encouraged.",
+          "zh": "鼓励重构。",
+          "why": "这也是好处，说的是不断改进代码。"
+        },
+        {
+          "en": "The group leader allocates all the work.",
+          "zh": "组长分配所有的活。",
+          "why": "这不是团结的好处。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**有人走也接得上** ← 知识共享。",
+      "trap": "4 个选项里有 3 个真的是好处。要挑**能解释题干**的那个。",
+      "pages": "50",
+      "topic": "团结的好处",
+      "variants": [
+        {
+          "stem": {
+            "en": "Mei finds a bug in code that another member wrote. In a cohesive group, what will she most likely do?",
+            "zh": "Mei 在别人写的代码里发现一个 bug。在一个团结的团队里，她最可能怎么做？"
+          },
+          "options": [
+            {
+              "en": "Fix it herself",
+              "zh": "自己修好",
+              "why": "对。**不管是谁写的**，一起修。"
+            },
+            {
+              "en": "Wait for the person who wrote it",
+              "zh": "等写的人来修",
+              "why": "团结的团队不分是谁写的。"
+            },
+            {
+              "en": "Report the member to the senior manager",
+              "zh": "向上级告那个组员的状",
+              "why": "团结的团队是一起解决问题。"
+            },
+            {
+              "en": "Ignore it because it is not her work",
+              "zh": "不管它，因为不是她的活",
+              "why": "反了：大家觉得**团队比个人重要**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "一起修问题，**不管原来是谁写的**。"
+        },
+        {
+          "stem": {
+            "en": "In a cohesive group, what do members consider most important?",
+            "zh": "在一个团结的团队里，组员觉得什么最重要？"
+          },
+          "options": [
+            {
+              "en": "The group",
+              "zh": "团队",
+              "why": "对。团队比任何一个人都重要。"
+            },
+            {
+              "en": "The best programmer in it",
+              "zh": "组里最好的程序员",
+              "why": "反了：团队比**任何一个人**重要。"
+            },
+            {
+              "en": "Their own personal goals",
+              "zh": "自己的目标",
+              "why": "自己的目标也有，但团队更重要。"
+            },
+            {
+              "en": "The project manager's opinion",
+              "zh": "项目经理的看法",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**the group > any individual**。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n12",
+      "stem": {
+        "en": "Which three things decide how effective a team is?",
+        "zh": "一个团队做得好不好，看哪三样？"
+      },
+      "options": [
+        {
+          "en": "People, organization and communications",
+          "zh": "人、组织、沟通",
+          "why": "对。就是这 3 样。"
+        },
+        {
+          "en": "People, budget and software tools",
+          "zh": "人、预算、软件工具",
+          "why": "人对了，预算和工具不在这 3 样里。"
+        },
+        {
+          "en": "Organization, schedule and company size",
+          "zh": "组织、进度、公司大小",
+          "why": "组织对了，另外两个是别的清单里的。"
+        },
+        {
+          "en": "Communications, documents and training courses",
+          "zh": "沟通、文档、培训课",
+          "why": "沟通对了，另外两个不在里面。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**the people、the group organization、communications**。",
+      "pages": "51",
+      "topic": "团队效能",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team has good programmers, but nobody can negotiate with clients or write documentation. Which factor of team effectiveness is weak?",
+            "zh": "一个团队的程序员很好，但没有人会和客户谈，也没有人会写文档。团队效能的哪一样弱？"
+          },
+          "options": [
+            {
+              "en": "The people in the group",
+              "zh": "组里的人",
+              "why": "对。活有很多种，要**各种各样的人**。"
+            },
+            {
+              "en": "The group organization",
+              "zh": "团队的组织",
+              "why": "组织说的是怎么安排大家发挥所长。这里是**缺这种人**。"
+            },
+            {
+              "en": "The communications",
+              "zh": "沟通",
+              "why": "看到 negotiate with clients 容易选它。但问题是**没有人会**做这件事。"
+            },
+            {
+              "en": "The physical work environment",
+              "zh": "工作的地方",
+              "why": "这是影响**沟通**的因素，不在这 3 样里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**a mix of people** 不够 → the people in the group。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n13",
+      "stem": {
+        "en": "A company puts a junior developer on a project so that the developer can learn. Why is the ideal person not chosen here?",
+        "zh": "公司把一个新手开发人员放进项目，好让他学东西。这里为什么没有选理想的人？"
+      },
+      "options": [
+        {
+          "en": "The company wants to develop employee skills.",
+          "zh": "公司想培养员工的技能。",
+          "why": "对。这是公司**自己愿意**的。"
+        },
+        {
+          "en": "The budget cannot pay for expensive staff.",
+          "zh": "预算请不起贵的人。",
+          "why": "也是一个原因，但题干没有说到钱。"
+        },
+        {
+          "en": "Staff with the right experience are not available.",
+          "zh": "有合适经验的人没空。",
+          "why": "也是一个原因，但题干没有说找不到人。"
+        },
+        {
+          "en": "The customer does not trust experienced developers.",
+          "zh": "客户不信任有经验的开发人员。",
+          "why": "课件没有这个原因。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 个原因：没钱、没人、**想培养人**。题干说的是第 3 个。",
+      "trap": "3 个原因都是真的，要看题干**在说哪一个**。",
+      "pages": "53",
+      "topic": "组建团队"
+    },
+    {
+      "id": "q17",
+      "note": "n14",
+      "stem": {
+        "en": "In a group, everyone wants to be the boss. Which type of people is this group probably made of?",
+        "zh": "一个组里，人人都想当老大。这个组多半都是哪一种人？"
+      },
+      "options": [
+        {
+          "en": "Self-oriented",
+          "zh": "看重自己",
+          "why": "对。**人人想当老大**。"
+        },
+        {
+          "en": "Task-oriented",
+          "zh": "看重任务",
+          "why": "全是 task 型：**各做各的**。"
+        },
+        {
+          "en": "Interaction-oriented",
+          "zh": "看重来往",
+          "why": "全是 interaction 型：**聊得多，做得少**。"
+        },
+        {
+          "en": "A balance of all three types",
+          "zh": "3 种都有",
+          "why": "3 种都有才是好的团队。"
+        }
+      ],
+      "answer": 0,
+      "explain": "self → 想当老大；task → 各做各的；interaction → 聊太多。",
+      "pages": "54",
+      "topic": "团队成员",
+      "variants": [
+        {
+          "stem": {
+            "en": "Two members of a team are angry with each other. Which type of person is most likely to notice this and calm things down?",
+            "zh": "组里两个人互相生气。哪一种人最可能看出来，并且让事情平静下来？"
+          },
+          "options": [
+            {
+              "en": "Interaction-oriented",
+              "zh": "看重来往",
+              "why": "对。能**看出矛盾，也能化解**。"
+            },
+            {
+              "en": "Task-oriented",
+              "zh": "看重任务",
+              "why": "他们专心做自己的活，不一定留意。"
+            },
+            {
+              "en": "Self-oriented",
+              "zh": "看重自己",
+              "why": "他们最关心自己的成功。"
+            },
+            {
+              "en": "The most experienced programmer",
+              "zh": "最有经验的程序员",
+              "why": "经验不是这里的分类。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**detect and defuse tensions** → interaction-oriented。"
+        },
+        {
+          "stem": {
+            "en": "Why is it difficult to get a good balance of personality types in a software group?",
+            "zh": "在软件团队里，为什么很难让各种性格平衡？"
+          },
+          "options": [
+            {
+              "en": "Most engineers are task-oriented.",
+              "zh": "大多数工程师看重任务。",
+              "why": "对。软件工程师**多半是 task 型**。"
+            },
+            {
+              "en": "Most engineers are interaction-oriented and talk too much.",
+              "zh": "大多数工程师看重来往，话太多。",
+              "why": "反了：软件工程师多半是 **task** 型。"
+            },
+            {
+              "en": "Managers are not allowed to choose people.",
+              "zh": "不允许经理选人。",
+              "why": "余地不大，但不是“不允许”。"
+            },
+            {
+              "en": "Large groups cannot have three types.",
+              "zh": "大的团队不能有 3 种人。",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**software engineers are often task-oriented**。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n15",
+      "stem": {
+        "en": "In a project group, some members work in another city. Which question about group organization does this raise?",
+        "zh": "一个项目组里，有些组员在另一个城市上班。这带来哪一个关于团队组织的问题？"
+      },
+      "options": [
+        {
+          "en": "How to integrate people who are not co-located",
+          "zh": "怎么让不在同一个地方的人融进来",
+          "why": "对。**not co-located** = 不在同一个地方。"
+        },
+        {
+          "en": "Whether the project manager should also be the technical leader of the group",
+          "zh": "项目经理要不要兼任技术负责人",
+          "why": "也是一个问题，但和地点没关系。"
+        },
+        {
+          "en": "Who takes part in critical technical decisions",
+          "zh": "谁参加重大的技术决定",
+          "why": "也是一个问题，但题干说的是**地点**。"
+        },
+        {
+          "en": "How to deal with senior company management",
+          "zh": "怎么和公司高层打交道",
+          "why": "也是一个问题，但题干没有说到高层。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**another city** → not co-located。",
+      "pages": "55",
+      "topic": "团队组织"
+    },
+    {
+      "id": "q19",
+      "note": "n16",
+      "stem": {
+        "en": "Why does agile development always use an informal group?",
+        "zh": "为什么敏捷开发总是用不拘形式的小组？"
+      },
+      "options": [
+        {
+          "en": "Formal structure makes it harder to exchange information.",
+          "zh": "正式的结构让人更难交换信息。",
+          "why": "对。正式结构会**妨碍**（inhibit）信息交流。"
+        },
+        {
+          "en": "Informal groups are cheaper because nobody needs any training.",
+          "zh": "不拘形式的小组更便宜，因为没人需要培训。",
+          "why": "课件没有说到便宜。"
+        },
+        {
+          "en": "Agile projects are too small to have a leader.",
+          "zh": "敏捷项目太小，不用组长。",
+          "why": "不拘形式的团队**也有组长**，管对外。"
+        },
+        {
+          "en": "Customers do not like formal documents.",
+          "zh": "客户不喜欢正式的文档。",
+          "why": "看到 formal 容易联想，但课件说的是**信息交流**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**formal structure inhibits information exchange**。",
+      "pages": "56",
+      "topic": "团队结构",
+      "variants": [
+        {
+          "stem": {
+            "en": "A very large project has six groups, and each group is responsible for one sub-project. Which structure is this?",
+            "zh": "一个很大的项目有六个组，每个组负责一个子项目。这是哪一种结构？"
+          },
+          "options": [
+            {
+              "en": "Hierarchical",
+              "zh": "分层的",
+              "why": "对。**大项目**，不同的组管不同的**子项目**。"
+            },
+            {
+              "en": "Informal",
+              "zh": "不拘形式的",
+              "why": "小的组才常用。"
+            },
+            {
+              "en": "Cohesive",
+              "zh": "团结的",
+              "why": "cohesive 说的是团不团结，不是结构。"
+            },
+            {
+              "en": "Task-oriented",
+              "zh": "看重任务的",
+              "why": "这是人的类型，不是结构。"
+            }
+          ],
+          "answer": 0,
+          "explain": "large project + sub-projects → **hierarchical**。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n17",
+      "stem": {
+        "en": "What does the leader of an informal group do?",
+        "zh": "不拘形式的团队里，组长做什么？"
+      },
+      "options": [
+        {
+          "en": "Acts as the external interface of the group",
+          "zh": "当团队对外的窗口",
+          "why": "对。**对外**的事找组长。"
+        },
+        {
+          "en": "Gives each member specific work items every morning",
+          "zh": "每天早上给每个组员派具体的活",
+          "why": "组长**不派活**。活是大家商量着分的。"
+        },
+        {
+          "en": "Makes all the design decisions alone",
+          "zh": "一个人做所有的设计决定",
+          "why": "决定要大家**达成一致**。"
+        },
+        {
+          "en": "Reports the weakest members to management",
+          "zh": "把最差的组员报给高层",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "组长 = **external interface**，不分配任务。",
+      "trap": "看到 leader 就想到“派活”，正是这题的坑。",
+      "pages": "57",
+      "topic": "不拘形式的团队",
+      "variants": [
+        {
+          "stem": {
+            "en": "When does an informal group work well?",
+            "zh": "不拘形式的团队，什么时候行得通？"
+          },
+          "options": [
+            {
+              "en": "When all members are experienced and competent",
+              "zh": "组员都有经验、都能干的时候",
+              "why": "对。这是**条件**。"
+            },
+            {
+              "en": "When most members are new and need close guidance",
+              "zh": "大多数组员是新人、需要人带的时候",
+              "why": "反了：新人多就行不通。"
+            },
+            {
+              "en": "When the group has more than one hundred members",
+              "zh": "团队超过一百个人的时候",
+              "why": "人越多越难沟通。大项目常用分层。"
+            },
+            {
+              "en": "When the leader is the only person who knows the design",
+              "zh": "只有组长懂设计的时候",
+              "why": "那样就没法一起做决定了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "条件：**experienced and competent**。"
+        },
+        {
+          "stem": {
+            "en": "In an informal group, how are tasks allocated?",
+            "zh": "在不拘形式的团队里，任务怎么分？"
+          },
+          "options": [
+            {
+              "en": "By ability and experience",
+              "zh": "按能力和经验",
+              "why": "对。大家商量，看**谁会、谁有经验**。"
+            },
+            {
+              "en": "By age and salary",
+              "zh": "按年纪和工资",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "By the order given by senior management",
+              "zh": "按高层给的顺序",
+              "why": "是团队**自己**商量。"
+            },
+            {
+              "en": "By a random choice made each week",
+              "zh": "每周随机选",
+              "why": "不是随机，是看能力。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**ability and experience**。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n18",
+      "stem": {
+        "en": "Good communication also strengthens group cohesion. Why?",
+        "zh": "好的沟通还会让团队更团结。为什么？"
+      },
+      "options": [
+        {
+          "en": "It helps members understand each other.",
+          "zh": "它让组员更理解彼此。",
+          "why": "对。**promotes understanding**。"
+        },
+        {
+          "en": "It reduces the number of members that the group needs.",
+          "zh": "它减少团队需要的人数。",
+          "why": "课件没有说到减人。"
+        },
+        {
+          "en": "It removes the need for design decisions.",
+          "zh": "有了它，就不用做设计决定了。",
+          "why": "反了：**设计决定**正是要沟通的内容。"
+        },
+        {
+          "en": "It gives the group leader more control.",
+          "zh": "组长更能控制别人。",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "沟通 → 理解 → 更团结。",
+      "pages": "58",
+      "topic": "团队沟通"
+    },
+    {
+      "id": "q22",
+      "note": "n19",
+      "stem": {
+        "en": "A group grows from 5 people to 20 people. What happens to communication?",
+        "zh": "一个团队从 5 个人变成 20 个人。沟通会怎样？"
+      },
+      "options": [
+        {
+          "en": "It becomes harder for everyone.",
+          "zh": "对每个人都更难。",
+          "why": "对。人**越多**，越**难**沟通。"
+        },
+        {
+          "en": "It becomes easier for new members.",
+          "zh": "对新来的人更容易。",
+          "why": "课件说的正好相反：人越多越难。"
+        },
+        {
+          "en": "It does not change if the leader is good.",
+          "zh": "只要组长好，就不会变。",
+          "why": "课件没有这个条件。"
+        },
+        {
+          "en": "It changes only when the tools are old.",
+          "zh": "只有工具旧了才会变。",
+          "why": "渠道是**另一个**因素。only 说得太满。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**The larger the group, the harder** to communicate。",
+      "trap": "方向题：larger → harder，不是 better。",
+      "pages": "59",
+      "topic": "影响沟通的因素",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which group is likely to communicate BEST?",
+            "zh": "哪一个团队可能沟通得最好？"
+          },
+          "options": [
+            {
+              "en": "A small, informal, mixed group",
+              "zh": "人少、不拘形式、有男有女的团队",
+              "why": "对。3 样都朝好的方向。"
+            },
+            {
+              "en": "A small group with a strict hierarchy",
+              "zh": "人少、严格分层的团队",
+              "why": "人少是好，但**分层**的更差。"
+            },
+            {
+              "en": "A large, informal group with one personality type",
+              "zh": "人多、不拘形式、只有一种性格的团队",
+              "why": "人**多**更难，性格**单一**也不好。"
+            },
+            {
+              "en": "A large group with a hierarchy and many offices",
+              "zh": "人多、分层、有很多办公室的团队",
+              "why": "人多、分层，两样都不利。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**小 + 不拘形式 + 成员多样**。"
+        },
+        {
+          "stem": {
+            "en": "A team starts to use a video conferencing system. Which factor of group communications does it improve?",
+            "zh": "一个团队开始用视频会议系统。这改善了影响沟通的哪一个因素？"
+          },
+          "options": [
+            {
+              "en": "The available communication channels",
+              "zh": "能用的沟通渠道",
+              "why": "对。**会议系统**是渠道。"
+            },
+            {
+              "en": "The physical work environment",
+              "zh": "工作的地方",
+              "why": "这个说的是办公室怎么安排。"
+            },
+            {
+              "en": "The group structure",
+              "zh": "团队的结构",
+              "why": "结构说的是分层还是不拘形式。"
+            },
+            {
+              "en": "The group composition",
+              "zh": "团队的成员",
+              "why": "成员说的是性格、男女。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**conferencing systems** → communication channels。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "note": "n20",
+      "stem": {
+        "en": "According to the summary of this topic, how should software development groups be?",
+        "zh": "这一章的总结里说，软件开发团队应该是什么样？"
+      },
+      "options": [
+        {
+          "en": "Fairly small and cohesive",
+          "zh": "比较小，而且团结",
+          "why": "对。**小** + **团结**。"
+        },
+        {
+          "en": "Large, so that many skills are available",
+          "zh": "大，这样什么技能都有",
+          "why": "反了：要**小**。人多难沟通。"
+        },
+        {
+          "en": "Made of people with the same personality",
+          "zh": "由性格一样的人组成",
+          "why": "全是同一种人会**出问题**。"
+        },
+        {
+          "en": "Hierarchical, with one leader for each task",
+          "zh": "分层，每个任务一个负责人",
+          "why": "分层只在大项目里可能用到。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**fairly small and cohesive**。",
+      "pages": "62",
+      "topic": "总结"
+    }
+  ]
+}
