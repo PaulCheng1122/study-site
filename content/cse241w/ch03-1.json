@@ -1,0 +1,3098 @@
+{
+  "notes": [
+    {
+      "id": "n20",
+      "title": "这一章讲什么",
+      "en": "topics covered",
+      "pages": "1–2",
+      "level": "extra",
+      "gist": "四块：**敏捷方法**、**开发技巧**、**项目管理**、**怎么放大**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "敏捷方法是什么。",
+              "en": "**Agile methods**."
+            },
+            {
+              "zh": "写代码时用的技巧，主要是 XP。",
+              "en": "**Agile development techniques**, mostly from **XP**."
+            },
+            {
+              "zh": "管项目的办法，主要是 Scrum。",
+              "en": "**Agile project management**, mostly **Scrum**."
+            },
+            {
+              "zh": "大系统、大公司怎么用敏捷。",
+              "en": "**Scaling** agile methods."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这一份讲前两块，后两块在“第 3 章 ②”。"
+        }
+      ]
+    },
+    {
+      "id": "n01",
+      "title": "为什么要快",
+      "en": "rapid software development",
+      "pages": "3",
+      "level": "should",
+      "gist": "业务变得快，**稳定的需求写不出来**，所以要**快点交**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**很快地开发和交付**，常常是最重要的要求。",
+              "en": "**Rapid development and delivery** is often the most important requirement."
+            },
+            {
+              "zh": "变得这么快，几乎**不可能**先写好一套稳定的需求。",
+              "en": "It is **practically impossible** to write a set of **stable requirements** first."
+            },
+            {
+              "zh": "计划驱动对**有些系统**还是必要的，只是跟不上这种业务。",
+              "en": "**Plan-driven** development is still **essential for some systems**, but it is too slow for these needs."
+            },
+            {
+              "zh": "敏捷的目标：大大**缩短交付时间**。",
+              "en": "Agile methods aim to **reduce the delivery time** radically."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“计划驱动没用了”是错的：**有些系统**还是非它不可。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "敏捷开发的 5 个特点",
+      "en": "agile development",
+      "pages": "4",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "敏捷开发里，工具和文档各是多还是少？",
+        "zh": "工具支持**很多**，文档**尽量少**。",
+        "keys": [
+          {
+            "zh": "很少的（文档）",
+            "en": "minimal"
+          },
+          {
+            "zh": "很多的（工具）",
+            "en": "extensive"
+          }
+        ]
+      },
+      "gist": "**交织**、**一版一版**、**常常交**、**工具多**、**文档少**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "规格、设计、实现**交织**着做。",
+              "en": "Specification, design and implementation are **interleaved**."
+            },
+            {
+              "zh": "一**版一版**地做，**利益相关者**一起定、一起评价。",
+              "en": "The system grows as a **series of versions**, with **stakeholders** involved."
+            },
+            {
+              "zh": "新版本**常常交**出来给人看。",
+              "en": "New versions are **delivered frequently**."
+            },
+            {
+              "zh": "用很多**工具**，比如自动测试。",
+              "en": "There is **extensive tool support**, such as automated testing."
+            },
+            {
+              "zh": "文档**尽量少**，重点是能跑的代码。",
+              "en": "**Minimal documentation**: the focus is on **working code**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "工具是**很多**（extensive），文档是**很少**（minimal）。出题人常把两个词**对调**。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "敏捷方法想做到什么",
+      "en": "agile methods",
+      "pages": "5–6",
+      "level": "should",
+      "gist": "因为以前的方法**额外的事太多**，才有了敏捷。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "看重**代码**，多过看重设计。",
+              "en": "Code matters more: they **focus on the code**, not on the design."
+            },
+            {
+              "zh": "用**迭代**的办法。",
+              "en": "They use an **iterative approach**."
+            },
+            {
+              "zh": "很快交出**能用的软件**，再很快地改。",
+              "en": "They **deliver working software quickly** and change it quickly."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Aim 1: reduce overheads",
+              "name": "目的一：减少额外的事",
+              "zh": "比如**少写文档**。",
+              "en": "For example, by **limiting documentation**."
+            },
+            {
+              "term": "Aim 2: respond quickly",
+              "name": "目的二：很快回应变化",
+              "zh": "需求变了，**不用大返工**。",
+              "en": "Changing requirements do not cause **excessive rework**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**overheads** 是写代码以外的额外工作，不是“头顶上”。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "敏捷宣言：4 句 over",
+      "en": "agile manifesto",
+      "pages": "7",
+      "level": "must",
+      "basis": "有哪几样 · 老师考过",
+      "recall": {
+        "ask": "敏捷宣言里，“能用的软件”比什么更重要？“回应变化”比什么更重要？",
+        "zh": "比**很全的文档**重要；比**照着计划走**重要。",
+        "keys": [
+          {
+            "zh": "很全的（文档）",
+            "en": "comprehensive",
+            "alt": [
+              "comprehensive documentation"
+            ]
+          },
+          {
+            "zh": "和客户合作（名词）",
+            "en": "collaboration",
+            "alt": [
+              "customer collaboration"
+            ]
+          }
+        ]
+      },
+      "gist": "四句都是“**左边 over 右边**”：右边也有用，**更看重左边**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "更看重",
+            "也有价值"
+          ],
+          "rows": [
+            [
+              {
+                "en": "individuals and interactions",
+                "zh": "人和互动"
+              },
+              {
+                "en": "processes and tools",
+                "zh": "过程和工具"
+              }
+            ],
+            [
+              {
+                "en": "working software",
+                "zh": "能用的软件"
+              },
+              {
+                "en": "comprehensive documentation",
+                "zh": "很全的文档"
+              }
+            ],
+            [
+              {
+                "en": "customer collaboration",
+                "zh": "和客户合作"
+              },
+              {
+                "en": "contract negotiation",
+                "zh": "谈合同"
+              }
+            ],
+            [
+              {
+                "en": "responding to change",
+                "zh": "回应变化"
+              },
+              {
+                "en": "following a plan",
+                "zh": "照着计划走"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**over** 是“比……更看重”，不是“不要”。说“敏捷不要文档、不要计划”是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "敏捷的 5 条原则",
+      "en": "principles of agile methods",
+      "pages": "8",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师练过",
+      "recall": {
+        "ask": "敏捷有哪 5 条原则？",
+        "zh": "**客户参与**、**增量交付**、**人不是过程**、**拥抱变化**、**保持简单**。",
+        "keys": [
+          {
+            "zh": "拥抱（变化）",
+            "en": "embrace",
+            "alt": [
+              "embrace change"
+            ]
+          },
+          {
+            "zh": "简单（名词）",
+            "en": "simplicity",
+            "alt": [
+              "maintain simplicity"
+            ]
+          }
+        ]
+      },
+      "gist": "**客户参与**、**增量交付**、**人不是过程**、**拥抱变化**、**保持简单**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Customer involvement",
+              "name": "客户参与",
+              "zh": "客户从头到尾都在：**提需求、排先后、评价**每一轮。",
+              "en": "Customers are involved all the time: they **provide and prioritise** requirements and **evaluate** each iteration."
+            },
+            {
+              "term": "Incremental delivery",
+              "name": "增量交付",
+              "zh": "一块块做；每一块放什么，**客户来定**。",
+              "en": "The **customer specifies** what goes into each increment."
+            },
+            {
+              "term": "People not process",
+              "name": "人，不是过程",
+              "zh": "看重团队的**本事**，让他们用**自己的办法**做。",
+              "en": "Use the team's **skills**; let members work **in their own ways**."
+            },
+            {
+              "term": "Embrace change",
+              "name": "拥抱变化",
+              "zh": "早就**料到会变**，设计时就留好余地。",
+              "en": "**Expect** requirements to change and design the system to **accommodate** it."
+            },
+            {
+              "term": "Maintain simplicity",
+              "name": "保持简单",
+              "zh": "软件要简单，**过程也要简单**。",
+              "en": "Keep both the **software** and the **process** simple; **eliminate complexity**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“客户决定每一块放什么”是 **incremental delivery**；“客户一直在、来评价”是 **customer involvement**。两条都有客户，看重点。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "敏捷什么时候合适",
+      "en": "agile method applicability",
+      "pages": "9",
+      "level": "should",
+      "gist": "两种：**中小型的产品**，和**公司里面的定制系统**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Product development",
+              "name": "产品开发",
+              "zh": "做**中小型**的产品拿来卖。现在的应用几乎都这样做。",
+              "en": "The product is **small or medium-sized** and will be sold; almost all **products and apps** are now made this way."
+            },
+            {
+              "term": "Custom system development",
+              "name": "定制系统开发",
+              "zh": "在**一个组织里面**做，客户**答应参与**，外面的**规定很少**。",
+              "en": "Inside an organization, with **clear commitment from the customer** and **few external rules**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "定制系统有**两个条件**：客户肯花时间 + 外部规定少。少一个就不合适。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "极限编程（XP）极端在哪",
+      "en": "extreme programming",
+      "pages": "10–11",
+      "level": "should",
+      "gist": "一天**好几版**，**两周**交一次，**测试全过**才算数。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Extreme programming",
+          "zh": "很有影响的敏捷方法，把迭代做到**极端**。",
+          "en": "An influential agile method that takes an **extreme** approach to **iterative development**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "一天可以做出**好几个**新版本。",
+              "en": "The team can build new versions **several times per day**."
+            },
+            {
+              "zh": "**每两周**交一块给客户。",
+              "en": "Customers receive an increment **every 2 weeks**."
+            },
+            {
+              "zh": "每一版都要跑**所有**测试，**全过**才收。",
+              "en": "Every build must pass **all tests** before it is **accepted**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "是**每两周交**一次，一天好几次的是**构建**（build）。两个数字别对调。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "XP 的发布循环：6 步一个圈",
+      "en": "XP release cycle",
+      "pages": "12",
+      "level": "must",
+      "basis": "过程图 · 老师考过填图",
+      "recall": {
+        "ask": "XP 的发布循环：挑好故事以后做什么？发布软件以后做什么？",
+        "zh": "挑好以后，**把故事拆成任务**；发布以后，**评价系统**。",
+        "keys": [
+          {
+            "zh": "拆成任务",
+            "en": "break down stories to tasks",
+            "alt": [
+              "break down stories into tasks",
+              "break down"
+            ]
+          },
+          {
+            "zh": "评价系统",
+            "en": "evaluate system",
+            "alt": [
+              "evaluate the system",
+              "evaluate"
+            ]
+          }
+        ]
+      },
+      "gist": "**挑故事 → 拆任务 → 计划 → 做和测 → 发布 → 评价**，再回到挑故事。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Select user stories for this release",
+              "zh": "挑这一版要做的故事"
+            },
+            {
+              "en": "Break down stories to tasks",
+              "zh": "把故事拆成任务"
+            },
+            {
+              "en": "Plan release",
+              "zh": "计划这一版"
+            },
+            {
+              "en": "Develop / integrate / test software",
+              "zh": "开发、集成、测试"
+            },
+            {
+              "en": "Release software",
+              "zh": "发布软件"
+            },
+            {
+              "en": "Evaluate system",
+              "zh": "评价系统"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "填图要写**原词**，意思对也只给一半。最容易写错的是第 6 步 **Evaluate system**：它之后又回到第 1 步。**先拆任务，再计划**。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "XP 的做法：前 5 个",
+      "en": "XP practices (1–5)",
+      "pages": "13",
+      "level": "should",
+      "gist": "**一点点计划**、**小版本**、**简单设计**、**先写测试**、**重构**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Incremental planning",
+              "name": "增量计划",
+              "zh": "需求写在**故事卡**上，看**时间和优先级**决定放不放。",
+              "en": "Requirements are written on **story cards** and chosen by **time and priority**."
+            },
+            {
+              "term": "Small releases",
+              "name": "小版本",
+              "zh": "先做**最少但有用**的功能，以后常常加。",
+              "en": "The **minimal useful set** of functions comes first; releases are **frequent**."
+            },
+            {
+              "term": "Simple design",
+              "name": "简单设计",
+              "zh": "够**现在**用就好，**不多做**。",
+              "en": "Do enough design for the **current requirements** **and no more**."
+            },
+            {
+              "term": "Test-first development",
+              "name": "测试优先",
+              "zh": "**先写测试**，再写功能。",
+              "en": "Write the **test before** the functionality."
+            },
+            {
+              "term": "Refactoring",
+              "name": "重构",
+              "zh": "一看到能改好的地方，就**一直改**。",
+              "en": "Improve the code **continuously** to keep it **simple and maintainable**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**small releases** 说的是**常常发布**，**refactoring** 说的是**改好代码**。看到“改进代码”别选 small releases。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "XP 的做法：后 5 个",
+      "en": "XP practices (6–10)",
+      "pages": "14",
+      "level": "should",
+      "gist": "**结对**、**大家的代码**、**一直集成**、**不熬夜**、**客户在场**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Pair programming",
+              "name": "结对编程",
+              "zh": "两个人一起写，**互相检查**。",
+              "en": "Developers work **in pairs** and **check each other's work**."
+            },
+            {
+              "term": "Collective ownership",
+              "name": "集体所有",
+              "zh": "代码是**大家的**，谁都能改哪里都行。",
+              "en": "**Anyone can change anything**; there are no **islands of expertise**."
+            },
+            {
+              "term": "Continuous integration",
+              "name": "持续集成",
+              "zh": "一个任务做完，**马上**合进整个系统，单元测试要全过。",
+              "en": "Finished work is **integrated at once**, and all **unit tests** must pass."
+            },
+            {
+              "term": "Sustainable pace",
+              "name": "能持续的步调",
+              "zh": "**不长期加班**：加班会让代码变差。",
+              "en": "No **large amounts of overtime**, because it lowers **code quality** and **productivity**."
+            },
+            {
+              "term": "On-site customer",
+              "name": "驻场客户",
+              "zh": "客户代表**全职**在团队里。",
+              "en": "A customer representative is a **full-time** **team member**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**sustainable** 是“能一直撑下去的”，这里说的是**不要加班**，不是环保。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "XP 的做法，对应哪条原则",
+      "en": "XP and agile principles",
+      "pages": "15",
+      "level": "should",
+      "gist": "每条敏捷原则，XP 都有**具体的做法**来支持。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "原则",
+            "XP 怎么做"
+          ],
+          "rows": [
+            [
+              {
+                "en": "incremental development",
+                "zh": "增量开发"
+              },
+              {
+                "en": "small, frequent releases",
+                "zh": "小版本，常常发"
+              }
+            ],
+            [
+              {
+                "en": "customer involvement",
+                "zh": "客户参与"
+              },
+              {
+                "en": "full-time customer",
+                "zh": "客户全职在团队"
+              }
+            ],
+            [
+              {
+                "en": "people not process",
+                "zh": "人，不是过程"
+              },
+              {
+                "en": "pairs, shared code, no long hours",
+                "zh": "结对、代码共有、不加班"
+              }
+            ],
+            [
+              {
+                "en": "change",
+                "zh": "应付变化"
+              },
+              {
+                "en": "regular releases",
+                "zh": "定期发布"
+              }
+            ],
+            [
+              {
+                "en": "simplicity",
+                "zh": "保持简单"
+              },
+              {
+                "en": "constant refactoring",
+                "zh": "一直重构"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "保持简单靠的是**一直**重构，“只在最后重构一次”是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "XP 最有影响的 4 个做法",
+      "en": "influential XP practices",
+      "pages": "16",
+      "level": "must",
+      "basis": "有哪几样 · 老师练过",
+      "recall": {
+        "ask": "XP 最有影响的 4 个做法是哪 4 个？",
+        "zh": "**用户故事**、**重构**、**测试优先**、**结对编程**。",
+        "keys": [
+          {
+            "zh": "改进代码的那个",
+            "en": "refactoring"
+          },
+          {
+            "zh": "两个人一起写的那个",
+            "en": "pair programming"
+          }
+        ]
+      },
+      "gist": "整套 XP 用的人不多，可是这 **4 个做法**大家都在用。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**用户故事**：拿来写规格。",
+              "en": "**User stories** for specification."
+            },
+            {
+              "zh": "**重构**。",
+              "en": "**Refactoring**."
+            },
+            {
+              "zh": "**测试优先**开发。",
+              "en": "**Test-first development**."
+            },
+            {
+              "zh": "**结对编程**。",
+              "en": "**Pair programming**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "为什么整套不常用？XP 重在**技术**，很难和公司的**管理做法**合在一起。"
+        },
+        {
+          "type": "trap",
+          "text": "4 个里**没有** Scrum，也没有 sprint。那是管项目的，在下一份讲。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "用户故事",
+      "en": "user stories",
+      "pages": "17–19",
+      "level": "must",
+      "basis": "概念 · 老师考过写故事",
+      "recall": {
+        "ask": "谁来拆故事？谁来挑下一版的故事？拆出来的叫什么？",
+        "zh": "**团队**拆，**客户**挑；拆出来的叫**任务**。",
+        "keys": [
+          {
+            "zh": "用户故事",
+            "en": "user story",
+            "alt": [
+              "user stories"
+            ]
+          },
+          {
+            "zh": "任务（复数）",
+            "en": "tasks",
+            "alt": [
+              "task"
+            ]
+          }
+        ]
+      },
+      "gist": "需求写成**一个小故事**，写在卡片上；团队把它**拆成任务**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "User story",
+          "zh": "用户的角度，说一件想做的事。",
+          "en": "A requirement told as a **story or scenario** from the user's side, written on a **card**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**团队**把故事拆成**实现任务**。",
+              "en": "The **development team** breaks each story into **implementation tasks**."
+            },
+            {
+              "zh": "这些任务用来**排进度、估成本**。",
+              "en": "The team uses the tasks to **estimate the schedule and the cost**."
+            },
+            {
+              "zh": "下一版做哪些，由**客户**挑。",
+              "en": "The **customer chooses** the stories for the next release, by **priority** and schedule."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "故事：作为学生，我想先在手机上点餐，这样就不用排队。任务一：显示菜单。任务二：存订单。任务三：通知厨房。"
+        },
+        {
+          "type": "trap",
+          "text": "**拆**故事的是**团队**，**挑**故事的是**客户**。别对调。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "重构：不急也要改好",
+      "en": "refactoring",
+      "pages": "20–21",
+      "level": "must",
+      "basis": "概念 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "眼下不急着改，也主动把代码改好，这叫什么？它让软件更怎么样？",
+        "zh": "叫**重构**；让软件更**好懂**。",
+        "keys": [
+          {
+            "zh": "重构",
+            "en": "refactoring"
+          },
+          {
+            "zh": "好懂（名词）",
+            "en": "understandability"
+          }
+        ]
+      },
+      "gist": "看到能改好的就改，**就算现在还不急**。代码更**好懂**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Refactoring",
+          "zh": "一直改进代码，让以后更好改。",
+          "en": "**Constant code improvement** that makes later changes **easier**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "以前的想法：**提前**为变化做设计。XP 说：变化**料不准**，不值得。",
+              "en": "Conventional advice is to **design for change**; XP says changes **cannot be reliably anticipated**."
+            },
+            {
+              "zh": "所以一直改进，**就算眼下还不急着改**。",
+              "en": "So the team improves the code even when there is **no immediate need**."
+            },
+            {
+              "zh": "更**好懂**，也就**少要文档**。",
+              "en": "Better **understandability** **reduces the need for documentation**."
+            },
+            {
+              "zh": "可是要动**架构**的重构，**贵很多**。",
+              "en": "Some changes need **architecture refactoring**, which is **much more expensive**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "重构**不加新功能**。看到“没有急着要改，也主动改进” → refactoring，不是 prototyping，也不是 small releases。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "重构的 3 个例子",
+      "en": "examples of refactoring",
+      "pages": "22",
+      "level": "should",
+      "gist": "**删重复**、**改名字**、**换成调用现成的方法**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "重新整理**类的层次**，去掉**重复的代码**。",
+              "en": "Re-organize a **class hierarchy** to **remove duplicate code**."
+            },
+            {
+              "zh": "给属性和方法**改名**，更好懂。",
+              "en": "**Rename** attributes and methods so that they are **easier to understand**."
+            },
+            {
+              "zh": "把直接写在里面的代码，换成**调用库里的方法**。",
+              "en": "Replace **inline code** with **calls to methods** in a **program library**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "“x1”改名叫“总价”；三个地方都写了算折扣的代码，改成都去调用同一个“算折扣”。"
+        },
+        {
+          "type": "trap",
+          "text": "“加一个退款功能”**不是**重构：功能变了。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "测试优先：先写测试",
+      "en": "test-first development",
+      "pages": "23–24",
+      "level": "should",
+      "gist": "**先写测试，再写代码**。写测试的时候，需求就清楚了。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**每改一次**，都测一次。",
+              "en": "The program is tested **after every change**."
+            },
+            {
+              "zh": "先写测试，能**弄清楚需求**。",
+              "en": "Writing tests first **clarifies the requirements**."
+            },
+            {
+              "zh": "测试写成**程序**，不是一堆数据，所以能**自动跑**。常用 JUnit。",
+              "en": "A test is a **program**, **not data**, so it can **run automatically**, often with **JUnit**."
+            },
+            {
+              "zh": "加新功能时，**旧的和新的**测试一起跑。",
+              "en": "**All previous and new tests** run whenever functionality is added."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 23 页列的 4 个特点：测试优先、从场景一点点写测试、用户参与、自动测试工具（test harness）。"
+        },
+        {
+          "type": "trap",
+          "text": "测试是 **programs** rather than data。写成“测试是数据，不是程序”就反了。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "客户在测试里做什么",
+      "en": "customer involvement in testing",
+      "pages": "25",
+      "level": "should",
+      "gist": "客户帮忙写**验收测试**；可是客户常常**没空**，也不太想做。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "客户帮团队，给下一版的故事写**验收测试**。",
+              "en": "The customer helps to develop **acceptance tests** for the next stories."
+            },
+            {
+              "zh": "所以新代码都**确认**过，是客户要的。",
+              "en": "New code is therefore **validated** against what the customer needs."
+            },
+            {
+              "zh": "麻烦：客户**时间有限**，没办法全职跟着。",
+              "en": "Problem: customers have **limited time** and cannot work **full-time** with the team."
+            },
+            {
+              "zh": "他们觉得给了需求就够了，**不太愿意**再管测试。",
+              "en": "They may feel that giving requirements was enough, and be **reluctant** to help with testing."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "客户写的是 **acceptance** test，不是 unit test。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "一个测试用例写什么",
+      "en": "test case description",
+      "pages": "26",
+      "level": "should",
+      "gist": "3 个部分：**输入**、**要测哪些情况**、**输出**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Input",
+              "name": "输入",
+              "zh": "放进去什么。",
+              "en": "What values go **into** the test."
+            },
+            {
+              "term": "Tests",
+              "name": "测试的情况",
+              "zh": "太高、太低、刚好，都要试。",
+              "en": "The situations to try: **too high, too low** and **in the permitted range**."
+            },
+            {
+              "term": "Output",
+              "name": "输出",
+              "zh": "应该出来什么：OK 或者错误信息。",
+              "en": "The expected answer: **OK or an error message**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "点餐数量。输入：份数。测试：0 份、1 份、99 份。输出：OK，或者“数量不对”。"
+        },
+        {
+          "type": "trap",
+          "text": "图里**没有** introduction。问“测试用例描述包括哪几样”，选 **input、tests、output**。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "测试自动化",
+      "en": "test automation",
+      "pages": "27",
+      "level": "should",
+      "gist": "测试写成**能跑的程序**，随时**很快**跑一遍，新的错**马上**抓到。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "在做任务**以前**，就写成**能跑的部件**。",
+              "en": "Write each test as an **executable component** **before** you start the task."
+            },
+            {
+              "zh": "要能**单独跑**、**模拟输入**、**检查结果**。",
+              "en": "They should be **stand-alone**, **simulate input** and **check the result**."
+            },
+            {
+              "zh": "用**自动测试框架**，比如 JUnit，好写也好跑。",
+              "en": "An **automated test framework**, such as **JUnit**, makes them easy to write and run."
+            },
+            {
+              "zh": "加了功能就跑，新代码带来的问题**马上抓到**。",
+              "en": "After any addition, new problems are **caught immediately**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "自动化的是**跑**测试和**查**结果。测试还是要人先写。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "测试优先的 3 个麻烦",
+      "en": "problems with test-first development",
+      "pages": "28",
+      "level": "should",
+      "gist": "**偷懒**、**有的很难写**、**不知道够不够**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "程序员更爱写程序，写测试时会**走捷径**，漏掉**例外情况**。",
+              "en": "Programmers prefer programming; they **take short cuts** and miss some **exceptions**."
+            },
+            {
+              "zh": "有的测试**很难一点点写**，比如复杂的**用户界面**。",
+              "en": "Some tests are **difficult to write incrementally**, for example for a **complex user interface**."
+            },
+            {
+              "zh": "很难判断测试**全不全**；测试很多，也可能没**全覆盖**。",
+              "en": "Nobody can easily judge the **completeness** of the tests; many tests may still not give **complete coverage**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "测试**多**，不等于测得**全**。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "结对编程的好处",
+      "en": "pair programming",
+      "pages": "29–30",
+      "level": "should",
+      "gist": "两个人**一台电脑**。知识传开，也等于**随时审查**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "代码是**大家的**，知识在团队里**传开**。",
+              "en": "It builds **common ownership** and **spreads knowledge** across the team."
+            },
+            {
+              "zh": "每一行都有**两个人**看过，是**不正式的审查**。",
+              "en": "It is an **informal review**: more than one person sees **each line**."
+            },
+            {
+              "zh": "它**鼓励重构**，因为全队都得好处。",
+              "en": "It **encourages refactoring**, because the whole team benefits."
+            },
+            {
+              "zh": "搭档**常常换**；有人离开，**风险也小**。",
+              "en": "Pairs are **created dynamically**; this **reduces the risk** when members **leave**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“两个人做一个人的活，一定慢一半”是错的：课件说**不一定低效**（not necessarily inefficient）。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "rapid development",
+      "zh": "很快地开发"
+    },
+    {
+      "id": "t02",
+      "en": "practically impossible",
+      "zh": "几乎不可能"
+    },
+    {
+      "id": "t03",
+      "en": "radically",
+      "zh": "大大地"
+    },
+    {
+      "id": "t04",
+      "en": "agile development",
+      "zh": "敏捷开发",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "series of versions",
+      "zh": "一版接一版"
+    },
+    {
+      "id": "t06",
+      "en": "extensive tool support",
+      "forms": [
+        "extensive"
+      ],
+      "zh": "用很多工具",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "minimal documentation",
+      "zh": "很少的文档"
+    },
+    {
+      "id": "t08",
+      "en": "working code",
+      "zh": "能跑的代码"
+    },
+    {
+      "id": "t09",
+      "en": "agile method",
+      "zh": "敏捷方法",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "excessive",
+      "zh": "过多的"
+    },
+    {
+      "id": "t11",
+      "en": "iterative approach",
+      "zh": "迭代的办法"
+    },
+    {
+      "id": "t12",
+      "en": "agile manifesto",
+      "forms": [
+        "manifesto"
+      ],
+      "zh": "敏捷宣言"
+    },
+    {
+      "id": "t13",
+      "en": "interactions",
+      "zh": "互动"
+    },
+    {
+      "id": "t14",
+      "en": "working software",
+      "zh": "能用的软件",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "comprehensive",
+      "forms": [
+        "comprehensive documentation"
+      ],
+      "zh": "很全的",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "collaboration",
+      "forms": [
+        "customer collaboration"
+      ],
+      "zh": "一起合作",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "contract negotiation",
+      "forms": [
+        "negotiation"
+      ],
+      "zh": "谈合同"
+    },
+    {
+      "id": "t18",
+      "en": "customer involvement",
+      "forms": [
+        "involvement"
+      ],
+      "zh": "客户参与",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "people not process",
+      "zh": "人，不是过程"
+    },
+    {
+      "id": "t20",
+      "en": "embrace change",
+      "forms": [
+        "embrace"
+      ],
+      "zh": "拥抱变化",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "maintain simplicity",
+      "forms": [
+        "simplicity"
+      ],
+      "zh": "保持简单",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "eliminate",
+      "zh": "消除、完全去掉"
+    },
+    {
+      "id": "t23",
+      "en": "commitment",
+      "zh": "答应投入"
+    },
+    {
+      "id": "t24",
+      "en": "external rule",
+      "forms": [
+        "external rules"
+      ],
+      "zh": "外部的规定"
+    },
+    {
+      "id": "t25",
+      "en": "medium-sized",
+      "zh": "中型的"
+    },
+    {
+      "id": "t26",
+      "en": "extreme programming",
+      "abbr": "XP",
+      "forms": [
+        "XP"
+      ],
+      "zh": "极限编程",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "influential",
+      "zh": "很有影响的"
+    },
+    {
+      "id": "t28",
+      "en": "release cycle",
+      "zh": "发布循环"
+    },
+    {
+      "id": "t29",
+      "en": "break down stories to tasks",
+      "forms": [
+        "break down stories into tasks"
+      ],
+      "zh": "把故事拆成任务"
+    },
+    {
+      "id": "t30",
+      "en": "plan release",
+      "zh": "计划这一版"
+    },
+    {
+      "id": "t31",
+      "en": "evaluate system",
+      "zh": "评价系统"
+    },
+    {
+      "id": "t32",
+      "en": "select user stories",
+      "zh": "挑用户故事"
+    },
+    {
+      "id": "t33",
+      "en": "incremental planning",
+      "zh": "增量计划"
+    },
+    {
+      "id": "t34",
+      "en": "story card",
+      "forms": [
+        "story cards"
+      ],
+      "zh": "故事卡"
+    },
+    {
+      "id": "t35",
+      "en": "small release",
+      "forms": [
+        "small releases"
+      ],
+      "zh": "小版本",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "simple design",
+      "zh": "简单设计：够现在用就好",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "test-first development",
+      "forms": [
+        "test-first"
+      ],
+      "zh": "测试优先开发：先写测试",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "collective ownership",
+      "zh": "集体所有：谁都能改",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "islands of expertise",
+      "zh": "只有一个人懂的地方"
+    },
+    {
+      "id": "t40",
+      "en": "continuous integration",
+      "zh": "持续集成：做完马上合进去",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "sustainable pace",
+      "forms": [
+        "sustainable"
+      ],
+      "zh": "能持续的步调：不长期加班",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "on-site customer",
+      "zh": "驻场客户：客户代表在团队里",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "implementation task",
+      "forms": [
+        "implementation tasks"
+      ],
+      "zh": "实现任务"
+    },
+    {
+      "id": "t44",
+      "en": "cost estimate for a release",
+      "zh": "一版的成本估算"
+    },
+    {
+      "id": "t45",
+      "en": "immediate need",
+      "forms": [
+        "no immediate need"
+      ],
+      "zh": "眼下就要做的理由"
+    },
+    {
+      "id": "t46",
+      "en": "constant code improvement",
+      "zh": "一直改进代码"
+    },
+    {
+      "id": "t47",
+      "en": "constant refactoring",
+      "zh": "一直重构"
+    },
+    {
+      "id": "t48",
+      "en": "architecture refactoring",
+      "zh": "重构架构"
+    },
+    {
+      "id": "t49",
+      "en": "conventional advice",
+      "zh": "一般的建议"
+    },
+    {
+      "id": "t50",
+      "en": "class hierarchy",
+      "zh": "类的层次"
+    },
+    {
+      "id": "t51",
+      "en": "inline code",
+      "forms": [
+        "inline"
+      ],
+      "zh": "直接写在里面的代码"
+    },
+    {
+      "id": "t52",
+      "en": "rename",
+      "forms": [
+        "renaming"
+      ],
+      "zh": "改名"
+    },
+    {
+      "id": "t53",
+      "en": "program library",
+      "zh": "程序库"
+    },
+    {
+      "id": "t54",
+      "en": "test harness",
+      "zh": "自动测试工具"
+    },
+    {
+      "id": "t55",
+      "en": "JUnit",
+      "zh": "一个写自动测试的框架"
+    },
+    {
+      "id": "t56",
+      "en": "clarify",
+      "forms": [
+        "clarifies"
+      ],
+      "zh": "弄清楚"
+    },
+    {
+      "id": "t57",
+      "en": "test automation",
+      "zh": "测试自动化",
+      "spell": true
+    },
+    {
+      "id": "t58",
+      "en": "automated test framework",
+      "zh": "自动测试框架"
+    },
+    {
+      "id": "t59",
+      "en": "permitted range",
+      "zh": "允许的范围"
+    },
+    {
+      "id": "t60",
+      "en": "error message",
+      "zh": "错误信息"
+    },
+    {
+      "id": "t61",
+      "en": "short cut",
+      "forms": [
+        "short cuts"
+      ],
+      "zh": "捷径：省掉该做的步骤"
+    },
+    {
+      "id": "t62",
+      "en": "exception",
+      "zh": "例外情况"
+    },
+    {
+      "id": "t63",
+      "en": "common ownership",
+      "zh": "大家共有"
+    },
+    {
+      "id": "t64",
+      "en": "informal review",
+      "zh": "不正式的审查"
+    },
+    {
+      "id": "t65",
+      "en": "dynamically",
+      "zh": "随时变动地"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "photo app",
+      "zh": "修图应用"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "no time to talk",
+      "zh": "没空谈"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "huge",
+      "zh": "巨大的"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "ten",
+      "zh": "十"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "widely used",
+      "zh": "很多人用"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "lawyer",
+      "forms": [
+        "lawyers"
+      ],
+      "zh": "律师"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "mind",
+      "forms": [
+        "minds"
+      ],
+      "zh": "介意"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "hotel",
+      "zh": "酒店"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "complicated",
+      "zh": "很复杂的"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "ever",
+      "zh": "曾经"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "weekend",
+      "zh": "周末"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "refund",
+      "zh": "退款"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "clearer",
+      "zh": "更清楚的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "forbidden",
+      "zh": "禁止的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "reliably anticipate",
+      "forms": [
+        "reliably anticipated"
+      ],
+      "zh": "料得准"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "tidying up",
+      "zh": "整理"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "nine hundred",
+      "zh": "九百"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "for free",
+      "zh": "免费地、顺便"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "today's list",
+      "zh": "今天的名单"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "date of birth",
+      "zh": "出生日期"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "immediately",
+      "zh": "立刻"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "continuously",
+      "zh": "不停地、连着"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "smallest",
+      "zh": "比哪个都小的"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "predicted reliably",
+      "zh": "料得准的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "sale",
+      "zh": "出售"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "previous",
+      "zh": "以前的"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "therefore",
+      "zh": "所以"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "not allowed",
+      "zh": "不准"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "ScrumMaster",
+      "zh": "Scrum 团队的引导人"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "Friday",
+      "zh": "周五"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "at most",
+      "zh": "最多"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "too high",
+      "zh": "太高"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "too low",
+      "zh": "太低"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "full time",
+      "forms": [
+        "full-time"
+      ],
+      "zh": "全职的"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "hours",
+      "zh": "小时"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Why did agile methods appear?",
+        "zh": "为什么会出现敏捷方法？"
+      },
+      "options": [
+        {
+          "en": "Businesses needed working software sooner",
+          "zh": "公司需要更早拿到能用的软件",
+          "why": "对。目标是大大**缩短交付时间**。"
+        },
+        {
+          "en": "Plan-driven methods were no longer legal",
+          "zh": "计划驱动的方法不合法了",
+          "why": "没有这回事，有些系统还非它不可。"
+        },
+        {
+          "en": "Customers wanted much more complete documents",
+          "zh": "客户想要更完整的文档",
+          "why": "反了，敏捷文档**少**。"
+        },
+        {
+          "en": "Software requirements had become stable",
+          "zh": "软件需求变稳定了",
+          "why": "反了，是**不稳定**才需要敏捷。"
+        }
+      ],
+      "answer": 0,
+      "explain": "变得快 → 写不出**稳定的需求** → 要快。",
+      "pages": "3",
+      "topic": "为什么要快",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement about plan-driven development is correct?",
+            "zh": "关于计划驱动开发，哪一句是对的？"
+          },
+          "options": [
+            {
+              "en": "It is still necessary for some systems",
+              "zh": "有些系统还是需要它",
+              "why": "对。**essential for some types**。"
+            },
+            {
+              "en": "It is no longer used by any software company",
+              "zh": "没有软件公司再用它了",
+              "why": "any 太满。"
+            },
+            {
+              "en": "It is always faster than agile",
+              "zh": "它总是比敏捷快",
+              "why": "always 太满，方向也反了。"
+            },
+            {
+              "en": "It is only for mobile apps",
+              "zh": "它只用在手机应用",
+              "why": "应用几乎都用敏捷。"
+            }
+          ],
+          "answer": 0,
+          "explain": "敏捷好，不等于计划驱动没用。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "Which one is NOT a feature of agile development?",
+        "zh": "哪一个不是敏捷开发的特点？"
+      },
+      "options": [
+        {
+          "en": "Complete documents before any coding",
+          "zh": "写代码以前先写好全部文档",
+          "why": "对，这个**不是**。敏捷的文档**尽量少**。"
+        },
+        {
+          "en": "Many tools, such as automated testing",
+          "zh": "用很多工具，比如自动测试",
+          "why": "这是特点：**extensive tool support**。"
+        },
+        {
+          "en": "Frequent delivery of new versions",
+          "zh": "常常交新版本",
+          "why": "这是特点。"
+        },
+        {
+          "en": "Specification and coding done together",
+          "zh": "规格和写代码一起做",
+          "why": "这是特点：**interleaved**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "工具**多**，文档**少**。",
+      "trap": "NOT 题：先把是特点的划掉，剩下的就是答案。",
+      "pages": "4",
+      "topic": "敏捷开发的特点",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who takes part in deciding and evaluating each version?",
+            "zh": "谁参加决定和评价每一版？"
+          },
+          "options": [
+            {
+              "en": "The stakeholders",
+              "zh": "利益相关者",
+              "why": "对。"
+            },
+            {
+              "en": "Only the programmers",
+              "zh": "只有程序员",
+              "why": "only 错了。"
+            },
+            {
+              "en": "Only the project manager",
+              "zh": "只有项目经理",
+              "why": "也不是。"
+            },
+            {
+              "en": "Nobody, until the final version",
+              "zh": "最后一版以前没有人",
+              "why": "每一版都有人看。"
+            }
+          ],
+          "answer": 0,
+          "explain": "stakeholders **involved** in specification and evaluation。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "Complete the sentence: agile teams focus on working code, so they keep documentation ______.",
+        "zh": "填空：敏捷团队重视能跑的代码，所以文档“尽量少”。"
+      },
+      "answers": [
+        "minimal"
+      ],
+      "max": 1,
+      "explain": "**minimal** documentation。反义词 maximal。",
+      "pages": "4",
+      "topic": "敏捷开发的特点"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "A team stops writing long reports so that it can react faster to new requests. Which aim of agile methods is this?",
+        "zh": "一个团队不再写长报告，好更快回应新要求。这是敏捷方法的哪个目的？"
+      },
+      "options": [
+        {
+          "en": "Reducing overheads",
+          "zh": "减少额外的事",
+          "why": "对。**limiting documentation** 就是它的例子。"
+        },
+        {
+          "en": "Improving the contract",
+          "zh": "改进合同",
+          "why": "和合同无关。"
+        },
+        {
+          "en": "Designing for every future change",
+          "zh": "为将来的每个变化做设计",
+          "why": "XP 觉得变化料不准，不这么做。"
+        },
+        {
+          "en": "Making the team larger",
+          "zh": "让团队变大",
+          "why": "敏捷喜欢小团队。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两个目的：**reduce overheads** + **respond quickly** without excessive rework。",
+      "pages": "6",
+      "topic": "敏捷的目的"
+    },
+    {
+      "id": "q05",
+      "note": "n04",
+      "stem": {
+        "en": "According to the agile manifesto, what is valued more than comprehensive documentation?",
+        "zh": "照敏捷宣言，什么比很全的文档更受看重？"
+      },
+      "options": [
+        {
+          "en": "Working software",
+          "zh": "能用的软件",
+          "why": "对。第 2 句。"
+        },
+        {
+          "en": "Customer collaboration",
+          "zh": "和客户合作",
+          "why": "它比的是**谈合同**（contract negotiation）。"
+        },
+        {
+          "en": "Responding to change",
+          "zh": "回应变化",
+          "why": "它比的是**照着计划走**。"
+        },
+        {
+          "en": "Processes and tools",
+          "zh": "过程和工具",
+          "why": "它在**右边**，比的是人和互动。"
+        }
+      ],
+      "answer": 0,
+      "explain": "记成对：人—工具、软件—文档、合作—合同、变化—计划。",
+      "pages": "7",
+      "topic": "敏捷宣言",
+      "variants": [
+        {
+          "stem": {
+            "en": "Raj says: \"The manifesto tells us to work without any plan.\" What is wrong with this?",
+            "zh": "Raj 说：“宣言叫我们不要计划。”这句话错在哪？"
+          },
+          "options": [
+            {
+              "en": "Plans still have value, but change matters more",
+              "zh": "计划还是有价值，只是变化更重要",
+              "why": "对。右边的**也有价值**。"
+            },
+            {
+              "en": "The manifesto says nothing at all about any plans",
+              "zh": "宣言完全没有提到计划",
+              "why": "有：over **following a plan**。"
+            },
+            {
+              "en": "Plans are valued more than anything else",
+              "zh": "计划比什么都重要",
+              "why": "反了。"
+            },
+            {
+              "en": "Only the customer may write a plan",
+              "zh": "只有客户能写计划",
+              "why": "没有这句话。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**over** ≠ 不要。"
+        },
+        {
+          "stem": {
+            "en": "What does the manifesto value more than contract negotiation?",
+            "zh": "宣言里，什么比谈合同更受看重？"
+          },
+          "options": [
+            {
+              "en": "Working together with the customer",
+              "zh": "和客户一起合作",
+              "why": "对。**customer collaboration**。"
+            },
+            {
+              "en": "Buying better tools",
+              "zh": "买更好的工具",
+              "why": "工具在右边。"
+            },
+            {
+              "en": "Writing every requirement first",
+              "zh": "先写好每条需求",
+              "why": "那是计划驱动。"
+            },
+            {
+              "en": "Finishing before the deadline",
+              "zh": "在截止日以前做完",
+              "why": "宣言没有写这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "customer **collaboration** over contract negotiation。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "gap",
+      "note": "n04",
+      "stem": {
+        "en": "Complete the sentence of the agile manifesto: responding to ______ over following a plan.",
+        "zh": "填空，敏捷宣言：回应“变化”，胜过照着计划走。"
+      },
+      "answers": [
+        "change"
+      ],
+      "max": 1,
+      "explain": "responding to **change** over following a plan。",
+      "pages": "7",
+      "topic": "敏捷宣言"
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "A manager lets the team choose how to organize its own work. Which agile principle is this?",
+        "zh": "一位经理让团队自己决定怎么安排工作。这是哪一条敏捷原则？"
+      },
+      "options": [
+        {
+          "en": "People not process",
+          "zh": "人，不是过程",
+          "why": "对。让他们用**自己的办法**。"
+        },
+        {
+          "en": "Maintain simplicity",
+          "zh": "保持简单",
+          "why": "它说的是去掉复杂的东西。"
+        },
+        {
+          "en": "Embrace change",
+          "zh": "拥抱变化",
+          "why": "它说的是料到需求会变。"
+        },
+        {
+          "en": "Customer involvement",
+          "zh": "客户参与",
+          "why": "题目里没有客户。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**own ways of working** → people not process。",
+      "pages": "8",
+      "topic": "5 条原则",
+      "variants": [
+        {
+          "stem": {
+            "en": "In each two-week cycle, a hotel decides which functions will be built next. Which agile principle is this?",
+            "zh": "每两周一轮，一家酒店决定接下来做哪些功能。这是哪一条敏捷原则？"
+          },
+          "options": [
+            {
+              "en": "Incremental delivery",
+              "zh": "增量交付",
+              "why": "对。**客户定**每一块放什么。"
+            },
+            {
+              "en": "People not process",
+              "zh": "人，不是过程",
+              "why": "它说的是团队自己的办法。"
+            },
+            {
+              "en": "Maintain simplicity",
+              "zh": "保持简单",
+              "why": "没有说简单。"
+            },
+            {
+              "en": "Embrace change",
+              "zh": "拥抱变化",
+              "why": "没有说需求变了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "customer **specifies** requirements for each increment。"
+        },
+        {
+          "stem": {
+            "en": "A team removes a complicated step from both its program and its daily routine. Which agile principle is this?",
+            "zh": "一个团队把复杂的一步，从程序里去掉，也从每天的流程里去掉。这是哪一条敏捷原则？"
+          },
+          "options": [
+            {
+              "en": "Maintain simplicity",
+              "zh": "保持简单",
+              "why": "对。**软件和过程**都要简单。"
+            },
+            {
+              "en": "Embrace change",
+              "zh": "拥抱变化",
+              "why": "“改了东西”不等于它。它说的是**需求**会变。"
+            },
+            {
+              "en": "Incremental delivery",
+              "zh": "增量交付",
+              "why": "没有说分几块交。"
+            },
+            {
+              "en": "Customer involvement",
+              "zh": "客户参与",
+              "why": "没有说客户。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**eliminate complexity** → simplicity。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "Complete the sentence: the agile principle \"______ change\" means that you expect requirements to change and design for it.",
+        "zh": "填空：“拥抱”变化这条敏捷原则，是说料到需求会变，设计时就留好余地。"
+      },
+      "answers": [
+        "embrace"
+      ],
+      "max": 1,
+      "explain": "**embrace**：拥抱、乐意接受。",
+      "pages": "8",
+      "topic": "5 条原则"
+    },
+    {
+      "id": "q09",
+      "note": "n06",
+      "stem": {
+        "en": "Which project is the most suitable for an agile method?",
+        "zh": "哪一个项目最适合用敏捷方法？"
+      },
+      "options": [
+        {
+          "en": "A small photo app made for sale",
+          "zh": "做来卖的小型修图应用",
+          "why": "对。**中小型产品**。"
+        },
+        {
+          "en": "A flight system with many legal rules",
+          "zh": "有很多法规的飞行系统",
+          "why": "外部规定**多**，不合适。"
+        },
+        {
+          "en": "A system whose customer has no time to talk",
+          "zh": "客户没空谈的系统",
+          "why": "客户要**答应参与**才行。"
+        },
+        {
+          "en": "A huge system built in ten countries",
+          "zh": "在十个国家一起做的巨大系统",
+          "why": "敏捷最适合**小**的、在一起的团队。"
+        }
+      ],
+      "answer": 0,
+      "explain": "中小产品；或客户肯参与 + 外部规定少。",
+      "pages": "9",
+      "topic": "敏捷什么时候合适"
+    },
+    {
+      "id": "q10",
+      "note": "n07",
+      "stem": {
+        "en": "In extreme programming, when is a new build accepted?",
+        "zh": "在极限编程里，新的一版什么时候才算数？"
+      },
+      "options": [
+        {
+          "en": "When all the tests run successfully",
+          "zh": "所有测试都通过",
+          "why": "对。**全过**才收。"
+        },
+        {
+          "en": "When most of the tests run successfully",
+          "zh": "大部分测试通过",
+          "why": "most 不够，要 **all**。"
+        },
+        {
+          "en": "When two weeks have passed",
+          "zh": "过了两周",
+          "why": "两周是**交给客户**的间隔。"
+        },
+        {
+          "en": "When the manager has read the code",
+          "zh": "经理看过代码",
+          "why": "没有这一条。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**all tests**, every build。",
+      "pages": "11",
+      "topic": "XP",
+      "variants": [
+        {
+          "stem": {
+            "en": "How often does an XP team deliver an increment to its customer?",
+            "zh": "XP 团队多久交一块给客户？"
+          },
+          "options": [
+            {
+              "en": "Every two weeks",
+              "zh": "每两周",
+              "why": "对。"
+            },
+            {
+              "en": "Several times a day",
+              "zh": "一天好几次",
+              "why": "那是**构建**新版本，不是交给客户。"
+            },
+            {
+              "en": "Once a year",
+              "zh": "一年一次",
+              "why": "太慢了。"
+            },
+            {
+              "en": "Only at the end of the project",
+              "zh": "只在项目最后",
+              "why": "那是瀑布。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**构建**：一天好几次；**交付**：两周一次。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n08",
+      "stem": {
+        "en": "In the XP release cycle, what happens right after the user stories have been selected?",
+        "zh": "在 XP 的发布循环里，挑好用户故事以后，马上做什么？"
+      },
+      "options": [
+        {
+          "en": "The stories are broken down into tasks",
+          "zh": "把故事拆成任务",
+          "why": "对。**先拆**，才好计划。"
+        },
+        {
+          "en": "The release is planned",
+          "zh": "计划这一版",
+          "why": "还差一步：先拆任务。"
+        },
+        {
+          "en": "The system is evaluated",
+          "zh": "评价系统",
+          "why": "这是**最后**一步。"
+        },
+        {
+          "en": "The software is released",
+          "zh": "发布软件",
+          "why": "还没做呢。"
+        }
+      ],
+      "answer": 0,
+      "explain": "select → **break down** → plan → develop → release → evaluate。",
+      "pages": "12",
+      "topic": "XP 发布循环",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is the last step of the cycle, just before new stories are selected?",
+            "zh": "循环的最后一步，在又挑新故事以前，是什么？"
+          },
+          "options": [
+            {
+              "en": "Evaluate system",
+              "zh": "评价系统",
+              "why": "对。评价完，回到第一步。"
+            },
+            {
+              "en": "Release software",
+              "zh": "发布软件",
+              "why": "它是第 5 步，后面还有评价。"
+            },
+            {
+              "en": "Plan release",
+              "zh": "计划这一版",
+              "why": "它是第 3 步。"
+            },
+            {
+              "en": "Get new user stories",
+              "zh": "拿新的用户故事",
+              "why": "这就是下一圈的开头了。图上那一格写的是 **Evaluate system**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "发布以后要**评价**，再转下一圈。"
+        },
+        {
+          "stem": {
+            "en": "Which three activities share one box in the XP release cycle?",
+            "zh": "XP 发布循环里，哪三项活动写在同一个框里？"
+          },
+          "options": [
+            {
+              "en": "Develop, integrate, test",
+              "zh": "开发、集成、测试",
+              "why": "对。**Develop/integrate/test software**。"
+            },
+            {
+              "en": "Select, plan, release",
+              "zh": "挑、计划、发布",
+              "why": "它们各有自己的框。"
+            },
+            {
+              "en": "Design, code, document",
+              "zh": "设计、写代码、写文档",
+              "why": "图里没有这样写。"
+            },
+            {
+              "en": "Analyse, specify, validate",
+              "zh": "分析、写规格、确认",
+              "why": "那是需求工程。"
+            }
+          ],
+          "answer": 0,
+          "explain": "第 4 步：**Develop/integrate/test** software。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "gap",
+      "note": "n08",
+      "stem": {
+        "en": "Complete the XP release cycle: select stories, break down stories to tasks, plan release, develop/integrate/test software, release software, ______ system.",
+        "zh": "填空，XP 发布循环：挑故事、拆任务、计划、开发集成测试、发布、“评价”系统。"
+      },
+      "answers": [
+        "evaluate"
+      ],
+      "max": 1,
+      "explain": "**Evaluate** system。图里就是这个词。",
+      "pages": "12",
+      "topic": "XP 发布循环"
+    },
+    {
+      "id": "q13",
+      "note": "n09",
+      "stem": {
+        "en": "Wei adds a function \"because we may need it next year\". Which XP practice does he break?",
+        "zh": "Wei 加了一个功能，说“明年可能用得上”。他违反了哪个 XP 做法？"
+      },
+      "options": [
+        {
+          "en": "Simple design",
+          "zh": "简单设计",
+          "why": "对。够**现在**用就好，**no more**。"
+        },
+        {
+          "en": "Small releases",
+          "zh": "小版本",
+          "why": "它说的是先交最少但有用的功能，常常发布。"
+        },
+        {
+          "en": "Incremental planning",
+          "zh": "增量计划",
+          "why": "它说的是用故事卡来计划。"
+        },
+        {
+          "en": "Test-first development",
+          "zh": "测试优先",
+          "why": "它说的是先写测试。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**current requirements and no more** → simple design。",
+      "pages": "13",
+      "topic": "XP 的做法",
+      "variants": [
+        {
+          "stem": {
+            "en": "The first release of an XP project should contain what?",
+            "zh": "XP 项目的第一版应该有什么？"
+          },
+          "options": [
+            {
+              "en": "The smallest set of functions that is useful",
+              "zh": "最少但有用的一组功能",
+              "why": "对。**minimal useful set**。"
+            },
+            {
+              "en": "All functions, but without tests",
+              "zh": "所有功能，但是没有测试",
+              "why": "XP 一定有测试。"
+            },
+            {
+              "en": "Only the documents for the customer",
+              "zh": "只有给客户的文档",
+              "why": "要有能用的功能。"
+            },
+            {
+              "en": "Every function that the customer has ever asked for",
+              "zh": "客户提过的每一个功能",
+              "why": "every 太满，先做最少的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**small releases**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n10",
+      "stem": {
+        "en": "Aina fixes a mistake in a part that Wei wrote, and nobody minds. Which XP practice allows this?",
+        "zh": "Aina 改了 Wei 写的那部分里的一个错，没有人介意。哪个 XP 做法允许这样？"
+      },
+      "options": [
+        {
+          "en": "Collective ownership",
+          "zh": "集体所有",
+          "why": "对。**anyone can change anything**。"
+        },
+        {
+          "en": "Sustainable pace",
+          "zh": "能持续的步调",
+          "why": "它说的是不要长期加班。"
+        },
+        {
+          "en": "On-site customer",
+          "zh": "驻场客户",
+          "why": "它说的是客户在团队里。"
+        },
+        {
+          "en": "Continuous integration",
+          "zh": "持续集成",
+          "why": "它说的是做完马上合进去。"
+        }
+      ],
+      "answer": 0,
+      "explain": "代码是**大家的**。",
+      "pages": "14",
+      "topic": "XP 的做法",
+      "variants": [
+        {
+          "stem": {
+            "en": "An XP team refuses to work every weekend. Which practice is this?",
+            "zh": "一个 XP 团队不肯每个周末都加班。这是哪个做法？"
+          },
+          "options": [
+            {
+              "en": "Sustainable pace",
+              "zh": "能持续的步调",
+              "why": "对。加班会让**代码质量**变差。"
+            },
+            {
+              "en": "Small releases",
+              "zh": "小版本",
+              "why": "它说的是版本小、发得勤。"
+            },
+            {
+              "en": "Pair programming",
+              "zh": "结对编程",
+              "why": "它说的是两个人一起写。"
+            },
+            {
+              "en": "Simple design",
+              "zh": "简单设计",
+              "why": "它说的是设计够用就好。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**overtime** 不行 → sustainable pace。"
+        },
+        {
+          "stem": {
+            "en": "As soon as a task is finished, the code is added to the whole system and the unit tests run. Which practice is this?",
+            "zh": "一个任务做完，代码马上加进整个系统，跑单元测试。这是哪个做法？"
+          },
+          "options": [
+            {
+              "en": "Continuous integration",
+              "zh": "持续集成",
+              "why": "对。做完**马上**合。"
+            },
+            {
+              "en": "Collective ownership",
+              "zh": "集体所有",
+              "why": "它说的是谁都能改。"
+            },
+            {
+              "en": "Incremental planning",
+              "zh": "增量计划",
+              "why": "它说的是怎么计划。"
+            },
+            {
+              "en": "On-site customer",
+              "zh": "驻场客户",
+              "why": "没有说客户。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**as soon as** complete → integrated。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n11",
+      "stem": {
+        "en": "How does XP keep the software simple?",
+        "zh": "XP 怎么让软件保持简单？"
+      },
+      "options": [
+        {
+          "en": "By refactoring the code all the time",
+          "zh": "一直重构代码",
+          "why": "对。**constant refactoring**。"
+        },
+        {
+          "en": "By refactoring once, just before the end",
+          "zh": "只在快结束时重构一次",
+          "why": "这是常见的陷阱：是**一直**，不是一次。"
+        },
+        {
+          "en": "By writing longer documents",
+          "zh": "写更长的文档",
+          "why": "敏捷文档少。"
+        },
+        {
+          "en": "By working longer hours",
+          "zh": "工作更长时间",
+          "why": "XP 不要长期加班。"
+        }
+      ],
+      "answer": 0,
+      "explain": "simplicity ← **constant** refactoring。",
+      "pages": "15",
+      "topic": "做法对应原则"
+    },
+    {
+      "id": "q16",
+      "note": "n12",
+      "stem": {
+        "en": "Which list shows the four influential practices of XP?",
+        "zh": "哪一组是 XP 最有影响的 4 个做法？"
+      },
+      "options": [
+        {
+          "en": "User stories, refactoring, test-first, pair programming",
+          "zh": "用户故事、重构、测试优先、结对编程",
+          "why": "对。"
+        },
+        {
+          "en": "Sprints, backlogs, daily meetings, ScrumMaster, velocity",
+          "zh": "冲刺、待办清单、每日例会、Scrum Master、速度",
+          "why": "这些是 **Scrum** 的。"
+        },
+        {
+          "en": "Specification, design, coding, testing in fixed phases",
+          "zh": "固定阶段的规格、设计、写代码、测试",
+          "why": "这是瀑布。"
+        },
+        {
+          "en": "Contracts, reports, plans, reviews by a manager",
+          "zh": "合同、报告、计划、经理的审查",
+          "why": "敏捷看重的不是这些。"
+        }
+      ],
+      "answer": 0,
+      "explain": "写代码的做法 → XP；管项目的 → Scrum。",
+      "pages": "16",
+      "topic": "最有影响的 4 个做法",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is the complete XP method not widely used?",
+            "zh": "为什么整套 XP 用的人不多？"
+          },
+          "options": [
+            {
+              "en": "It is hard to combine with management practice",
+              "zh": "很难和管理做法合在一起",
+              "why": "对。它重在**技术**。"
+            },
+            {
+              "en": "It needs too many documents",
+              "zh": "它要太多文档",
+              "why": "敏捷文档少。"
+            },
+            {
+              "en": "It does not include any testing",
+              "zh": "它没有测试",
+              "why": "测试是它的中心。"
+            },
+            {
+              "en": "It works only for very large systems with many teams",
+              "zh": "它只适合有很多团队的大系统",
+              "why": "反了，适合小的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**technical focus** → 和公司的管理合不来。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "note": "n13",
+      "stem": {
+        "en": "In XP, who chooses the user stories for the next release?",
+        "zh": "在 XP 里，下一版做哪些用户故事，由谁来挑？"
+      },
+      "options": [
+        {
+          "en": "The customer",
+          "zh": "客户",
+          "why": "对。看**优先级和进度**。"
+        },
+        {
+          "en": "The development team",
+          "zh": "开发团队",
+          "why": "团队做的是把故事**拆成任务**。"
+        },
+        {
+          "en": "The ScrumMaster",
+          "zh": "Scrum Master",
+          "why": "他是 Scrum 里的角色。"
+        },
+        {
+          "en": "The company's lawyers",
+          "zh": "公司的律师",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "客户**挑**，团队**拆**。",
+      "pages": "17",
+      "topic": "用户故事",
+      "variants": [
+        {
+          "stem": {
+            "en": "What are the implementation tasks used for, besides coding?",
+            "zh": "实现任务除了用来写代码，还用来做什么？"
+          },
+          "options": [
+            {
+              "en": "Estimating the schedule and the cost",
+              "zh": "估进度和成本",
+              "why": "对。**basis of schedule and cost estimates**。"
+            },
+            {
+              "en": "Writing the contract",
+              "zh": "写合同",
+              "why": "和合同无关。"
+            },
+            {
+              "en": "Training the customer",
+              "zh": "培训客户",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "Choosing new team members",
+              "zh": "选新组员",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "故事 → 任务 → **估算**。"
+        },
+        {
+          "stem": {
+            "en": "Which sentence is written like a user story?",
+            "zh": "哪一句是用户故事的写法？"
+          },
+          "options": [
+            {
+              "en": "As a nurse, I want to see today's list, so that I can prepare",
+              "zh": "作为护士，我想看今天的名单，这样我就能先准备",
+              "why": "对。**谁、想做什么、为了什么**。"
+            },
+            {
+              "en": "The database shall store at most ten million patient records",
+              "zh": "数据库最多存一千万条病人记录",
+              "why": "这是系统需求的写法，没有说谁、为什么。"
+            },
+            {
+              "en": "The class Patient has a name, an age, a date of birth and a phone number",
+              "zh": "病人类有名字、年龄、出生日期和电话",
+              "why": "这是设计。"
+            },
+            {
+              "en": "Coding begins on Monday and the tests end on Friday of week two",
+              "zh": "写代码周一开始，测试在第二周的周五结束",
+              "why": "这是进度。"
+            }
+          ],
+          "answer": 0,
+          "explain": "As a …, I want …, **so that** …。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n14",
+      "stem": {
+        "en": "The program works and nobody has asked for a change, but the team still makes the code clearer. What is the team doing?",
+        "zh": "程序能用，也没有人要求改，但团队还是把代码改得更清楚。团队在做什么？"
+      },
+      "options": [
+        {
+          "en": "Refactoring",
+          "zh": "重构",
+          "why": "对。**no immediate need** 也主动改。"
+        },
+        {
+          "en": "Prototyping",
+          "zh": "做原型",
+          "why": "那是先做样子来试。"
+        },
+        {
+          "en": "Making a small release",
+          "zh": "发布小版本",
+          "why": "发布是交给客户，这里没有发布。很多人会选错这一条。"
+        },
+        {
+          "en": "Debugging",
+          "zh": "调试",
+          "why": "程序没有毛病，不用找错。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**不加功能**，只让代码更好 → refactoring。",
+      "pages": "21",
+      "topic": "重构",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why does XP not design for future changes in advance?",
+            "zh": "XP 为什么不提前为将来的变化做设计？"
+          },
+          "options": [
+            {
+              "en": "Future changes cannot be predicted reliably",
+              "zh": "将来的变化料不准",
+              "why": "对。所以改成**一直重构**。"
+            },
+            {
+              "en": "Changes never happen in small or medium projects",
+              "zh": "中小项目里不会有变化",
+              "why": "never 太满，变化一定有。"
+            },
+            {
+              "en": "Design is forbidden in agile methods",
+              "zh": "敏捷方法禁止设计",
+              "why": "有设计，只是够用就好。"
+            },
+            {
+              "en": "Customers must pay for the design",
+              "zh": "客户要付设计费",
+              "why": "和钱无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**cannot be reliably anticipated**。"
+        },
+        {
+          "stem": {
+            "en": "Which kind of refactoring is much more expensive?",
+            "zh": "哪一种重构贵很多？"
+          },
+          "options": [
+            {
+              "en": "Changing the architecture",
+              "zh": "改架构",
+              "why": "对。动整体结构，牵涉很多。"
+            },
+            {
+              "en": "Renaming a method",
+              "zh": "给一个方法改名",
+              "why": "很便宜。"
+            },
+            {
+              "en": "Removing some duplicate code",
+              "zh": "去掉一些重复的代码",
+              "why": "平常的重构。"
+            },
+            {
+              "en": "Tidying up one class",
+              "zh": "整理一个类",
+              "why": "也不贵。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**architecture** refactoring → much more expensive。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n15",
+      "stem": {
+        "en": "Which one is an example of refactoring?",
+        "zh": "哪一个是重构的例子？"
+      },
+      "options": [
+        {
+          "en": "Giving a method a clearer name",
+          "zh": "给一个方法起更清楚的名字",
+          "why": "对。更**好懂**，功能不变。"
+        },
+        {
+          "en": "Adding a refund function",
+          "zh": "加一个退款功能",
+          "why": "功能变了，不是重构。"
+        },
+        {
+          "en": "Writing a user manual",
+          "zh": "写使用手册",
+          "why": "没有动代码。"
+        },
+        {
+          "en": "Buying a faster server",
+          "zh": "买更快的服务器",
+          "why": "没有动代码。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 个例子：去重复、改名、换成调用库里的方法。",
+      "pages": "22",
+      "topic": "重构的例子"
+    },
+    {
+      "id": "q20",
+      "note": "n16",
+      "stem": {
+        "en": "Why does writing the test first help the programmer?",
+        "zh": "为什么先写测试对程序员有帮助？"
+      },
+      "options": [
+        {
+          "en": "It makes the requirement clear",
+          "zh": "它让需求变清楚",
+          "why": "对。**clarifies the requirements**。"
+        },
+        {
+          "en": "It makes the code unnecessary",
+          "zh": "它让代码变得不需要",
+          "why": "还是要写代码。"
+        },
+        {
+          "en": "It removes the customer from the project",
+          "zh": "它让客户离开项目",
+          "why": "客户还要帮忙写验收测试。"
+        },
+        {
+          "en": "It means the tests run only once",
+          "zh": "测试只要跑一次",
+          "why": "每加功能都要**全部**再跑。"
+        }
+      ],
+      "answer": 0,
+      "explain": "写得出测试，才算弄懂要做什么。",
+      "pages": "24",
+      "topic": "测试优先",
+      "variants": [
+        {
+          "stem": {
+            "en": "In test-first development, how are tests written?",
+            "zh": "在测试优先开发里，测试写成什么？"
+          },
+          "options": [
+            {
+              "en": "As programs that can run automatically",
+              "zh": "能自动跑的程序",
+              "why": "对。**programs rather than data**。"
+            },
+            {
+              "en": "As data that people must check by hand",
+              "zh": "给人手工检查的数据",
+              "why": "正好反了。"
+            },
+            {
+              "en": "As a long report after coding",
+              "zh": "写完代码以后的长报告",
+              "why": "测试在写代码**以前**。"
+            },
+            {
+              "en": "As questions for the customer",
+              "zh": "给客户的问题",
+              "why": "不是问卷。"
+            }
+          ],
+          "answer": 0,
+          "explain": "写成程序 → **automatically**。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n17",
+      "stem": {
+        "en": "Why are customers sometimes reluctant to help with testing?",
+        "zh": "为什么客户有时不太愿意帮忙测试？"
+      },
+      "options": [
+        {
+          "en": "They think that giving requirements was enough",
+          "zh": "他们觉得给了需求就够了",
+          "why": "对。时间也有限。"
+        },
+        {
+          "en": "They are not allowed to see the software",
+          "zh": "他们不准看软件",
+          "why": "客户是团队的一员。"
+        },
+        {
+          "en": "They must write all the unit tests in program code",
+          "zh": "他们得用代码写所有单元测试",
+          "why": "客户帮忙的是**验收**测试。"
+        },
+        {
+          "en": "They want to write the program by themselves",
+          "zh": "他们想自己写程序",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**limited time** + 觉得贡献够了 → reluctant。",
+      "pages": "25",
+      "topic": "客户和测试"
+    },
+    {
+      "id": "q22",
+      "note": "n18",
+      "stem": {
+        "en": "Which parts does the test case description in the lecture contain?",
+        "zh": "课件里的测试用例描述，有哪几个部分？"
+      },
+      "options": [
+        {
+          "en": "Input, tests, output",
+          "zh": "输入、测试、输出",
+          "why": "对。"
+        },
+        {
+          "en": "Introduction, tests, output",
+          "zh": "引言、测试、输出",
+          "why": "图里没有 introduction。"
+        },
+        {
+          "en": "Input, design, code",
+          "zh": "输入、设计、代码",
+          "why": "设计和代码不在测试用例里。"
+        },
+        {
+          "en": "Goal, cost, schedule",
+          "zh": "目标、成本、进度",
+          "why": "那是项目计划。"
+        }
+      ],
+      "answer": 0,
+      "explain": "放进去什么 → 试哪些情况 → 出来什么。",
+      "pages": "26",
+      "topic": "测试用例"
+    },
+    {
+      "id": "q23",
+      "note": "n19",
+      "stem": {
+        "en": "What must an automated test do, besides sending the input?",
+        "zh": "一个自动测试，除了送出输入，还要做什么？"
+      },
+      "options": [
+        {
+          "en": "Check that the result is right",
+          "zh": "检查结果对不对",
+          "why": "对。**check the result**。"
+        },
+        {
+          "en": "Correct the program by itself",
+          "zh": "自己把程序改好",
+          "why": "测试只会报告，改要人来改。"
+        },
+        {
+          "en": "Write the user story",
+          "zh": "写用户故事",
+          "why": "那是需求。"
+        },
+        {
+          "en": "Ask the customer for new data each time",
+          "zh": "每次都跟客户要新数据",
+          "why": "它要**单独**就能跑。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**stand-alone** + simulate input + **check result**。",
+      "pages": "27",
+      "topic": "测试自动化",
+      "variants": [
+        {
+          "stem": {
+            "en": "A new function breaks an old one. With automated tests, when does the team find out?",
+            "zh": "新功能弄坏了旧功能。有自动测试的话，团队什么时候发现？"
+          },
+          "options": [
+            {
+              "en": "Immediately, when the tests run",
+              "zh": "马上，跑测试的时候",
+              "why": "对。**caught immediately**。"
+            },
+            {
+              "en": "After the customer complains",
+              "zh": "客户投诉以后",
+              "why": "那是没有测试的时候。"
+            },
+            {
+              "en": "At the end of the project",
+              "zh": "项目最后",
+              "why": "太晚了。"
+            },
+            {
+              "en": "Never, because old tests are deleted",
+              "zh": "永远不会，因为旧测试删掉了",
+              "why": "旧测试**留着**一起跑。"
+            }
+          ],
+          "answer": 0,
+          "explain": "旧的、新的测试**一起跑**。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "note": "n21",
+      "stem": {
+        "en": "A team has 900 tests. What can we be sure about?",
+        "zh": "一个团队有 900 个测试。我们能确定什么？"
+      },
+      "options": [
+        {
+          "en": "Nothing about complete coverage",
+          "zh": "不能确定有没有全覆盖",
+          "why": "对。多**不等于**全。"
+        },
+        {
+          "en": "Every exception has been tested",
+          "zh": "每个例外都测过了",
+          "why": "every 太满，程序员会**走捷径**。"
+        },
+        {
+          "en": "The user interface is easy to test",
+          "zh": "用户界面很好测",
+          "why": "界面正是**难测**的。"
+        },
+        {
+          "en": "The system has no defects",
+          "zh": "系统没有缺陷",
+          "why": "测试证明不了没有缺陷。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**difficult to judge the completeness**。",
+      "pages": "28",
+      "topic": "测试优先的麻烦"
+    },
+    {
+      "id": "q25",
+      "note": "n22",
+      "stem": {
+        "en": "Why does pair programming reduce the risk when a member leaves the team?",
+        "zh": "有组员离开时，为什么结对编程能减少风险？"
+      },
+      "options": [
+        {
+          "en": "Other people also know the code",
+          "zh": "别人也懂这些代码",
+          "why": "对。知识**传开**了。"
+        },
+        {
+          "en": "The member must pay for the training",
+          "zh": "离开的人要付培训费",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "The code is written only once",
+          "zh": "代码只写一次",
+          "why": "和离开无关。"
+        },
+        {
+          "en": "Pairs never change during a project",
+          "zh": "项目里搭档从来不换",
+          "why": "反了，搭档**常常换**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**sharing of knowledge**。",
+      "pages": "29–30",
+      "topic": "结对编程",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which review does pair programming give for free?",
+            "zh": "结对编程顺便带来哪一种审查？"
+          },
+          "options": [
+            {
+              "en": "An informal review of each line",
+              "zh": "每一行的不正式审查",
+              "why": "对。**more than one person** 看过。"
+            },
+            {
+              "en": "A formal review by the customer",
+              "zh": "客户做的正式审查",
+              "why": "不正式，也不是客户。"
+            },
+            {
+              "en": "A yearly review of the staff",
+              "zh": "每年的员工考核",
+              "why": "review 在这里是审查代码。"
+            },
+            {
+              "en": "A legal review of the contract",
+              "zh": "合同的法律审查",
+              "why": "和合同无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**informal review** process。"
+        }
+      ]
+    }
+  ]
+}
