@@ -1156,9 +1156,6 @@
     {
       "id": "t11",
       "en": "conflicting requirements",
-      "forms": [
-        "conflicting"
-      ],
       "zh": "互相冲突的需求",
       "spell": true
     },
@@ -1439,8 +1436,7 @@
       "id": "t52",
       "en": "graphical notation",
       "forms": [
-        "graphical notations",
-        "graphical"
+        "graphical notations"
       ],
       "zh": "用图来写的办法",
       "spell": true

@@ -1133,7 +1133,7 @@
         "recognise",
         "recognize"
       ],
-      "zh": "认可、表扬",
+      "zh": "认可、表扬；认出来",
       "spell": true
     },
     {
@@ -1268,10 +1268,6 @@
     {
       "id": "t44",
       "en": "informal group",
-      "forms": [
-        "informal",
-        "informally"
-      ],
       "zh": "不拘形式的团队",
       "spell": true
     },

@@ -1,0 +1,3063 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "用例：谁和系统打交道",
+      "en": "use cases",
+      "pages": "63",
+      "level": "must",
+      "basis": "定义 · 绿字",
+      "recall": {
+        "ask": "和系统打交道的人，在用例里叫什么？想看事情的先后，加什么图？",
+        "zh": "叫**参与者**（actor）；加**时序图**。",
+        "keys": [
+          {
+            "zh": "参与者",
+            "en": "actor",
+            "alt": [
+              "actors"
+            ]
+          },
+          {
+            "zh": "时序图",
+            "en": "sequence diagram",
+            "alt": [
+              "sequence diagrams"
+            ]
+          }
+        ]
+      },
+      "gist": "写出**谁**（actor）和系统打交道，**做一件什么事**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Actor",
+              "name": "参与者",
+              "zh": "和系统打交道的**人，或者别的系统**。",
+              "en": "A person or another system that **takes part in the interaction**."
+            },
+            {
+              "term": "Use case",
+              "name": "用例",
+              "zh": "一次**互动**：参与者用系统做一件事。",
+              "en": "It names the **interaction** between an actor and the system."
+            },
+            {
+              "term": "A set of use cases",
+              "name": "全部用例",
+              "zh": "合起来，要写到**所有可能的**互动。",
+              "en": "Together they should cover **all possible interactions** with the system."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用例是一种**场景**，属于 **UML**。",
+              "en": "A use case is **a kind of scenario** and part of the **UML**."
+            },
+            {
+              "zh": "先画一张**粗的图**，再配**更细的表格**。",
+              "en": "A **high-level graphical model** is supported by a **more detailed table**."
+            },
+            {
+              "zh": "想看**先后顺序**，再加**时序图**。",
+              "en": "**Sequence diagrams** add detail about the **order of events**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "用例图**不写先后**。要看谁先谁后，看**时序图**（sequence diagram）。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "看懂一张用例图",
+      "en": "reading a use case diagram",
+      "pages": "64",
+      "level": "should",
+      "gist": "**小人**是参与者，**椭圆**是用例，**线**表示用得到。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "画的是",
+            "意思"
+          ],
+          "rows": [
+            [
+              {
+                "en": "stick figure",
+                "zh": "小人"
+              },
+              {
+                "en": "actor",
+                "zh": "参与者"
+              }
+            ],
+            [
+              {
+                "en": "ellipse",
+                "zh": "椭圆"
+              },
+              {
+                "en": "use case, named with a verb",
+                "zh": "一件事，用动词开头"
+              }
+            ],
+            [
+              {
+                "en": "line",
+                "zh": "线"
+              },
+              {
+                "en": "this actor uses this use case",
+                "zh": "这个人会做这件事"
+              }
+            ],
+            [
+              {
+                "en": "big boundary",
+                "zh": "外面的大圈"
+              },
+              {
+                "en": "the system",
+                "zh": "系统的范围"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "Mentcare 里：**前台**登记病人、看个人资料。",
+              "en": "The **receptionist** can **register a patient** and **view personal information**."
+            },
+            {
+              "zh": "**护士**和**医生**都能看、改病历；只有**医生**安排会诊。",
+              "en": "The **nurse** and the **doctor** can view and edit the record; only the **doctor** sets up a **consultation**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "同一个用例可以连着**几个**参与者。参与者画在大圈**外面**。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "软件需求文档是什么",
+      "en": "the requirements document",
+      "pages": "65, 86",
+      "level": "should",
+      "gist": "**正式**写明：开发者要做出什么。它**不是设计文档**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software requirements document",
+          "zh": "对开发者的要求，**正式的说明**。",
+          "en": "The **official statement** of what the **system developers** should implement."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "里面两样都要有：**用户需求**的定义，**系统需求**的规格。",
+              "en": "It includes **user requirements** and a detailed specification of the **system requirements**."
+            },
+            {
+              "zh": "写**做什么**（WHAT），不写**怎么做**（HOW）。",
+              "en": "It says **WHAT** the system should do, not **HOW**."
+            },
+            {
+              "zh": "要排得让**客户**和**开发者**都用得上。",
+              "en": "It should be useful to both **customers** and **developers**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“需求文档说明系统怎么做”是错的。看到 **HOW** → 那是**设计**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "谁会用需求文档",
+      "en": "users of the document",
+      "pages": "66",
+      "level": "should",
+      "gist": "5 种人，各拿它**做不同的事**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "System customers",
+              "name": "客户",
+              "zh": "**提出**需求，检查合不合用，也提**改动**。",
+              "en": "They **specify** and check the requirements, and specify **changes**."
+            },
+            {
+              "term": "Managers",
+              "name": "经理",
+              "zh": "拿来准备**投标**、计划开发。",
+              "en": "They plan a **bid** and the **development process**."
+            },
+            {
+              "term": "System engineers",
+              "name": "系统工程师",
+              "zh": "弄懂要做的是**什么系统**。",
+              "en": "They learn **what system** is to be developed."
+            },
+            {
+              "term": "System test engineers",
+              "name": "测试工程师",
+              "zh": "照着写**确认测试**。",
+              "en": "They develop **validation tests**."
+            },
+            {
+              "term": "Maintenance engineers",
+              "name": "维护工程师",
+              "zh": "弄懂系统和**各部分的关系**。",
+              "en": "They understand the system and the **relationships between its parts**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "写**测试**的是 test engineers，准备**投标**的是 managers。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "文档要写多细",
+      "en": "document variability",
+      "pages": "67",
+      "level": "should",
+      "gist": "看**哪一种系统**，还有用**什么办法**开发。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**增量**开发的系统，文档一般**写得少**。",
+              "en": "Documents for **incrementally** developed systems usually have **less detail**."
+            },
+            {
+              "zh": "需求文档有**标准**，比如 **IEEE** 的标准。",
+              "en": "There are **standards** for requirements documents, such as the **IEEE standard**."
+            },
+            {
+              "zh": "这些标准，多半给**很大的系统工程项目**用。",
+              "en": "They mostly suit **large systems engineering projects**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "标准不是每个项目都要照做，小项目用不上那么多。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "文档的 10 部分：前 5 个",
+      "en": "document structure, part 1",
+      "pages": "68",
+      "level": "should",
+      "gist": "**前言 → 引言 → 词汇表 → 用户需求 → 架构**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Preface",
+              "name": "前言",
+              "zh": "给**谁看**，各个**版本**改了什么。",
+              "en": "The expected **readership** and the **version history**."
+            },
+            {
+              "term": "Introduction",
+              "name": "引言",
+              "zh": "**为什么**要这个系统，和**公司目标**怎么配。",
+              "en": "The **need for the system** and how it fits the **business objectives**."
+            },
+            {
+              "term": "Glossary",
+              "name": "词汇表",
+              "zh": "解释**技术词**。别假设读者都懂。",
+              "en": "It defines the **technical terms** used in the document."
+            },
+            {
+              "term": "User requirements definition",
+              "name": "用户需求定义",
+              "zh": "给用户的**服务**，加上**非功能**需求。",
+              "en": "The **services for the user** and the **non-functional** requirements."
+            },
+            {
+              "term": "System architecture",
+              "name": "系统架构",
+              "zh": "**粗的**整体图，**复用**的部件要标出来。",
+              "en": "A **high-level overview**; **reused** components are **highlighted**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**preface** 讲**这份文档**（给谁看、第几版），**introduction** 讲**这个系统**（为什么要有）。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "文档的 10 部分：后 5 个",
+      "en": "document structure, part 2",
+      "pages": "69",
+      "level": "should",
+      "gist": "**系统需求 → 模型 → 演化 → 附录 → 索引**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "System requirements specification",
+              "name": "系统需求规格",
+              "zh": "**更细**的功能和非功能需求。",
+              "en": "**More detailed** functional and non-functional requirements."
+            },
+            {
+              "term": "System models",
+              "name": "系统模型",
+              "zh": "图：部件之间、系统和**环境**的关系。",
+              "en": "**Graphical models** of the components and the **environment**."
+            },
+            {
+              "term": "System evolution",
+              "name": "系统演化",
+              "zh": "系统靠哪些**假设**，以后**会怎么变**。",
+              "en": "The **assumptions** behind the system and the **expected changes**."
+            },
+            {
+              "term": "Appendices",
+              "name": "附录",
+              "zh": "很细的资料，比如**硬件、数据库**。",
+              "en": "Detailed information, such as **hardware** and **database** descriptions."
+            },
+            {
+              "term": "Index",
+              "name": "索引",
+              "zh": "按字母、图、功能**查页码**。",
+              "en": "**Alphabetic** and other lists for finding things."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**glossary** 在前面，解释**词**；**index** 在最后，查**在哪一页**。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "需求确认：为什么要紧",
+      "en": "requirements validation",
+      "pages": "70–71, 87",
+      "level": "should",
+      "gist": "证明写下来的，**真的是客户要的**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Requirements validation",
+          "zh": "证明需求说的系统，**就是客户真正要的**那一个。",
+          "en": "It shows that the requirements **define the system** the customer **really wants**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "需求错了，改起来**很贵**。",
+              "en": "The cost of a **requirements error** is **high**."
+            },
+            {
+              "zh": "**交付以后**才改需求的错，可能要 **100 倍**的钱（和改代码的错比）。",
+              "en": "After delivery, fixing it may cost **up to 100 times** as much as fixing an **implementation error**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它查的是**需求**对不对，这时还没有软件可以测。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "检查需求，看 5 项",
+      "en": "requirements checking",
+      "pages": "72, 87",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "“预算够不够做出来”是哪一项？“有没有漏”是哪一项？",
+        "zh": "预算够不够是**现实**；有没有漏是**完整**。",
+        "keys": [
+          {
+            "zh": "现实",
+            "en": "realism"
+          },
+          {
+            "zh": "完整",
+            "en": "completeness"
+          }
+        ]
+      },
+      "gist": "**合用、不打架、不漏、做得到、查得了**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Validity",
+              "name": "合用",
+              "zh": "这些功能，是不是**最能帮到客户**？",
+              "en": "Do the functions **best support the customer's needs**?"
+            },
+            {
+              "term": "Consistency",
+              "name": "一致",
+              "zh": "需求之间有没有**冲突**？",
+              "en": "Are there any **conflicts**?"
+            },
+            {
+              "term": "Completeness",
+              "name": "完整",
+              "zh": "客户要的，**全都**写了吗？",
+              "en": "Are **all** the required functions **included**?"
+            },
+            {
+              "term": "Realism",
+              "name": "现实",
+              "zh": "有这点**钱和技术**，做得出来吗？",
+              "en": "Is it possible with the available **budget and technology**?"
+            },
+            {
+              "term": "Verifiability",
+              "name": "可检验",
+              "zh": "做好以后，**查得出来**吗？",
+              "en": "Can the requirement be **checked**?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**validity** 问**对不对客户的胃口**，**completeness** 问**有没有漏**。看到 **all … included** → completeness。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "确认需求的 3 种办法",
+      "en": "validation techniques",
+      "pages": "73",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师练过",
+      "recall": {
+        "ask": "确认需求有哪 3 种办法？写出两种的英文。",
+        "zh": "**需求审查**、**做原型**、**写测试用例**。",
+        "keys": [
+          {
+            "zh": "需求审查",
+            "en": "reviews",
+            "alt": [
+              "requirements reviews",
+              "review",
+              "requirements review"
+            ]
+          },
+          {
+            "zh": "做原型",
+            "en": "prototyping",
+            "alt": [
+              "prototype"
+            ]
+          }
+        ]
+      },
+      "gist": "**人来看**、**做原型**、**写测试**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Requirements reviews",
+              "name": "需求审查",
+              "zh": "**人**有系统地一条条看。",
+              "en": "A **systematic manual analysis** of the requirements."
+            },
+            {
+              "term": "Prototyping",
+              "name": "做原型",
+              "zh": "用**能跑的模型**来查。",
+              "en": "An **executable model** of the system is used to check them."
+            },
+            {
+              "term": "Test-case generation",
+              "name": "写测试用例",
+              "zh": "给需求写测试，看**测不测得了**。",
+              "en": "Tests are developed to check that a requirement is **testable**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第 3 种不是在测软件：软件还没做。写不出测试，就说明**需求没写清楚**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "需求审查怎么开",
+      "en": "requirements reviews",
+      "pages": "74",
+      "level": "should",
+      "gist": "**定期**开，**客户和承包商两边**都来。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "需求**还在写**的时候，就要**定期**审查。",
+              "en": "Hold **regular reviews** while the requirements are still being written."
+            },
+            {
+              "zh": "**客户**和**承包商**的人都参加。",
+              "en": "**Client and contractor staff** should both take part."
+            },
+            {
+              "zh": "可以**正式**（文档写好了），也可以**不正式**。",
+              "en": "A review can be **formal**, when the documents are complete, or **informal**."
+            },
+            {
+              "zh": "**沟通得好**，问题早早就解决。",
+              "en": "**Good communication** can resolve problems at an **early stage**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不是写完了才审一次。“只有开发者参加”也不对。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "审查时，查 4 样",
+      "en": "review checks",
+      "pages": "75",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 长得像",
+      "recall": {
+        "ask": "查得到一条需求是从哪来的，叫什么？改了不牵动一大片，叫什么？",
+        "zh": "查得到来源叫**可追溯**；好改叫**可调整**。",
+        "keys": [
+          {
+            "zh": "可追溯",
+            "en": "traceability"
+          },
+          {
+            "zh": "可调整",
+            "en": "adaptability"
+          }
+        ]
+      },
+      "gist": "**测得了、看得懂、查得到来源、好改**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Verifiability",
+              "name": "可检验",
+              "zh": "实际上**测得了**吗？",
+              "en": "Is the requirement **realistically testable**?"
+            },
+            {
+              "term": "Comprehensibility",
+              "name": "可理解",
+              "zh": "大家真的**看懂**了吗？",
+              "en": "Is it **properly understood**?"
+            },
+            {
+              "term": "Traceability",
+              "name": "可追溯",
+              "zh": "**从哪来**，写清楚了吗？",
+              "en": "Is its **origin** clearly stated?"
+            },
+            {
+              "term": "Adaptability",
+              "name": "可调整",
+              "zh": "改这一条，会不会**牵动一大片**？",
+              "en": "Can it be changed **without a large impact** on others?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“是谁提的、为什么提”→ **traceability**。“改了会不会影响别条”→ **adaptability**。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "需求为什么会变",
+      "en": "changing requirements",
+      "pages": "76–78",
+      "level": "should",
+      "gist": "**环境会变**；**付钱的不是用的人**；**用户太多样**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "装好以后，**生意和技术环境**一定会变：新硬件、新法规、新的重点。",
+              "en": "The **business and technical environment** always changes after installation, for example through new **hardware** or **legislation**."
+            },
+            {
+              "zh": "**付钱的人**和**用的人**，很少是同一批。",
+              "en": "The people who **pay for** a system are **rarely** its **users**."
+            },
+            {
+              "zh": "付钱的有**预算**限制，可能和用户要的**冲突**。",
+              "en": "Customers have **budgetary constraints**, which may **conflict** with the needs of end-users."
+            },
+            {
+              "zh": "大系统的用户**很多样**，最后的需求一定是**妥协**。",
+              "en": "Large systems have a **diverse user community**, so the final requirements are a **compromise**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**rarely the same people** = 很少是同一批人。漏看 rarely，意思就反了。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "需求演化的图",
+      "en": "requirements evolution",
+      "pages": "79",
+      "level": "should",
+      "gist": "对问题的**理解变了**，需求就跟着变。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Initial understanding of problem",
+              "zh": "一开始的理解"
+            },
+            {
+              "en": "Initial requirements",
+              "zh": "最初的需求"
+            },
+            {
+              "en": "Changed understanding of problem",
+              "zh": "理解变了"
+            },
+            {
+              "en": "Changed requirements",
+              "zh": "改过的需求"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "下面有一条**时间**（time）的轴。先是**理解**变，后是**需求**变，不是反过来。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "需求管理",
+      "en": "requirements management",
+      "pages": "80, 87",
+      "level": "should",
+      "gist": "需求**变了**，怎么管：从需求工程一直到开发、使用。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Requirements management",
+          "zh": "在需求工程和开发的过程中，管理**变动的需求**。",
+          "en": "The process of managing **changing requirements** during requirements engineering and **system development**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "开发时、用起来以后，都会**冒出**新需求。",
+              "en": "**New requirements emerge** during development and after the system goes into use."
+            },
+            {
+              "zh": "每条都要**跟踪**，有关系的**连起来**，才估得出影响。",
+              "en": "**Link** dependent requirements and **keep track** of each one. Then the **impact** of a change can be assessed."
+            },
+            {
+              "zh": "提改动，要走一个**正式的过程**。",
+              "en": "There should be a **formal process** for **change proposals**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**management** 管的是**变动**。把需求问出来是 elicitation。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "先定好 4 件事",
+      "en": "requirements management planning",
+      "pages": "81",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "每条需求有唯一的编号，叫什么？规定要记下哪些关系，叫什么规定？",
+        "zh": "叫**需求编号**；叫**可追溯的规定**。",
+        "keys": [
+          {
+            "zh": "编号",
+            "en": "identification",
+            "alt": [
+              "requirements identification"
+            ]
+          },
+          {
+            "zh": "可追溯的",
+            "en": "traceability",
+            "alt": [
+              "traceability policies",
+              "traceability policy"
+            ]
+          }
+        ]
+      },
+      "gist": "**编号**、**改动过程**、**可追溯的规定**、**工具**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Requirements identification",
+              "name": "需求编号",
+              "zh": "每条都有**唯一的编号**，才指得到。",
+              "en": "Each requirement has a **unique** identity, so that others can **refer to** it."
+            },
+            {
+              "term": "A change management process",
+              "name": "变更管理过程",
+              "zh": "一套活动，评估改动的**影响和成本**。",
+              "en": "Activities for finding out the **impact and cost** of a change."
+            },
+            {
+              "term": "Traceability policies",
+              "name": "可追溯的规定",
+              "zh": "要记下哪些**关系**：需求之间，需求和设计之间。",
+              "en": "They define which **relationships** between requirements and the **design** are recorded."
+            },
+            {
+              "term": "Tool support",
+              "name": "工具",
+              "zh": "从专门的系统，到**电子表格**、小数据库。",
+              "en": "From **specialist systems** to **spreadsheets** and simple databases."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**identification** 是**编号**，不是“找出需求”（那是 discovery）。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "变更管理的图",
+      "en": "requirements change management",
+      "pages": "82–83",
+      "level": "must",
+      "basis": "过程图 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "图里 3 个框，第 1 个和第 3 个是什么？",
+        "zh": "第 1 个**分析问题、说明改动**；第 3 个**动手改**。",
+        "keys": [
+          {
+            "zh": "第 1 个框",
+            "en": "problem analysis",
+            "alt": [
+              "problem analysis and change specification"
+            ]
+          },
+          {
+            "zh": "第 3 个框",
+            "en": "change implementation",
+            "alt": [
+              "implementation"
+            ]
+          }
+        ]
+      },
+      "gist": "**分析问题** → **分析改动、算成本** → **动手改**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Problem analysis and change specification",
+              "name": "分析问题、说明改动",
+              "zh": "查这个改动**有没有道理**，**告诉**提的人。那个人可以说得更具体，或者**收回**。",
+              "en": "Check that the problem or proposal is **valid** and give **feedback to the requestor**, who may **withdraw** the request."
+            },
+            {
+              "term": "Change analysis and costing",
+              "name": "分析改动、算成本",
+              "zh": "靠**可追溯**的资料看影响，然后**决定做不做**。",
+              "en": "Assess the effect with **traceability information**, then **decide** whether to go ahead."
+            },
+            {
+              "term": "Change implementation",
+              "name": "动手改",
+              "zh": "改**需求文档**，有需要也改**设计和代码**。",
+              "en": "Change the **requirements document** and, where necessary, the **design** and the **implementation**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "进来的箭头：**Identified problem**（发现的问题）。",
+              "en": "The arrow in: **identified problem**."
+            },
+            {
+              "zh": "出去的箭头：**Revised requirements**（改好的需求）。",
+              "en": "The arrow out: **revised requirements**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**决定做不做**在第 **2** 步，不在第 1 步。第 1 步只查**有没有道理**。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "这一章的要点",
+      "en": "key points",
+      "pages": "84–87",
+      "level": "extra",
+      "gist": "需求说系统**做什么**、受什么**限制**；过程是**反复**的。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**功能需求**说服务；**非功能需求**多半限制整个系统。",
+              "en": "**Functional** requirements state services; **non-functional** ones often constrain the **whole system**."
+            },
+            {
+              "zh": "需求工程反复做：**获取、写规格、确认**。",
+              "en": "RE is **iterative**: **elicitation**, **specification** and **validation**."
+            },
+            {
+              "zh": "获取需求可以用**访谈**和**人种志**，也用故事、场景。",
+              "en": "Techniques include **interviews**, **ethnography**, stories and scenarios."
+            },
+            {
+              "zh": "需求一定会变，所以要**需求管理**。",
+              "en": "Changes are inevitable, so **requirements management** is needed."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "actor in a use case",
+      "zh": "用例里的参与者"
+    },
+    {
+      "id": "t02",
+      "en": "all possible interactions",
+      "zh": "所有可能的互动"
+    },
+    {
+      "id": "t03",
+      "en": "high-level graphical model",
+      "zh": "一张粗的图"
+    },
+    {
+      "id": "t04",
+      "en": "order of events",
+      "forms": [
+        "order of the events"
+      ],
+      "zh": "事情的先后"
+    },
+    {
+      "id": "t05",
+      "en": "stick figure",
+      "forms": [
+        "stick figures"
+      ],
+      "zh": "小人（画成几条线的人）"
+    },
+    {
+      "id": "t06",
+      "en": "ellipse",
+      "zh": "椭圆",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "personal information",
+      "zh": "个人资料"
+    },
+    {
+      "id": "t09",
+      "en": "software requirements document",
+      "zh": "软件需求文档",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "official statement",
+      "zh": "正式的说明",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "design document",
+      "zh": "设计文档"
+    },
+    {
+      "id": "t12",
+      "en": "system customer",
+      "forms": [
+        "system customers"
+      ],
+      "zh": "买系统的客户"
+    },
+    {
+      "id": "t13",
+      "en": "system engineer",
+      "forms": [
+        "system engineers"
+      ],
+      "zh": "系统工程师"
+    },
+    {
+      "id": "t14",
+      "en": "system test engineer",
+      "forms": [
+        "system test engineers",
+        "test engineers"
+      ],
+      "zh": "测试工程师"
+    },
+    {
+      "id": "t15",
+      "en": "maintenance engineer",
+      "forms": [
+        "maintenance engineers"
+      ],
+      "zh": "维护工程师"
+    },
+    {
+      "id": "t16",
+      "en": "validation test",
+      "forms": [
+        "validation tests"
+      ],
+      "zh": "确认用的测试"
+    },
+    {
+      "id": "t17",
+      "en": "IEEE standard",
+      "forms": [
+        "IEEE"
+      ],
+      "zh": "IEEE 定的标准"
+    },
+    {
+      "id": "t18",
+      "en": "systems engineering",
+      "zh": "系统工程"
+    },
+    {
+      "id": "t19",
+      "en": "preface",
+      "zh": "前言：给谁看、第几版",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "readership",
+      "zh": "给哪些人看"
+    },
+    {
+      "id": "t21",
+      "en": "version history",
+      "zh": "各个版本的历史"
+    },
+    {
+      "id": "t22",
+      "en": "introduction",
+      "zh": "引言：为什么要这个系统",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "business objective",
+      "forms": [
+        "business objectives"
+      ],
+      "zh": "公司的业务目标"
+    },
+    {
+      "id": "t24",
+      "en": "glossary",
+      "zh": "词汇表：解释技术词",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "user requirements definition",
+      "zh": "用户需求定义"
+    },
+    {
+      "id": "t26",
+      "en": "high-level overview",
+      "forms": [
+        "overview"
+      ],
+      "zh": "粗的整体说明"
+    },
+    {
+      "id": "t27",
+      "en": "system requirements specification",
+      "zh": "系统需求规格"
+    },
+    {
+      "id": "t28",
+      "en": "system model",
+      "forms": [
+        "system models"
+      ],
+      "zh": "系统模型：图"
+    },
+    {
+      "id": "t29",
+      "en": "system evolution",
+      "zh": "系统演化：以后怎么变",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "assumption",
+      "forms": [
+        "assumptions"
+      ],
+      "zh": "假设：先当它是真的",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "appendix",
+      "forms": [
+        "appendices"
+      ],
+      "zh": "附录",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "index",
+      "zh": "索引：查在哪一页",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "alphabetic",
+      "zh": "按字母排的"
+    },
+    {
+      "id": "t34",
+      "en": "requirements error",
+      "forms": [
+        "requirements errors"
+      ],
+      "zh": "需求里的错"
+    },
+    {
+      "id": "t35",
+      "en": "implementation error",
+      "zh": "写代码时的错"
+    },
+    {
+      "id": "t36",
+      "en": "requirements checking",
+      "zh": "检查需求"
+    },
+    {
+      "id": "t37",
+      "en": "realism",
+      "zh": "现实：钱和技术够不够",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "verifiability",
+      "zh": "可检验性：查得了吗",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "requirements review",
+      "forms": [
+        "requirements reviews"
+      ],
+      "zh": "需求审查",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "systematic manual analysis",
+      "zh": "人有系统地一条条看"
+    },
+    {
+      "id": "t41",
+      "en": "executable model",
+      "zh": "能跑的模型"
+    },
+    {
+      "id": "t42",
+      "en": "test-case generation",
+      "zh": "写测试用例",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "regular review",
+      "forms": [
+        "regular reviews"
+      ],
+      "zh": "定期的审查"
+    },
+    {
+      "id": "t44",
+      "en": "early stage",
+      "zh": "早期"
+    },
+    {
+      "id": "t45",
+      "en": "comprehensibility",
+      "forms": [
+        "comprehend"
+      ],
+      "zh": "可理解：看得懂吗",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "adaptability",
+      "forms": [
+        "adaptable"
+      ],
+      "zh": "可调整：改了不牵动别的",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "origin",
+      "zh": "从哪来、出处",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "realistically",
+      "zh": "照实际情况看"
+    },
+    {
+      "id": "t49",
+      "en": "technical environment",
+      "zh": "技术环境"
+    },
+    {
+      "id": "t50",
+      "en": "budgetary constraint",
+      "forms": [
+        "budgetary constraints",
+        "budgetary"
+      ],
+      "zh": "预算的限制",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "user community",
+      "zh": "用户群体"
+    },
+    {
+      "id": "t52",
+      "en": "requirements evolution",
+      "zh": "需求演化",
+      "spell": true
+    },
+    {
+      "id": "t53",
+      "en": "initial understanding",
+      "forms": [
+        "initial understanding of problem"
+      ],
+      "zh": "一开始的理解"
+    },
+    {
+      "id": "t54",
+      "en": "initial requirement",
+      "forms": [
+        "initial requirements"
+      ],
+      "zh": "最初的需求"
+    },
+    {
+      "id": "t55",
+      "en": "changed requirement",
+      "forms": [
+        "changed requirements"
+      ],
+      "zh": "改过的需求"
+    },
+    {
+      "id": "t56",
+      "en": "keep track of",
+      "forms": [
+        "keep track"
+      ],
+      "zh": "一直跟踪"
+    },
+    {
+      "id": "t57",
+      "en": "dependent requirement",
+      "forms": [
+        "dependent requirements"
+      ],
+      "zh": "互相有关系的需求"
+    },
+    {
+      "id": "t59",
+      "en": "formal process",
+      "zh": "正式的过程"
+    },
+    {
+      "id": "t60",
+      "en": "requirements management planning",
+      "zh": "需求管理的计划"
+    },
+    {
+      "id": "t61",
+      "en": "requirements identification",
+      "zh": "需求编号",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "change management process",
+      "forms": [
+        "requirements change management"
+      ],
+      "zh": "变更管理过程"
+    },
+    {
+      "id": "t63",
+      "en": "traceability policy",
+      "forms": [
+        "traceability policies"
+      ],
+      "zh": "可追溯的规定",
+      "spell": true
+    },
+    {
+      "id": "t65",
+      "en": "identified problem",
+      "zh": "发现的问题",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "problem analysis and change specification",
+      "forms": [
+        "problem analysis"
+      ],
+      "zh": "分析问题、说明改动",
+      "spell": true
+    },
+    {
+      "id": "t67",
+      "en": "change analysis and costing",
+      "forms": [
+        "change analysis",
+        "costing"
+      ],
+      "zh": "分析改动、算成本",
+      "spell": true
+    },
+    {
+      "id": "t69",
+      "en": "revised requirement",
+      "forms": [
+        "revised requirements"
+      ],
+      "zh": "改好的需求",
+      "spell": true
+    },
+    {
+      "id": "t70",
+      "en": "requestor",
+      "zh": "提出改动的人"
+    },
+    {
+      "id": "t71",
+      "en": "withdraw",
+      "zh": "收回",
+      "spell": true
+    },
+    {
+      "id": "t72",
+      "en": "traceability information",
+      "zh": "可追溯的资料"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "film",
+      "zh": "电影"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "play a role",
+      "forms": [
+        "plays a role"
+      ],
+      "zh": "扮演角色"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "attribute of",
+      "zh": "……的属性"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "register",
+      "forms": [
+        "registers"
+      ],
+      "zh": "登记"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "consultation with",
+      "zh": "和……会诊"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "certainly",
+      "zh": "一定"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "outside",
+      "zh": "外面；在外面"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "disk",
+      "zh": "磁盘"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "typical of",
+      "zh": "……常见的样子"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "reader finds",
+      "zh": "读的人找到"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "token",
+      "zh": "令牌；代币"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "worth spending",
+      "zh": "值得花"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "per week",
+      "zh": "每个星期"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "camera",
+      "zh": "摄像头"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "face",
+      "zh": "脸；面对"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "none of them",
+      "zh": "没有一个"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "learn programming",
+      "zh": "学编程"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "dish",
+      "forms": [
+        "dishes"
+      ],
+      "zh": "菜"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "remember",
+      "forms": [
+        "remembers"
+      ],
+      "zh": "记得"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "quality is missing",
+      "zh": "缺了这个特点"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "origin of",
+      "zh": "……的来源"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "university",
+      "zh": "大学"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "cause changes",
+      "zh": "带来改动"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "payer",
+      "forms": [
+        "payers"
+      ],
+      "zh": "付钱的人"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "compromise between",
+      "zh": "……之间的妥协"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "mainly about",
+      "zh": "主要讲"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "first ideas",
+      "zh": "最初的想法"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "own number",
+      "zh": "自己的编号"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "month",
+      "zh": "月"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "tell",
+      "forms": [
+        "telling"
+      ],
+      "zh": "告诉"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "full cost",
+      "zh": "全部费用"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "correct order",
+      "zh": "正确的顺序"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "effect of",
+      "zh": "……的影响"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "salary list",
+      "zh": "工资表"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "refer to",
+      "zh": "指到、提到"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "unique",
+      "zh": "唯一的"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "identity",
+      "zh": "身份、编号"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "properly",
+      "zh": "好好地、正确地"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "up to",
+      "zh": "最多到"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "times as much",
+      "zh": "……倍那么多"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "testable",
+      "zh": "测得了的"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "nice",
+      "zh": "好的、好看的"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "impact",
+      "zh": "影响、冲击"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "informal",
+      "forms": [
+        "informally"
+      ],
+      "zh": "不正式的"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "conflicting",
+      "zh": "互相冲突的"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "graphical",
+      "zh": "用图的"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "consultation",
+      "forms": [
+        "consultations"
+      ],
+      "zh": "看诊；会诊"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "pay for",
+      "forms": [
+        "paying for",
+        "pays for"
+      ],
+      "zh": "付……的钱"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "proposal",
+      "zh": "提案"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "named",
+      "zh": "取名的"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "constrain",
+      "zh": "限制住"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "in secret",
+      "zh": "偷偷地"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "learned",
+      "zh": "学过的"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "begun",
+      "zh": "开始了的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "go ahead",
+      "zh": "着手去做"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "In a use case, what is an actor?",
+        "zh": "在用例里，actor 是什么？"
+      },
+      "options": [
+        {
+          "en": "Someone or something that interacts with the system",
+          "zh": "和系统打交道的人或东西",
+          "why": "对。人，或者**别的系统**。"
+        },
+        {
+          "en": "A programmer who writes the code for the user interface",
+          "zh": "写界面代码的程序员",
+          "why": "写代码的人不一定用系统。"
+        },
+        {
+          "en": "A person who plays a role in a film about software",
+          "zh": "在软件电影里演戏的人",
+          "why": "actor 平时是“演员”，按字面联想了。"
+        },
+        {
+          "en": "The part of the system that stores all the data",
+          "zh": "系统里存数据的部分",
+          "why": "它在系统**里面**，actor 在**外面**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**actor** = 参与者，在系统**外面**。",
+      "pages": "63",
+      "topic": "用例",
+      "variants": [
+        {
+          "stem": {
+            "en": "What should a complete set of use cases describe?",
+            "zh": "一整套用例，要写到什么？"
+          },
+          "options": [
+            {
+              "en": "All possible interactions with the system",
+              "zh": "和系统所有可能的互动",
+              "why": "对。"
+            },
+            {
+              "en": "All the classes and attributes in the source code",
+              "zh": "源代码里所有的类和属性",
+              "why": "那是类图。"
+            },
+            {
+              "en": "Only the interactions that happen every day",
+              "zh": "只写每天都有的互动",
+              "why": "only 太满；少见的也要写。"
+            },
+            {
+              "en": "The order of all messages between two objects",
+              "zh": "两个对象之间信息的先后",
+              "why": "那是**时序图**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**all possible interactions**。"
+        },
+        {
+          "stem": {
+            "en": "A team wants to show the order of events inside one use case. Which diagram should it add?",
+            "zh": "团队想画出一个用例里，事情的先后。应该加哪种图？"
+          },
+          "options": [
+            {
+              "en": "A UML sequence diagram",
+              "zh": "UML 时序图",
+              "why": "对。**sequence** = 先后。"
+            },
+            {
+              "en": "A second use case diagram",
+              "zh": "再画一张用例图",
+              "why": "用例图不写先后。"
+            },
+            {
+              "en": "A UML class diagram of the data",
+              "zh": "数据的 UML 类图",
+              "why": "类图写有哪些东西、什么关系。"
+            },
+            {
+              "en": "A Gantt chart of the project",
+              "zh": "项目的甘特图",
+              "why": "它是项目的时间安排。"
+            }
+          ],
+          "answer": 0,
+          "explain": "用例图：**谁做什么**；时序图：**先后**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "gap",
+      "note": "n01",
+      "stem": {
+        "en": "Complete the sentence: a person who interacts with the system in a use case is called an ______.",
+        "zh": "填空：在用例里和系统打交道的人，叫“参与者”。"
+      },
+      "answers": [
+        "actor"
+      ],
+      "max": 1,
+      "explain": "act（做）→ **actor**。",
+      "pages": "63",
+      "topic": "用例"
+    },
+    {
+      "id": "q03",
+      "note": "n02",
+      "stem": {
+        "en": "In a use case diagram, what does an ellipse show?",
+        "zh": "在用例图里，椭圆表示什么？"
+      },
+      "options": [
+        {
+          "en": "One thing the system can do for an actor",
+          "zh": "系统能帮参与者做的一件事",
+          "why": "对。就是一个**用例**。"
+        },
+        {
+          "en": "A person who works outside the system",
+          "zh": "在系统外面的人",
+          "why": "那是**小人**。"
+        },
+        {
+          "en": "The order in which two screens will appear",
+          "zh": "两个画面出现的先后",
+          "why": "用例图不写先后。"
+        },
+        {
+          "en": "A table where the information is stored",
+          "zh": "存资料的表",
+          "why": "那不在用例图里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "小人 = actor；**椭圆 = use case**；线 = 用得到。",
+      "pages": "64",
+      "topic": "用例图怎么看",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a use case diagram, one ellipse is connected to two stick figures. What does this mean?",
+            "zh": "用例图里，一个椭圆连着两个小人。这是什么意思？"
+          },
+          "options": [
+            {
+              "en": "Both actors can use this use case",
+              "zh": "两个参与者都能做这件事",
+              "why": "对。"
+            },
+            {
+              "en": "The two people must work at the same time",
+              "zh": "两个人一定要同时做",
+              "why": "图上没有说时间。"
+            },
+            {
+              "en": "One of the two lines is certainly a mistake",
+              "zh": "其中一条线一定画错了",
+              "why": "没有错，可以连好几个。"
+            },
+            {
+              "en": "The first actor is the manager of the second one",
+              "zh": "第一个是第二个的经理",
+              "why": "线不表示上下级。"
+            }
+          ],
+          "answer": 0,
+          "explain": "一个用例可以给**几个**参与者用。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "What should a software requirements document NOT contain?",
+        "zh": "软件需求文档里不该写什么？"
+      },
+      "options": [
+        {
+          "en": "How the system will be built inside",
+          "zh": "系统里面怎么做",
+          "why": "对。**HOW** 是设计。"
+        },
+        {
+          "en": "What services the system must offer",
+          "zh": "系统要提供什么服务",
+          "why": "**WHAT**，正该写。"
+        },
+        {
+          "en": "What customers need, in plain words",
+          "zh": "用简单的话写客户要什么",
+          "why": "用户需求，要写。"
+        },
+        {
+          "en": "The detailed system requirements",
+          "zh": "很细的系统需求",
+          "why": "要写。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**WHAT** ✓，**HOW** ✕。它**不是设计文档**。",
+      "pages": "65",
+      "topic": "需求文档",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who should be able to use the software requirements document?",
+            "zh": "谁应该用得上软件需求文档？"
+          },
+          "options": [
+            {
+              "en": "Both customers and developers",
+              "zh": "客户和开发者都要",
+              "why": "对。"
+            },
+            {
+              "en": "Only the developers of the system",
+              "zh": "只有开发者",
+              "why": "only 错了，客户也要看。"
+            },
+            {
+              "en": "Only the lawyers who write contracts",
+              "zh": "只有写合同的律师",
+              "why": "only 错了。"
+            },
+            {
+              "en": "Nobody after the project has started",
+              "zh": "项目开始以后就没人用",
+              "why": "测试、维护的人一直要用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**system customers and software developers**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n04",
+      "stem": {
+        "en": "Who uses the requirements document to write validation tests?",
+        "zh": "谁用需求文档来写确认测试？"
+      },
+      "options": [
+        {
+          "en": "System test engineers",
+          "zh": "测试工程师",
+          "why": "对。"
+        },
+        {
+          "en": "System customers",
+          "zh": "客户",
+          "why": "客户**提出**需求、检查合不合用。"
+        },
+        {
+          "en": "Managers",
+          "zh": "经理",
+          "why": "经理准备**投标**、计划过程。"
+        },
+        {
+          "en": "Maintenance engineers",
+          "zh": "维护工程师",
+          "why": "维护的人看**各部分的关系**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "人对上事：**test** engineers → tests。",
+      "pages": "66",
+      "topic": "谁用需求文档",
+      "variants": [
+        {
+          "stem": {
+            "en": "A manager reads the requirements document. What for?",
+            "zh": "经理看需求文档，是为了什么？"
+          },
+          "options": [
+            {
+              "en": "To plan a bid for the system",
+              "zh": "准备这个系统的投标",
+              "why": "对。还有计划开发过程。"
+            },
+            {
+              "en": "To find the errors in the source code",
+              "zh": "找源代码的错",
+              "why": "文档里没有代码。"
+            },
+            {
+              "en": "To write the glossary of technical terms",
+              "zh": "写技术词汇表",
+              "why": "不是经理的事。"
+            },
+            {
+              "en": "To learn how the database is stored on disk",
+              "zh": "知道数据库怎么存",
+              "why": "需求文档不写这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "managers → **bid** + 计划**开发过程**。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n05",
+      "stem": {
+        "en": "A team develops a system in small increments. What is typical of its requirements document?",
+        "zh": "一个团队用小增量来开发。需求文档一般怎样？"
+      },
+      "options": [
+        {
+          "en": "It has less detail than usual",
+          "zh": "没有平常那么细",
+          "why": "对。边做边定。"
+        },
+        {
+          "en": "It follows the whole IEEE standard",
+          "zh": "照整份 IEEE 标准来写",
+          "why": "标准多半给**很大**的工程项目用。"
+        },
+        {
+          "en": "It is longer than all the others",
+          "zh": "比别的都长",
+          "why": "反了。"
+        },
+        {
+          "en": "It is written after the delivery",
+          "zh": "系统交付以后才写",
+          "why": "那就太迟了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**incremental** → less detail；**large systems engineering** → 用标准。",
+      "pages": "67",
+      "topic": "文档写多细"
+    },
+    {
+      "id": "q07",
+      "note": "n06",
+      "stem": {
+        "en": "Where can a reader find the version history of a requirements document?",
+        "zh": "需求文档的版本历史，在哪一部分找？"
+      },
+      "options": [
+        {
+          "en": "In the preface",
+          "zh": "前言",
+          "why": "对。给**谁看**、**第几版**。"
+        },
+        {
+          "en": "In the introduction",
+          "zh": "引言",
+          "why": "它说**为什么**要这个系统。"
+        },
+        {
+          "en": "In the glossary",
+          "zh": "词汇表",
+          "why": "它解释**技术词**。"
+        },
+        {
+          "en": "In the appendices",
+          "zh": "附录",
+          "why": "它放很细的**资料**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**preface** 讲文档本身；**introduction** 讲系统。",
+      "pages": "68",
+      "topic": "文档前 5 部分",
+      "variants": [
+        {
+          "stem": {
+            "en": "A new employee does not know the technical word \"token\" in the document. Which part helps?",
+            "zh": "新职员不懂文档里的技术词“token”。看哪一部分？"
+          },
+          "options": [
+            {
+              "en": "The glossary",
+              "zh": "词汇表",
+              "why": "对。解释**词**。"
+            },
+            {
+              "en": "The index",
+              "zh": "索引",
+              "why": "它告诉你在**哪一页**，不解释意思。"
+            },
+            {
+              "en": "The preface",
+              "zh": "前言",
+              "why": "它说给谁看、第几版。"
+            },
+            {
+              "en": "The system models",
+              "zh": "系统模型",
+              "why": "它是图。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**glossary** = 词汇表。"
+        },
+        {
+          "stem": {
+            "en": "Which part explains why the system is needed and how it fits the business objectives?",
+            "zh": "哪一部分说明为什么需要这个系统、怎么配合业务目标？"
+          },
+          "options": [
+            {
+              "en": "The introduction",
+              "zh": "引言",
+              "why": "对。**need for the system**。"
+            },
+            {
+              "en": "The preface",
+              "zh": "前言",
+              "why": "很像，但它讲的是**这份文档**。"
+            },
+            {
+              "en": "The system evolution chapter",
+              "zh": "系统演化",
+              "why": "它说以后会怎么变。"
+            },
+            {
+              "en": "The user requirements definition",
+              "zh": "用户需求定义",
+              "why": "它写给用户的服务。"
+            }
+          ],
+          "answer": 0,
+          "explain": "为什么要有 → **introduction**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n07",
+      "stem": {
+        "en": "Which part of the document describes expected changes, such as new hardware or changing user needs?",
+        "zh": "哪一部分写以后会有的变化，比如新硬件、用户需要变了？"
+      },
+      "options": [
+        {
+          "en": "System evolution",
+          "zh": "系统演化",
+          "why": "对。还有系统靠的**假设**。"
+        },
+        {
+          "en": "System models",
+          "zh": "系统模型",
+          "why": "它是**图**：部件和环境的关系。"
+        },
+        {
+          "en": "System architecture",
+          "zh": "系统架构",
+          "why": "它是整体的粗图。"
+        },
+        {
+          "en": "The preface of the document",
+          "zh": "文档的前言",
+          "why": "它写的是**文档**的版本，不是系统的变化。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**evolution** = 演化，以后怎么变。",
+      "pages": "69",
+      "topic": "文档后 5 部分"
+    },
+    {
+      "id": "q09",
+      "type": "gap",
+      "note": "n06",
+      "stem": {
+        "en": "Complete the sentence: the part that defines the technical terms of the document is called the ______.",
+        "zh": "填空：解释文档里技术词的那一部分，叫“词汇表”。"
+      },
+      "answers": [
+        "glossary"
+      ],
+      "max": 1,
+      "explain": "**gloss** 是注解 → glossary。",
+      "pages": "68",
+      "topic": "文档前 5 部分"
+    },
+    {
+      "id": "q10",
+      "note": "n08",
+      "stem": {
+        "en": "What does requirements validation show?",
+        "zh": "需求确认要证明什么？"
+      },
+      "options": [
+        {
+          "en": "They describe what the customer really wants",
+          "zh": "需求写的，是客户真正要的",
+          "why": "对。**really wants**。"
+        },
+        {
+          "en": "The finished program runs without any errors",
+          "zh": "做好的程序没有错",
+          "why": "这时还没有程序。"
+        },
+        {
+          "en": "The team has written all the requested code",
+          "zh": "团队写完了要写的代码",
+          "why": "那不是需求的事。"
+        },
+        {
+          "en": "The project has enough people and time",
+          "zh": "项目人手够、时间够",
+          "why": "那是项目管理。"
+        }
+      ],
+      "answer": 0,
+      "explain": "查的是**需求**，不是软件。",
+      "pages": "71",
+      "topic": "需求确认",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is it worth spending time on requirements validation?",
+            "zh": "为什么值得花时间确认需求？"
+          },
+          "options": [
+            {
+              "en": "Requirements errors are very expensive to fix later",
+              "zh": "需求的错，以后改很贵",
+              "why": "对。交付后可能 **100 倍**。"
+            },
+            {
+              "en": "Requirements errors can never be repaired after the project has begun",
+              "zh": "项目开始后就再也改不了",
+              "why": "never 太满；能改，只是贵。"
+            },
+            {
+              "en": "Validation replaces all of the software testing at the end",
+              "zh": "确认能代替最后所有的软件测试",
+              "why": "all 太满，测试还是要做。"
+            },
+            {
+              "en": "The law requires three reviews per week",
+              "zh": "法律规定每周审三次",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "越**晚**改越贵。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n09",
+      "stem": {
+        "en": "The document asks for face recognition at every table, but there is money for only one camera. Which check does this fail?",
+        "zh": "文档要每张桌子都能认脸，可是钱只够买一个摄像头。哪一项没过？"
+      },
+      "options": [
+        {
+          "en": "Realism",
+          "zh": "现实",
+          "why": "对。**budget** 不够，做不出来。"
+        },
+        {
+          "en": "Validity",
+          "zh": "合用",
+          "why": "它问的是**对不对客户的需要**。"
+        },
+        {
+          "en": "Consistency",
+          "zh": "一致",
+          "why": "没有两条在打架。"
+        },
+        {
+          "en": "Verifiability",
+          "zh": "可检验",
+          "why": "有没有摄像头，一查就知道。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**budget and technology** → realism。",
+      "pages": "72",
+      "topic": "检查需求的 5 项",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team built a list of features, but none of them helps with the customer's real problem. Which check does this fail?",
+            "zh": "团队列了很多功能，可是没有一个帮得到客户真正的问题。哪一项没过？"
+          },
+          "options": [
+            {
+              "en": "Validity",
+              "zh": "合用",
+              "why": "对。没有**帮到客户的需要**。"
+            },
+            {
+              "en": "Realism",
+              "zh": "现实",
+              "why": "没有说做不出来。"
+            },
+            {
+              "en": "Consistency",
+              "zh": "一致",
+              "why": "没有说打架。"
+            },
+            {
+              "en": "Traceability",
+              "zh": "可追溯",
+              "why": "它是审查的 4 样之一，问从哪来。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**best support the customer's needs** → validity。"
+        },
+        {
+          "stem": {
+            "en": "\"Cancelling an order must be possible\" was discussed with the customer but is not in the document. Which check does this fail?",
+            "zh": "和客户谈过“要能取消订单”，可是文档里没有。哪一项没过？"
+          },
+          "options": [
+            {
+              "en": "Completeness",
+              "zh": "完整",
+              "why": "对。**漏了**一条。"
+            },
+            {
+              "en": "Validity",
+              "zh": "合用",
+              "why": "它问功能合不合用；这里是**没写进去**。"
+            },
+            {
+              "en": "Verifiability",
+              "zh": "可检验",
+              "why": "还没写，谈不上查。"
+            },
+            {
+              "en": "Consistency",
+              "zh": "一致",
+              "why": "没有两条在打架。"
+            }
+          ],
+          "answer": 0,
+          "explain": "漏了 → **completeness**。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "gap",
+      "note": "n09",
+      "stem": {
+        "en": "Complete the sentence: \"Do we have enough money and the right technology to build it?\" is a check for ______.",
+        "zh": "填空：“有没有足够的钱和技术做出来？”查的是“现实”。"
+      },
+      "answers": [
+        "realism"
+      ],
+      "max": 1,
+      "explain": "**real** → realism：现实不现实。",
+      "pages": "72",
+      "topic": "检查需求的 5 项"
+    },
+    {
+      "id": "q13",
+      "note": "n10",
+      "stem": {
+        "en": "Which technique uses a working model of the system to check the requirements?",
+        "zh": "哪种办法，用能跑的系统模型来查需求？"
+      },
+      "options": [
+        {
+          "en": "Prototyping",
+          "zh": "做原型",
+          "why": "对。**executable model**。"
+        },
+        {
+          "en": "Requirements reviews",
+          "zh": "需求审查",
+          "why": "它靠**人**看，没有东西在跑。"
+        },
+        {
+          "en": "Test-case generation",
+          "zh": "写测试用例",
+          "why": "它写的是测试，不是模型。"
+        },
+        {
+          "en": "Requirements elicitation",
+          "zh": "需求获取",
+          "why": "它是把需求问出来。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 种：**审查、原型、写测试**。",
+      "pages": "73",
+      "topic": "确认需求的办法",
+      "variants": [
+        {
+          "stem": {
+            "en": "A tester tries to write a test for \"the menu should be nice\" and cannot. What does this show?",
+            "zh": "测试的人想给“菜单要好看”写测试，写不出来。这说明什么？"
+          },
+          "options": [
+            {
+              "en": "The requirement is not testable",
+              "zh": "这条需求测不了",
+              "why": "对。要**重写**清楚。"
+            },
+            {
+              "en": "The tester has not learned programming",
+              "zh": "测试的人没学过编程",
+              "why": "不是人的问题。"
+            },
+            {
+              "en": "The menu contains far too many dishes",
+              "zh": "菜单里菜太多",
+              "why": "和菜无关。"
+            },
+            {
+              "en": "The software has a serious failure",
+              "zh": "软件出了大故障",
+              "why": "软件还没做。"
+            }
+          ],
+          "answer": 0,
+          "explain": "写测试 = 查需求**测不测得了**。"
+        },
+        {
+          "stem": {
+            "en": "Which list contains the three requirements validation techniques?",
+            "zh": "哪一组是确认需求的 3 种办法？"
+          },
+          "options": [
+            {
+              "en": "Reviews, prototyping, test-case generation",
+              "zh": "审查、做原型、写测试用例",
+              "why": "对。"
+            },
+            {
+              "en": "Interviews, ethnography, stories and scenarios",
+              "zh": "访谈、人种志、故事和场景",
+              "why": "那是**获取**需求的办法。"
+            },
+            {
+              "en": "Validity, consistency, completeness, realism",
+              "zh": "合用、一致、完整、现实",
+              "why": "那是**检查什么**，不是怎么查。"
+            },
+            {
+              "en": "Unit testing, system testing, acceptance testing",
+              "zh": "单元、系统、验收测试",
+              "why": "那是测**软件**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "办法 3 种，检查的项目 5 种，别混。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n11",
+      "stem": {
+        "en": "Who should take part in requirements reviews?",
+        "zh": "谁应该参加需求审查？"
+      },
+      "options": [
+        {
+          "en": "Staff from both the client and the contractor",
+          "zh": "客户和承包商两边的人",
+          "why": "对。"
+        },
+        {
+          "en": "The contractor's developers, but never the client",
+          "zh": "承包商的开发者，客户不来",
+          "why": "never 错了，客户最清楚要什么。"
+        },
+        {
+          "en": "A single manager who has not read the document",
+          "zh": "一个没看过文档的经理",
+          "why": "那审不了什么。"
+        },
+        {
+          "en": "Only people who have never seen the system before",
+          "zh": "只有从没见过系统的人",
+          "why": "only 太满。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**both client and contractor staff**。",
+      "pages": "74",
+      "topic": "需求审查",
+      "variants": [
+        {
+          "stem": {
+            "en": "When should requirements reviews be held?",
+            "zh": "需求审查应该什么时候开？"
+          },
+          "options": [
+            {
+              "en": "Regularly, while the requirements are being written",
+              "zh": "写需求的时候，定期开",
+              "why": "对。早点发现，早点改。"
+            },
+            {
+              "en": "Once, after the whole system has been delivered to the client",
+              "zh": "只开一次，整个系统交付以后",
+              "why": "太迟了，改起来最贵。"
+            },
+            {
+              "en": "Only when the client and the contractor disagree about money",
+              "zh": "只在两边为钱争的时候",
+              "why": "only 太满。"
+            },
+            {
+              "en": "Every hour, by all programmers",
+              "zh": "每小时，所有程序员都来",
+              "why": "没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**regular** + 还在写的时候。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n12",
+      "stem": {
+        "en": "Nobody remembers who asked for requirement 14 or why. Which review check fails?",
+        "zh": "没人记得第 14 条需求是谁提的、为什么提。审查的哪一项没过？"
+      },
+      "options": [
+        {
+          "en": "Traceability",
+          "zh": "可追溯",
+          "why": "对。查不到**来源**（origin）。"
+        },
+        {
+          "en": "Adaptability",
+          "zh": "可调整",
+          "why": "它问改了会不会牵动别条。"
+        },
+        {
+          "en": "Comprehensibility",
+          "zh": "可理解",
+          "why": "它问看不看得懂。"
+        },
+        {
+          "en": "Verifiability",
+          "zh": "可检验",
+          "why": "它问测不测得了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**origin** → traceability。",
+      "pages": "75",
+      "topic": "审查查 4 样",
+      "variants": [
+        {
+          "stem": {
+            "en": "Changing one requirement forces the team to rewrite forty others. Which quality is missing?",
+            "zh": "改一条需求，逼得团队重写四十条。缺了哪一样？"
+          },
+          "options": [
+            {
+              "en": "Adaptability",
+              "zh": "可调整",
+              "why": "对。改一条，不该**牵动一大片**。"
+            },
+            {
+              "en": "Traceability",
+              "zh": "可追溯",
+              "why": "它问从哪来。"
+            },
+            {
+              "en": "Comprehensibility",
+              "zh": "可理解",
+              "why": "没有说看不懂。"
+            },
+            {
+              "en": "Completeness",
+              "zh": "完整",
+              "why": "它是另外 5 项里的，问有没有漏。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**large impact on other requirements** → 不 adaptable。"
+        },
+        {
+          "stem": {
+            "en": "The client reads a requirement three times and still does not know what it means. Which review check fails?",
+            "zh": "客户把一条需求看了三遍，还是不懂。审查的哪一项没过？"
+          },
+          "options": [
+            {
+              "en": "Comprehensibility",
+              "zh": "可理解",
+              "why": "对。**properly understood**？没有。"
+            },
+            {
+              "en": "Verifiability",
+              "zh": "可检验",
+              "why": "它问测不测得了，不是懂不懂。"
+            },
+            {
+              "en": "Traceability",
+              "zh": "可追溯",
+              "why": "它问来源。"
+            },
+            {
+              "en": "Adaptability",
+              "zh": "可调整",
+              "why": "它问好不好改。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**comprehend** = 理解。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "gap",
+      "note": "n12",
+      "stem": {
+        "en": "Complete the sentence: if the origin of every requirement is clearly recorded, the requirements have ______.",
+        "zh": "填空：每条需求从哪来都记清楚，需求就有“可追溯性”。"
+      },
+      "answers": [
+        "traceability"
+      ],
+      "max": 1,
+      "explain": "trace（追踪）+ ability → **traceability**。",
+      "pages": "75",
+      "topic": "审查查 4 样"
+    },
+    {
+      "id": "q17",
+      "note": "n13",
+      "stem": {
+        "en": "The university pays for the canteen system, but students and cooks use it. Why can this cause changes?",
+        "zh": "大学付钱买食堂系统，用的是学生和厨师。为什么会带来改动？"
+      },
+      "options": [
+        {
+          "en": "The payer and the users may want different things",
+          "zh": "付钱的和用的人，要的可能不同",
+          "why": "对。**预算**和**用户的需要**会冲突。"
+        },
+        {
+          "en": "Students are not allowed to use a system they did not buy",
+          "zh": "学生不准用不是自己买的系统",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "The university must change the system every single week",
+          "zh": "大学每个星期都要改系统",
+          "why": "没有这么说。"
+        },
+        {
+          "en": "The cooks will write the software later",
+          "zh": "厨师以后会写软件",
+          "why": "厨师是用户。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**payers ≠ users** → 交付后常要加功能。",
+      "pages": "77",
+      "topic": "需求为什么变",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why are the final requirements of a large system a compromise?",
+            "zh": "大系统最后的需求，为什么是妥协？"
+          },
+          "options": [
+            {
+              "en": "Its many users have conflicting priorities",
+              "zh": "很多用户，重点互相冲突",
+              "why": "对。**diverse user community**。"
+            },
+            {
+              "en": "Its developers want to finish work earlier",
+              "zh": "开发者想早点下班",
+              "why": "没有这么说。"
+            },
+            {
+              "en": "Its hardware is always older than its software",
+              "zh": "硬件总是比软件旧",
+              "why": "always 太满，也不是原因。"
+            },
+            {
+              "en": "Its contract does not allow new requirements",
+              "zh": "合同不准加新需求",
+              "why": "不是妥协的原因。"
+            }
+          ],
+          "answer": 0,
+          "explain": "人多 → 要的不同 → 各让一步。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n14",
+      "stem": {
+        "en": "According to the requirements evolution figure, what changes first?",
+        "zh": "照需求演化的图，什么先变？"
+      },
+      "options": [
+        {
+          "en": "The understanding of the problem",
+          "zh": "对问题的理解",
+          "why": "对。理解变 → 需求变。"
+        },
+        {
+          "en": "The requirements themselves",
+          "zh": "需求本身",
+          "why": "它跟着**理解**变，是后变的。"
+        },
+        {
+          "en": "The source code of the system",
+          "zh": "系统的源代码",
+          "why": "图里没有代码。"
+        },
+        {
+          "en": "The members of the team",
+          "zh": "团队的人",
+          "why": "图里没有。"
+        }
+      ],
+      "answer": 0,
+      "explain": "理解 → 需求 →（时间过去）→ **理解变** → 需求变。",
+      "pages": "79",
+      "topic": "需求演化的图"
+    },
+    {
+      "id": "q19",
+      "note": "n15",
+      "stem": {
+        "en": "What is requirements management mainly about?",
+        "zh": "需求管理主要管什么？"
+      },
+      "options": [
+        {
+          "en": "Handling requirements that change",
+          "zh": "处理会变的需求",
+          "why": "对。**changing requirements**。"
+        },
+        {
+          "en": "Asking stakeholders for their first ideas",
+          "zh": "问利益相关者最初的想法",
+          "why": "那是 **elicitation**。"
+        },
+        {
+          "en": "Paying the people who write the requirements",
+          "zh": "付钱给写需求的人",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "Testing the finished system with real users",
+          "zh": "用真的用户测试做好的系统",
+          "why": "那是用户测试。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**management** = 管**变动**。",
+      "pages": "80",
+      "topic": "需求管理",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why should links between dependent requirements be recorded?",
+            "zh": "有关系的需求，为什么要把它们之间的联系记下来？"
+          },
+          "options": [
+            {
+              "en": "To see what a change will affect",
+              "zh": "看出一个改动会影响什么",
+              "why": "对。估得出 **impact**。"
+            },
+            {
+              "en": "To make the document look more modern",
+              "zh": "让文档看起来现代一点",
+              "why": "不是目的。"
+            },
+            {
+              "en": "To stop all changes after the first delivery",
+              "zh": "第一次交付后不准再改",
+              "why": "all 太满，改动一定会有。"
+            },
+            {
+              "en": "To give every programmer the same amount of work",
+              "zh": "让每个程序员做一样多",
+              "why": "和联系无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**dependent** requirements → 一条动，另一条也要看。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n16",
+      "stem": {
+        "en": "\"Each requirement gets its own number, such as R-27, so that other requirements can point to it.\" Which planning decision is this?",
+        "zh": "“每条需求有自己的编号，比如 R-27，别的需求才指得到它。”这是哪个决定？"
+      },
+      "options": [
+        {
+          "en": "Requirements identification",
+          "zh": "需求编号",
+          "why": "对。**uniquely identified**。"
+        },
+        {
+          "en": "Requirements discovery",
+          "zh": "需求发现",
+          "why": "identify 平时是“找出”，这里说的是**编号**。"
+        },
+        {
+          "en": "Traceability policies",
+          "zh": "可追溯的规定",
+          "why": "它定要记下哪些**关系**，不是编号本身。"
+        },
+        {
+          "en": "Tool support",
+          "zh": "工具",
+          "why": "没有说用什么工具。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 件：**编号、改动过程、可追溯规定、工具**。",
+      "pages": "81",
+      "topic": "管理计划 4 件事",
+      "variants": [
+        {
+          "stem": {
+            "en": "A small team decides to keep its requirements in a spreadsheet. Which planning decision is this?",
+            "zh": "一个小团队决定用电子表格来存需求。这是哪个决定？"
+          },
+          "options": [
+            {
+              "en": "Tool support",
+              "zh": "工具",
+              "why": "对。小团队，电子表格就够。"
+            },
+            {
+              "en": "Requirements identification",
+              "zh": "需求编号",
+              "why": "没有说编号。"
+            },
+            {
+              "en": "A change management process",
+              "zh": "变更管理过程",
+              "why": "没有说怎么评估改动。"
+            },
+            {
+              "en": "Traceability policies",
+              "zh": "可追溯的规定",
+              "why": "没有说记哪些关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**spreadsheet** 也是工具。"
+        },
+        {
+          "stem": {
+            "en": "What do traceability policies define?",
+            "zh": "可追溯的规定，定的是什么？"
+          },
+          "options": [
+            {
+              "en": "Which relationships should be recorded",
+              "zh": "要记下哪些关系",
+              "why": "对。需求**之间**，需求和**设计**之间。"
+            },
+            {
+              "en": "Which programming language must be used",
+              "zh": "一定要用哪种编程语言",
+              "why": "那是过程需求。"
+            },
+            {
+              "en": "How many reviews are held in one month",
+              "zh": "一个月审查几次",
+              "why": "不是它定的。"
+            },
+            {
+              "en": "Who receives the money for a change",
+              "zh": "改动的钱给谁",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**traceability** = 从这里查得到那里。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n17",
+      "stem": {
+        "en": "In requirements change management, what happens in \"change analysis and costing\"?",
+        "zh": "在需求变更管理里，“change analysis and costing”这一步做什么？"
+      },
+      "options": [
+        {
+          "en": "The effect is assessed, and a decision is made",
+          "zh": "评估影响，决定做不做",
+          "why": "对。第 **2** 步才决定。"
+        },
+        {
+          "en": "The requirements document is changed",
+          "zh": "改需求文档",
+          "why": "那是第 **3** 步。"
+        },
+        {
+          "en": "The change request is checked to see if it is valid",
+          "zh": "查改动有没有道理",
+          "why": "那是第 **1** 步。"
+        },
+        {
+          "en": "The customer pays for the finished system",
+          "zh": "客户付整个系统的钱",
+          "why": "costing 是**算**成本，不是付钱。"
+        }
+      ],
+      "answer": 0,
+      "explain": "分析问题 → **分析改动、算成本（决定）** → 动手改。",
+      "trap": "**costing** = 估算要花多少，在**改以前**做。",
+      "pages": "83",
+      "topic": "变更管理的图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Siti proposes a change, and Wei finds that the problem does not exist any more. What may Siti do?",
+            "zh": "Siti 提了一个改动，Wei 发现那个问题早就没有了。Siti 可以怎么做？"
+          },
+          "options": [
+            {
+              "en": "Withdraw the request",
+              "zh": "收回",
+              "why": "对。第 1 步会把结果**告诉提的人**。"
+            },
+            {
+              "en": "Edit the code in secret",
+              "zh": "偷偷改代码",
+              "why": "那就没有管理了。"
+            },
+            {
+              "en": "Pay for it immediately",
+              "zh": "马上付钱",
+              "why": "还没到算成本那一步。"
+            },
+            {
+              "en": "Do step 3 before step 2",
+              "zh": "先做第 3 步，再做第 2 步",
+              "why": "顺序不能跳。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**fed back to the requestor** → 说得更具体，或者**收回**。"
+        },
+        {
+          "stem": {
+            "en": "What is the correct order of the three stages?",
+            "zh": "3 个阶段，正确的顺序是？"
+          },
+          "options": [
+            {
+              "en": "Problem analysis, change analysis, implementation",
+              "zh": "分析问题、分析改动、动手改",
+              "why": "对。"
+            },
+            {
+              "en": "Change analysis, problem analysis, implementation",
+              "zh": "分析改动、分析问题、动手改",
+              "why": "先看**有没有问题**，才分析改动。"
+            },
+            {
+              "en": "Implementation, change analysis, problem analysis",
+              "zh": "动手改、分析改动、分析问题",
+              "why": "全反了。"
+            },
+            {
+              "en": "Problem analysis, implementation, change analysis",
+              "zh": "分析问题、动手改、分析改动",
+              "why": "没算成本就动手了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**问题 → 改动 → 动手**。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "gap",
+      "note": "n17",
+      "stem": {
+        "en": "Complete the sentence: problem analysis and change specification, then change analysis and costing, then change ______.",
+        "zh": "填空：分析问题和说明改动，然后分析改动和算成本，然后改动的“实施”。"
+      },
+      "answers": [
+        "implementation"
+      ],
+      "max": 1,
+      "explain": "**implement** → implementation：动手做出来。",
+      "pages": "82",
+      "topic": "变更管理的图"
+    },
+    {
+      "id": "q23",
+      "note": "n17",
+      "stem": {
+        "en": "What information helps the team to assess the effect of a proposed change?",
+        "zh": "什么资料能帮团队评估一个改动的影响？"
+      },
+      "options": [
+        {
+          "en": "Traceability information",
+          "zh": "可追溯的资料",
+          "why": "对。查得到**哪些需求和它有关**。"
+        },
+        {
+          "en": "The salary list of the team",
+          "zh": "团队的工资表",
+          "why": "和影响无关。"
+        },
+        {
+          "en": "The glossary of the document",
+          "zh": "文档的词汇表",
+          "why": "它只解释词。"
+        },
+        {
+          "en": "The photos of the old system",
+          "zh": "旧系统的照片",
+          "why": "看不出哪些需求有关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "所以平时要把**关系**记下来，这时才用得上。",
+      "pages": "83",
+      "topic": "变更管理的图"
+    }
+  ]
+}

@@ -1680,6 +1680,9 @@
       "id": "w48",
       "kind": "word",
       "en": "hours",
+      "forms": [
+        "hour"
+      ],
       "zh": "小时"
     }
   ],

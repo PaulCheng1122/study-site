@@ -175,6 +175,14 @@
           "scenes": true
         },
         {
+          "id": "ch04-3",
+          "label": "第 4 章 ③",
+          "en": "Use Cases, Requirements Document, Validation and Change",
+          "zh": "用例、需求文档的 10 部分、检查需求的 5 项、3 种确认办法、变更管理的图",
+          "source": "Lecture 4，第 63–87 页",
+          "scenes": true
+        },
+        {
           "id": "ch07-1",
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",
