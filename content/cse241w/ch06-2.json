@@ -1,0 +1,3092 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "MVC：数据、显示、操作分开",
+      "en": "Model-View-Controller",
+      "pages": "28",
+      "level": "must",
+      "basis": "有哪几样 · 老师考过",
+      "recall": {
+        "ask": "MVC 里，管显示的是谁？管用户操作的是谁？",
+        "zh": "管显示的是 **View**；管操作的是 **Controller**。",
+        "keys": [
+          {
+            "zh": "管显示的",
+            "en": "view"
+          },
+          {
+            "zh": "管操作的",
+            "en": "controller"
+          }
+        ]
+      },
+      "gist": "**Model** 管数据，**View** 管显示，**Controller** 管操作。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Model",
+              "name": "模型",
+              "zh": "管**数据**，和对数据的操作。",
+              "en": "It manages the **system data** and the operations on that data."
+            },
+            {
+              "term": "View",
+              "name": "视图",
+              "zh": "管数据**怎么显示**给用户。",
+              "en": "It decides how data is **presented to the user**."
+            },
+            {
+              "term": "Controller",
+              "name": "控制器",
+              "zh": "管用户的**操作**：按键、点击，再告诉另外两个。",
+              "en": "It manages **user interaction**, such as key presses, and passes it to the others."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "什么时候用：同一份数据，**好几种**看法和操作法；以后的显示方式**还不知道**。",
+              "en": "Use it if there are **multiple ways** to look at the data and work with it, or if future needs are **unknown**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "好处：改**显示**不用动**数据**。坏处：东西很简单时，反而**多写代码**。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "MVC 的 3 个框怎么连",
+      "en": "the organization of MVC",
+      "pages": "29–30",
+      "level": "should",
+      "gist": "**操作** → Controller → **改** Model → **通知** View → **重画**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "User events",
+              "zh": "用户点了什么，View 交给 Controller"
+            },
+            {
+              "en": "State change",
+              "zh": "Controller 去改 Model"
+            },
+            {
+              "en": "Change notification",
+              "zh": "Model 告诉 View：变了"
+            },
+            {
+              "en": "State query",
+              "zh": "View 去问 Model 新的数据"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "还有一条：Controller 替用户**选画面**（view selection）。",
+              "en": "The Controller also does **view selection**."
+            },
+            {
+              "zh": "网页程序也一样：浏览器在上面，**数据库**在 Model 里。",
+              "en": "In a web application, the browser is at the top and the **database** is in the Model."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "Model **通知** View（change notification），View 再**自己去问**（state query）。两条箭头方向不同。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "分层架构",
+      "en": "layered architecture",
+      "pages": "31–32",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "每一层给哪一层提供服务？什么不变，就能换掉整层？",
+        "zh": "给**上面**那层；**接口**不变。",
+        "keys": [
+          {
+            "zh": "上面",
+            "en": "above",
+            "alt": [
+              "layer above",
+              "the layer above"
+            ]
+          },
+          {
+            "zh": "接口",
+            "en": "interface"
+          }
+        ]
+      },
+      "gist": "系统分成一层一层，**每层给上一层服务**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Layered architecture",
+          "zh": "每一层有一组**有关系的功能**，给**上面**那层用。",
+          "en": "The system is organized into **layers**. Each one offers **services** to the **layer above**."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "When used",
+              "name": "什么时候用",
+              "zh": "在旧系统上**加东西**；几个团队**各做一层**；要**几道安全**。",
+              "en": "For new facilities **on top of** existing systems, for **several teams**, or for **multi-level security**."
+            },
+            {
+              "term": "Advantage",
+              "name": "好处",
+              "zh": "接口不变，就能**换掉整层**。",
+              "en": "A whole layer can be **replaced** if its **interface** stays the same."
+            },
+            {
+              "term": "Disadvantage",
+              "name": "坏处",
+              "zh": "很难分得干净；一层层处理，**会慢**。",
+              "en": "A **clean separation** is difficult, and **performance** can suffer."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "服务的方向是**往上**：下面的给上面用。改了一层的接口，只影响**隔壁**那层。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "分层图：4 层由上到下",
+      "en": "a generic layered architecture",
+      "pages": "33–34",
+      "level": "should",
+      "gist": "**界面** → **界面管理和登录** → **业务规则** → **系统支持**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "User interface",
+              "zh": "用户看到的"
+            },
+            {
+              "en": "User interface management, authentication",
+              "zh": "管界面、登录、权限"
+            },
+            {
+              "en": "Core business logic, utilities",
+              "zh": "真正的业务规则"
+            },
+            {
+              "en": "System support",
+              "zh": "操作系统、数据库"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**iLearn** 也是：浏览器界面 → **配置服务** → **应用服务** → **工具服务**。",
+              "en": "iLearn: a browser-based interface, then **configuration**, **application** and **utility** services."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "最**下面**是大家都要用的**核心服务**，比如数据库，不是用户界面。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "子系统怎么交换数据：两种办法",
+      "en": "two ways to share data",
+      "pages": "35",
+      "level": "should",
+      "gist": "**放中间**大家用，或者**各存各的**、要用再传。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Shared repository",
+              "name": "共用仓库",
+              "zh": "数据放在**中间**的数据库，每个子系统都能用。",
+              "en": "A **central database** holds the **shared data**, and all sub-systems can access it."
+            },
+            {
+              "term": "Own databases",
+              "name": "各有数据库",
+              "zh": "自己存自己的，再**明确地传**给别人。",
+              "en": "Each sub-system has **its own database**; it **passes data explicitly** when others need it."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "数据**很多**要共用时，多半选**仓库**：比较有效率。",
+              "en": "For **large amounts** of shared data, the repository model is most common, because it is **efficient**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两种都是在**交换数据**。只有第一种叫 repository。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "仓库模式",
+      "en": "the repository pattern",
+      "pages": "36–37",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "仓库模式最大的坏处是什么？",
+        "zh": "它一坏，全部都停：**单点故障**。",
+        "keys": [
+          {
+            "zh": "单点故障",
+            "en": "single point of failure"
+          }
+        ]
+      },
+      "gist": "数据全在**中央仓库**；部件**不直接**来往。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Repository",
+          "zh": "所有部件都**通过仓库**拿数据、放数据。",
+          "en": "All data is managed in a **central repository**. Components interact **only through** it."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "When used",
+              "name": "什么时候用",
+              "zh": "数据**很多**，要存**很久**；放进数据就**触发**工具。",
+              "en": "For **large volumes** of information that is stored for a **long time**."
+            },
+            {
+              "term": "Advantage",
+              "name": "好处",
+              "zh": "部件**互相独立**；数据管理一致，备份一次就好。",
+              "en": "Components are **independent**, and data is managed **consistently**."
+            },
+            {
+              "term": "Disadvantage",
+              "name": "坏处",
+              "zh": "仓库一坏，**全部都停**。",
+              "en": "It is a **single point of failure**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "例子：写程序的 **IDE**，编辑器、生成器都用同一个**项目仓库**。",
+              "en": "Example: the tools of an **IDE** share a **project repository**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "部件之间**不直接**说话。看到“只通过中间”→ repository。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "客户端–服务器",
+      "en": "the client-server pattern",
+      "pages": "38–40",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "这种架构有哪 3 样？写出“提供服务的”和“用服务的”。",
+        "zh": "**服务器**、**客户端**、网络。",
+        "keys": [
+          {
+            "zh": "提供服务的",
+            "en": "servers",
+            "alt": [
+              "server"
+            ]
+          },
+          {
+            "zh": "用服务的",
+            "en": "clients",
+            "alt": [
+              "client"
+            ]
+          }
+        ]
+      },
+      "gist": "一台台**独立的服务器**，各给**一种服务**，经过**网络**来用。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Servers",
+              "name": "服务器",
+              "zh": "独立的，各给一种服务，比如打印、管数据。",
+              "en": "**Stand-alone** servers provide **specific services**."
+            },
+            {
+              "term": "Clients",
+              "name": "客户端",
+              "zh": "来**用**这些服务的。",
+              "en": "Clients **call on** these services."
+            },
+            {
+              "term": "Network",
+              "name": "网络",
+              "zh": "让客户端连得到服务器。",
+              "en": "It lets clients **access** the servers."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "When used",
+              "name": "什么时候用",
+              "zh": "好几个**地方**都要用数据；**忙闲不定**，可以多加几台。",
+              "en": "For access from a **range of locations**, or when the **load is variable**."
+            },
+            {
+              "term": "Advantage",
+              "name": "好处",
+              "zh": "服务器可以**分布在网络上**。",
+              "en": "Servers can be **distributed** across a network."
+            },
+            {
+              "term": "Disadvantage",
+              "name": "坏处",
+              "zh": "每种服务都可能**坏掉、被攻击**；快慢看网络。",
+              "en": "Every service can be a **single point of failure**, and performance is **unpredictable**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它**也可以**装在**一台**电脑上。重点是“服务”和“用服务的”分开，不是几台机器。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "管道和过滤器",
+      "en": "pipe and filter",
+      "pages": "41–43",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "每个处理的部件叫什么？这种模式不适合哪一种系统？",
+        "zh": "叫**过滤器**；不适合**要互动的**系统。",
+        "keys": [
+          {
+            "zh": "过滤器",
+            "en": "filter",
+            "alt": [
+              "filters"
+            ]
+          },
+          {
+            "zh": "要互动的",
+            "en": "interactive"
+          }
+        ]
+      },
+      "gist": "数据像水一样**流过**一个个**过滤器**，每个只做**一种转换**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Filter",
+              "name": "过滤器",
+              "zh": "一个处理的部件，只做**一种转换**。",
+              "en": "A processing component that carries out **one type of data transformation**."
+            },
+            {
+              "term": "Pipe",
+              "name": "管道",
+              "zh": "把数据从这个**送到**下一个。",
+              "en": "It carries the data from one component **to the next**."
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "When used",
+              "name": "什么时候用",
+              "zh": "**数据处理**：输入分几个阶段，变成输出。",
+              "en": "For **data processing**, where inputs are processed in **separate stages**."
+            },
+            {
+              "term": "Advantage",
+              "name": "好处",
+              "zh": "好懂，转换可以**复用**，加一步很容易。",
+              "en": "It is easy to understand, supports **reuse** and is easy to **extend**."
+            },
+            {
+              "term": "Disadvantage",
+              "name": "坏处",
+              "zh": "两边要先说好**数据格式**，拆拆装装有**额外负担**。",
+              "en": "The **data format** must be agreed, which adds **overhead**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**不适合**要跟人来回互动的系统（interactive）。例子是**处理发票**，不是聊天程序。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "5 种模式：坏处怎么认",
+      "en": "five patterns compared",
+      "pages": "28, 32, 36, 39, 42",
+      "level": "should",
+      "gist": "每种都有**一句话的坏处**，考试常拿来对调。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "模式",
+            "最大的坏处"
+          ],
+          "rows": [
+            [
+              {
+                "en": "MVC",
+                "zh": "MVC"
+              },
+              {
+                "en": "more code when things are simple",
+                "zh": "简单的东西，反而多写代码"
+              }
+            ],
+            [
+              {
+                "en": "Layered",
+                "zh": "分层"
+              },
+              {
+                "en": "many layers slow it down",
+                "zh": "层层处理，变慢"
+              }
+            ],
+            [
+              {
+                "en": "Repository",
+                "zh": "仓库"
+              },
+              {
+                "en": "the repository fails, everything stops",
+                "zh": "仓库坏了，全停"
+              }
+            ],
+            [
+              {
+                "en": "Client-server",
+                "zh": "客户端–服务器"
+              },
+              {
+                "en": "depends on the network; attacks",
+                "zh": "看网络，会被攻击"
+              }
+            ],
+            [
+              {
+                "en": "Pipe and filter",
+                "zh": "管道和过滤器"
+              },
+              {
+                "en": "formats must be agreed",
+                "zh": "格式要先说好"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**single point of failure** 出现两次：仓库是**整个**系统停；客户端–服务器是**那一种服务**停。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "应用架构",
+      "en": "application architectures",
+      "pages": "44–45",
+      "level": "should",
+      "gist": "同一类公司的系统**差不多**，所以有**通用**的架构可以套。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Generic application architecture",
+          "zh": "**一类**系统的架构，可以**配置、修改**成要的样子。",
+          "en": "An architecture for a **type of system**. It can be **configured and adapted** to meet specific requirements."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "应用系统是为了满足**公司的需要**。",
+              "en": "Application systems meet an **organizational need**."
+            },
+            {
+              "zh": "各家公司**有很多共同点**，所以架构也像。",
+              "en": "Businesses have **much in common**, so their systems share a **common architecture**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**generic** = 通用的。它不是做好的软件，是可以**套用的样子**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "应用架构的 5 个用途",
+      "en": "uses of application architectures",
+      "pages": "46",
+      "level": "should",
+      "gist": "**起点、清单、分工、评估复用、共同语言**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "架构设计的**起点**。",
+              "en": "A **starting point** for architectural design."
+            },
+            {
+              "zh": "一张**检查清单**：看有没有漏。",
+              "en": "A design **checklist**."
+            },
+            {
+              "zh": "帮团队**安排工作**。",
+              "en": "A way of **organizing the work** of the team."
+            },
+            {
+              "zh": "评估**哪些部件能复用**。",
+              "en": "A means of **assessing components** for reuse."
+            },
+            {
+              "zh": "大家谈应用时的**共同词汇**。",
+              "en": "A **vocabulary** for talking about applications."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "5 个**都对**。题目给四句全对时，别因为有一句“太像原话”就怀疑它。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "4 类应用",
+      "en": "four application types",
+      "pages": "47–48",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "订位系统是哪一类？编译器是哪一类？",
+        "zh": "订位是**事务处理**；编译器是**语言处理**。",
+        "keys": [
+          {
+            "zh": "事务处理",
+            "en": "transaction processing",
+            "alt": [
+              "transaction"
+            ]
+          },
+          {
+            "zh": "语言处理",
+            "en": "language processing",
+            "alt": [
+              "language"
+            ]
+          }
+        ]
+      },
+      "gist": "**数据处理**、**事务处理**、**事件处理**、**语言处理**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Data processing applications",
+              "name": "数据处理",
+              "zh": "**成批**处理数据，中间**不用人管**。",
+              "en": "They process data in **batches**, without **user intervention**."
+            },
+            {
+              "term": "Transaction processing applications",
+              "name": "事务处理",
+              "zh": "处理用户的**请求**，更新**数据库**。",
+              "en": "They process **user requests** and update a **database**."
+            },
+            {
+              "term": "Event processing systems",
+              "name": "事件处理",
+              "zh": "看**外面发生什么**，决定做什么。",
+              "en": "Their actions depend on **events** from the **environment**."
+            },
+            {
+              "term": "Language processing systems",
+              "name": "语言处理",
+              "zh": "把一种**语言**读进来，解释它。",
+              "en": "They process a **formal language**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "例子：网店、**订位**是事务处理；**编译器**是语言处理。",
+              "en": "**Reservation** systems process transactions; **compilers** process language."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“月底一次算完全部工资”是**成批** → data processing，不是 transaction。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "事务处理系统",
+      "en": "transaction processing systems",
+      "pages": "49–50, 64",
+      "level": "should",
+      "gist": "用户**查**或**改**数据库，一次做**一件完整的事**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Transaction",
+          "zh": "从用户来看：为了**一个目的**，做的一串动作。",
+          "en": "From a user's view: a **coherent sequence of operations** with one **goal**."
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "I/O processing",
+              "zh": "输入、输出"
+            },
+            {
+              "en": "Application logic",
+              "zh": "业务规则"
+            },
+            {
+              "en": "Transaction manager",
+              "zh": "管事务"
+            },
+            {
+              "en": "Database",
+              "zh": "数据库"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用户随时发请求（**异步**），由**事务管理器**来处理。",
+              "en": "Users make **asynchronous** requests, which the **transaction manager** processes."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "图上的箭头是**双向**的：请求进去，结果回来。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "例子：取款机的架构",
+      "en": "an ATM system",
+      "pages": "51",
+      "level": "should",
+      "gist": "3 段：**输入** → **处理** → **输出**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "哪一段",
+            "做什么",
+            "在哪里"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Input",
+                "zh": "输入"
+              },
+              "读卡号、验卡、选服务",
+              "取款机"
+            ],
+            [
+              {
+                "en": "Process",
+                "zh": "处理"
+              },
+              "查账户、改账户",
+              "银行数据库"
+            ],
+            [
+              {
+                "en": "Output",
+                "zh": "输出"
+              },
+              "印明细、退卡、出钞",
+              "取款机"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**输入和输出**在取款机上，**处理**在银行那边。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "信息系统的 4 层",
+      "en": "information systems",
+      "pages": "52–54",
+      "level": "should",
+      "gist": "**界面** → **用户沟通** → **取资料、改资料** → **数据库**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "User interface",
+              "zh": "用户界面"
+            },
+            {
+              "en": "User communications",
+              "zh": "登录、查权限、管表单"
+            },
+            {
+              "en": "Information retrieval and modification",
+              "zh": "取资料、改资料"
+            },
+            {
+              "en": "System database",
+              "zh": "事务管理、数据库"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "信息系统多半是**分层**的，也是**以事务为主**的。",
+              "en": "These systems have a **layered** and **transaction-based** architecture."
+            },
+            {
+              "zh": "Mentcare：浏览器 → 登录、角色、表单 → 病人资料、报告 → 病人数据库。",
+              "en": "In Mentcare, the top layer is a **web browser** and the lowest one is the **patient database**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**登录、权限**在**第 2 层**（user communications），不在最上面的界面层。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "网上的系统：3 种服务器",
+      "en": "web-based systems",
+      "pages": "55–56",
+      "level": "should",
+      "gist": "**Web 服务器**对用户，**应用服务器**管规则，**数据库服务器**管数据。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Web server",
+              "name": "Web 服务器",
+              "zh": "负责和**用户沟通**，界面在浏览器里。",
+              "en": "It is responsible for all **user communications**."
+            },
+            {
+              "term": "Application server",
+              "name": "应用服务器",
+              "zh": "负责**业务规则**，还有存取资料的请求。",
+              "en": "It implements the **application-specific logic**."
+            },
+            {
+              "term": "Database server",
+              "name": "数据库服务器",
+              "zh": "把资料**搬进搬出**数据库，管事务。",
+              "en": "It reads from and writes to the **database** and manages **transactions**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "这叫**多层**的客户端–服务器架构。",
+              "en": "This is a **multi-tier** client-server architecture."
+            },
+            {
+              "zh": "网店的**购物车**：东西分几次放，最后**一次付清**。",
+              "en": "In a **shopping cart**, items are added separately and paid for in **one transaction**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**application server** 不碰界面；界面归 **web server**。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "语言处理系统",
+      "en": "language processing systems",
+      "pages": "57–58, 64",
+      "level": "should",
+      "gist": "读进一种语言，**翻译**成另一种样子，再**执行**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Translator",
+              "name": "翻译器",
+              "zh": "检查**语法**、检查**意思**，再生成指令。",
+              "en": "It **checks syntax**, **checks semantics** and **generates** instructions."
+            },
+            {
+              "term": "Interpreter",
+              "name": "解释器",
+              "zh": "一条条**取出来、执行**。",
+              "en": "It **fetches and executes** the instructions."
+            }
+          ]
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Source language instructions",
+              "zh": "原来的语言"
+            },
+            {
+              "en": "Translator",
+              "zh": "翻译器"
+            },
+            {
+              "en": "Abstract m/c instructions",
+              "zh": "中间的指令"
+            },
+            {
+              "en": "Interpreter",
+              "zh": "解释器，加上数据"
+            },
+            {
+              "en": "Results",
+              "zh": "结果"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "输入可以是**自然**语言，**也可以是人造**语言。说“只能是人造语言”就错了。**解释器**可有可无。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "编译器的 6 个部件",
+      "en": "compiler components",
+      "pages": "60–61",
+      "level": "should",
+      "gist": "3 个**分析器**，1 张**表**，1 棵**树**，1 个**生成器**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Lexical analyzer",
+              "name": "词法分析器",
+              "zh": "把文字切成一个个**词**，转成内部的样子。",
+              "en": "It converts **language tokens** to an internal form."
+            },
+            {
+              "term": "Symbol table",
+              "name": "符号表",
+              "zh": "记着**名字**：变量、类、对象。",
+              "en": "It holds information about the **names** in the text."
+            },
+            {
+              "term": "Syntax analyzer",
+              "name": "语法分析器",
+              "zh": "检查**语法**对不对。",
+              "en": "It **checks the syntax**."
+            },
+            {
+              "term": "Syntax tree",
+              "name": "语法树",
+              "zh": "程序在里面的**结构**。",
+              "en": "An **internal structure** that represents the program."
+            },
+            {
+              "term": "Semantic analyzer",
+              "name": "语义分析器",
+              "zh": "用树和表，检查**意思**对不对。",
+              "en": "It checks the **semantic correctness**."
+            },
+            {
+              "term": "Code generator",
+              "name": "代码生成器",
+              "zh": "**走遍**语法树，生成代码。",
+              "en": "It **walks** the syntax tree and generates code."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**syntax** 是语法（写法对不对），**semantic** 是意思（合不合理）。**lexical** 是词。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "编译器可以用两种架构",
+      "en": "two compiler architectures",
+      "pages": "59, 62",
+      "level": "should",
+      "gist": "**管道**：一步接一步。**仓库**：都围着中间的表和树。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "比什么",
+            "管道和过滤器",
+            "仓库"
+          ],
+          "rows": [
+            [
+              "样子",
+              {
+                "en": "analysis steps in a row",
+                "zh": "4 步排成一排"
+              },
+              {
+                "en": "tools around a repository",
+                "zh": "工具围着仓库"
+              }
+            ],
+            [
+              "中间放",
+              {
+                "en": "symbol table, syntax tree",
+                "zh": "符号表、语法树"
+              },
+              {
+                "en": "tree, table, grammar, output definitions",
+                "zh": "树、表、语法和输出的定义"
+              }
+            ],
+            [
+              "适合",
+              {
+                "en": "translating in one go",
+                "zh": "一次翻译完"
+              },
+              {
+                "en": "working with editors and other tools",
+                "zh": "和编辑器等工具配合"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "管道的 4 步：**词法 → 语法 → 语义 → 生成代码**。",
+              "en": "The four steps: **lexical**, **syntactic** and **semantic analysis**, then **code generation**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "同一种系统，**可以用不同的模式**来组织，没有唯一答案。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "这一章的要点",
+      "en": "key points",
+      "pages": "63–64",
+      "level": "extra",
+      "gist": "架构说系统**怎么组织**；模式是**可以再用**的知识。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "架构上的决定：哪一类应用、怎么**分布**、用什么**风格**。",
+              "en": "Decisions include the **type of application**, the **distribution** and the **styles**."
+            },
+            {
+              "zh": "架构要从**几个视图**来写。",
+              "en": "Architectures are documented from **several views**."
+            },
+            {
+              "zh": "模式说明：架构的样子、**什么时候用**、好处坏处。",
+              "en": "Patterns describe the architecture, **when to use it** and its **pros and cons**."
+            },
+            {
+              "zh": "应用架构帮忙**比较**系统、**评估**能复用的部件。",
+              "en": "Application architectures help to **compare** systems and to **assess** components."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "system data",
+      "zh": "系统的数据"
+    },
+    {
+      "id": "t02",
+      "en": "key press",
+      "forms": [
+        "key presses"
+      ],
+      "zh": "按键"
+    },
+    {
+      "id": "t03",
+      "en": "view selection",
+      "zh": "选画面"
+    },
+    {
+      "id": "t04",
+      "en": "state change",
+      "zh": "改状态"
+    },
+    {
+      "id": "t05",
+      "en": "change notification",
+      "zh": "通知：数据变了",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "state query",
+      "zh": "去问现在的状态"
+    },
+    {
+      "id": "t07",
+      "en": "user event",
+      "forms": [
+        "user events"
+      ],
+      "zh": "用户的操作"
+    },
+    {
+      "id": "t08",
+      "en": "layer above",
+      "zh": "上面那一层",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "on top of",
+      "zh": "在……上面"
+    },
+    {
+      "id": "t10",
+      "en": "multi-level security",
+      "zh": "几道安全"
+    },
+    {
+      "id": "t11",
+      "en": "adjacent",
+      "zh": "隔壁的、相邻的"
+    },
+    {
+      "id": "t12",
+      "en": "clean separation",
+      "zh": "分得干净"
+    },
+    {
+      "id": "t13",
+      "en": "lowest layer",
+      "forms": [
+        "lowest-level"
+      ],
+      "zh": "最下面一层"
+    },
+    {
+      "id": "t14",
+      "en": "business logic",
+      "forms": [
+        "core business logic",
+        "application-specific logic",
+        "application logic"
+      ],
+      "zh": "业务上的逻辑、规则",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "system support",
+      "zh": "系统支持：操作系统、数据库"
+    },
+    {
+      "id": "t18",
+      "en": "shared data",
+      "zh": "共用的数据",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "central repository",
+      "zh": "中央仓库",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "pass data explicitly",
+      "forms": [
+        "passes data explicitly",
+        "explicitly"
+      ],
+      "zh": "明确地传数据"
+    },
+    {
+      "id": "t21",
+      "en": "single point of failure",
+      "zh": "单点故障：一坏全停",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "large volume",
+      "forms": [
+        "large volumes"
+      ],
+      "zh": "大量"
+    },
+    {
+      "id": "t23",
+      "en": "consistently",
+      "zh": "前后一致地"
+    },
+    {
+      "id": "t24",
+      "en": "project repository",
+      "zh": "项目仓库"
+    },
+    {
+      "id": "t25",
+      "en": "client-server pattern",
+      "forms": [
+        "client-server architecture"
+      ],
+      "zh": "客户端–服务器模式"
+    },
+    {
+      "id": "t26",
+      "en": "stand-alone server",
+      "forms": [
+        "stand-alone servers"
+      ],
+      "zh": "独立的服务器",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "specific service",
+      "forms": [
+        "specific services"
+      ],
+      "zh": "特定的服务"
+    },
+    {
+      "id": "t28",
+      "en": "range of locations",
+      "zh": "好几个地方"
+    },
+    {
+      "id": "t29",
+      "en": "variable load",
+      "forms": [
+        "load is variable"
+      ],
+      "zh": "忙闲不定"
+    },
+    {
+      "id": "t30",
+      "en": "replicate",
+      "forms": [
+        "replicated"
+      ],
+      "zh": "复制多几份"
+    },
+    {
+      "id": "t31",
+      "en": "unpredictable",
+      "zh": "说不准的",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "denial of service attack",
+      "zh": "让服务瘫痪的攻击"
+    },
+    {
+      "id": "t33",
+      "en": "pipe",
+      "zh": "管道",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "filter",
+      "forms": [
+        "filters"
+      ],
+      "zh": "过滤器",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "data transformation",
+      "forms": [
+        "data transformations"
+      ],
+      "zh": "把数据变成另一种样子",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "separate stage",
+      "forms": [
+        "separate stages"
+      ],
+      "zh": "一个个阶段"
+    },
+    {
+      "id": "t37",
+      "en": "data format",
+      "forms": [
+        "data formats"
+      ],
+      "zh": "数据格式"
+    },
+    {
+      "id": "t38",
+      "en": "interactive system",
+      "forms": [
+        "interactive systems"
+      ],
+      "zh": "要和人互动的系统",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "invoice",
+      "forms": [
+        "invoices"
+      ],
+      "zh": "发票",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "generic application architecture",
+      "zh": "通用的应用架构"
+    },
+    {
+      "id": "t41",
+      "en": "application architecture",
+      "forms": [
+        "application architectures"
+      ],
+      "zh": "应用架构",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "configured and adapted",
+      "zh": "配置、修改"
+    },
+    {
+      "id": "t43",
+      "en": "starting point",
+      "zh": "起点：从这里开始",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "vocabulary",
+      "zh": "词汇",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "data processing application",
+      "forms": [
+        "data processing applications"
+      ],
+      "zh": "数据处理应用",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "transaction processing",
+      "forms": [
+        "transaction processing applications",
+        "transaction processing systems",
+        "transaction processing system"
+      ],
+      "zh": "事务处理",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "event processing system",
+      "forms": [
+        "event processing systems"
+      ],
+      "zh": "事件处理系统",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "language processing system",
+      "forms": [
+        "language processing systems",
+        "language processing"
+      ],
+      "zh": "语言处理系统",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "in batches",
+      "zh": "成批地"
+    },
+    {
+      "id": "t51",
+      "en": "reservation system",
+      "forms": [
+        "reservation systems",
+        "reservation"
+      ],
+      "zh": "订位系统"
+    },
+    {
+      "id": "t52",
+      "en": "formal language",
+      "zh": "正式的语言"
+    },
+    {
+      "id": "t53",
+      "en": "coherent sequence of operations",
+      "zh": "一串有关系的操作"
+    },
+    {
+      "id": "t54",
+      "en": "transaction manager",
+      "zh": "事务管理器",
+      "spell": true
+    },
+    {
+      "id": "t55",
+      "en": "asynchronous",
+      "zh": "异步的：不用等",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "ATM",
+      "zh": "取款机"
+    },
+    {
+      "id": "t57",
+      "en": "dispense cash",
+      "zh": "出钞"
+    },
+    {
+      "id": "t58",
+      "en": "information system",
+      "forms": [
+        "information systems"
+      ],
+      "zh": "信息系统"
+    },
+    {
+      "id": "t59",
+      "en": "user communications",
+      "zh": "用户沟通：登录、权限、表单",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "information retrieval",
+      "forms": [
+        "information retrieval and modification"
+      ],
+      "zh": "取资料",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "web server",
+      "zh": "Web 服务器：对着用户",
+      "spell": true
+    },
+    {
+      "id": "t63",
+      "en": "application server",
+      "zh": "应用服务器：管业务规则",
+      "spell": true
+    },
+    {
+      "id": "t64",
+      "en": "database server",
+      "zh": "数据库服务器",
+      "spell": true
+    },
+    {
+      "id": "t65",
+      "en": "multi-tier",
+      "zh": "多层的",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "shopping cart",
+      "zh": "购物车"
+    },
+    {
+      "id": "t67",
+      "en": "source language",
+      "zh": "原来的语言"
+    },
+    {
+      "id": "t68",
+      "en": "interpreter",
+      "zh": "解释器：取出来执行",
+      "spell": true
+    },
+    {
+      "id": "t69",
+      "en": "artificial language",
+      "forms": [
+        "artificial languages",
+        "artificial"
+      ],
+      "zh": "人造语言"
+    },
+    {
+      "id": "t70",
+      "en": "fetch and execute",
+      "forms": [
+        "fetches and executes",
+        "fetch",
+        "fetches"
+      ],
+      "zh": "取出来、执行"
+    },
+    {
+      "id": "t71",
+      "en": "lexical analyzer",
+      "forms": [
+        "lexical analysis",
+        "lexical"
+      ],
+      "zh": "词法分析器",
+      "spell": true
+    },
+    {
+      "id": "t72",
+      "en": "symbol table",
+      "zh": "符号表：记名字",
+      "spell": true
+    },
+    {
+      "id": "t73",
+      "en": "syntax analyzer",
+      "forms": [
+        "syntactic analysis",
+        "syntactic"
+      ],
+      "zh": "语法分析器",
+      "spell": true
+    },
+    {
+      "id": "t74",
+      "en": "syntax",
+      "zh": "语法：写法",
+      "spell": true
+    },
+    {
+      "id": "t75",
+      "en": "syntax tree",
+      "zh": "语法树",
+      "spell": true
+    },
+    {
+      "id": "t76",
+      "en": "semantic analyzer",
+      "forms": [
+        "semantic analysis"
+      ],
+      "zh": "语义分析器",
+      "spell": true
+    },
+    {
+      "id": "t77",
+      "en": "semantic correctness",
+      "forms": [
+        "semantic"
+      ],
+      "zh": "意思对不对"
+    },
+    {
+      "id": "t78",
+      "en": "code generator",
+      "forms": [
+        "code generation"
+      ],
+      "zh": "代码生成器",
+      "spell": true
+    },
+    {
+      "id": "t79",
+      "en": "language token",
+      "forms": [
+        "language tokens"
+      ],
+      "zh": "一个个词"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "click",
+      "forms": [
+        "clicks"
+      ],
+      "zh": "点击"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "in future",
+      "zh": "以后"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "mouse",
+      "zh": "鼠标"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "video",
+      "zh": "视频"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "sort",
+      "forms": [
+        "sorts"
+      ],
+      "zh": "排序"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "attack",
+      "forms": [
+        "attacked",
+        "attacks"
+      ],
+      "zh": "攻击"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "electricity bill",
+      "forms": [
+        "electricity bills"
+      ],
+      "zh": "电费单"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "traveller",
+      "zh": "旅客"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "reserve",
+      "forms": [
+        "reserves"
+      ],
+      "zh": "预先订好"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "seat",
+      "zh": "座位"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "account balance",
+      "forms": [
+        "account balances"
+      ],
+      "zh": "账户余额"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "cash",
+      "zh": "现金"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "regular customer",
+      "forms": [
+        "regular customers"
+      ],
+      "zh": "老客户"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "spelling",
+      "zh": "拼写"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "instruction",
+      "forms": [
+        "instructions"
+      ],
+      "zh": "指令"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "optimizer",
+      "zh": "优化器"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "have in common",
+      "forms": [
+        "much in common",
+        "a lot in common"
+      ],
+      "zh": "有共同点"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "screen layout",
+      "zh": "画面的排法"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "in one go",
+      "zh": "一次做完"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "in a row",
+      "zh": "排成一排"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "grammar",
+      "zh": "语法规则"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "teach",
+      "forms": [
+        "taught"
+      ],
+      "zh": "教"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "tier",
+      "forms": [
+        "tiers"
+      ],
+      "zh": "级、层"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "authentication",
+      "zh": "查身份：登录"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "intervention",
+      "zh": "插手、介入"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "unknown",
+      "zh": "不知道的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "transaction",
+      "forms": [
+        "transactions"
+      ],
+      "zh": "事务：一件完整的事"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "carry",
+      "forms": [
+        "carries"
+      ],
+      "zh": "带、送"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "meant",
+      "zh": "意思是（mean 的过去式）"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "printed",
+      "zh": "印出来的"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "except",
+      "zh": "除了"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "editor",
+      "forms": [
+        "editors"
+      ],
+      "zh": "编辑器"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "overhead",
+      "zh": "额外的负担"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "In the MVC pattern, a user clicks a button. Which component handles this first as user interaction?",
+        "zh": "在 MVC 模式里，用户点了按钮。用户的操作归哪个部件管？"
+      },
+      "options": [
+        {
+          "en": "The Controller",
+          "zh": "Controller",
+          "why": "对。**key presses, mouse clicks**。"
+        },
+        {
+          "en": "The Model",
+          "zh": "Model",
+          "why": "它管**数据**。"
+        },
+        {
+          "en": "The View",
+          "zh": "View",
+          "why": "它管**显示**。画面在它那里，可是操作交给 Controller。"
+        },
+        {
+          "en": "The database",
+          "zh": "数据库",
+          "why": "它在 Model 里面。"
+        }
+      ],
+      "answer": 0,
+      "explain": "M 数据，V 显示，**C 操作**。",
+      "pages": "28",
+      "topic": "MVC",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is MVC a good choice when nobody knows how the data will be displayed in future?",
+            "zh": "没人知道以后数据要怎么显示时，为什么选 MVC？"
+          },
+          "options": [
+            {
+              "en": "The display can change without the data",
+              "zh": "改显示，不用动数据",
+              "why": "对。两样**分开**了。"
+            },
+            {
+              "en": "The data is deleted after every display",
+              "zh": "每显示一次就删掉数据",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "The user has to write the display code",
+              "zh": "显示的代码由用户写",
+              "why": "不是用户的事。"
+            },
+            {
+              "en": "It always needs less code than others",
+              "zh": "它总是比别的少写代码",
+              "why": "always 太满；简单的东西反而**多写**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**independently**：数据和显示各变各的。"
+        },
+        {
+          "stem": {
+            "en": "What is a disadvantage of MVC?",
+            "zh": "MVC 的坏处是什么？"
+          },
+          "options": [
+            {
+              "en": "Extra code for simple data",
+              "zh": "数据简单时，要多写代码",
+              "why": "对。"
+            },
+            {
+              "en": "Only one view is possible",
+              "zh": "只能有一种显示",
+              "why": "反了，它就是为了**好几种**。"
+            },
+            {
+              "en": "The network is always too slow",
+              "zh": "网络总是太慢",
+              "why": "那是客户端–服务器的问题。"
+            },
+            {
+              "en": "Data formats must be agreed",
+              "zh": "要先说好数据格式",
+              "why": "那是**管道和过滤器**的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**additional code and complexity**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "gap",
+      "note": "n01",
+      "stem": {
+        "en": "Complete the sentence: in MVC, the ______ manages the system data.",
+        "zh": "填空：在 MVC 里，“Model”管系统的数据。"
+      },
+      "answers": [
+        "model"
+      ],
+      "max": 1,
+      "explain": "**Model** = 数据；View = 显示；Controller = 操作。",
+      "pages": "28",
+      "topic": "MVC"
+    },
+    {
+      "id": "q03",
+      "note": "n02",
+      "stem": {
+        "en": "In MVC, the data has just changed. What does the Model do?",
+        "zh": "在 MVC 里，数据刚变了。Model 会做什么？"
+      },
+      "options": [
+        {
+          "en": "It notifies the View",
+          "zh": "通知 View",
+          "why": "对。**change notification**。"
+        },
+        {
+          "en": "It draws the new screen",
+          "zh": "画新的画面",
+          "why": "画面是 **View** 画的。"
+        },
+        {
+          "en": "It reads the mouse clicks",
+          "zh": "读鼠标点击",
+          "why": "那是 **Controller**。"
+        },
+        {
+          "en": "It closes the browser",
+          "zh": "关掉浏览器",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "Model **通知** → View **去问**（state query）→ 重画。",
+      "pages": "29",
+      "topic": "MVC 的图"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "In a layered architecture, which layer uses the services of layer 2?",
+        "zh": "在分层架构里，哪一层用第 2 层的服务？（第 1 层在最下面）"
+      },
+      "options": [
+        {
+          "en": "The layer directly above it",
+          "zh": "它正上面那层",
+          "why": "对。服务**往上**给。"
+        },
+        {
+          "en": "The layer directly below it",
+          "zh": "它正下面那层",
+          "why": "反了，是它用**下面**的服务。"
+        },
+        {
+          "en": "All layers at the same time",
+          "zh": "所有层一起",
+          "why": "只有隔壁上面那层。"
+        },
+        {
+          "en": "No layer except layer 2 itself",
+          "zh": "只有它自己",
+          "why": "每层都给上一层服务。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**provides services to the layer above**。",
+      "pages": "31–32",
+      "topic": "分层架构",
+      "variants": [
+        {
+          "stem": {
+            "en": "A company wants to replace the database layer with a new one. What must stay the same?",
+            "zh": "一家公司想把数据库那一层换成新的。什么一定要不变？"
+          },
+          "options": [
+            {
+              "en": "The interface of the layer",
+              "zh": "这一层的接口",
+              "why": "对。接口不变，别层就**不用动**。"
+            },
+            {
+              "en": "The programmer of the layer",
+              "zh": "写这一层的程序员",
+              "why": "换人没关系。"
+            },
+            {
+              "en": "The colours of the user interface",
+              "zh": "用户界面的颜色",
+              "why": "和数据库层无关。"
+            },
+            {
+              "en": "The number of users in the system",
+              "zh": "系统的用户人数",
+              "why": "无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**so long as the interface is maintained**。"
+        },
+        {
+          "stem": {
+            "en": "Why can a layered system be slow?",
+            "zh": "分层的系统为什么可能会慢？"
+          },
+          "options": [
+            {
+              "en": "A request is processed at each layer",
+              "zh": "一个请求，每层都要处理",
+              "why": "对。层层转手。"
+            },
+            {
+              "en": "All of its data is in one repository",
+              "zh": "所有数据在一个仓库",
+              "why": "那是**仓库**模式。"
+            },
+            {
+              "en": "Its layers can never be changed again",
+              "zh": "层永远不能再改",
+              "why": "never 太满；可以换掉整层。"
+            },
+            {
+              "en": "It must run on only one computer",
+              "zh": "只能在一台电脑上跑",
+              "why": "only 太满，没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**multiple levels of interpretation**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n04",
+      "stem": {
+        "en": "Which part belongs to the LOWEST layer of a generic layered architecture?",
+        "zh": "通用的分层架构里，哪一样在最下面一层？"
+      },
+      "options": [
+        {
+          "en": "The operating system and the database",
+          "zh": "操作系统、数据库",
+          "why": "对。**system support**。"
+        },
+        {
+          "en": "The login page and access checks",
+          "zh": "登录页、查权限",
+          "why": "它在**第 2 层**。"
+        },
+        {
+          "en": "The core business rules of the company",
+          "zh": "公司的核心业务规则",
+          "why": "它在**第 3 层**。"
+        },
+        {
+          "en": "The user interface in the web browser",
+          "zh": "浏览器里的用户界面",
+          "why": "它在**最上面**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "越下面，越是大家都要用的**核心服务**。",
+      "pages": "33",
+      "topic": "分层图"
+    },
+    {
+      "id": "q06",
+      "note": "n05",
+      "stem": {
+        "en": "Each sub-system keeps its own data and sends it to the others when they need it. What is true?",
+        "zh": "每个子系统存自己的数据，别人要用时再传过去。哪一句对？"
+      },
+      "options": [
+        {
+          "en": "No shared repository is used",
+          "zh": "没有用共用的仓库",
+          "why": "对。这是**另一种**办法。"
+        },
+        {
+          "en": "This is the repository pattern",
+          "zh": "这就是仓库模式",
+          "why": "仓库是全部**放中间**。"
+        },
+        {
+          "en": "The sub-systems cannot share data",
+          "zh": "子系统没法共用数据",
+          "why": "可以，用**传**的。"
+        },
+        {
+          "en": "This is best for huge shared data",
+          "zh": "共用数据很多时最好",
+          "why": "那时多半选**仓库**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两种办法：**放中间** / **各存各的再传**。",
+      "pages": "35",
+      "topic": "怎么交换数据"
+    },
+    {
+      "id": "q07",
+      "note": "n06",
+      "stem": {
+        "en": "All tools in a design program read and write one shared project store and never talk to each other directly. Which pattern is this?",
+        "zh": "一个设计程序里，所有工具都读写同一个项目库，互相从不直接沟通。这是哪种模式？"
+      },
+      "options": [
+        {
+          "en": "Repository",
+          "zh": "仓库",
+          "why": "对。**only through the repository**。"
+        },
+        {
+          "en": "Pipe and filter",
+          "zh": "管道和过滤器",
+          "why": "它是一个传给**下一个**。"
+        },
+        {
+          "en": "Client-server",
+          "zh": "客户端–服务器",
+          "why": "没有一台台给服务的服务器。"
+        },
+        {
+          "en": "Layered architecture",
+          "zh": "分层架构",
+          "why": "没有上下层。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**不直接来往 + 中央** → repository。",
+      "pages": "36",
+      "topic": "仓库模式",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is a repository called a single point of failure?",
+            "zh": "为什么说仓库是“单点故障”？"
+          },
+          "options": [
+            {
+              "en": "If it fails, the whole system is affected",
+              "zh": "它坏了，整个系统都受影响",
+              "why": "对。"
+            },
+            {
+              "en": "It can only fail one time in its whole life",
+              "zh": "它一辈子只会坏一次",
+              "why": "只看 single 就会选它。"
+            },
+            {
+              "en": "It has a single user at any given time",
+              "zh": "任何时候只有一个用户",
+              "why": "single 说的是“点”，不是人。"
+            },
+            {
+              "en": "Its data can be read by a single tool",
+              "zh": "数据只有一个工具能读",
+              "why": "反了，**大家**都能读。"
+            }
+          ],
+          "answer": 0,
+          "explain": "大家都靠它，它一停，**全停**。"
+        },
+        {
+          "stem": {
+            "en": "Which situation suits the repository pattern?",
+            "zh": "哪种情况适合用仓库模式？"
+          },
+          "options": [
+            {
+              "en": "Much data must be stored for a long time",
+              "zh": "很多数据，要存很久",
+              "why": "对。"
+            },
+            {
+              "en": "Very little data is needed for one second",
+              "zh": "很少的数据，只用一秒",
+              "why": "不用仓库。"
+            },
+            {
+              "en": "Each user needs a different screen layout",
+              "zh": "每个用户要不同的画面",
+              "why": "那是 **MVC**。"
+            },
+            {
+              "en": "A printer is shared by several offices",
+              "zh": "几个办公室共用打印机",
+              "why": "那是**客户端–服务器**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**large volumes + long time**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n07",
+      "stem": {
+        "en": "What are the three main parts of a client-server architecture?",
+        "zh": "客户端–服务器架构，主要有哪 3 部分？"
+      },
+      "options": [
+        {
+          "en": "Servers, clients and a network",
+          "zh": "服务器、客户端、网络",
+          "why": "对。"
+        },
+        {
+          "en": "Models, views and controllers",
+          "zh": "模型、视图、控制器",
+          "why": "那是 **MVC**。"
+        },
+        {
+          "en": "Pipes, filters and data stores",
+          "zh": "管道、过滤器、数据库",
+          "why": "那是**管道和过滤器**。"
+        },
+        {
+          "en": "Layers, tiers and interfaces",
+          "zh": "层、级、接口",
+          "why": "那是分层的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "提供服务的、用服务的、**中间的网络**。",
+      "pages": "38",
+      "topic": "客户端–服务器",
+      "variants": [
+        {
+          "stem": {
+            "en": "A ticket shop is very busy on some days and quiet on others. Why does client-server fit well?",
+            "zh": "票务商店有的日子很忙，有的很闲。为什么客户端–服务器合适？"
+          },
+          "options": [
+            {
+              "en": "Servers can be added when needed",
+              "zh": "需要时可以多加服务器",
+              "why": "对。**replicated**，应付忙闲不定。"
+            },
+            {
+              "en": "Clients never need the network again",
+              "zh": "客户端以后不用网络",
+              "why": "never 错了，它靠网络。"
+            },
+            {
+              "en": "All data stays on the customers' phones",
+              "zh": "数据都留在客户的手机",
+              "why": "数据在服务器上。"
+            },
+            {
+              "en": "A server can never be attacked by anyone",
+              "zh": "服务器永远不会被攻击",
+              "why": "反了，它**怕**攻击。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**load is variable** → 复制几台服务器。"
+        },
+        {
+          "stem": {
+            "en": "Which statement about client-server architecture is correct?",
+            "zh": "关于客户端–服务器，哪一句对？"
+          },
+          "options": [
+            {
+              "en": "It can also run on a single computer",
+              "zh": "也可以在一台电脑上跑",
+              "why": "对。重点是**分开服务**。"
+            },
+            {
+              "en": "It always needs more than ten computers",
+              "zh": "一定要十台以上",
+              "why": "always 太满。"
+            },
+            {
+              "en": "Its performance never depends on the network",
+              "zh": "快慢和网络无关",
+              "why": "反了，**要看网络**。"
+            },
+            {
+              "en": "Its servers all provide the same single service",
+              "zh": "所有服务器给同一种服务",
+              "why": "各给**不同**的服务。"
+            }
+          ],
+          "answer": 0,
+          "explain": "课件：可以在 **a single computer** 上实现。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "gap",
+      "note": "n07",
+      "stem": {
+        "en": "Complete the sentence: in this pattern, the parts that provide specific services are called ______.",
+        "zh": "填空：这种模式里，提供特定服务的部分叫“服务器”。"
+      },
+      "answers": [
+        "servers",
+        "server"
+      ],
+      "max": 1,
+      "explain": "**serve** = 服务 → server。",
+      "pages": "38",
+      "topic": "客户端–服务器"
+    },
+    {
+      "id": "q10",
+      "note": "n08",
+      "stem": {
+        "en": "For which program is pipe and filter a POOR choice?",
+        "zh": "哪个程序不适合用管道和过滤器？"
+      },
+      "options": [
+        {
+          "en": "A chat program with quick answers",
+          "zh": "要马上回答的聊天程序",
+          "why": "对。它是**互动**的。"
+        },
+        {
+          "en": "A program that processes invoices",
+          "zh": "处理发票的程序",
+          "why": "这正是课件的例子。"
+        },
+        {
+          "en": "A program that converts video files",
+          "zh": "转换视频文件的程序",
+          "why": "一步步转换，适合。"
+        },
+        {
+          "en": "A program that sorts and prints lists",
+          "zh": "排序再印名单的程序",
+          "why": "一步步处理，适合。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**not suitable for interactive systems**。",
+      "pages": "41–42",
+      "topic": "管道和过滤器",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the pipe and filter pattern, what does one filter do?",
+            "zh": "在管道和过滤器模式里，一个过滤器做什么？"
+          },
+          "options": [
+            {
+              "en": "It carries out one kind of transformation",
+              "zh": "做一种转换",
+              "why": "对。"
+            },
+            {
+              "en": "It stores all of the data for the system",
+              "zh": "存系统全部的数据",
+              "why": "那是**仓库**。"
+            },
+            {
+              "en": "It shows the data in several different ways",
+              "zh": "用几种方式显示数据",
+              "why": "那是 **MVC** 的 View。"
+            },
+            {
+              "en": "It offers one service to all of the clients",
+              "zh": "给所有客户端一种服务",
+              "why": "那是**服务器**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "一个过滤器 = **一种转换**。"
+        },
+        {
+          "stem": {
+            "en": "Two filters use different date formats, so they do not work together. Which disadvantage is this?",
+            "zh": "两个过滤器用不同的日期格式，配合不了。这是哪个坏处？"
+          },
+          "options": [
+            {
+              "en": "The data format must be agreed",
+              "zh": "数据格式要先说好",
+              "why": "对。"
+            },
+            {
+              "en": "The central repository has failed",
+              "zh": "中央仓库坏了",
+              "why": "这里没有仓库。"
+            },
+            {
+              "en": "The top layer is not replaceable",
+              "zh": "最上层换不掉",
+              "why": "这里没有层。"
+            },
+            {
+              "en": "The view cannot show the model",
+              "zh": "视图显示不了模型",
+              "why": "那是 MVC 的词。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**incompatible data structures** → 配不上。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "gap",
+      "note": "n08",
+      "stem": {
+        "en": "Complete the sentence: in this pattern, data flows through pipes from one ______ to the next.",
+        "zh": "填空：这种模式里，数据经过管道，从一个“过滤器”流到下一个。"
+      },
+      "answers": [
+        "filter"
+      ],
+      "max": 1,
+      "explain": "**filter** = 过滤器。",
+      "pages": "42",
+      "topic": "管道和过滤器"
+    },
+    {
+      "id": "q12",
+      "note": "n09",
+      "stem": {
+        "en": "\"Performance is unpredictable because it depends on the network.\" Which pattern has this disadvantage?",
+        "zh": "“快慢说不准，因为要看网络。”这是哪种模式的坏处？"
+      },
+      "options": [
+        {
+          "en": "Client-server",
+          "zh": "客户端–服务器",
+          "why": "对。中间隔着**网络**。"
+        },
+        {
+          "en": "Pipe and filter",
+          "zh": "管道和过滤器",
+          "why": "它的坏处是**格式**要说好。"
+        },
+        {
+          "en": "Repository",
+          "zh": "仓库",
+          "why": "它的坏处是一坏全停。"
+        },
+        {
+          "en": "MVC",
+          "zh": "MVC",
+          "why": "它的坏处是多写代码。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看到 **network** → client-server。",
+      "pages": "39",
+      "topic": "5 种模式的坏处"
+    },
+    {
+      "id": "q13",
+      "note": "n10",
+      "stem": {
+        "en": "Why do the systems of different companies often have a similar architecture?",
+        "zh": "不同公司的系统，架构为什么常常很像？"
+      },
+      "options": [
+        {
+          "en": "Businesses have a lot in common",
+          "zh": "公司之间有很多共同点",
+          "why": "对。例如都要收钱、发工资。"
+        },
+        {
+          "en": "One programmer writes all of them",
+          "zh": "全由同一个程序员写",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "The companies share one database",
+          "zh": "这些公司共用一个数据库",
+          "why": "各有各的。"
+        },
+        {
+          "en": "Architecture is taught in schools",
+          "zh": "学校有教架构",
+          "why": "不是课件说的原因。"
+        }
+      ],
+      "answer": 0,
+      "explain": "所以有**通用**的架构可以配置、修改。",
+      "pages": "45",
+      "topic": "应用架构"
+    },
+    {
+      "id": "q14",
+      "note": "n11",
+      "stem": {
+        "en": "Which one is a use of application architectures?",
+        "zh": "哪一个是应用架构的用途？"
+      },
+      "options": [
+        {
+          "en": "A checklist for the design",
+          "zh": "设计的检查清单",
+          "why": "对。5 个用途之一。"
+        },
+        {
+          "en": "A list of all known errors",
+          "zh": "已知错误的清单",
+          "why": "那是测试的东西。"
+        },
+        {
+          "en": "A contract with the client",
+          "zh": "和客户的合同",
+          "why": "不是它的用途。"
+        },
+        {
+          "en": "A tool for testing the speed",
+          "zh": "测速度的工具",
+          "why": "不是它的用途。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**起点、清单、分工、评估复用、共同词汇**。",
+      "pages": "46",
+      "topic": "5 个用途",
+      "variants": [
+        {
+          "stem": {
+            "en": "Two designers use the words \"transaction manager\" and both know what is meant. Which use of application architectures is this?",
+            "zh": "两个设计的人说“transaction manager”，都知道是什么。这是应用架构的哪个用途？"
+          },
+          "options": [
+            {
+              "en": "A common vocabulary",
+              "zh": "共同的词汇",
+              "why": "对。"
+            },
+            {
+              "en": "A starting point",
+              "zh": "起点",
+              "why": "它说的是从哪开始设计。"
+            },
+            {
+              "en": "A design checklist",
+              "zh": "检查清单",
+              "why": "它说的是查有没有漏。"
+            },
+            {
+              "en": "A way to organize work",
+              "zh": "安排工作的办法",
+              "why": "没有说分工。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**vocabulary** for talking about applications。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n12",
+      "stem": {
+        "en": "At the end of each month, a program calculates 3,000 electricity bills without any help from a person. What type of application is this?",
+        "zh": "每个月底，一个程序自己算完三千张电费单，不用人管。这是哪一类应用？"
+      },
+      "options": [
+        {
+          "en": "Data processing",
+          "zh": "数据处理",
+          "why": "对。**成批** + 不用人管。"
+        },
+        {
+          "en": "Transaction processing",
+          "zh": "事务处理",
+          "why": "它处理**一个个用户**的请求。"
+        },
+        {
+          "en": "Event processing",
+          "zh": "事件处理",
+          "why": "没有在等外面的事件。"
+        },
+        {
+          "en": "Language processing",
+          "zh": "语言处理",
+          "why": "没有翻译语言。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**batches, no user intervention** → data processing。",
+      "pages": "47",
+      "topic": "4 类应用",
+      "variants": [
+        {
+          "stem": {
+            "en": "A traveller reserves a seat, and the system updates its database. What type of application is this?",
+            "zh": "旅客订了座位，系统更新数据库。这是哪一类应用？"
+          },
+          "options": [
+            {
+              "en": "Transaction processing",
+              "zh": "事务处理",
+              "why": "对。**请求 + 更新数据库**。"
+            },
+            {
+              "en": "Data processing",
+              "zh": "数据处理",
+              "why": "它是**成批**做，不等用户。"
+            },
+            {
+              "en": "Language processing",
+              "zh": "语言处理",
+              "why": "没有翻译语言。"
+            },
+            {
+              "en": "Event processing",
+              "zh": "事件处理",
+              "why": "重点是用户的请求和数据库。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**reservation systems** 是课件的例子。"
+        },
+        {
+          "stem": {
+            "en": "A compiler reads a Python program. What type of application is the compiler?",
+            "zh": "编译器读一个 Python 程序。编译器是哪一类应用？"
+          },
+          "options": [
+            {
+              "en": "Language processing",
+              "zh": "语言处理",
+              "why": "对。输入是**一种语言**。"
+            },
+            {
+              "en": "Data processing",
+              "zh": "数据处理",
+              "why": "程序文字是语言，不是一批数据。"
+            },
+            {
+              "en": "Event processing",
+              "zh": "事件处理",
+              "why": "它不等事件。"
+            },
+            {
+              "en": "Transaction processing",
+              "zh": "事务处理",
+              "why": "没有更新数据库。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**compilers、command interpreters**。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n13",
+      "stem": {
+        "en": "From a user's point of view, what is a transaction?",
+        "zh": "从用户来看，什么是一个事务？"
+      },
+      "options": [
+        {
+          "en": "Steps that together reach one goal",
+          "zh": "合起来达成一个目的的几步",
+          "why": "对。**satisfies a goal**。"
+        },
+        {
+          "en": "One single mouse click on the screen",
+          "zh": "在画面上用鼠标点一下",
+          "why": "一个事务可以有**好几步**。"
+        },
+        {
+          "en": "A bill that has not been paid yet",
+          "zh": "还没付的账单",
+          "why": "按字面联想了。"
+        },
+        {
+          "en": "A table in the system database",
+          "zh": "数据库里的一张表",
+          "why": "事务是动作，不是表。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**coherent sequence of operations + goal**。",
+      "pages": "49",
+      "topic": "事务处理系统"
+    },
+    {
+      "id": "q17",
+      "note": "n14",
+      "stem": {
+        "en": "In the ATM architecture, where are the account balances checked and updated?",
+        "zh": "在取款机的架构里，账户余额在哪里查、在哪里改？"
+      },
+      "options": [
+        {
+          "en": "In the bank's database",
+          "zh": "在银行的数据库",
+          "why": "对。**处理**那一段。"
+        },
+        {
+          "en": "In the customer's card",
+          "zh": "在客户的卡里",
+          "why": "卡只用来认出是谁。"
+        },
+        {
+          "en": "In the cash box of the ATM",
+          "zh": "在取款机的钱箱里",
+          "why": "那里放现金。"
+        },
+        {
+          "en": "On the printed receipt",
+          "zh": "在印出来的收据上",
+          "why": "那是**输出**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "输入（ATM）→ **处理（数据库）** → 输出（ATM）。",
+      "pages": "51",
+      "topic": "取款机"
+    },
+    {
+      "id": "q18",
+      "note": "n15",
+      "stem": {
+        "en": "In a layered information system, which layer checks the login and the role of a user?",
+        "zh": "在分层的信息系统里，哪一层查登录和角色？"
+      },
+      "options": [
+        {
+          "en": "User communications",
+          "zh": "用户沟通",
+          "why": "对。**第 2 层**。"
+        },
+        {
+          "en": "User interface",
+          "zh": "用户界面",
+          "why": "它只负责**显示**。"
+        },
+        {
+          "en": "Information retrieval",
+          "zh": "取资料",
+          "why": "它在第 3 层，取资料、改资料。"
+        },
+        {
+          "en": "System database",
+          "zh": "系统数据库",
+          "why": "它在最下面。"
+        }
+      ],
+      "answer": 0,
+      "explain": "界面 → **登录、权限** → 取资料 → 数据库。",
+      "pages": "52–54",
+      "topic": "信息系统的 4 层"
+    },
+    {
+      "id": "q19",
+      "note": "n16",
+      "stem": {
+        "en": "In a web shop, which server calculates the discount for regular customers?",
+        "zh": "网店里，哪一台服务器算老客户的折扣？"
+      },
+      "options": [
+        {
+          "en": "The application server",
+          "zh": "应用服务器",
+          "why": "对。**业务规则**归它。"
+        },
+        {
+          "en": "The web server",
+          "zh": "Web 服务器",
+          "why": "它管和**用户沟通**。"
+        },
+        {
+          "en": "The database server",
+          "zh": "数据库服务器",
+          "why": "它把资料搬进搬出。"
+        },
+        {
+          "en": "The print server",
+          "zh": "打印服务器",
+          "why": "这 3 种里没有它。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**application-specific logic** → application server。",
+      "pages": "56",
+      "topic": "3 种服务器",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is special about a shopping cart in a web shop?",
+            "zh": "网店的购物车有什么特别？"
+          },
+          "options": [
+            {
+              "en": "Many items, but one payment",
+              "zh": "东西很多，只付一次",
+              "why": "对。**一个事务**付清。"
+            },
+            {
+              "en": "One item, but many payments",
+              "zh": "一件东西，付很多次",
+              "why": "反了。"
+            },
+            {
+              "en": "It works without a database",
+              "zh": "它不用数据库",
+              "why": "要记住放了什么。"
+            },
+            {
+              "en": "It replaces the web server",
+              "zh": "它代替 Web 服务器",
+              "why": "它只是一个功能。"
+            }
+          ],
+          "answer": 0,
+          "explain": "分几次放，最后**一次**付。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n17",
+      "stem": {
+        "en": "In a language processing system, what does the interpreter do?",
+        "zh": "在语言处理系统里，解释器做什么？"
+      },
+      "options": [
+        {
+          "en": "It executes the instructions",
+          "zh": "执行指令",
+          "why": "对。**fetch, execute**。"
+        },
+        {
+          "en": "It checks the spelling of names",
+          "zh": "检查名字的拼写",
+          "why": "不是它的工作。"
+        },
+        {
+          "en": "It talks with the customers",
+          "zh": "和客户谈话",
+          "why": "interpreter 平时是“口译员”，按字面联想了。"
+        },
+        {
+          "en": "It draws the syntax tree",
+          "zh": "画语法树",
+          "why": "那是翻译器里面的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "翻译器：**检查、生成**；解释器：**取、执行**。",
+      "pages": "57–58",
+      "topic": "语言处理系统",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which input can a language processing system accept?",
+            "zh": "语言处理系统可以接受哪种输入？"
+          },
+          "options": [
+            {
+              "en": "Natural or artificial languages",
+              "zh": "自然语言或人造语言",
+              "why": "对。**两种都行**。"
+            },
+            {
+              "en": "Artificial languages only",
+              "zh": "只能是人造语言",
+              "why": "only 错了。"
+            },
+            {
+              "en": "Only natural languages like English",
+              "zh": "只能是自然语言，比如英文",
+              "why": "only 错了，编程语言也行。"
+            },
+            {
+              "en": "Only numbers from a sensor",
+              "zh": "只能是感应器的数字",
+              "why": "那是数据处理、事件处理。"
+            }
+          ],
+          "answer": 0,
+          "explain": "看到 **only**，就回想课件是不是“或”。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n18",
+      "stem": {
+        "en": "A program says \"age = 'hello' + 5\". The words are in a correct order, but the meaning is wrong. Which component finds this?",
+        "zh": "程序写“age = 'hello' + 5”。词的次序没错，可是意思不对。哪个部件会发现？"
+      },
+      "options": [
+        {
+          "en": "The semantic analyzer",
+          "zh": "语义分析器",
+          "why": "对。**semantic** = 意思。"
+        },
+        {
+          "en": "The syntax analyzer",
+          "zh": "语法分析器",
+          "why": "它查**写法**，这里写法没错。"
+        },
+        {
+          "en": "The lexical analyzer",
+          "zh": "词法分析器",
+          "why": "它把文字切成一个个词。"
+        },
+        {
+          "en": "The symbol table",
+          "zh": "符号表",
+          "why": "它只**记着**名字，不检查。"
+        }
+      ],
+      "answer": 0,
+      "explain": "lexical 词 → syntax 写法 → **semantic 意思**。",
+      "pages": "60–61",
+      "topic": "编译器的部件",
+      "variants": [
+        {
+          "stem": {
+            "en": "Where does a compiler keep information about the names of variables and classes?",
+            "zh": "编译器把变量和类的名字，记在哪里？"
+          },
+          "options": [
+            {
+              "en": "In the symbol table",
+              "zh": "符号表",
+              "why": "对。"
+            },
+            {
+              "en": "In the syntax tree",
+              "zh": "语法树",
+              "why": "它是程序的**结构**。"
+            },
+            {
+              "en": "In the code generator",
+              "zh": "代码生成器",
+              "why": "它生成代码。"
+            },
+            {
+              "en": "In the user manual",
+              "zh": "使用手册",
+              "why": "和编译器无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**names of entities** → symbol table。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "note": "n19",
+      "stem": {
+        "en": "What is the first step in a pipe and filter compiler?",
+        "zh": "管道和过滤器的编译器，第一步是什么？"
+      },
+      "options": [
+        {
+          "en": "Lexical analysis",
+          "zh": "词法分析",
+          "why": "对。先把文字切成**词**。"
+        },
+        {
+          "en": "Code generation",
+          "zh": "生成代码",
+          "why": "它是**最后**一步。"
+        },
+        {
+          "en": "Semantic analysis",
+          "zh": "语义分析",
+          "why": "它是第 3 步。"
+        },
+        {
+          "en": "Syntactic analysis",
+          "zh": "语法分析",
+          "why": "它是第 2 步：要先有词。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**词法 → 语法 → 语义 → 代码**。",
+      "pages": "62",
+      "topic": "编译器的两种架构",
+      "variants": [
+        {
+          "stem": {
+            "en": "An editor, an optimizer and a code generator all work around one central syntax tree. Which architecture does this language system use?",
+            "zh": "编辑器、优化器、代码生成器，都围着中间的语法树工作。这个语言系统用的是哪种架构？"
+          },
+          "options": [
+            {
+              "en": "A repository architecture",
+              "zh": "仓库架构",
+              "why": "对。**围着中间**。"
+            },
+            {
+              "en": "A pipe and filter architecture",
+              "zh": "管道和过滤器",
+              "why": "那是一步接一步。"
+            },
+            {
+              "en": "A client-server architecture",
+              "zh": "客户端–服务器",
+              "why": "没有服务器。"
+            },
+            {
+              "en": "A model-view-controller architecture",
+              "zh": "MVC",
+              "why": "没有好几种显示。"
+            }
+          ],
+          "answer": 0,
+          "explain": "编译器**两种都可以**，看题目怎么描述。"
+        }
+      ]
+    }
+  ]
+}

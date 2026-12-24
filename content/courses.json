@@ -219,6 +219,14 @@
           "scenes": true
         },
         {
+          "id": "ch06-2",
+          "label": "第 6 章 ②",
+          "en": "Architectural Patterns and Application Architectures",
+          "zh": "MVC、分层、仓库、客户端–服务器、管道和过滤器、4 类应用、编译器",
+          "source": "Lecture 6，第 28–64 页",
+          "scenes": true
+        },
+        {
           "id": "ch07-1",
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",
