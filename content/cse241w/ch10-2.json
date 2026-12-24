@@ -1063,9 +1063,6 @@
     {
       "id": "t13",
       "en": "social need",
-      "forms": [
-        "social"
-      ],
       "zh": "社交需要：被大家接受",
       "spell": true
     },
@@ -1710,7 +1707,7 @@
       "id": "w85",
       "kind": "word",
       "en": "balance",
-      "zh": "平衡、比例"
+      "zh": "平衡、比例；余额"
     },
     {
       "id": "w86",

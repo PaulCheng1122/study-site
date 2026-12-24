@@ -167,6 +167,14 @@
           "scenes": true
         },
         {
+          "id": "ch04-2",
+          "label": "第 4 章 ②",
+          "en": "Requirements Elicitation and Specification",
+          "zh": "获取和分析的循环、访谈、人种志、场景、5 种写法、自然语言的 3 个毛病",
+          "source": "Lecture 4，第 30–62 页",
+          "scenes": true
+        },
+        {
           "id": "ch07-1",
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",

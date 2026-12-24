@@ -1266,10 +1266,6 @@
     {
       "id": "t24",
       "en": "programming language library",
-      "forms": [
-        "library",
-        "libraries"
-      ],
       "zh": "编程语言自带的库"
     },
     {
@@ -2294,7 +2290,7 @@
         "held",
         "holding"
       ],
-      "zh": "拿着、存着"
+      "zh": "拿着、存着；举行"
     },
     {
       "id": "w98",

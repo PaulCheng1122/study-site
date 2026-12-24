@@ -1,0 +1,3640 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "需求获取是做什么的",
+      "en": "requirements elicitation",
+      "pages": "30–32",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "和客户一起弄清楚需求，叫什么？除了服务和限制，还要弄清楚什么？",
+        "zh": "叫**需求获取**；还要弄清楚**应用领域**。",
+        "keys": [
+          {
+            "zh": "需求获取",
+            "en": "elicitation",
+            "alt": [
+              "requirements elicitation",
+              "requirements discovery"
+            ]
+          },
+          {
+            "zh": "应用领域",
+            "en": "application domain",
+            "alt": [
+              "domain"
+            ]
+          }
+        ]
+      },
+      "gist": "技术人员和客户一起，**问清楚** 3 样东西。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Requirements elicitation",
+          "zh": "也叫**需求发现**（discovery）。",
+          "en": "Technical staff **work with customers** to **find out** what the system must do. It is also called **requirements discovery**."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Application domain",
+              "name": "应用领域",
+              "zh": "系统用在**哪一行**，那一行怎么运作。",
+              "en": "How the customer's area of work operates."
+            },
+            {
+              "term": "Services",
+              "name": "服务",
+              "zh": "系统要**提供什么**。",
+              "en": "What the system should **provide**."
+            },
+            {
+              "term": "Operational constraints",
+              "name": "运行上的限制",
+              "zh": "用的时候受什么**限制**：性能、硬件、别的系统。",
+              "en": "Limits on use: **performance**, **hardware** and **other systems**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要问很多种人：用户、经理、维护的工程师、懂这一行的人、工会。",
+              "en": "The stakeholders include **end-users**, **managers**, maintenance **engineers**, **domain experts** and **trade unions**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **find out**（弄清楚）→ elicitation。它不是“引用”（citation），也不是管理需求。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "获取和分析的循环图",
+      "en": "elicitation and analysis process",
+      "pages": "32–34",
+      "level": "must",
+      "basis": "过程图 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "图里第 2 步和第 3 步是什么？",
+        "zh": "第 2 步**分类、整理**；第 3 步**排先后、谈妥**。",
+        "keys": [
+          {
+            "zh": "第 2 步",
+            "en": "classification",
+            "alt": [
+              "classification and organization",
+              "requirements classification",
+              "requirements classification and organization",
+              "classification and organisation"
+            ]
+          },
+          {
+            "zh": "第 3 步",
+            "en": "prioritization",
+            "alt": [
+              "negotiation",
+              "prioritization and negotiation",
+              "requirements prioritization",
+              "prioritisation and negotiation",
+              "requirements prioritization and negotiation"
+            ]
+          }
+        ]
+      },
+      "gist": "**发现** → **分类** → **排先后、谈妥** → **写下来**，再转一圈。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Requirements discovery",
+              "name": "① 需求发现",
+              "zh": "和利益相关者**谈**，把需求**找出来**。领域需求也在这一步找。",
+              "en": "**Interact** with stakeholders to **discover** their requirements, including **domain requirements**."
+            },
+            {
+              "term": "Requirements classification and organization",
+              "name": "② 分类、整理",
+              "zh": "把有关的放**一组**，理成一堆一堆。",
+              "en": "**Group** related requirements into **coherent clusters**."
+            },
+            {
+              "term": "Requirements prioritization and negotiation",
+              "name": "③ 排先后、谈妥",
+              "zh": "定**先后**，解决**冲突**。",
+              "en": "**Prioritize** the requirements and **resolve conflicts**."
+            },
+            {
+              "term": "Requirements specification",
+              "name": "④ 写下来",
+              "zh": "写成**文档**，交给下一圈用。",
+              "en": "**Document** the requirements and feed them into the **next round**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "4 个框围成一个**圈**，箭头从第 4 个回到第 1 个。画成一条直线就错了。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "获取需求为什么难",
+      "en": "problems of elicitation",
+      "pages": "35",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "两个部门要的东西正好相反，是哪个难处？",
+        "zh": "需求**打架**，互相冲突。",
+        "keys": [
+          {
+            "zh": "打架的、冲突的",
+            "en": "conflicting",
+            "alt": [
+              "conflicting requirements",
+              "conflict"
+            ]
+          }
+        ]
+      },
+      "gist": "5 个难处：**不知道、说行话、打架、有政治、会变**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "利益相关者**不知道自己真的要什么**。",
+              "en": "Stakeholders often **don't know** what they want."
+            },
+            {
+              "zh": "他们用**自己那一行的话**来说。",
+              "en": "They describe their needs **in their own terms**."
+            },
+            {
+              "zh": "不同的人，需求可能**打架**。",
+              "en": "Different stakeholders may have **conflicting requirements**."
+            },
+            {
+              "zh": "公司里的**组织和政治**因素，会影响需求。",
+              "en": "**Organizational and political factors** may influence the requirements."
+            },
+            {
+              "zh": "分析到一半，需求**又变了**：来了新的人，生意环境也变。",
+              "en": "Requirements **change during the analysis**: new stakeholders appear and the **business environment** changes."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“说行话”和“打架”是两件事：一个是**听不懂**，一个是**听懂了，但两边不一样**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "需求发现",
+      "en": "requirements discovery",
+      "pages": "36",
+      "level": "should",
+      "gist": "**收集**资料，再从里面**提炼**出需求。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Gather information",
+              "zh": "收集：要做的系统、现在的系统"
+            },
+            {
+              "en": "Distil the requirements",
+              "zh": "提炼：用户需求、系统需求"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要找的人，从**经理**一直到**外面的监管机关**。",
+              "en": "You interact with stakeholders from **managers** to **external regulators**."
+            },
+            {
+              "zh": "一个系统，一般都有**很多种**利益相关者。",
+              "en": "Systems normally have a **range of stakeholders**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不只看**要做的**（required），也要看**现在用的**（existing）系统。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "两种访谈",
+      "en": "closed and open interviews",
+      "pages": "37",
+      "level": "must",
+      "basis": "对照 · 绿字",
+      "recall": {
+        "ask": "照着定好的问题单来问，是哪一种访谈？一起探讨各种事，是哪一种？",
+        "zh": "照单问的是**封闭式**；探讨的是**开放式**。",
+        "keys": [
+          {
+            "zh": "封闭式",
+            "en": "closed",
+            "alt": [
+              "closed interview",
+              "closed interviews"
+            ]
+          },
+          {
+            "zh": "开放式",
+            "en": "open",
+            "alt": [
+              "open interview",
+              "open interviews",
+              "open-ended"
+            ]
+          }
+        ]
+      },
+      "gist": "**封闭式**：照问题单问。**开放式**：随着话题聊。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Closed interview",
+              "name": "封闭式访谈",
+              "zh": "问**事先定好**的一串问题。",
+              "en": "It is based on a **pre-determined list of questions**."
+            },
+            {
+              "term": "Open interview",
+              "name": "开放式访谈",
+              "zh": "没有固定的问题，一起**探讨**各种事。",
+              "en": "**Various issues are explored** with the stakeholder."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "真的去谈，多半**两种混着用**。",
+              "en": "In practice, an interview is normally **a mix** of both."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**closed** 不是“关起门来谈”，是**问题先定好**。**open** 是话题**不固定**。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "怎样访谈才有效",
+      "en": "effective interviewing",
+      "pages": "37–38",
+      "level": "should",
+      "gist": "自己**不先入为主**，再**抛个话头**让对方说。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**心要开放**：别先认定需求是什么，愿意**听**。",
+              "en": "Be **open-minded**: avoid **pre-conceived ideas** and be **willing to listen**."
+            },
+            {
+              "zh": "**抛个话头**：问一个开场问题、提一条需求、一起玩原型。",
+              "en": "**Prompt** people with a **springboard question**, a **requirements proposal** or a **prototype**."
+            },
+            {
+              "zh": "别只问“**你要什么**”，提个建议，对方比较说得出来。",
+              "en": "Suggest requirements instead of **simply asking** what they want."
+            },
+            {
+              "zh": "访谈**擅长**：弄懂大家大概在做什么、会怎么用系统。",
+              "en": "Interviews are good for an **overall understanding** of what stakeholders do."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“直接问你想要什么”听着最合理，课件说**不好**：很多人说不出来。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "访谈问不到什么",
+      "en": "problems with interviews",
+      "pages": "39",
+      "level": "should",
+      "gist": "问不到**这一行的知识**：听不懂，或者对方**不会提**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "对方讲**行话**，工程师听不懂。",
+              "en": "Specialists use **specific domain terminology** that engineers cannot understand."
+            },
+            {
+              "zh": "有的事太**熟**了，**说不出来**，或者觉得不用说。",
+              "en": "Some facts are too **familiar**: they are **hard to articulate**, or do not seem worth mentioning."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "厨师说“出锅再加”，没说为什么：对厨师来说，这是谁都知道的事。"
+        },
+        {
+          "type": "trap",
+          "text": "访谈不擅长 **domain requirements**，擅长的是**大概的了解**。两个别对调。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "人种志：去看，不是去问",
+      "en": "ethnography",
+      "pages": "40",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "花很长时间看大家实际怎么工作，叫什么？",
+        "zh": "叫**人种志**，靠观察，不靠问。",
+        "keys": [
+          {
+            "zh": "人种志",
+            "en": "ethnography"
+          },
+          {
+            "zh": "观察",
+            "en": "observing",
+            "alt": [
+              "observe",
+              "observation"
+            ]
+          }
+        ]
+      },
+      "gist": "人去现场，花很长时间**看**大家**实际上**怎么工作。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Ethnography",
+          "zh": "**观察、分析**人实际怎么工作。",
+          "en": "An observer stays for a long time, **observing and analysing** the way people **actually work**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "大家**不用开口解释**自己的工作。",
+              "en": "People **do not have to explain** their work."
+            },
+            {
+              "zh": "看得到**人和组织**的因素。",
+              "en": "Important **social and organizational factors** can be observed."
+            },
+            {
+              "zh": "真实的工作，比简单的模型**复杂得多**。",
+              "en": "Real work is **richer and more complex** than simple models suggest."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "访谈是**问**，人种志是**看**。看到 **actually work**（实际上怎么做）→ ethnography。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "人种志找得到什么",
+      "en": "scope of ethnography",
+      "pages": "42",
+      "level": "should",
+      "gist": "找得到**现在**怎么做；找不到**该加什么新功能**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "找得到：大家**实际的做法**，不是规定写的做法。",
+              "en": "It finds requirements from the way people **actually work**, not from official **process definitions**."
+            },
+            {
+              "zh": "找得到：**互相配合**，看到别人在做什么就跟着调整。",
+              "en": "It finds requirements from **cooperation** and **awareness** of what others are doing."
+            },
+            {
+              "zh": "找不到：该加的**新功能**。",
+              "en": "It **cannot identify new features** for the system."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**existing processes** ✓，**new features** ✕。“用人种志发现全新的功能”就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "聚焦人种志",
+      "en": "focused ethnography",
+      "pages": "43",
+      "level": "should",
+      "gist": "**人种志**加上**做原型**：原型带出问题，再回去看。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "从一个研究**空中交通管制**的项目来的。",
+              "en": "It was developed in a project on **air traffic control**."
+            },
+            {
+              "zh": "做原型时有**答不出的问题**，就知道该**看什么**。",
+              "en": "The prototype raises **unanswered questions**, which **focus** the observation."
+            },
+            {
+              "zh": "人种志的毛病：看到的做法，可能是**旧原因**留下来的，现在已经没用。",
+              "en": "A weakness: **existing practices** may have a **historical basis** that is **no longer relevant**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**focused** 的意思是：带着**问题**去看，不是漫无目的地看。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "人种志加原型的图",
+      "en": "ethnography and prototyping",
+      "pages": "41",
+      "level": "should",
+      "gist": "**看** → **开会讲** → **聚焦地看** → **评估原型**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Ethnographic analysis",
+              "zh": "去看、分析"
+            },
+            {
+              "en": "Debriefing meetings",
+              "zh": "开会，说看到什么"
+            },
+            {
+              "en": "Focused ethnography",
+              "zh": "带着问题再看"
+            },
+            {
+              "en": "Prototype evaluation",
+              "zh": "评估原型"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "下面还有一条线：**做一般的系统** → **做原型**。",
+              "en": "A second path: **generic system development** → **system prototyping**."
+            },
+            {
+              "zh": "原型会**回到会议**，也会进入**评估**。",
+              "en": "The prototype goes **back to the meetings** and on to the **evaluation**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**debriefing** 是“事后汇报”：看完回来，说看到了什么。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "故事和场景",
+      "en": "stories and scenarios",
+      "pages": "44–45",
+      "level": "should",
+      "gist": "用**真实的例子**，说系统怎么用来做一件事。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Stories and scenarios",
+          "zh": "讲某个人为了**一件具体的事**，怎么用这个系统。",
+          "en": "They are **real-life examples**: someone uses a system for a **particular task**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "因为是真的情况，大家**一看就懂**，也能**提意见**。",
+              "en": "Because the situation is **practical**, stakeholders can **relate to** it and **comment** on it."
+            },
+            {
+              "zh": "课件的例子：小学老师想让全班**分享照片**。",
+              "en": "The example is a primary school teacher who needs a **photo sharing** site."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "故事讲**怎么用**，不讲里面怎么做。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "场景要写的 5 样",
+      "en": "what a scenario includes",
+      "pages": "46",
+      "level": "should",
+      "gist": "**开头、正常、出错、同时、结尾**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**开头**是什么情况。",
+              "en": "The **starting situation**."
+            },
+            {
+              "zh": "**正常**一步步怎么走。",
+              "en": "The **normal flow of events**."
+            },
+            {
+              "zh": "**可能出什么错**。",
+              "en": "What **can go wrong**."
+            },
+            {
+              "zh": "**同时**还有什么在进行。",
+              "en": "**Other concurrent activities**."
+            },
+            {
+              "zh": "结束时，系统是什么**状态**。",
+              "en": "The **state** when the scenario **finishes**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "场景是**有固定格式**的用户故事（structured）。用户故事只有一两句，没有这 5 样。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "场景的例子：上传照片",
+      "en": "uploading photos",
+      "pages": "47–48",
+      "level": "extra",
+      "gist": "课件把 5 样，用“**上传照片**”写了一遍。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "哪一样",
+            "写什么"
+          ],
+          "rows": [
+            [
+              "开头",
+              "用户已经登录，照片在电脑里"
+            ],
+            [
+              "正常",
+              "选照片、选项目、加关键词；传完通知管理员"
+            ],
+            [
+              "出错",
+              "项目没有管理员；照片重名"
+            ],
+            [
+              "同时",
+              "管理员可能在线，边传边审"
+            ],
+            [
+              "结尾",
+              "照片传好了，状态是“等审核”"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "写需求规格",
+      "en": "requirements specification",
+      "pages": "49–50",
+      "level": "should",
+      "gist": "把用户需求和系统需求，**写进**需求文档。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Requirements specification",
+          "zh": "把需求**写下来**的过程。",
+          "en": "**Writing down** the user requirements and the system requirements in a **requirements document**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**用户需求**：没学过技术的人也要**看得懂**。",
+              "en": "User requirements must be **understandable** to people without a **technical background**."
+            },
+            {
+              "zh": "**系统需求**：更细，可以有**技术**的内容。",
+              "en": "System requirements are **more detailed** and may include **technical information**."
+            },
+            {
+              "zh": "它可能是**合同**的一部分，所以越**完整**越好。",
+              "en": "They may be **part of a contract**, so they should be **as complete as possible**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "elicitation 是**问出来**，specification 是**写下来**。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "写系统需求的 5 种办法",
+      "en": "ways of writing requirements",
+      "pages": "51",
+      "level": "should",
+      "gist": "从最像**说话**的，到最像**数学**的，一共 5 种。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Natural language",
+              "name": "自然语言",
+              "zh": "编了号的句子，**一句一条**。",
+              "en": "**Numbered sentences**; each one expresses **one requirement**."
+            },
+            {
+              "term": "Structured natural language",
+              "name": "结构化自然语言",
+              "zh": "照固定的**表格、模板**写。",
+              "en": "Written on a **standard form or template**."
+            },
+            {
+              "term": "Design description languages",
+              "name": "设计描述语言",
+              "zh": "像**编程语言**。现在**很少用**，写接口还有用。",
+              "en": "Like a **programming language**; now **rarely used**, but useful for **interfaces**."
+            },
+            {
+              "term": "Graphical notations",
+              "name": "图形",
+              "zh": "画图加文字说明，比如 **UML 用例图、时序图**。",
+              "en": "**Graphical models** with text, such as **UML use case and sequence diagrams**."
+            },
+            {
+              "term": "Mathematical specifications",
+              "name": "数学",
+              "zh": "最**没有歧义**，可是客户**看不懂**。",
+              "en": "The least **ambiguous**, but **most customers don't understand** them."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "数学写法减少歧义，客户却**不肯拿来当合同**：看不懂就没法检查。**源代码**不是写需求的办法。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "需求和设计，分得开吗",
+      "en": "requirements and design",
+      "pages": "52",
+      "level": "should",
+      "gist": "原则上：需求说**做什么**，设计说**怎么做**。实际上**分不开**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "可能先设计**架构**，拿来**整理**需求。",
+              "en": "Sometimes an **architecture** is designed first, to **structure the requirements**."
+            },
+            {
+              "zh": "要和**别的系统**配合，就会带出**设计**上的需求。",
+              "en": "Other systems that must **inter-operate** can create **design requirements**."
+            },
+            {
+              "zh": "为了非功能需求，可能**一定要用**某种架构；这也许是**法规**要求的。",
+              "en": "A **specific architecture** may be required, for example because of a **regulatory requirement**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**what** → 需求，**how** → 设计。题目问“in practice”，答案是**分不开**（inseparable）。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "为什么用自然语言写",
+      "en": "natural language specification",
+      "pages": "53",
+      "level": "should",
+      "gist": "**表达得多、直觉就懂、谁都会**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Expressive",
+              "name": "表达力强",
+              "zh": "什么都**说得出来**。",
+              "en": "You can say almost **anything** with it."
+            },
+            {
+              "term": "Intuitive",
+              "name": "直觉就懂",
+              "zh": "不用学就会看。",
+              "en": "People understand it **without training**."
+            },
+            {
+              "term": "Universal",
+              "name": "谁都会",
+              "zh": "用户和客户**都看得懂**。",
+              "en": "**Users and customers** can understand it."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "句子以外，再配**图和表格**。",
+              "en": "The sentences are **supplemented by diagrams and tables**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "好处是**好懂**，不是**准确**。准确正是它的弱点。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "写需求的 5 条建议",
+      "en": "guidelines for writing",
+      "pages": "54, 56",
+      "level": "should",
+      "gist": "**格式统一、用词统一、标重点、不用术语、写理由**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "定一个**标准格式**，每条都照着写。",
+              "en": "Use a **standard format** for all requirements."
+            },
+            {
+              "zh": "**shall** 是一定要，**should** 是最好有。用词前后一样。",
+              "en": "Use **shall** for **mandatory** requirements and **should** for **desirable** ones, in a **consistent** way."
+            },
+            {
+              "zh": "重点的字，**标出来**。",
+              "en": "**Highlight** the key parts of the text."
+            },
+            {
+              "zh": "不用**电脑术语**。",
+              "en": "Avoid **computer jargon**."
+            },
+            {
+              "zh": "写上**理由**：为什么要有这一条。",
+              "en": "Add a **rationale**: why the requirement is necessary."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**shall** = 一定要，**should** = 最好有。别照平时的语感，觉得 should 是“应该、必须”。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "自然语言的 3 个毛病",
+      "en": "problems with natural language",
+      "pages": "55",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 长得像",
+      "recall": {
+        "ask": "好几条需求写进同一句，叫什么？功能和非功能混在一起，叫什么？",
+        "zh": "挤成一条叫 **amalgamation**；种类混了叫 **confusion**。",
+        "keys": [
+          {
+            "zh": "挤成一条",
+            "en": "amalgamation",
+            "alt": [
+              "requirements amalgamation"
+            ]
+          },
+          {
+            "zh": "种类混了",
+            "en": "confusion",
+            "alt": [
+              "requirements confusion"
+            ]
+          }
+        ]
+      },
+      "gist": "**不清楚**、**种类混在一起**、**几条挤成一条**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Lack of clarity",
+              "name": "不清楚",
+              "zh": "想写**准**，就变得**难读**。",
+              "en": "It is hard to be **precise** without making the text **difficult to read**."
+            },
+            {
+              "term": "Requirements confusion",
+              "name": "混在一起",
+              "zh": "**功能**和**非功能**的，写成一团。",
+              "en": "**Functional and non-functional** requirements get **mixed up**."
+            },
+            {
+              "term": "Requirements amalgamation",
+              "name": "挤成一条",
+              "zh": "**好几条**需求，写进**同一句**。",
+              "en": "**Several different requirements** are expressed **together**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**confusion** 是**种类**混了；**amalgamation** 是**条数**挤了。一句里有三个 and，多半是 amalgamation。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "结构化的规格",
+      "en": "structured specifications",
+      "pages": "57",
+      "level": "should",
+      "gist": "写的人**不能随便写**，都照**同一个样子**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "限制写法的**自由**，每条都用标准的写法。",
+              "en": "Writers have **limited freedom**: they write every requirement in a **standard way**."
+            },
+            {
+              "zh": "适合：**嵌入式控制系统**这类。",
+              "en": "It works well for **embedded control systems**."
+            },
+            {
+              "zh": "写**业务系统**，有时太**死板**。",
+              "en": "It is sometimes **too rigid** for **business systems**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**rigid** = 死板的，不能弯。它是缺点，不是“严格所以更好”。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "一张表格，要填哪些格",
+      "en": "form-based specifications",
+      "pages": "58–60",
+      "level": "should",
+      "gist": "一个功能填一张表：**进来什么、出去什么、做什么**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Function and description",
+              "name": "功能和说明",
+              "zh": "这个功能**是什么**。",
+              "en": "The **definition** of the function."
+            },
+            {
+              "term": "Inputs and source",
+              "name": "输入和来源",
+              "zh": "进来的东西，**从哪来**。",
+              "en": "The **inputs** and **where they come from**."
+            },
+            {
+              "term": "Outputs and destination",
+              "name": "输出和去处",
+              "zh": "出去的东西，**到哪去**。",
+              "en": "The **outputs** and **where they go to**."
+            },
+            {
+              "term": "Requirements",
+              "name": "需要什么",
+              "zh": "计算时还要用到什么。",
+              "en": "Other **information** or entities that are **needed**."
+            },
+            {
+              "term": "Action",
+              "name": "动作",
+              "zh": "**怎么算、怎么做**。",
+              "en": "The **action** to be taken."
+            },
+            {
+              "term": "Pre- / post-conditions, side effects",
+              "name": "前后条件、副作用",
+              "zh": "做**以前**、做**以后**成立的事；会不会影响别的。",
+              "en": "What is true **before** and **after**, and any **side effects**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**source** 是输入**从哪来**，**destination** 是输出**到哪去**。两个别填反。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "用表格写规格",
+      "en": "tabular specification",
+      "pages": "61–62",
+      "level": "should",
+      "gist": "有**好几种情况**，每种做法不同时，画成**条件和动作**的表。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "条件",
+            "动作"
+          ],
+          "rows": [
+            [
+              {
+                "en": "sugar level falling",
+                "zh": "血糖在降"
+              },
+              {
+                "en": "dose = 0",
+                "zh": "不打"
+              }
+            ],
+            [
+              {
+                "en": "sugar level stable",
+                "zh": "血糖不变"
+              },
+              {
+                "en": "dose = 0",
+                "zh": "不打"
+              }
+            ],
+            [
+              {
+                "en": "increasing, but more slowly",
+                "zh": "在升，升得比较慢了"
+              },
+              {
+                "en": "dose = 0",
+                "zh": "不打"
+              }
+            ],
+            [
+              {
+                "en": "increasing as fast or faster",
+                "zh": "在升，一样快或更快"
+              },
+              {
+                "en": "compute the dose",
+                "zh": "算出要打多少"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它是拿来**补充**自然语言的。",
+              "en": "It is used to **supplement** natural language."
+            },
+            {
+              "zh": "最适合：有**几种可能的做法**要选。",
+              "en": "It is best when there are several **alternative courses of action**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**tabular** 是表格的，看**条件**选动作；**form-based** 是一个功能填一张表。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "application specialist",
+      "forms": [
+        "specialist",
+        "specialists"
+      ],
+      "zh": "这一行的专家"
+    },
+    {
+      "id": "t02",
+      "en": "domain expert",
+      "forms": [
+        "domain experts"
+      ],
+      "zh": "懂这一行的人"
+    },
+    {
+      "id": "t03",
+      "en": "trade union",
+      "forms": [
+        "trade unions"
+      ],
+      "zh": "工会"
+    },
+    {
+      "id": "t04",
+      "en": "operational constraint",
+      "forms": [
+        "operational constraints"
+      ],
+      "zh": "运行上的限制",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "requirements discovery",
+      "zh": "需求发现：把需求找出来",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "requirements classification and organization",
+      "forms": [
+        "requirements classification"
+      ],
+      "zh": "需求分类和整理",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "requirements prioritization and negotiation",
+      "forms": [
+        "requirements prioritization",
+        "prioritization",
+        "prioritization and negotiation"
+      ],
+      "zh": "需求排先后、谈妥",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "coherent cluster",
+      "forms": [
+        "coherent clusters",
+        "clusters"
+      ],
+      "zh": "理好的一组一组",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "next round",
+      "zh": "下一圈"
+    },
+    {
+      "id": "t10",
+      "en": "in their own terms",
+      "forms": [
+        "own terms"
+      ],
+      "zh": "用自己的话"
+    },
+    {
+      "id": "t11",
+      "en": "conflicting requirements",
+      "forms": [
+        "conflicting"
+      ],
+      "zh": "互相冲突的需求",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "political factor",
+      "forms": [
+        "political factors",
+        "political"
+      ],
+      "zh": "政治因素：谁有权力",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "gather information",
+      "zh": "收集资料"
+    },
+    {
+      "id": "t15",
+      "en": "distil",
+      "forms": [
+        "distilling"
+      ],
+      "zh": "提炼"
+    },
+    {
+      "id": "t16",
+      "en": "external regulator",
+      "forms": [
+        "external regulators"
+      ],
+      "zh": "外面的监管机关"
+    },
+    {
+      "id": "t17",
+      "en": "closed interview",
+      "forms": [
+        "closed interviews",
+        "closed questions"
+      ],
+      "zh": "封闭式访谈：照问题单问",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "open interview",
+      "forms": [
+        "open interviews",
+        "open-ended",
+        "open questions"
+      ],
+      "zh": "开放式访谈：随话题聊",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "pre-determined",
+      "zh": "访谈前就定好的",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "interviewer",
+      "zh": "访谈的人"
+    },
+    {
+      "id": "t21",
+      "en": "open-minded",
+      "zh": "心里不先下结论的",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "pre-conceived idea",
+      "forms": [
+        "pre-conceived ideas",
+        "pre-conceived"
+      ],
+      "zh": "先入为主的想法"
+    },
+    {
+      "id": "t23",
+      "en": "springboard question",
+      "zh": "开场的话头"
+    },
+    {
+      "id": "t24",
+      "en": "requirements proposal",
+      "zh": "提出来的一条需求"
+    },
+    {
+      "id": "t25",
+      "en": "prompt",
+      "zh": "引对方开口",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "overall understanding",
+      "zh": "大概的了解"
+    },
+    {
+      "id": "t27",
+      "en": "terminology",
+      "forms": [
+        "domain terminology"
+      ],
+      "zh": "一行里的专门说法",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "articulate",
+      "zh": "说清楚、说出来",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "ethnography",
+      "forms": [
+        "ethnographic",
+        "ethnographic analysis",
+        "ethnographic study"
+      ],
+      "zh": "人种志：去现场看人怎么工作",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "observe",
+      "forms": [
+        "observing",
+        "observed",
+        "observer"
+      ],
+      "zh": "仔细看、观察着",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "social factor",
+      "forms": [
+        "social factors"
+      ],
+      "zh": "人和人之间的因素"
+    },
+    {
+      "id": "t32",
+      "en": "process definition",
+      "forms": [
+        "process definitions"
+      ],
+      "zh": "规定写的过程"
+    },
+    {
+      "id": "t33",
+      "en": "cooperation",
+      "zh": "互相配合",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "awareness",
+      "zh": "知道别人在做什么",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "focused ethnography",
+      "zh": "聚焦人种志：带着问题去看",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "historical basis",
+      "forms": [
+        "historical"
+      ],
+      "zh": "以前留下来的原因"
+    },
+    {
+      "id": "t38",
+      "en": "unanswered question",
+      "forms": [
+        "unanswered questions",
+        "unanswered"
+      ],
+      "zh": "答不出来的问题"
+    },
+    {
+      "id": "t39",
+      "en": "debriefing meeting",
+      "forms": [
+        "debriefing meetings",
+        "debriefing"
+      ],
+      "zh": "事后汇报会"
+    },
+    {
+      "id": "t40",
+      "en": "prototype evaluation",
+      "zh": "评估原型"
+    },
+    {
+      "id": "t41",
+      "en": "generic system development",
+      "zh": "做一般的系统"
+    },
+    {
+      "id": "t42",
+      "en": "real-life example",
+      "forms": [
+        "real-life examples",
+        "real-life"
+      ],
+      "zh": "真实的例子"
+    },
+    {
+      "id": "t43",
+      "en": "relate to",
+      "zh": "对得上、觉得和自己有关"
+    },
+    {
+      "id": "t44",
+      "en": "starting situation",
+      "zh": "开头的情况",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "normal flow of events",
+      "forms": [
+        "normal flow",
+        "flow of events"
+      ],
+      "zh": "正常一步步怎么走",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "concurrent activity",
+      "zh": "同时进行的事"
+    },
+    {
+      "id": "t47",
+      "en": "technical background",
+      "zh": "技术背景"
+    },
+    {
+      "id": "t48",
+      "en": "understandable to",
+      "zh": "让……看得懂"
+    },
+    {
+      "id": "t49",
+      "en": "numbered sentence",
+      "forms": [
+        "numbered sentences"
+      ],
+      "zh": "编了号的句子"
+    },
+    {
+      "id": "t50",
+      "en": "structured natural language",
+      "zh": "结构化自然语言：照表格写",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "design description language",
+      "forms": [
+        "design description languages"
+      ],
+      "zh": "设计描述语言：像编程语言"
+    },
+    {
+      "id": "t52",
+      "en": "graphical notation",
+      "forms": [
+        "graphical notations",
+        "graphical"
+      ],
+      "zh": "用图来写的办法",
+      "spell": true
+    },
+    {
+      "id": "t53",
+      "en": "mathematical specification",
+      "forms": [
+        "mathematical specifications"
+      ],
+      "zh": "数学规格",
+      "spell": true
+    },
+    {
+      "id": "t54",
+      "en": "standard form",
+      "zh": "标准表格"
+    },
+    {
+      "id": "t55",
+      "en": "notation",
+      "forms": [
+        "notations"
+      ],
+      "zh": "写法、符号"
+    },
+    {
+      "id": "t56",
+      "en": "inseparable",
+      "zh": "分不开的",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "design requirement",
+      "forms": [
+        "design requirements"
+      ],
+      "zh": "设计上的需求"
+    },
+    {
+      "id": "t58",
+      "en": "inter-operate",
+      "zh": "互相配合着运行"
+    },
+    {
+      "id": "t59",
+      "en": "expressive",
+      "zh": "表达力强的",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "intuitive",
+      "zh": "直觉就懂的",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "supplement",
+      "forms": [
+        "supplemented"
+      ],
+      "zh": "补充",
+      "spell": true
+    },
+    {
+      "id": "t63",
+      "en": "mandatory",
+      "zh": "一定要有的",
+      "spell": true
+    },
+    {
+      "id": "t64",
+      "en": "desirable",
+      "zh": "最好有的",
+      "spell": true
+    },
+    {
+      "id": "t65",
+      "en": "jargon",
+      "forms": [
+        "computer jargon"
+      ],
+      "zh": "术语、行话",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "rationale",
+      "zh": "为什么要有它的理由",
+      "spell": true
+    },
+    {
+      "id": "t67",
+      "en": "standard format",
+      "zh": "标准格式"
+    },
+    {
+      "id": "t68",
+      "en": "lack of clarity",
+      "forms": [
+        "clarity"
+      ],
+      "zh": "不清楚",
+      "spell": true
+    },
+    {
+      "id": "t69",
+      "en": "requirements confusion",
+      "forms": [
+        "confusion"
+      ],
+      "zh": "功能和非功能混在一起",
+      "spell": true
+    },
+    {
+      "id": "t70",
+      "en": "requirements amalgamation",
+      "forms": [
+        "amalgamation"
+      ],
+      "zh": "几条需求挤成一条",
+      "spell": true
+    },
+    {
+      "id": "t71",
+      "en": "mixed up",
+      "zh": "混在一起"
+    },
+    {
+      "id": "t72",
+      "en": "structured specification",
+      "forms": [
+        "structured specifications"
+      ],
+      "zh": "结构化规格",
+      "spell": true
+    },
+    {
+      "id": "t74",
+      "en": "rigid",
+      "zh": "死板的、不能弯的",
+      "spell": true
+    },
+    {
+      "id": "t75",
+      "en": "form-based specification",
+      "forms": [
+        "form-based specifications",
+        "form-based"
+      ],
+      "zh": "填表式的规格"
+    },
+    {
+      "id": "t76",
+      "en": "destination",
+      "zh": "去处：输出到哪去",
+      "spell": true
+    },
+    {
+      "id": "t77",
+      "en": "side effect",
+      "forms": [
+        "side effects"
+      ],
+      "zh": "副作用"
+    },
+    {
+      "id": "t78",
+      "en": "tabular specification",
+      "forms": [
+        "tabular"
+      ],
+      "zh": "用表格写的规格",
+      "spell": true
+    },
+    {
+      "id": "t79",
+      "en": "alternative course of action",
+      "forms": [
+        "alternative courses of action",
+        "course of action"
+      ],
+      "zh": "可选的几种做法"
+    },
+    {
+      "id": "t80",
+      "en": "condition and action",
+      "forms": [
+        "conditions and actions"
+      ],
+      "zh": "条件和动作"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "morning",
+      "zh": "早上"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "busy",
+      "zh": "忙的"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "loud",
+      "zh": "大声的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "alert",
+      "forms": [
+        "alerts"
+      ],
+      "zh": "提示、提醒"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "library",
+      "forms": [
+        "libraries"
+      ],
+      "zh": "图书馆；现成的代码库"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "negotiation",
+      "zh": "谈判：谈到两边都同意"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "social",
+      "zh": "人和人之间的、社会的"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "opposite things",
+      "zh": "相反的东西"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "director",
+      "zh": "主任"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "tray",
+      "zh": "托盘"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "bell",
+      "zh": "铃"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "silent",
+      "zh": "安静的、不说话的"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "mention",
+      "forms": [
+        "mentioning"
+      ],
+      "zh": "提到"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "familiar",
+      "zh": "熟悉的"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "disturb",
+      "forms": [
+        "disturbed"
+      ],
+      "zh": "打扰"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "relevant",
+      "zh": "有关系的、还有用的"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "primary school",
+      "zh": "小学"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "photo sharing",
+      "zh": "分享照片"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "later",
+      "zh": "晚一点"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "later than",
+      "zh": "比……晚"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "writing down",
+      "zh": "把……写下来"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "rarely used",
+      "zh": "很少用"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "numbered",
+      "zh": "编了号的"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "inseparable from",
+      "zh": "和……分不开"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "space research",
+      "zh": "太空研究"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "receipt",
+      "zh": "收据"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "in colour",
+      "zh": "彩色的"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "highlight",
+      "forms": [
+        "highlighted"
+      ],
+      "zh": "标出重点"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "weekly",
+      "zh": "每周的"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "paragraph",
+      "zh": "一段文字"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "freedom",
+      "zh": "自由"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "lift",
+      "zh": "电梯"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "card reader",
+      "zh": "读卡机"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "by accident",
+      "zh": "不小心"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "reader of",
+      "zh": "……的读者"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "case",
+      "forms": [
+        "cases"
+      ],
+      "zh": "一种情况；案例"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "table of",
+      "zh": "……的表"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "discussed",
+      "zh": "讨论过"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "knowing",
+      "zh": "知道"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "hearing",
+      "zh": "听到"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "printer",
+      "zh": "打印机"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "precise",
+      "zh": "准确的、写准的"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "various",
+      "zh": "好几种不同的"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "mathematics",
+      "zh": "数学"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "plain",
+      "zh": "简单的、普通的"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "express",
+      "forms": [
+        "expressed",
+        "expresses"
+      ],
+      "zh": "表达、写出"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "feed into",
+      "forms": [
+        "feed them into"
+      ],
+      "zh": "送进、交给下一步用"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "entity",
+      "forms": [
+        "entities"
+      ],
+      "zh": "东西、对象"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "upload",
+      "forms": [
+        "uploading"
+      ],
+      "zh": "上传"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "writer",
+      "forms": [
+        "writers"
+      ],
+      "zh": "写的人"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "the way people work",
+      "zh": "大家工作的样子"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "listen",
+      "zh": "认真听"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "difference",
+      "zh": "差别"
+    },
+    {
+      "id": "w94",
+      "kind": "word",
+      "en": "falling",
+      "zh": "在降"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "sugar level",
+      "zh": "血糖的高低"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "anything",
+      "zh": "任何东西"
+    },
+    {
+      "id": "w99",
+      "kind": "word",
+      "en": "directly after",
+      "zh": "紧接着在……后面"
+    },
+    {
+      "id": "w101",
+      "kind": "word",
+      "en": "photo",
+      "forms": [
+        "photos"
+      ],
+      "zh": "照片"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Raj spends a morning in the canteen with the staff to find out how it works and what the system must offer. What is Raj doing?",
+        "zh": "Raj 一个上午在食堂和职员一起，弄清楚食堂怎么运作、系统要提供什么。Raj 在做什么？"
+      },
+      "options": [
+        {
+          "en": "Requirements elicitation",
+          "zh": "需求获取",
+          "why": "对。**find out** → 获取。"
+        },
+        {
+          "en": "Requirements management",
+          "zh": "需求管理",
+          "why": "听着像“什么都管”；它只管需求**变了**怎么办。"
+        },
+        {
+          "en": "Requirements validation",
+          "zh": "需求确认",
+          "why": "它是查写好的需求对不对，这时还没写。"
+        },
+        {
+          "en": "Requirements amalgamation",
+          "zh": "需求挤在一条",
+          "why": "它是写需求的一个毛病。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**work with customers + find out** → elicitation。",
+      "pages": "31",
+      "topic": "需求获取",
+      "variants": [
+        {
+          "stem": {
+            "en": "What do engineers try to find out during elicitation?",
+            "zh": "获取需求时，工程师要弄清楚什么？"
+          },
+          "options": [
+            {
+              "en": "The domain, the services and the constraints",
+              "zh": "领域、服务、限制",
+              "why": "对。3 样。"
+            },
+            {
+              "en": "The best programming language for the interface",
+              "zh": "做界面最好用哪种编程语言",
+              "why": "那是设计、实现时定的。"
+            },
+            {
+              "en": "The names of all the future software testers",
+              "zh": "以后所有测试人员的名字",
+              "why": "和需求无关。"
+            },
+            {
+              "en": "The number of lines in the final program",
+              "zh": "最后的程序有几行",
+              "why": "这时没人知道。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**application domain + services + operational constraints**。"
+        },
+        {
+          "stem": {
+            "en": "What is another name for requirements elicitation?",
+            "zh": "需求获取还有什么别的名字？"
+          },
+          "options": [
+            {
+              "en": "Requirements discovery",
+              "zh": "需求发现",
+              "why": "对。"
+            },
+            {
+              "en": "Requirements traceability",
+              "zh": "需求可追溯",
+              "why": "它是查需求从哪来。"
+            },
+            {
+              "en": "Requirements abstraction",
+              "zh": "需求的抽象",
+              "why": "它是说写得粗还是细。"
+            },
+            {
+              "en": "Requirements specification",
+              "zh": "需求规格说明",
+              "why": "它是**写下来**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "elicitation = **discovery**：把需求找出来。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "What comes immediately after requirements discovery in the elicitation and analysis process?",
+        "zh": "在获取和分析的过程里，需求发现之后，紧接着是什么？"
+      },
+      "options": [
+        {
+          "en": "Classification and organization",
+          "zh": "分类、整理",
+          "why": "对。第 2 个框。"
+        },
+        {
+          "en": "Prioritization and negotiation",
+          "zh": "排先后、谈妥",
+          "why": "它是第 3 个：先分好组，才排得了先后。"
+        },
+        {
+          "en": "Requirements specification",
+          "zh": "写下来",
+          "why": "它是第 4 个。"
+        },
+        {
+          "en": "Implementation and unit testing",
+          "zh": "写代码和单元测试",
+          "why": "它不在这张图里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "发现 → **分类** → 排先后 → 写下来 → 再转一圈。",
+      "pages": "33",
+      "topic": "获取和分析的循环",
+      "variants": [
+        {
+          "stem": {
+            "en": "The library wants quiet order alerts, but the kitchen wants loud ones. The team agrees on a solution. Which activity is this?",
+            "zh": "图书馆要订单提示安静，厨房要大声。团队谈出一个办法。这是哪个活动？"
+          },
+          "options": [
+            {
+              "en": "Prioritization and negotiation",
+              "zh": "排先后、谈妥",
+              "why": "对。**resolving conflicts**。"
+            },
+            {
+              "en": "Classification and organization",
+              "zh": "分类、整理",
+              "why": "它是把有关的放一组，不解决冲突。"
+            },
+            {
+              "en": "Requirements discovery",
+              "zh": "需求发现",
+              "why": "冲突已经发现了，现在在谈。"
+            },
+            {
+              "en": "Requirements specification",
+              "zh": "写下来",
+              "why": "还没写。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**conflict → agree** → negotiation。"
+        },
+        {
+          "stem": {
+            "en": "What happens after requirements specification in this process?",
+            "zh": "在这个过程里，写下来以后会怎样？"
+          },
+          "options": [
+            {
+              "en": "The cycle starts again with discovery",
+              "zh": "循环从“发现”重新开始",
+              "why": "对。它是一个**圈**。"
+            },
+            {
+              "en": "The process stops, and coding begins at once",
+              "zh": "过程停下，马上写代码",
+              "why": "图上的箭头回到第 1 步。"
+            },
+            {
+              "en": "The requirements are deleted from the document",
+              "zh": "把需求从文档里删掉",
+              "why": "写下来就是为了留着。"
+            },
+            {
+              "en": "The customer writes the system architecture",
+              "zh": "客户来写系统架构",
+              "why": "不是客户的工作。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**input into the next round** → 再转一圈。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "Complete the sentence: after requirements discovery, the second activity is requirements ______ and organization.",
+        "zh": "填空：需求发现以后，第二个活动是需求“分类”和整理。"
+      },
+      "answers": [
+        "classification"
+      ],
+      "max": 1,
+      "explain": "**classify** → classification：把有关的放一组。",
+      "pages": "32–34",
+      "topic": "获取和分析的循环"
+    },
+    {
+      "id": "q04",
+      "note": "n02",
+      "stem": {
+        "en": "Which activity puts related requirements into groups?",
+        "zh": "哪个活动，把有关的需求放成一组一组？"
+      },
+      "options": [
+        {
+          "en": "Classification and organization",
+          "zh": "分类、整理",
+          "why": "对。**coherent clusters**。"
+        },
+        {
+          "en": "Prioritization and negotiation",
+          "zh": "排先后、谈妥",
+          "why": "它定**先后**、解决冲突。"
+        },
+        {
+          "en": "Requirements discovery",
+          "zh": "需求发现",
+          "why": "它把需求找出来。"
+        },
+        {
+          "en": "Requirements specification",
+          "zh": "写下来",
+          "why": "它把需求写成文档。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**groups / clusters** → classification。",
+      "pages": "34",
+      "topic": "4 步各做什么"
+    },
+    {
+      "id": "q05",
+      "note": "n03",
+      "stem": {
+        "en": "The kitchen wants fewer menu items, but the students want more. Which problem of elicitation is this?",
+        "zh": "厨房想要菜少一点，学生想要多一点。这是获取需求的哪个难处？"
+      },
+      "options": [
+        {
+          "en": "Conflicting requirements",
+          "zh": "需求打架",
+          "why": "对。两边要的**相反**。"
+        },
+        {
+          "en": "Stakeholders using their own terms",
+          "zh": "各说各的行话",
+          "why": "两边的话都听得懂。"
+        },
+        {
+          "en": "Stakeholders not knowing what they want",
+          "zh": "不知道自己要什么",
+          "why": "两边都很清楚要什么。"
+        },
+        {
+          "en": "Requirements changing during the analysis",
+          "zh": "分析到一半又变了",
+          "why": "没有说变。"
+        }
+      ],
+      "answer": 0,
+      "explain": "听得懂，但**两边不一样** → conflicting。",
+      "pages": "35",
+      "topic": "获取的 5 个难处",
+      "variants": [
+        {
+          "stem": {
+            "en": "A director adds a requirement only to give one department more power. Which problem of elicitation is this?",
+            "zh": "主任加了一条需求，只是想让一个部门更有权力。这是哪个难处？"
+          },
+          "options": [
+            {
+              "en": "Organizational and political factors",
+              "zh": "组织和政治的因素",
+              "why": "对。为了**权力**，不是为了工作。"
+            },
+            {
+              "en": "Changes in the business environment outside",
+              "zh": "外面的生意环境变了",
+              "why": "变化来自公司**里面**的人。"
+            },
+            {
+              "en": "Stakeholders who use technical words",
+              "zh": "用技术词的人",
+              "why": "没有说听不懂。"
+            },
+            {
+              "en": "A lack of time for interviews with users",
+              "zh": "没有时间访谈用户",
+              "why": "课件没有列这一条。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**power / politics** → political factors。"
+        },
+        {
+          "stem": {
+            "en": "\"We need the tray line to clear before second bell,\" says the cook. The engineer does not understand. Which problem is this?",
+            "zh": "厨师说：“第二次铃响以前，出餐口要清掉。”工程师听不懂。这是哪个难处？"
+          },
+          "options": [
+            {
+              "en": "People express needs in their own terms",
+              "zh": "用自己那一行的话说",
+              "why": "对。**行话**。"
+            },
+            {
+              "en": "Several people have conflicting requirements",
+              "zh": "几个人的需求打架",
+              "why": "只有一个人在说。"
+            },
+            {
+              "en": "New stakeholders appear during the analysis",
+              "zh": "分析到一半来了新的人",
+              "why": "没有说新的人。"
+            },
+            {
+              "en": "The stakeholder does not know what is needed",
+              "zh": "不知道自己要什么",
+              "why": "厨师知道，只是说法听不懂。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**own terms** → 行话。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "gap",
+      "note": "n03",
+      "stem": {
+        "en": "Complete the sentence: when two stakeholders want opposite things, their requirements are ______.",
+        "zh": "填空：两个利益相关者要的东西相反，他们的需求是“互相冲突的”。"
+      },
+      "answers": [
+        "conflicting",
+        "in conflict"
+      ],
+      "max": 2,
+      "explain": "**conflict** → conflicting。",
+      "pages": "35",
+      "topic": "获取的 5 个难处"
+    },
+    {
+      "id": "q07",
+      "note": "n04",
+      "stem": {
+        "en": "During discovery, engineers also look at the system that is used today. Why?",
+        "zh": "需求发现时，工程师也看现在用的系统。为什么？"
+      },
+      "options": [
+        {
+          "en": "It shows useful information about requirements",
+          "zh": "能看出和需求有关的资料",
+          "why": "对。**existing** system 也是资料来源。"
+        },
+        {
+          "en": "It must be deleted before the interviews can begin",
+          "zh": "访谈开始以前一定要删掉它",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "Its source code will be copied into the new system",
+          "zh": "把它的源代码抄进新系统",
+          "why": "没有这么说。"
+        },
+        {
+          "en": "It has no users, so nobody will be disturbed at all",
+          "zh": "它没有用户，不会打扰人",
+          "why": "现在正在用，当然有用户。"
+        }
+      ],
+      "answer": 0,
+      "explain": "收集 **required and existing systems** 的资料，再提炼。",
+      "pages": "36",
+      "topic": "需求发现"
+    },
+    {
+      "id": "q08",
+      "note": "n05",
+      "stem": {
+        "en": "Siti is asked ten questions that were written the day before. What kind of interview is this?",
+        "zh": "Siti 被问了十个前一天写好的问题。这是哪一种访谈？"
+      },
+      "options": [
+        {
+          "en": "A closed interview",
+          "zh": "封闭式访谈",
+          "why": "对。问题**事先定好**。"
+        },
+        {
+          "en": "An open interview",
+          "zh": "开放式访谈",
+          "why": "开放式没有固定的问题。"
+        },
+        {
+          "en": "An ethnographic study",
+          "zh": "人种志研究",
+          "why": "它是**看**，不是问。"
+        },
+        {
+          "en": "A requirements review",
+          "zh": "需求审查",
+          "why": "它是查写好的需求。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**pre-determined questions** → closed。",
+      "pages": "37",
+      "topic": "两种访谈",
+      "variants": [
+        {
+          "stem": {
+            "en": "What happens in an open interview?",
+            "zh": "开放式访谈会怎样？"
+          },
+          "options": [
+            {
+              "en": "Various issues are discussed freely",
+              "zh": "随意谈各种事",
+              "why": "对。没有固定的问题单。"
+            },
+            {
+              "en": "The door of the room is always kept open",
+              "zh": "房间的门一直开着",
+              "why": "open 说的是**话题**，不是门。"
+            },
+            {
+              "en": "Each answer is only yes or no",
+              "zh": "每个答案只有是或不是",
+              "why": "only 太满，那更像封闭式。"
+            },
+            {
+              "en": "The questions are fixed in advance",
+              "zh": "问题事先定好",
+              "why": "那是封闭式。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**explored** = 一起探讨。"
+        },
+        {
+          "stem": {
+            "en": "How are most interviews done in practice?",
+            "zh": "实际上，多数访谈怎么做？"
+          },
+          "options": [
+            {
+              "en": "With a mix of closed and open questions",
+              "zh": "封闭和开放的混着",
+              "why": "对。"
+            },
+            {
+              "en": "With closed questions and nothing else at all",
+              "zh": "只有封闭的，别的都没有",
+              "why": "太满了。"
+            },
+            {
+              "en": "With open questions and never a prepared one",
+              "zh": "只有开放的，从不准备",
+              "why": "never 太满。"
+            },
+            {
+              "en": "With silent observation and without questions",
+              "zh": "安静地看，不问问题",
+              "why": "那是人种志。"
+            }
+          ],
+          "answer": 0,
+          "explain": "normally **a mix**。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "Complete the sentence: an interview that follows a fixed list of questions is called a ______ interview.",
+        "zh": "填空：照着固定的问题单来做的访谈，叫“封闭式”访谈。"
+      },
+      "answers": [
+        "closed"
+      ],
+      "max": 1,
+      "explain": "**closed** ↔ open。",
+      "pages": "37",
+      "topic": "两种访谈"
+    },
+    {
+      "id": "q10",
+      "note": "n06",
+      "stem": {
+        "en": "A cook has no ideas about the new system. What should the interviewer do?",
+        "zh": "厨师对新系统没有想法。访谈的人该怎么做？"
+      },
+      "options": [
+        {
+          "en": "Suggest a requirement and ask for comments",
+          "zh": "提一条需求，请厨师说看法",
+          "why": "对。**prompt**：抛个话头。"
+        },
+        {
+          "en": "Repeat the question \"What do you want?\" ten times",
+          "zh": "把“你要什么”问十遍",
+          "why": "课件说光问这句**不好**。"
+        },
+        {
+          "en": "Write the requirements without asking anyone else",
+          "zh": "不问别人，自己写需求",
+          "why": "那就是**先入为主**。"
+        },
+        {
+          "en": "Stop the project because the cook is not helpful",
+          "zh": "厨师帮不上忙，项目停掉",
+          "why": "换个问法就好。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**springboard question、proposal、prototype**，3 样都是话头。",
+      "pages": "37–38",
+      "topic": "怎样访谈才有效",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does it mean that an interviewer is open-minded?",
+            "zh": "访谈的人“open-minded”，是什么意思？"
+          },
+          "options": [
+            {
+              "en": "They have no fixed ideas in advance",
+              "zh": "没有先认定的想法",
+              "why": "对。避免 **pre-conceived ideas**。"
+            },
+            {
+              "en": "They answer all the questions themselves",
+              "zh": "所有问题都自己答",
+              "why": "是去**听**的。"
+            },
+            {
+              "en": "They accept every requirement without checking",
+              "zh": "什么需求都收，不检查",
+              "why": "open 不等于全收。"
+            },
+            {
+              "en": "They always hold the interview in the open air",
+              "zh": "总是在户外访谈",
+              "why": "按字面联想了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**open-minded** = 心里不先下结论。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n07",
+      "stem": {
+        "en": "Why do cooks often forget to mention important facts in an interview?",
+        "zh": "访谈时，厨师为什么常常漏说重要的事？"
+      },
+      "options": [
+        {
+          "en": "The facts are too familiar to them",
+          "zh": "对厨师来说太熟了",
+          "why": "对。觉得**不用说**。"
+        },
+        {
+          "en": "The cooks do not like the interviewer",
+          "zh": "厨师不喜欢访谈的人",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "The facts are secret by law in most countries",
+          "zh": "多数国家法律规定要保密",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "The interview is always held in the evening",
+          "zh": "访谈总是在晚上",
+          "why": "always 太满，也不是原因。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**so familiar** → **hard to articulate**。",
+      "pages": "39",
+      "topic": "访谈的问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "For which purpose are interviews NOT a good technique?",
+            "zh": "访谈不适合用来做什么？"
+          },
+          "options": [
+            {
+              "en": "Understanding domain requirements",
+              "zh": "弄懂领域需求",
+              "why": "对。行话听不懂，太熟的又不说。"
+            },
+            {
+              "en": "Getting an overall understanding of the work",
+              "zh": "对工作有大概的了解",
+              "why": "这个访谈**很适合**。"
+            },
+            {
+              "en": "Learning how people might use the new system",
+              "zh": "知道大家会怎么用新系统",
+              "why": "这个也适合。"
+            },
+            {
+              "en": "Meeting the stakeholders and hearing their views",
+              "zh": "见利益相关者，听意见",
+              "why": "这正是访谈。"
+            }
+          ],
+          "answer": 0,
+          "explain": "访谈：大概了解 ✓，**domain** ✕。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n08",
+      "stem": {
+        "en": "Which technique relies on watching people at work instead of asking them?",
+        "zh": "哪种做法靠看人工作，不靠问？"
+      },
+      "options": [
+        {
+          "en": "Ethnography",
+          "zh": "人种志",
+          "why": "对。**observing**。"
+        },
+        {
+          "en": "Interviewing",
+          "zh": "访谈",
+          "why": "访谈是**问**。"
+        },
+        {
+          "en": "Prototyping",
+          "zh": "做原型",
+          "why": "它是做个样品给人试。"
+        },
+        {
+          "en": "Specification",
+          "zh": "写规格",
+          "why": "它是把需求写下来。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看 → **ethnography**；问 → interview。",
+      "pages": "40",
+      "topic": "人种志",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is ethnography useful when workers cannot describe their own jobs?",
+            "zh": "工作的人说不清自己的工作时，人种志为什么有用？"
+          },
+          "options": [
+            {
+              "en": "They do not have to explain anything",
+              "zh": "大家什么都不用解释",
+              "why": "对。自己去**看**。"
+            },
+            {
+              "en": "They receive a list of questions in advance",
+              "zh": "事先拿到问题单",
+              "why": "那是封闭式访谈。"
+            },
+            {
+              "en": "They write the requirements document alone",
+              "zh": "自己写需求文档",
+              "why": "不是工人的事。"
+            },
+            {
+              "en": "They are replaced by software developers for a week",
+              "zh": "由写程序的人代替一星期",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**do not have to explain or articulate**。"
+        },
+        {
+          "stem": {
+            "en": "What do studies of real work usually show?",
+            "zh": "研究真实的工作，通常会看到什么？"
+          },
+          "options": [
+            {
+              "en": "Work is more complex than models suggest",
+              "zh": "工作比模型说的复杂",
+              "why": "对。**richer and more complex**。"
+            },
+            {
+              "en": "Work always follows the official process exactly",
+              "zh": "工作总是完全照规定做",
+              "why": "always 太满；实际的做法常常不一样。"
+            },
+            {
+              "en": "Work can be fully described in one short sentence",
+              "zh": "工作用一句话就能说完",
+              "why": "反了。"
+            },
+            {
+              "en": "Work does not depend on other people in the office",
+              "zh": "工作和办公室其他人无关",
+              "why": "它看得到**人和组织**的因素。"
+            }
+          ],
+          "answer": 0,
+          "explain": "模型简单，真实的工作**复杂**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "gap",
+      "note": "n08",
+      "stem": {
+        "en": "Complete the sentence: spending a long time observing how people actually work is called ______.",
+        "zh": "填空：花很长时间观察大家实际怎么工作，叫“人种志”。"
+      },
+      "answers": [
+        "ethnography"
+      ],
+      "max": 1,
+      "explain": "ethno（人群）+ graphy（记录）= **ethnography**。",
+      "pages": "40",
+      "topic": "人种志"
+    },
+    {
+      "id": "q14",
+      "note": "n09",
+      "stem": {
+        "en": "What can ethnography NOT tell you?",
+        "zh": "人种志不能告诉你什么？"
+      },
+      "options": [
+        {
+          "en": "Which new features should be added",
+          "zh": "该加哪些新功能",
+          "why": "对。它只看**现在**。"
+        },
+        {
+          "en": "How people really do their daily work",
+          "zh": "大家每天实际怎么工作",
+          "why": "这正是它擅长的。"
+        },
+        {
+          "en": "How people help each other during busy hours",
+          "zh": "忙的时候怎么互相帮忙",
+          "why": "**cooperation** 看得到。"
+        },
+        {
+          "en": "How the work differs from the official process",
+          "zh": "工作和规定的过程差在哪",
+          "why": "看得到。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**existing** ✓；**new features** ✕。",
+      "pages": "42",
+      "topic": "人种志的范围"
+    },
+    {
+      "id": "q15",
+      "note": "n10",
+      "stem": {
+        "en": "What does focused ethnography combine?",
+        "zh": "聚焦人种志，把哪两样合起来？"
+      },
+      "options": [
+        {
+          "en": "Ethnography and prototyping",
+          "zh": "人种志和做原型",
+          "why": "对。"
+        },
+        {
+          "en": "Closed interviews and open interviews",
+          "zh": "封闭式和开放式访谈",
+          "why": "那是访谈的混合。"
+        },
+        {
+          "en": "Natural language and mathematics",
+          "zh": "自然语言和数学",
+          "why": "那是写需求的办法。"
+        },
+        {
+          "en": "Validation and requirements management",
+          "zh": "确认和需求管理",
+          "why": "没有这种组合。"
+        }
+      ],
+      "answer": 0,
+      "explain": "原型带出**答不出的问题** → 去看的时候就有**重点**。",
+      "pages": "43",
+      "topic": "聚焦人种志",
+      "variants": [
+        {
+          "stem": {
+            "en": "Cooks still write each order on paper because the old printer was broken ten years ago. Which weakness of ethnography does this show?",
+            "zh": "厨师还用纸抄单，因为十年前旧打印机坏了。这说明人种志的哪个弱点？"
+          },
+          "options": [
+            {
+              "en": "A practice may no longer be relevant",
+              "zh": "看到的做法可能已经没意义",
+              "why": "对。有**历史原因**，现在没用了。"
+            },
+            {
+              "en": "The observer cannot see the cooks",
+              "zh": "观察的人看不到厨师",
+              "why": "看得到，才知道用纸抄。"
+            },
+            {
+              "en": "Cooks must answer many questions",
+              "zh": "厨师要答很多问题",
+              "why": "人种志不用答。"
+            },
+            {
+              "en": "The prototype has far too many screens",
+              "zh": "原型的画面实在太多",
+              "why": "没有说原型。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**historical basis … no longer relevant**。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n11",
+      "stem": {
+        "en": "In the figure, what happens directly after the first ethnographic analysis?",
+        "zh": "图里，第一次人种志分析之后，紧接着是什么？"
+      },
+      "options": [
+        {
+          "en": "Debriefing meetings",
+          "zh": "汇报会",
+          "why": "对。说**看到了什么**。"
+        },
+        {
+          "en": "Prototype evaluation",
+          "zh": "评估原型",
+          "why": "它是最后。"
+        },
+        {
+          "en": "Focused ethnography",
+          "zh": "聚焦人种志",
+          "why": "先开会，才知道要看什么。"
+        },
+        {
+          "en": "Generic system development",
+          "zh": "做一般的系统",
+          "why": "它是下面另一条线的开头。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看 → **开会** → 聚焦地看 → 评估。",
+      "pages": "41",
+      "topic": "人种志加原型的图"
+    },
+    {
+      "id": "q17",
+      "note": "n12",
+      "stem": {
+        "en": "Why can stakeholders easily comment on a story about how a system is used?",
+        "zh": "讲系统怎么用的故事，利益相关者为什么容易提意见？"
+      },
+      "options": [
+        {
+          "en": "It is based on a practical situation",
+          "zh": "它来自真实的情况",
+          "why": "对。能**对上自己**的经历。"
+        },
+        {
+          "en": "It contains the complete source code",
+          "zh": "里面有完整的源代码",
+          "why": "故事里没有代码。"
+        },
+        {
+          "en": "It is written in a mathematical notation",
+          "zh": "用数学符号写的",
+          "why": "那样反而看不懂。"
+        },
+        {
+          "en": "It describes every possible error in detail",
+          "zh": "很细地写每一种错误",
+          "why": "every 太满，故事只讲一件事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**real-life、practical** → 看得懂 → 能提意见。",
+      "pages": "44",
+      "topic": "故事和场景"
+    },
+    {
+      "id": "q18",
+      "note": "n13",
+      "stem": {
+        "en": "\"If the network is down, the student sees the message 'Try again later'.\" Which part of a scenario is this?",
+        "zh": "“网络断了，学生会看到‘请稍后再试’。”这是场景的哪一部分？"
+      },
+      "options": [
+        {
+          "en": "What can go wrong",
+          "zh": "可能出什么错",
+          "why": "对。写**出错**时怎么办。"
+        },
+        {
+          "en": "The normal flow of events",
+          "zh": "正常怎么走",
+          "why": "正常时网络没断。"
+        },
+        {
+          "en": "The starting situation",
+          "zh": "开头的情况",
+          "why": "它说的是中间出事。"
+        },
+        {
+          "en": "The state at the finish",
+          "zh": "结束时的状态",
+          "why": "还没结束。"
+        }
+      ],
+      "answer": 0,
+      "explain": "5 样：开头、正常、**出错**、同时、结尾。",
+      "pages": "46",
+      "topic": "场景的 5 样",
+      "variants": [
+        {
+          "stem": {
+            "en": "\"The student has logged in and has money on the card.\" Which part of a scenario is this?",
+            "zh": "“学生已经登录，卡里有钱。”这是场景的哪一部分？"
+          },
+          "options": [
+            {
+              "en": "The starting situation",
+              "zh": "开头的情况",
+              "why": "对。开始以前就成立。"
+            },
+            {
+              "en": "Other concurrent activities",
+              "zh": "同时进行的事",
+              "why": "它说的不是“同时”。"
+            },
+            {
+              "en": "What can go wrong in the task",
+              "zh": "可能出什么错",
+              "why": "没有出错。"
+            },
+            {
+              "en": "The normal flow of the events",
+              "zh": "正常怎么走",
+              "why": "还没开始走。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**以前**就成立 → starting situation。"
+        },
+        {
+          "stem": {
+            "en": "How is a scenario different from a simple user story?",
+            "zh": "场景和简单的用户故事差在哪？"
+          },
+          "options": [
+            {
+              "en": "A scenario is more structured",
+              "zh": "场景更有结构",
+              "why": "对。有固定的 **5 样**。"
+            },
+            {
+              "en": "A scenario is always shorter",
+              "zh": "场景总是比较短",
+              "why": "反了，场景更长。"
+            },
+            {
+              "en": "A scenario contains only pictures",
+              "zh": "场景只有图",
+              "why": "only 太满，场景是文字。"
+            },
+            {
+              "en": "A scenario is written by a computer",
+              "zh": "场景由电脑写",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "scenario = **structured** user story。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n15",
+      "stem": {
+        "en": "Raj has collected many requirements and now writes them in a document. What is this process?",
+        "zh": "Raj 收集了很多需求，现在写进文档。这个过程叫什么？"
+      },
+      "options": [
+        {
+          "en": "Requirements specification",
+          "zh": "需求规格说明",
+          "why": "对。**writing down**。"
+        },
+        {
+          "en": "Requirements elicitation",
+          "zh": "需求获取",
+          "why": "它是**问出来**，已经做完了。"
+        },
+        {
+          "en": "Requirements validation",
+          "zh": "需求确认",
+          "why": "它是写好以后再查。"
+        },
+        {
+          "en": "Requirements evolution",
+          "zh": "需求演化",
+          "why": "它说的是以后慢慢变。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**write down** → specification。",
+      "pages": "50",
+      "topic": "写需求规格",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who must be able to understand the user requirements?",
+            "zh": "谁一定要看得懂用户需求？"
+          },
+          "options": [
+            {
+              "en": "Customers without technical knowledge",
+              "zh": "不懂技术的客户",
+              "why": "对。"
+            },
+            {
+              "en": "Only developers with ten years of experience",
+              "zh": "只有十年经验的开发者",
+              "why": "only 太满；用户需求写给客户。"
+            },
+            {
+              "en": "The compiler that builds the final program",
+              "zh": "编译最后程序的编译器",
+              "why": "需求不是代码。"
+            },
+            {
+              "en": "Nobody, because they are kept secret",
+              "zh": "没有人，因为要保密",
+              "why": "当然要给人看。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**no technical background** 也要懂。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n16",
+      "stem": {
+        "en": "Which notation uses a standard form where each field describes one aspect of the requirement?",
+        "zh": "哪种写法用标准表格，每一格写需求的一个方面？"
+      },
+      "options": [
+        {
+          "en": "Structured natural language",
+          "zh": "结构化自然语言",
+          "why": "对。**form / template**。"
+        },
+        {
+          "en": "Graphical notation such as the UML",
+          "zh": "图形，比如 UML",
+          "why": "它是画图。"
+        },
+        {
+          "en": "Mathematical specification",
+          "zh": "数学规格",
+          "why": "它用数学符号。"
+        },
+        {
+          "en": "Free natural language with stories",
+          "zh": "自由的自然语言和故事",
+          "why": "没有固定的格子。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**template + field** → structured natural language。",
+      "pages": "51",
+      "topic": "5 种写法",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why do customers often refuse a mathematical specification as a contract?",
+            "zh": "客户为什么常常不肯拿数学规格当合同？"
+          },
+          "options": [
+            {
+              "en": "They cannot check what it says",
+              "zh": "看不懂，没法检查",
+              "why": "对。"
+            },
+            {
+              "en": "It is more ambiguous than normal English",
+              "zh": "它比普通英文更有歧义",
+              "why": "反了，它歧义**最少**。"
+            },
+            {
+              "en": "It can only describe the colour of screens",
+              "zh": "它只能写画面的颜色",
+              "why": "only 太满，没有这回事。"
+            },
+            {
+              "en": "It is too short to be printed on paper",
+              "zh": "太短，印不出来",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "没歧义，但**看不懂**。"
+        },
+        {
+          "stem": {
+            "en": "Which one is NOT a way of writing a system requirements specification?",
+            "zh": "哪一个不是写系统需求规格的办法？"
+          },
+          "options": [
+            {
+              "en": "Python source code",
+              "zh": "Python 源代码",
+              "why": "对。代码是**做出来**的，不是需求。"
+            },
+            {
+              "en": "Numbered sentences in plain English",
+              "zh": "编了号的简单英文句子",
+              "why": "自然语言，是第 1 种。"
+            },
+            {
+              "en": "UML use case diagrams",
+              "zh": "UML 用例图",
+              "why": "图形，是第 4 种。"
+            },
+            {
+              "en": "A form with an input field",
+              "zh": "有“输入”这一格的表",
+              "why": "结构化自然语言，是第 2 种。"
+            }
+          ],
+          "answer": 0,
+          "explain": "5 种里没有**源代码**。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n17",
+      "stem": {
+        "en": "In principle, what is the difference between requirements and design?",
+        "zh": "原则上，需求和设计差在哪？"
+      },
+      "options": [
+        {
+          "en": "Requirements say what, design says how",
+          "zh": "需求说做什么，设计说怎么做",
+          "why": "对。"
+        },
+        {
+          "en": "Requirements say how, design says what",
+          "zh": "需求说怎么做，设计说做什么",
+          "why": "正好反了。"
+        },
+        {
+          "en": "Requirements are drawings, design is only text",
+          "zh": "需求是图，设计只有文字",
+          "why": "两边都可以有图有字。"
+        },
+        {
+          "en": "Requirements come from developers, design from users",
+          "zh": "需求来自开发者，设计来自用户",
+          "why": "也反了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**what** ↔ **how**。实际上两个**分不开**。",
+      "pages": "52",
+      "topic": "需求和设计",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why are requirements and design inseparable in practice?",
+            "zh": "实际上，需求和设计为什么分不开？"
+          },
+          "options": [
+            {
+              "en": "A design may be needed to structure requirements",
+              "zh": "可能要先有设计，才整理得了需求",
+              "why": "对。先画出**架构**。"
+            },
+            {
+              "en": "The same person must always write both of them on one day",
+              "zh": "同一个人一定要在同一天写完两份",
+              "why": "always 太满，没有这回事。"
+            },
+            {
+              "en": "The law says they have to be in the same single document",
+              "zh": "法律规定要写在同一份文档里",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "Customers want to write the design before the requirements",
+              "zh": "客户想先写设计，再写需求",
+              "why": "客户不写设计。"
+            }
+          ],
+          "answer": 0,
+          "explain": "架构整理需求；别的系统、法规也会带来**设计上的需求**。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "note": "n18",
+      "stem": {
+        "en": "Natural language is called \"universal\". What does this mean here?",
+        "zh": "说自然语言是“universal”，在这里是什么意思？"
+      },
+      "options": [
+        {
+          "en": "Both users and customers can read it",
+          "zh": "用户和客户都看得懂",
+          "why": "对。"
+        },
+        {
+          "en": "It is used in space research",
+          "zh": "用在太空研究",
+          "why": "universe 是宇宙，按字面联想了。"
+        },
+        {
+          "en": "It is exact and never ambiguous",
+          "zh": "很准确，从不歧义",
+          "why": "never 太满；**不够准**正是它的弱点。"
+        },
+        {
+          "en": "It is limited to people in one company",
+          "zh": "只限一家公司的人用",
+          "why": "反了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**expressive、intuitive、universal**。",
+      "pages": "53",
+      "topic": "为什么用自然语言"
+    },
+    {
+      "id": "q23",
+      "note": "n19",
+      "stem": {
+        "en": "\"The system shall print a receipt. The system should print it in colour.\" What do these sentences mean?",
+        "zh": "“系统 shall 印收据。系统 should 用彩色印。”是什么意思？"
+      },
+      "options": [
+        {
+          "en": "The receipt is mandatory, colour is desirable",
+          "zh": "收据一定要，彩色最好有",
+          "why": "对。**shall** = 一定，**should** = 最好。"
+        },
+        {
+          "en": "Colour is mandatory, but the receipt is desirable",
+          "zh": "彩色一定要，收据最好有",
+          "why": "正好反了。"
+        },
+        {
+          "en": "Both the receipt and the colour are mandatory here",
+          "zh": "收据和彩色都一定要",
+          "why": "should 不是一定。"
+        },
+        {
+          "en": "Neither of them is important for the canteen staff",
+          "zh": "两样对职员都不重要",
+          "why": "shall 就是一定要。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**shall** → mandatory；**should** → desirable。",
+      "pages": "54",
+      "topic": "写需求的建议",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why should a requirement include a rationale?",
+            "zh": "一条需求为什么要写理由（rationale）？"
+          },
+          "options": [
+            {
+              "en": "To explain why it is necessary",
+              "zh": "说明为什么要有它",
+              "why": "对。以后要改，才知道能不能动。"
+            },
+            {
+              "en": "To make the document look longer",
+              "zh": "让文档看起来长一点",
+              "why": "不是目的。"
+            },
+            {
+              "en": "To show the name of the programmer",
+              "zh": "写出程序员的名字",
+              "why": "理由不是名字。"
+            },
+            {
+              "en": "To replace the text of the requirement",
+              "zh": "代替需求的内容",
+              "why": "理由是**加上去**的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**rationale** = 理由。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "note": "n20",
+      "stem": {
+        "en": "\"The system shall show the menu, take payments and send weekly reports.\" Which problem does this sentence have?",
+        "zh": "“系统要显示菜单、收款，还要每周发报告。”这句话有什么毛病？"
+      },
+      "options": [
+        {
+          "en": "Requirements amalgamation",
+          "zh": "几条挤成一条",
+          "why": "对。**三条**写进一句。"
+        },
+        {
+          "en": "Requirements confusion",
+          "zh": "种类混在一起",
+          "why": "三条**都是功能**，没有混到非功能的。"
+        },
+        {
+          "en": "A lack of rationale",
+          "zh": "没有理由",
+          "why": "课件列的 3 个毛病里没有它。"
+        },
+        {
+          "en": "Requirements discovery",
+          "zh": "需求发现",
+          "why": "它是一个活动，不是毛病。"
+        }
+      ],
+      "answer": 0,
+      "explain": "数一数有**几条**：三条 → amalgamation。",
+      "trap": "confusion 看**种类**，amalgamation 看**条数**。",
+      "pages": "55",
+      "topic": "自然语言的 3 个毛病",
+      "variants": [
+        {
+          "stem": {
+            "en": "One paragraph mixes what the system does with how fast it must be, and readers cannot separate them. Which problem is this?",
+            "zh": "一段话把系统做什么和要多快混在一起，读的人分不开。这是哪个毛病？"
+          },
+          "options": [
+            {
+              "en": "Requirements confusion",
+              "zh": "种类混在一起",
+              "why": "对。**功能**和**非功能**混了。"
+            },
+            {
+              "en": "Requirements amalgamation",
+              "zh": "几条挤成一条",
+              "why": "很像；但题目说的是**两种**需求分不开。"
+            },
+            {
+              "en": "Requirements negotiation",
+              "zh": "谈需求",
+              "why": "它是解决冲突的活动。"
+            },
+            {
+              "en": "Requirements abstraction",
+              "zh": "需求的抽象",
+              "why": "它说的是写得粗还是细。"
+            }
+          ],
+          "answer": 0,
+          "explain": "做什么 + 多快 = 功能 + 非功能 → **confusion**。"
+        },
+        {
+          "stem": {
+            "en": "What does \"lack of clarity\" mean for natural language requirements?",
+            "zh": "自然语言需求的“lack of clarity”是什么意思？"
+          },
+          "options": [
+            {
+              "en": "Precise text becomes hard to read",
+              "zh": "写得准，就变得难读",
+              "why": "对。"
+            },
+            {
+              "en": "The document has no page numbers",
+              "zh": "文档没有页码",
+              "why": "不是这个意思。"
+            },
+            {
+              "en": "Several requirements are in one sentence",
+              "zh": "几条需求在同一句里",
+              "why": "那是 amalgamation。"
+            },
+            {
+              "en": "Customers write the requirements in a hurry",
+              "zh": "客户写得很赶",
+              "why": "没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**clarity** = 清楚。准和好读，很难两样都有。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "gap",
+      "note": "n20",
+      "stem": {
+        "en": "Complete the sentence: when several different requirements are written as one, this is called requirements ______.",
+        "zh": "填空：几条不同的需求写成一条，叫需求“挤成一条”。"
+      },
+      "answers": [
+        "amalgamation"
+      ],
+      "max": 1,
+      "explain": "**amalgamate** = 合并。",
+      "pages": "55",
+      "topic": "自然语言的 3 个毛病"
+    },
+    {
+      "id": "q26",
+      "note": "n21",
+      "stem": {
+        "en": "For which system does a structured specification work best?",
+        "zh": "结构化规格最适合写哪种系统的需求？"
+      },
+      "options": [
+        {
+          "en": "The control system in a lift",
+          "zh": "电梯里的控制系统",
+          "why": "对。**embedded control system**。"
+        },
+        {
+          "en": "A business system with changing rules",
+          "zh": "规则常变的业务系统",
+          "why": "课件说写这种有时太**死板**。"
+        },
+        {
+          "en": "A collection of short user stories",
+          "zh": "一堆短的用户故事",
+          "why": "那是敏捷的写法。"
+        },
+        {
+          "en": "A web page with photos of the food",
+          "zh": "放食物照片的网页",
+          "why": "不是控制系统。"
+        }
+      ],
+      "answer": 0,
+      "explain": "控制系统 ✓；业务系统 → **too rigid**。",
+      "pages": "57",
+      "topic": "结构化的规格"
+    },
+    {
+      "id": "q27",
+      "note": "n22",
+      "stem": {
+        "en": "In a form-based specification, what is written in the field \"Source\"?",
+        "zh": "表格式的规格里，“Source”那一格写什么？"
+      },
+      "options": [
+        {
+          "en": "Where the inputs come from",
+          "zh": "输入从哪来",
+          "why": "对。例如“从学生卡读到”。"
+        },
+        {
+          "en": "Where the outputs go to",
+          "zh": "输出到哪去",
+          "why": "那是 **Destination**。"
+        },
+        {
+          "en": "The source code of the function",
+          "zh": "这个功能的源代码",
+          "why": "看到 source 就联想到代码了。"
+        },
+        {
+          "en": "The person who wrote the form",
+          "zh": "填表的人",
+          "why": "不是。"
+        }
+      ],
+      "answer": 0,
+      "explain": "input ← **source**；output → **destination**。",
+      "pages": "58–60",
+      "topic": "表格式的规格",
+      "variants": [
+        {
+          "stem": {
+            "en": "A function takes the price and the student's balance and gives a new balance. What is the OUTPUT in the form?",
+            "zh": "一个功能拿到价钱和学生的余额，给出新的余额。表里的“输出”是什么？"
+          },
+          "options": [
+            {
+              "en": "The new balance",
+              "zh": "新的余额",
+              "why": "对。**出去**的东西。"
+            },
+            {
+              "en": "The price of the food",
+              "zh": "食物的价钱",
+              "why": "它是**输入**。"
+            },
+            {
+              "en": "The student's old balance",
+              "zh": "学生原来的余额",
+              "why": "它也是输入。"
+            },
+            {
+              "en": "The card reader in the canteen",
+              "zh": "食堂的读卡机",
+              "why": "它是**来源**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "先分：进来的、出去的，再看从哪来、到哪去。"
+        },
+        {
+          "stem": {
+            "en": "What does a pre-condition in the form describe?",
+            "zh": "表里的前置条件（pre-condition）写什么？"
+          },
+          "options": [
+            {
+              "en": "What must be true before the function runs",
+              "zh": "功能执行以前，一定要成立的事",
+              "why": "对。例如“余额大于零”。"
+            },
+            {
+              "en": "What is true after the function has finished",
+              "zh": "功能做完以后成立的事",
+              "why": "那是 **post-condition**。"
+            },
+            {
+              "en": "Which other functions are changed by accident",
+              "zh": "不小心改到哪些别的功能",
+              "why": "那是 **side effects**。"
+            },
+            {
+              "en": "How long the programmer needed for the function",
+              "zh": "程序员花了多久",
+              "why": "不在表里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**pre** = 以前，**post** = 以后。"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "note": "n23",
+      "stem": {
+        "en": "The price depends on four different cases. Which way of writing is the most useful?",
+        "zh": "价钱要看四种不同的情况。哪种写法最好用？"
+      },
+      "options": [
+        {
+          "en": "A table of conditions and actions",
+          "zh": "条件和动作的表",
+          "why": "对。**tabular**。"
+        },
+        {
+          "en": "One long sentence with all four cases",
+          "zh": "把四种情况写成一个长句",
+          "why": "会很难读。"
+        },
+        {
+          "en": "A story about one happy student",
+          "zh": "讲一个开心学生的故事",
+          "why": "故事只讲一种情况。"
+        },
+        {
+          "en": "A list of the stakeholders' names",
+          "zh": "利益相关者的名单",
+          "why": "和计算无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**alternative courses of action** → tabular。",
+      "pages": "61–62",
+      "topic": "用表格写规格"
+    }
+  ]
+}
