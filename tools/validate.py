@@ -323,6 +323,10 @@ def main():
     print(f"{'课程':<10}{'章':<8}{'讲解':>6}{'词':>6}{'题':>6}")
     for c in courses:
         need_text(f"courses.json {c.get('id')}", c, "code", "zh")
+        have = {str(ch.get("id", "")).split("-")[0] for ch in c.get("chapters", [])}
+        for x in c.get("only", []):
+            if x not in have:
+                err(f"courses.json {c.get('id')}", f"only 里的 {x} 没有这一章")
         chapters = c.get("chapters", [])
         unique_ids(f"courses.json {c.get('id')} chapters", chapters)
         longest, zh_seen, points = [], {}, {}

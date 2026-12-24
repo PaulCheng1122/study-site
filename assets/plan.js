@@ -19,8 +19,12 @@ const started = p => !!store.point(p.key);
 const isDue = p => store.point(p.key)?.due <= store.today();
 export const kept = p => !!store.point(p.key)?.keep; // 隔了一天以上，最近一次还是有把握地答对
 
-export const due = c => c.points.filter(isDue);
-export const dueTomorrow = c => c.points.filter(p => store.point(p.key)?.due === store.today() + 1);
+// 首页和这一轮从哪些点里挑。目录里给这门课写了 only（比如 ["ch07", "ch08"]），就只从这几章挑；没写就是全部。
+// 别的章学过的点照样记着哪天到期，只是先不出；去掉 only 就回来了。
+const inRound = c => (c.only ? c.points.filter(p => c.only.includes(p.group)) : c.points);
+
+export const due = c => inRound(c).filter(isDue);
+export const dueTomorrow = c => inRound(c).filter(p => store.point(p.key)?.due === store.today() + 1);
 export const mustOf = c => c.points.filter(p => p.level === 'must');
 
 // 下面几个新的点。先把必会过完，再应会，再有空再看。
@@ -28,7 +32,7 @@ export const mustOf = c => c.points.filter(p => p.level === 'must');
 export function fresh(c, n = NEW) {
   const out = [];
   for (const level of Object.keys(LEVEL)) {
-    const pool = c.points.filter(p => p.level === level);
+    const pool = inRound(c).filter(p => p.level === level);
     const left = new Map(); // group → 还没学的点，按课件顺序
     for (const p of pool) if (!started(p)) left.set(p.group, [...(left.get(p.group) || []), p]);
     const share = g => { const all = pool.filter(p => p.group === g); return all.filter(started).length / all.length; };
@@ -70,7 +74,7 @@ export function build(c, only) {
   if (news.length) {
     const near = p => (news.some(n => n.ch === p.ch) ? 0 : news.some(n => n.group === p.group) ? 1 : 2);
     const last = p => Math.max(0, ...Object.values(store.point(p.key).seen));
-    const alike = c.points.filter(p => started(p) && !old.includes(p)).sort((a, b) => near(a) - near(b) || last(a) - last(b));
+    const alike = inRound(c).filter(p => started(p) && !old.includes(p)).sort((a, b) => near(a) - near(b) || last(a) - last(b));
     mix.push(...alike.slice(0, Math.min(MIX_OLD, MIX - mix.length)).map(p => step('mix', p, pickForm(p))));
   }
   steps.push(...shuffle(mix));

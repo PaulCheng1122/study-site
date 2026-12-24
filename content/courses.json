@@ -46,6 +46,7 @@
       "zh": "软件工程",
       "en": "Foundations of Software Engineering",
       "exam": "Test 有选择题；期末全是简答题和大题",
+      "only": ["ch07", "ch08", "ch09", "ch10", "ch11", "ch12"],
       "groups": [
         {
           "name": "第 1 章",
