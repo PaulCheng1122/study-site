@@ -122,6 +122,14 @@
           "scenes": true
         },
         {
+          "id": "ch02-2",
+          "label": "第 2 章 ②",
+          "en": "Software Processes: Coping with Change and Process Improvement",
+          "zh": "变化从哪来、原型、增量交付、过程改进、成熟度 5 级",
+          "source": "Lecture 2，第 33–58 页",
+          "scenes": true
+        },
+        {
           "id": "ch07-1",
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",

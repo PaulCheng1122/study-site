@@ -2078,7 +2078,8 @@
       "forms": [
         "logs in",
         "logged in",
-        "logging in"
+        "logging in",
+        "login"
       ],
       "zh": "登录"
     },

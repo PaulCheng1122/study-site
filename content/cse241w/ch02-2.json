@@ -1,0 +1,3092 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "变化从 3 个地方来",
+      "en": "coping with change",
+      "pages": "33–34",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "变化从哪 3 个地方来？",
+        "zh": "**业务的变化**、**新技术**、**平台的变化**。",
+        "keys": [
+          {
+            "zh": "业务的（变化）",
+            "en": "business",
+            "alt": [
+              "business changes"
+            ]
+          },
+          {
+            "zh": "平台",
+            "en": "platform",
+            "alt": [
+              "platforms",
+              "changing platforms"
+            ]
+          }
+        ]
+      },
+      "gist": "大项目**一定会变**。变化来自：**业务**、**新技术**、**平台**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Business changes",
+              "name": "业务的变化",
+              "zh": "公司的做法变了，就有**新的需求**、改过的需求。",
+              "en": "They lead to **new and changed** system **requirements**."
+            },
+            {
+              "term": "New technologies",
+              "name": "新技术",
+              "zh": "有了新技术，就能把系统**做得更好**。",
+              "en": "They open up **new possibilities** for a better implementation."
+            },
+            {
+              "term": "Changing platforms",
+              "name": "平台的变化",
+              "zh": "手机、操作系统换了，应用也得**跟着改**。",
+              "en": "The application must **change with the platform**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**inevitable** = 躲不掉的。说“计划得好就不会变”是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "改一次，要花两份钱",
+      "en": "the costs of change",
+      "pages": "34",
+      "level": "should",
+      "gist": "改动的成本 = **返工** + **做新功能**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**返工**：做过的事再做一遍，比如**重新分析需求**。",
+              "en": "**Rework**: doing finished work again, such as **re-analysing requirements**."
+            },
+            {
+              "zh": "再加上：把**新功能**做出来。",
+              "en": "Plus the cost of **implementing the new functionality**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "食堂要加“送餐”。返工：需求和设计要重看一遍。新功能：写送餐那部分代码。"
+        },
+        {
+          "type": "trap",
+          "text": "只算写新代码的钱是**不够的**，返工常被忘掉。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "少返工的 2 个办法",
+      "en": "change anticipation and change tolerance",
+      "pages": "35",
+      "level": "must",
+      "basis": "对照 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "减少返工的 2 个办法是哪 2 个？",
+        "zh": "**预料变化**（提前想到）和**容纳变化**（改起来便宜）。",
+        "keys": [
+          {
+            "zh": "提前想到",
+            "en": "anticipation",
+            "alt": [
+              "change anticipation"
+            ]
+          },
+          {
+            "zh": "改起来便宜",
+            "en": "tolerance",
+            "alt": [
+              "change tolerance"
+            ]
+          }
+        ]
+      },
+      "gist": "一个是**提前料到**，一个是**改起来便宜**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Change anticipation",
+              "name": "预料变化",
+              "zh": "在大返工**之前**，先想到可能会怎么变。比如先做个**原型**给客户看。",
+              "en": "Activities that **foresee possible changes before** much rework is needed, for example a **prototype**."
+            },
+            {
+              "term": "Change tolerance",
+              "name": "容纳变化",
+              "zh": "把过程设计成**改起来便宜**，通常就是**增量开发**。",
+              "en": "The process is designed so that changes come at a **low cost**, normally with **incremental development**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要改的东西，放进**还没做的那一块**里。",
+              "en": "The change goes into an increment that is **not yet developed**."
+            },
+            {
+              "zh": "放不进去，也只要改**一小块**。",
+              "en": "If that is impossible, only **a single increment** has to be altered."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**anticipation** 是“变之前先想到”，**tolerance** 是“变了也不怕”。看时间：之前 / 之后。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "原型和增量交付，各配哪一个",
+      "en": "prototyping and incremental delivery",
+      "pages": "36",
+      "level": "must",
+      "basis": "对照 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "系统原型支持哪一种？增量交付支持哪两种？",
+        "zh": "原型支持**预料变化**；增量交付支持**避免变化**和**容纳变化**。",
+        "keys": [
+          {
+            "zh": "快速先做一个来试",
+            "en": "prototyping",
+            "alt": [
+              "system prototyping",
+              "prototype"
+            ]
+          },
+          {
+            "zh": "避免（名词）",
+            "en": "avoidance",
+            "alt": [
+              "change avoidance"
+            ]
+          }
+        ]
+      },
+      "gist": "**原型**配“预料”；**增量交付**配“**避免**”和“**容纳**”。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "做法",
+            "支持哪一种"
+          ],
+          "rows": [
+            [
+              {
+                "en": "system prototyping",
+                "zh": "先快做一个，核对需求"
+              },
+              {
+                "en": "change anticipation",
+                "zh": "预料变化"
+              }
+            ],
+            [
+              {
+                "en": "incremental delivery",
+                "zh": "一块块交，客户边用边说"
+              },
+              {
+                "en": "change avoidance + change tolerance",
+                "zh": "避免变化 + 容纳变化"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "原型查两样：客户的**需求**，还有设计**行不行得通**。",
+              "en": "A prototype checks the **requirements** and the **feasibility** of design decisions."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目说“**快速**做出系统的一部分，核对需求” → **prototyping**，不是增量交付。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "原型：先做一个来试",
+      "en": "software prototyping",
+      "pages": "37",
+      "level": "should",
+      "gist": "原型是系统的**最初版本**，拿来**演示想法、试设计**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Prototype",
+          "zh": "系统的最初版本，用来看看想法行不行。",
+          "en": "An **initial version** of a system that lets people see **concepts** and **try out design options**."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "In requirements engineering",
+              "name": "需求工程里",
+              "zh": "帮忙**问出**需求、**核对**需求。",
+              "en": "It helps with requirements **elicitation and validation**."
+            },
+            {
+              "term": "In design",
+              "name": "设计里",
+              "zh": "试几种做法，做出**界面设计**。",
+              "en": "The team can **explore options** before it chooses the **UI design**."
+            },
+            {
+              "term": "In testing",
+              "name": "测试里",
+              "zh": "和真的系统**一起跑、比结果**。",
+              "en": "It is used to run **back-to-back tests**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**back-to-back test**：同样的输入，原型和系统各跑一次，看结果**一不一样**。不是“背对背坐着测”。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "原型的 5 个好处",
+      "en": "benefits of prototyping",
+      "pages": "38",
+      "level": "should",
+      "gist": "**更好用**、**更合需要**、**设计好**、**好维护**、**省力气**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "更好用。",
+              "en": "Better **usability**."
+            },
+            {
+              "zh": "更**贴近**用户真正的需要。",
+              "en": "It **matches** the users' **real needs** more closely."
+            },
+            {
+              "zh": "**设计质量**更好。",
+              "en": "Better **design quality**."
+            },
+            {
+              "zh": "更**好维护**。",
+              "en": "Better **maintainability**."
+            },
+            {
+              "zh": "开发**省力气**。",
+              "en": "Less **development effort**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "最后一条是 **reduced** development effort：力气**变少**。先做原型看着多一步，其实省了返工。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "做原型的 4 步",
+      "en": "the process of prototype development",
+      "pages": "39",
+      "level": "should",
+      "gist": "**定目的** → **定做哪些** → **做出来** → **评价**。每步出一样东西。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "做什么",
+            "出什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "establish prototype objectives",
+                "zh": "定原型的目的"
+              },
+              {
+                "en": "prototyping plan",
+                "zh": "原型计划"
+              }
+            ],
+            [
+              {
+                "en": "define prototype functionality",
+                "zh": "定要有哪些功能"
+              },
+              {
+                "en": "outline definition",
+                "zh": "大概的定义"
+              }
+            ],
+            [
+              {
+                "en": "develop prototype",
+                "zh": "把原型做出来"
+              },
+              {
+                "en": "executable prototype",
+                "zh": "能跑的原型"
+              }
+            ],
+            [
+              {
+                "en": "evaluate prototype",
+                "zh": "评价原型"
+              },
+              {
+                "en": "evaluation report",
+                "zh": "评价报告"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第一步是**定目的**，不是动手做。目的没定，客户会以为这就是真的系统。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "原型里可以省掉什么",
+      "en": "what to leave out of a prototype",
+      "pages": "40",
+      "level": "should",
+      "gist": "只做**不清楚的**部分；**查错、可靠、安全**可以先不做。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "重点放在**大家还没弄懂**的地方。",
+              "en": "Focus on the areas that are **not well understood**."
+            },
+            {
+              "zh": "**查错和恢复**可以不做。",
+              "en": "**Error checking and recovery** may be left out."
+            },
+            {
+              "zh": "先管**功能**，不管可靠、安全这类**非功能**的要求。",
+              "en": "Focus on **functional** requirements, not on **non-functional** ones such as **reliability and security**."
+            },
+            {
+              "zh": "用能**快速做原型**的语言或工具。",
+              "en": "Use **rapid prototyping** languages or tools."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "最熟的功能**不用**放进原型：已经清楚的，试了也学不到东西。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "原型用完要扔",
+      "en": "throw-away prototypes",
+      "pages": "41",
+      "level": "should",
+      "gist": "原型**不能直接**当正式系统，有 **4 个**原因。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "调不到**非功能要求**那么好（快、安全）。",
+              "en": "It may be **impossible to tune** it to meet **non-functional** requirements."
+            },
+            {
+              "zh": "通常**没有文档**。",
+              "en": "It is normally **undocumented**."
+            },
+            {
+              "zh": "改得太快，**结构已经坏了**。",
+              "en": "Rapid change has **degraded** its **structure**."
+            },
+            {
+              "zh": "多半不合公司的**质量标准**。",
+              "en": "It probably does not reach the usual **quality standards**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Siti 看了原型说：“很好，下周就用它吧！”Raj 要说不行：它不查错，没有文档，人一多就慢。"
+        },
+        {
+          "type": "trap",
+          "text": "说“客户喜欢这个原型，直接交给他用”就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "增量交付：分几次交",
+      "en": "incremental delivery",
+      "pages": "42",
+      "level": "should",
+      "gist": "把系统**分成几块**交，**最重要的先交**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "不是一次全交，每一块都有**一部分功能**。",
+              "en": "Instead of one delivery, **each increment** delivers **part of the functionality**."
+            },
+            {
+              "zh": "需求**排先后**，最优先的放进**早**的块。",
+              "en": "Requirements are **prioritised**, and the **highest priority** ones go into **early** increments."
+            },
+            {
+              "zh": "一块**开工以后**，它的需求就**冻结**；后面的块还能改。",
+              "en": "Once work on an increment **starts**, its requirements are **frozen**; **later** ones can still change."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**冻结**的只是**正在做的那一块**，不是全部需求。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "增量开发 和 增量交付",
+      "en": "incremental development vs incremental delivery",
+      "pages": "43",
+      "level": "must",
+      "basis": "对照 · 整页对照",
+      "recall": {
+        "ask": "增量开发和增量交付，差在哪？",
+        "zh": "开发是由**客户代表**评价；交付是**部署**给最终用户真的用。",
+        "keys": [
+          {
+            "zh": "代表",
+            "en": "proxy"
+          },
+          {
+            "zh": "装给用户用（动词）",
+            "en": "deploy"
+          }
+        ]
+      },
+      "gist": "差在**给谁用**：开发是**团队里评价**，交付是**真的装给用户用**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "增量开发",
+            "增量交付"
+          ],
+          "rows": [
+            [
+              {
+                "en": "evaluate each increment",
+                "zh": "做一块，评价一块"
+              },
+              {
+                "en": "deploy it for end-users",
+                "zh": "装给最终用户用"
+              }
+            ],
+            [
+              {
+                "en": "by a user or customer proxy",
+                "zh": "由客户代表来看"
+              },
+              {
+                "en": "real, practical use",
+                "zh": "真的在用，更真实"
+              }
+            ],
+            [
+              {
+                "en": "normal in agile methods",
+                "zh": "敏捷常用"
+              },
+              {
+                "en": "hard for replacement systems",
+                "zh": "要换掉旧系统时很难"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "为什么换旧系统时难？新的一块功能**比旧系统少**，用户不肯换。**proxy** 是“代表”，不是用户本人。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "增量交付的图",
+      "en": "the incremental delivery process",
+      "pages": "44",
+      "level": "should",
+      "gist": "**先定大概** → **分块** → **定架构** → 然后**一块块循环**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Define outline requirements",
+              "zh": "定大概的需求"
+            },
+            {
+              "en": "Assign requirements to increments",
+              "zh": "把需求分给各块"
+            },
+            {
+              "en": "Design system architecture",
+              "zh": "定系统架构"
+            },
+            {
+              "en": "Develop and validate an increment",
+              "zh": "做一块，查一块"
+            },
+            {
+              "en": "Integrate, then validate the system",
+              "zh": "合进去，查整个系统"
+            },
+            {
+              "en": "Deploy the increment",
+              "zh": "部署这一块"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "部署以后问一句：系统**完整了吗**？没有 → 回去做**下一块**；完整了 → **最终系统**（final system）。"
+        },
+        {
+          "type": "trap",
+          "text": "**架构**在做第一块**以前**就定好，不是最后才定。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "增量交付的 4 个好处",
+      "en": "incremental delivery advantages",
+      "pages": "45",
+      "level": "should",
+      "gist": "**早用上**、**当原型**、**风险小**、**重要的测得最多**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每一块都有用，客户**更早**用得上。",
+              "en": "Each increment has **customer value**, so functions are available **earlier**."
+            },
+            {
+              "zh": "早的块像**原型**，帮忙问出后面的需求。",
+              "en": "**Early increments** act as a **prototype** for later requirements."
+            },
+            {
+              "zh": "整个项目**失败的风险低**。",
+              "en": "There is a **lower risk** of **overall project failure**."
+            },
+            {
+              "zh": "最重要的服务**先做**，所以**测得最多**。",
+              "en": "The **highest priority** services usually get the **most testing**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "测得最多的是**最优先**的，因为它做得最早，后面每加一块都再测一次。不是“最后做的”。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "增量交付的 2 个问题",
+      "en": "incremental delivery problems",
+      "pages": "46",
+      "level": "should",
+      "gist": "**共用的部分**难找；合同要**完整的规格**，和它冲突。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Common facilities",
+              "name": "共用的功能",
+              "zh": "很多块都要用同一个基本功能，可是需求没写全，**难看出来**。",
+              "en": "Different parts share **basic facilities**, which are **hard to identify** before the requirements are detailed."
+            },
+            {
+              "term": "Procurement conflict",
+              "name": "和采购的做法冲突",
+              "zh": "规格是**边做边写**的，可是很多公司签合同时要**完整的规格**。",
+              "en": "The specification grows **with the software**, but many **contracts** need the **complete specification**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**procurement** 是“采购、买东西的流程”，不是“过程改进”。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "过程改进，2 种办法",
+      "en": "process improvement approaches",
+      "pages": "47–49, 58",
+      "level": "should",
+      "gist": "**弄懂**现在的过程，再**改它**。办法有两种：**成熟度**、**敏捷**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Process improvement",
+          "zh": "为了质量更好、花得更少、做得更快。",
+          "en": "**Understanding** the current processes and **changing** them to **improve quality** or **cut cost and time**."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Process maturity approach",
+              "name": "成熟度的办法",
+              "zh": "改进**过程和项目管理**，引进**好的做法**。",
+              "en": "It improves **process and project management** and brings in **good practice**."
+            },
+            {
+              "term": "Agile approach",
+              "name": "敏捷的办法",
+              "zh": "**迭代**开发，**减少额外的事**；交得快，跟着需求变。",
+              "en": "It uses **iterative development** and **reduces overheads**: **rapid delivery** and **responsiveness**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看词认：**management、good practice** → 成熟度；**overheads、rapid delivery** → 敏捷。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "过程改进的循环：3 步",
+      "en": "the process improvement cycle",
+      "pages": "50–51",
+      "level": "must",
+      "basis": "过程图 · 绿字",
+      "recall": {
+        "ask": "过程改进的循环是哪 3 步？",
+        "zh": "**度量** → **分析** → **改变**，然后再来一次。",
+        "keys": [
+          {
+            "zh": "第一步",
+            "en": "measurement",
+            "alt": [
+              "measure",
+              "process measurement"
+            ]
+          },
+          {
+            "zh": "第二步",
+            "en": "analysis",
+            "alt": [
+              "analyze",
+              "analyse",
+              "process analysis"
+            ]
+          }
+        ]
+      },
+      "gist": "**量** → **分析** → **改** → 再量，一直转。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Process measurement",
+              "zh": "量：先有一个基线"
+            },
+            {
+              "en": "Process analysis",
+              "zh": "分析：找弱点、瓶颈"
+            },
+            {
+              "en": "Process change",
+              "zh": "改：改完再回去量"
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Process measurement",
+              "name": "过程度量",
+              "zh": "量过程或产品，得到**基线**，以后才知道有没有变好。",
+              "en": "The numbers form a **baseline** that shows whether an improvement **was effective**."
+            },
+            {
+              "term": "Process analysis",
+              "name": "过程分析",
+              "zh": "找出**弱点和瓶颈**，可以画出**过程图**。",
+              "en": "**Weaknesses** and **bottlenecks** are identified, sometimes with **process maps**."
+            },
+            {
+              "term": "Process change",
+              "name": "过程改变",
+              "zh": "提出改法，处理弱点，然后**循环重新开始**。",
+              "en": "Changes **address** the weaknesses, and then the **cycle resumes**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第一步是**量**，不是改。没有基线，改完也不知道有没有用。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "量过程时要注意",
+      "en": "process measurement",
+      "pages": "52",
+      "level": "should",
+      "gist": "能**量出数字**就量；但不能为了数字去改。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "尽量收集**能用数字表示**的数据。",
+              "en": "Collect **quantitative** process data where you can."
+            },
+            {
+              "zh": "过程还没有**写清楚的标准**，就不知道该量什么。",
+              "en": "Without **clearly defined** process standards, you **don't know what to measure**."
+            },
+            {
+              "zh": "所以有时要**先定好过程**，才能量。",
+              "en": "So a process may have to be **defined first**."
+            },
+            {
+              "zh": "数字用来**评价**改得好不好；推动改进的是**公司的目标**。",
+              "en": "Measurements **assess** improvements; the **driver** should be **organizational objectives**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“用度量来**推动**改进”是错的。推动（**driver**）是公司目标，度量只负责**评价**。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "3 类过程指标",
+      "en": "process metrics",
+      "pages": "53",
+      "level": "should",
+      "gist": "**花多久**、**用多少**、**出现几次**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "量什么",
+            "例子"
+          ],
+          "rows": [
+            [
+              {
+                "en": "time taken",
+                "zh": "花了多少时间"
+              },
+              {
+                "en": "calendar time",
+                "zh": "几天、几周"
+              }
+            ],
+            [
+              {
+                "en": "resources required",
+                "zh": "用了多少资源"
+              },
+              {
+                "en": "effort in person-days",
+                "zh": "多少人天"
+              }
+            ],
+            [
+              {
+                "en": "number of occurrences",
+                "zh": "一件事出现几次"
+              },
+              {
+                "en": "defects discovered",
+                "zh": "发现几个缺陷"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**person-days** 算**资源**，不算时间。2 个人做 5 天 = 10 人天，日历上只过了 5 天。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "成熟度 5 级",
+      "en": "capability maturity levels",
+      "pages": "54–55, 58",
+      "level": "must",
+      "basis": "有哪几样 · 老师练过",
+      "recall": {
+        "ask": "第 55 页的 5 级，第 1 级和第 5 级叫什么？",
+        "zh": "第 1 级是**初始**，第 5 级是**持续优化**。",
+        "keys": [
+          {
+            "zh": "第 1 级",
+            "en": "initial"
+          },
+          {
+            "zh": "第 5 级",
+            "en": "optimising",
+            "alt": [
+              "optimizing"
+            ]
+          }
+        ]
+      },
+      "gist": "从**没人管**，到**一直在改进**，一共 **5 级**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "级别",
+            "说明"
+          ],
+          "rows": [
+            [
+              {
+                "en": "1 Initial",
+                "zh": "初始"
+              },
+              {
+                "en": "essentially uncontrolled",
+                "zh": "基本上没人管"
+              }
+            ],
+            [
+              {
+                "en": "2 Repeatable",
+                "zh": "可重复"
+              },
+              {
+                "en": "product management procedures",
+                "zh": "管产品的步骤，定了也在用"
+              }
+            ],
+            [
+              {
+                "en": "3 Defined",
+                "zh": "已定义"
+              },
+              {
+                "en": "process management procedures",
+                "zh": "管过程的步骤和策略"
+              }
+            ],
+            [
+              {
+                "en": "4 Managed",
+                "zh": "已管理"
+              },
+              {
+                "en": "quality management strategies",
+                "zh": "管质量的策略"
+              }
+            ],
+            [
+              {
+                "en": "5 Optimising",
+                "zh": "持续优化"
+              },
+              {
+                "en": "process improvement strategies",
+                "zh": "改进过程的策略"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "两页说法不一样：第 54 页的图，第 2 级写 **Managed**，第 4 级写 **Quantitatively managed**。第 55 页的列表，第 2 级是 **Repeatable**，第 4 级是 **Managed**。看到 Managed，先看题目用的是哪一套。"
+        },
+        {
+          "type": "trap",
+          "text": "顺序记：没人管 → 管**产品** → 管**过程** → 管**质量** → **改进**。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "这一章的要点",
+      "en": "key points",
+      "pages": "58",
+      "level": "extra",
+      "gist": "过程要能**应付变化**，也要**一直改进**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "按**迭代**来做和交，改的时候不会**打乱整个系统**。",
+              "en": "With **iterative** development and delivery, changes do not **disrupt** the whole system."
+            },
+            {
+              "zh": "改进过程，主要有**敏捷**和**成熟度**两种办法。",
+              "en": "The two main approaches to improvement are **agile** and **maturity-based**."
+            },
+            {
+              "zh": "成熟度的级别，对应用了多少**好的做法**。",
+              "en": "Maturity levels match the use of **good software engineering practice**."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "business change",
+      "forms": [
+        "business changes"
+      ],
+      "zh": "业务的变化"
+    },
+    {
+      "id": "t02",
+      "en": "new technology",
+      "forms": [
+        "new technologies"
+      ],
+      "zh": "新技术"
+    },
+    {
+      "id": "t03",
+      "en": "changing platform",
+      "forms": [
+        "changing platforms"
+      ],
+      "zh": "平台的变化"
+    },
+    {
+      "id": "t04",
+      "en": "possibility",
+      "forms": [
+        "possibilities"
+      ],
+      "zh": "可能性"
+    },
+    {
+      "id": "t05",
+      "en": "rework",
+      "zh": "返工：做过的再做一遍",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "re-analyse",
+      "forms": [
+        "re-analysing"
+      ],
+      "zh": "重新分析"
+    },
+    {
+      "id": "t07",
+      "en": "new functionality",
+      "zh": "新功能"
+    },
+    {
+      "id": "t08",
+      "en": "change anticipation",
+      "forms": [
+        "anticipation"
+      ],
+      "zh": "预料变化：提前想到会怎么变",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "change tolerance",
+      "forms": [
+        "tolerance"
+      ],
+      "zh": "容纳变化：改起来便宜",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "change avoidance",
+      "zh": "避免变化",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "alter",
+      "forms": [
+        "altered"
+      ],
+      "zh": "改动"
+    },
+    {
+      "id": "t12",
+      "en": "foresee",
+      "zh": "预先看到"
+    },
+    {
+      "id": "t13",
+      "en": "system prototyping",
+      "zh": "系统原型：先快做一个来试",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "incremental delivery",
+      "zh": "增量交付：分几次交给用户用",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "design decision",
+      "zh": "设计上的决定"
+    },
+    {
+      "id": "t16",
+      "en": "design option",
+      "forms": [
+        "design options"
+      ],
+      "zh": "设计的选择"
+    },
+    {
+      "id": "t17",
+      "en": "back-to-back test",
+      "forms": [
+        "back-to-back testing",
+        "back-to-back"
+      ],
+      "zh": "背靠背测试：同样的输入，比两个结果",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "UI design",
+      "zh": "界面设计"
+    },
+    {
+      "id": "t19",
+      "en": "concept",
+      "zh": "概念、想法"
+    },
+    {
+      "id": "t20",
+      "en": "design quality",
+      "zh": "设计的质量"
+    },
+    {
+      "id": "t21",
+      "en": "development effort",
+      "zh": "开发花的力气"
+    },
+    {
+      "id": "t22",
+      "en": "real needs",
+      "zh": "真正的需要"
+    },
+    {
+      "id": "t23",
+      "en": "prototype objective",
+      "forms": [
+        "prototype objectives"
+      ],
+      "zh": "做原型的目的"
+    },
+    {
+      "id": "t24",
+      "en": "prototyping plan",
+      "zh": "原型计划"
+    },
+    {
+      "id": "t25",
+      "en": "outline definition",
+      "zh": "大概的定义"
+    },
+    {
+      "id": "t26",
+      "en": "executable prototype",
+      "zh": "能跑的原型"
+    },
+    {
+      "id": "t27",
+      "en": "evaluation report",
+      "zh": "评价报告"
+    },
+    {
+      "id": "t28",
+      "en": "error checking",
+      "zh": "查错"
+    },
+    {
+      "id": "t29",
+      "en": "recovery",
+      "zh": "恢复：出错以后回到正常"
+    },
+    {
+      "id": "t30",
+      "en": "functional requirement",
+      "zh": "功能需求：系统做什么",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "non-functional requirement",
+      "forms": [
+        "non-functional requirements"
+      ],
+      "zh": "非功能需求：做得多好",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "rapid prototyping",
+      "zh": "快速做原型"
+    },
+    {
+      "id": "t33",
+      "en": "throw-away prototype",
+      "forms": [
+        "throw-away",
+        "throw-away prototyping"
+      ],
+      "zh": "用完就扔的原型",
+      "spell": true
+    },
+    {
+      "id": "t34",
+      "en": "tune",
+      "zh": "调整到更好"
+    },
+    {
+      "id": "t35",
+      "en": "quality standard",
+      "zh": "质量标准"
+    },
+    {
+      "id": "t36",
+      "en": "prioritise",
+      "forms": [
+        "prioritised",
+        "prioritize",
+        "prioritized"
+      ],
+      "zh": "排先后",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "highest priority",
+      "zh": "最优先的"
+    },
+    {
+      "id": "t38",
+      "en": "frozen requirement",
+      "zh": "冻结的需求"
+    },
+    {
+      "id": "t39",
+      "en": "proxy",
+      "forms": [
+        "customer proxy"
+      ],
+      "zh": "代表别人的人",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "replacement system",
+      "zh": "用来换掉旧系统的新系统"
+    },
+    {
+      "id": "t41",
+      "en": "practical use",
+      "zh": "真的拿来用"
+    },
+    {
+      "id": "t42",
+      "en": "outline requirement",
+      "forms": [
+        "outline requirements"
+      ],
+      "zh": "大概的需求"
+    },
+    {
+      "id": "t43",
+      "en": "final system",
+      "zh": "最终系统"
+    },
+    {
+      "id": "t44",
+      "en": "customer value",
+      "zh": "对客户的用处"
+    },
+    {
+      "id": "t45",
+      "en": "overall project failure",
+      "zh": "整个项目失败"
+    },
+    {
+      "id": "t46",
+      "en": "common facility",
+      "forms": [
+        "common facilities",
+        "facilities",
+        "basic facilities"
+      ],
+      "zh": "共用的功能",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "procurement",
+      "zh": "采购：买东西的流程",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "complete specification",
+      "zh": "完整的规格"
+    },
+    {
+      "id": "t49",
+      "en": "process maturity",
+      "zh": "过程的成熟度",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "iterative development",
+      "zh": "迭代开发：一轮一轮地做",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "rapid delivery",
+      "zh": "很快地交付"
+    },
+    {
+      "id": "t54",
+      "en": "process improvement cycle",
+      "forms": [
+        "improvement cycle"
+      ],
+      "zh": "过程改进的循环"
+    },
+    {
+      "id": "t55",
+      "en": "process measurement",
+      "zh": "过程度量",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "process analysis",
+      "zh": "过程分析",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "process change",
+      "zh": "过程改变",
+      "spell": true
+    },
+    {
+      "id": "t58",
+      "en": "process map",
+      "zh": "过程图"
+    },
+    {
+      "id": "t59",
+      "en": "resume",
+      "forms": [
+        "resumes"
+      ],
+      "zh": "接着、重新开始"
+    },
+    {
+      "id": "t60",
+      "en": "address",
+      "zh": "处理（问题）"
+    },
+    {
+      "id": "t61",
+      "en": "quantitative",
+      "zh": "能用数字表示的",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "driver",
+      "zh": "推动的力量"
+    },
+    {
+      "id": "t63",
+      "en": "organizational objective",
+      "forms": [
+        "organizational objectives"
+      ],
+      "zh": "公司的目标"
+    },
+    {
+      "id": "t64",
+      "en": "calendar time",
+      "zh": "日历上过了多久"
+    },
+    {
+      "id": "t65",
+      "en": "occurrence",
+      "zh": "出现、发生",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "capability maturity model",
+      "forms": [
+        "maturity level",
+        "maturity levels",
+        "capability maturity level"
+      ],
+      "zh": "能力成熟度模型"
+    },
+    {
+      "id": "t67",
+      "en": "uncontrolled",
+      "zh": "没人管的"
+    },
+    {
+      "id": "t68",
+      "en": "repeatable",
+      "zh": "可重复的",
+      "spell": true
+    },
+    {
+      "id": "t69",
+      "en": "quantitatively managed",
+      "zh": "用数字管理的"
+    },
+    {
+      "id": "t70",
+      "en": "optimising",
+      "forms": [
+        "optimizing"
+      ],
+      "zh": "持续优化的",
+      "spell": true
+    },
+    {
+      "id": "t71",
+      "en": "disrupt",
+      "zh": "打乱"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "counter",
+      "zh": "柜台"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "maker",
+      "zh": "制造的公司"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "bad plan",
+      "zh": "不好的计划"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "nothing",
+      "zh": "什么都没有"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "marketing",
+      "zh": "市场宣传"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "cheaply",
+      "zh": "便宜地"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "oldest",
+      "zh": "最旧的"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "on time",
+      "zh": "按时"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "legal",
+      "zh": "法律上的"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "love",
+      "forms": [
+        "loves"
+      ],
+      "zh": "很喜欢"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "give away",
+      "zh": "送人"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "easiest",
+      "zh": "最容易的"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "least clear",
+      "zh": "最不清楚的"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "year",
+      "zh": "年"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "special",
+      "zh": "特别的"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "government office",
+      "zh": "政府部门"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "leave out",
+      "forms": [
+        "left out"
+      ],
+      "zh": "省掉、不做"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "drive",
+      "forms": [
+        "drives"
+      ],
+      "zh": "推动"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "freeze",
+      "zh": "冻结"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "else",
+      "zh": "其他的"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "happy",
+      "zh": "开心的"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "act as",
+      "forms": [
+        "acts as",
+        "act like"
+      ],
+      "zh": "像……一样用"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "clearly",
+      "zh": "清楚地"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "essentially",
+      "zh": "基本上"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "option",
+      "forms": [
+        "options"
+      ],
+      "zh": "可以选的做法"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "closes",
+      "zh": "关掉"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "placed",
+      "zh": "放（在哪里）"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "thrown away",
+      "zh": "扔掉了"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "bus station",
+      "zh": "车站"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "A bank closes its counters and moves every service online, so its software needs new functions. Which source of change is this?",
+        "zh": "一家银行关掉柜台，所有服务都搬到网上，所以软件要有新功能。这是哪一种变化的来源？"
+      },
+      "options": [
+        {
+          "en": "Business changes",
+          "zh": "业务的变化",
+          "why": "对。公司的**做法**变了，需求跟着变。"
+        },
+        {
+          "en": "New technologies",
+          "zh": "新技术",
+          "why": "看到 online 容易选它。但原因是银行**改了做法**，不是有了新技术。"
+        },
+        {
+          "en": "Changing platforms",
+          "zh": "平台的变化",
+          "why": "没有说手机或者操作系统换了。"
+        },
+        {
+          "en": "Poor testing",
+          "zh": "测试没做好",
+          "why": "这不是课件说的来源。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 个来源：**business**、**technologies**、**platforms**。",
+      "trap": "先问：是谁先变的？",
+      "pages": "34",
+      "topic": "变化从哪来",
+      "variants": [
+        {
+          "stem": {
+            "en": "A phone maker releases a new operating system, and an old app no longer starts. Which source of change is this?",
+            "zh": "手机厂商发布了新的操作系统，旧的应用打不开了。这是哪一种变化的来源？"
+          },
+          "options": [
+            {
+              "en": "Changing platforms",
+              "zh": "平台的变化",
+              "why": "对。**平台**变了，应用跟着改。"
+            },
+            {
+              "en": "Business changes",
+              "zh": "业务的变化",
+              "why": "业务没有变。"
+            },
+            {
+              "en": "Changing requirements from users",
+              "zh": "用户的需求变了",
+              "why": "用户要的还是一样，是下面的系统变了。"
+            },
+            {
+              "en": "Process improvement",
+              "zh": "过程改进",
+              "why": "它说的是改进做事的办法。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**operating system** = platform。"
+        },
+        {
+          "stem": {
+            "en": "Which statement about change in large projects is correct?",
+            "zh": "关于大项目里的变化，哪一句是对的？"
+          },
+          "options": [
+            {
+              "en": "It cannot be avoided",
+              "zh": "躲不掉",
+              "why": "对。**inevitable**。"
+            },
+            {
+              "en": "It happens only when the plan is bad",
+              "zh": "只有计划不好才会发生",
+              "why": "only 错了，计划再好也会变。"
+            },
+            {
+              "en": "It costs nothing if it is small",
+              "zh": "只要小就不花钱",
+              "why": "还是有返工。"
+            },
+            {
+              "en": "It must stop after the design",
+              "zh": "设计以后就不能再变",
+              "why": "没有这条规矩。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**inevitable** = cannot be avoided。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "What do the costs of a change include, besides the cost of the new functions?",
+        "zh": "一次改动的成本，除了做新功能，还包括什么？"
+      },
+      "options": [
+        {
+          "en": "Rework",
+          "zh": "返工",
+          "why": "对。做过的分析、设计要**再做一遍**。"
+        },
+        {
+          "en": "Marketing",
+          "zh": "市场宣传",
+          "why": "课件没有说这个。"
+        },
+        {
+          "en": "Reuse",
+          "zh": "复用",
+          "why": "它能**省**钱，不是改动的成本。"
+        },
+        {
+          "en": "Refactoring of all old systems",
+          "zh": "重构所有旧系统",
+          "why": "只返工受影响的部分。"
+        }
+      ],
+      "answer": 0,
+      "explain": "成本 = **rework** + new functionality。",
+      "pages": "34",
+      "topic": "改动的成本"
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "Complete the sentence: doing finished work again, for example analysing the requirements a second time, is called ______.",
+        "zh": "填空：把做完的事再做一遍，比如再分析一次需求，叫“返工”。"
+      },
+      "answers": [
+        "rework"
+      ],
+      "max": 1,
+      "explain": "re-（再）+ work。",
+      "pages": "34",
+      "topic": "改动的成本"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "A team shows customers a quick version of the main screens, so that problems appear before the real work starts. What is this?",
+        "zh": "一个团队先给客户看主要画面的速成版，让问题在真正开工以前就出现。这是什么？"
+      },
+      "options": [
+        {
+          "en": "Change anticipation",
+          "zh": "预料变化",
+          "why": "对。在大返工**之前**先想到。"
+        },
+        {
+          "en": "Change tolerance",
+          "zh": "容纳变化",
+          "why": "它是变了以后**改起来便宜**。"
+        },
+        {
+          "en": "Change request",
+          "zh": "变更请求",
+          "why": "它是有人提出要改，不是一种办法。"
+        },
+        {
+          "en": "Process change",
+          "zh": "过程改变",
+          "why": "它是改进**做事的办法**，过程改进的第 3 步。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**before** → anticipation。",
+      "pages": "35",
+      "topic": "少返工的 2 个办法",
+      "variants": [
+        {
+          "stem": {
+            "en": "A process is designed so that a new requirement can be added cheaply at any time. What is this?",
+            "zh": "一个过程设计成：随时都能便宜地加进新需求。这是什么？"
+          },
+          "options": [
+            {
+              "en": "Change tolerance",
+              "zh": "容纳变化",
+              "why": "对。**low cost**。"
+            },
+            {
+              "en": "Change anticipation",
+              "zh": "预料变化",
+              "why": "它是**提前想到**会怎么变。"
+            },
+            {
+              "en": "Change avoidance",
+              "zh": "避免变化",
+              "why": "它是让变化不发生。这里变化会来，只是不贵。"
+            },
+            {
+              "en": "Process maturity",
+              "zh": "过程成熟度",
+              "why": "它说的是过程管得好不好。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**low cost** → tolerance。"
+        },
+        {
+          "stem": {
+            "en": "With incremental development, where is a proposed change normally placed?",
+            "zh": "用增量开发时，提出来的改动通常放在哪里？"
+          },
+          "options": [
+            {
+              "en": "In an increment that is not built yet",
+              "zh": "还没做的那一块里",
+              "why": "对。这样几乎不用返工。"
+            },
+            {
+              "en": "In every increment at the same time",
+              "zh": "同时放进每一块",
+              "why": "那样每一块都要改，很贵。"
+            },
+            {
+              "en": "In the oldest increment",
+              "zh": "最早的那一块",
+              "why": "那一块已经做好了，改它要返工。"
+            },
+            {
+              "en": "In a new project next year",
+              "zh": "明年的新项目",
+              "why": "不用等那么久。"
+            }
+          ],
+          "answer": 0,
+          "explain": "放进**还没做的**；不行，也只改**一块**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "note": "n03",
+      "stem": {
+        "en": "Complete the sentence: if a process can accept changes at a low cost, it supports change ______.",
+        "zh": "填空：一个过程能便宜地接受改动，它就支持“容纳变化”。"
+      },
+      "answers": [
+        "tolerance"
+      ],
+      "max": 1,
+      "explain": "**tolerance**：容忍、受得了。",
+      "pages": "35",
+      "topic": "少返工的 2 个办法"
+    },
+    {
+      "id": "q06",
+      "note": "n04",
+      "stem": {
+        "en": "Which approach supports change anticipation?",
+        "zh": "哪一种做法支持“预料变化”？"
+      },
+      "options": [
+        {
+          "en": "System prototyping",
+          "zh": "系统原型",
+          "why": "对。先**快做**一个，核对需求。"
+        },
+        {
+          "en": "Incremental delivery",
+          "zh": "增量交付",
+          "why": "它支持的是**避免**和**容纳**。"
+        },
+        {
+          "en": "The waterfall model",
+          "zh": "瀑布模型",
+          "why": "它最怕变化。"
+        },
+        {
+          "en": "Acceptance testing",
+          "zh": "验收测试",
+          "why": "到那时才发现，已经太晚了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "prototyping ↔ **anticipation**；incremental delivery ↔ **avoidance + tolerance**。",
+      "pages": "36",
+      "topic": "原型和增量交付",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which two things does incremental delivery support?",
+            "zh": "增量交付支持哪两样？"
+          },
+          "options": [
+            {
+              "en": "Change avoidance and change tolerance",
+              "zh": "避免变化和容纳变化",
+              "why": "对。"
+            },
+            {
+              "en": "Change anticipation and change control",
+              "zh": "预料变化和控制变化",
+              "why": "预料是**原型**支持的。"
+            },
+            {
+              "en": "Process measurement and process analysis",
+              "zh": "过程度量和过程分析",
+              "why": "那是过程改进的循环。"
+            },
+            {
+              "en": "Unit testing and system testing",
+              "zh": "单元测试和系统测试",
+              "why": "和变化无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "交付配**两个**，原型配**一个**。"
+        },
+        {
+          "stem": {
+            "en": "What does a prototype check, besides the customer's requirements?",
+            "zh": "除了客户的需求，原型还能查什么？"
+          },
+          "options": [
+            {
+              "en": "Whether design decisions are feasible",
+              "zh": "设计的决定行不行得通",
+              "why": "对。**feasibility of design decisions**。"
+            },
+            {
+              "en": "Whether the team finishes on time",
+              "zh": "团队能不能按时做完",
+              "why": "这是进度管理。"
+            },
+            {
+              "en": "Whether the documents are complete and correct",
+              "zh": "文档全不全、对不对",
+              "why": "原型通常没有文档。"
+            },
+            {
+              "en": "Whether the staff are happy",
+              "zh": "员工开不开心",
+              "why": "和原型无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "需求 + **可行性**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "The same input is given to a prototype and to the finished system, and the two results are compared. What is this called?",
+        "zh": "把同样的输入给原型和做好的系统，再比较两个结果。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "Back-to-back testing",
+          "zh": "背靠背测试",
+          "why": "对。**一样的输入，比结果**。"
+        },
+        {
+          "en": "Customer testing",
+          "zh": "客户测试",
+          "why": "它用客户的数据，不是比两个系统。"
+        },
+        {
+          "en": "Component testing",
+          "zh": "部件测试",
+          "why": "它一个个部件单独测。"
+        },
+        {
+          "en": "Release testing",
+          "zh": "发布测试",
+          "why": "它测要发布的那一版。"
+        }
+      ],
+      "answer": 0,
+      "explain": "原型在测试里的用处：**back-to-back tests**。",
+      "pages": "37",
+      "topic": "原型的用途",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team makes three different versions of a menu screen to see which one users like. In which activity is the prototype used?",
+            "zh": "一个团队做了三种菜单画面，看用户喜欢哪一种。原型用在哪一项活动里？"
+          },
+          "options": [
+            {
+              "en": "Design",
+              "zh": "设计",
+              "why": "对。**explore options**，做界面设计。"
+            },
+            {
+              "en": "Testing",
+              "zh": "测试",
+              "why": "测试里是和真的系统**比结果**。"
+            },
+            {
+              "en": "Maintenance",
+              "zh": "维护",
+              "why": "课件的 3 个用途里没有维护。"
+            },
+            {
+              "en": "Project planning",
+              "zh": "项目规划",
+              "why": "也不在 3 个用途里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "试几种**设计** → design process。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n06",
+      "stem": {
+        "en": "Which one is a benefit of prototyping?",
+        "zh": "哪一个是做原型的好处？"
+      },
+      "options": [
+        {
+          "en": "The final system fits users' real needs better",
+          "zh": "最后的系统更合用户真正的需要",
+          "why": "对。**closer match**。"
+        },
+        {
+          "en": "The prototype can be sold as the final product",
+          "zh": "原型可以当正式产品卖",
+          "why": "原型用完要**扔**。"
+        },
+        {
+          "en": "The team needs no testing for the final system",
+          "zh": "最后的系统不用测试",
+          "why": "照样要测。"
+        },
+        {
+          "en": "The customer cannot ask for changes any more",
+          "zh": "客户不能再要求改动",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "5 个好处：usability、real needs、design quality、maintainability、**reduced effort**。",
+      "pages": "38",
+      "topic": "原型的好处",
+      "variants": [
+        {
+          "stem": {
+            "en": "Making a prototype is one more step. How does it change the total development effort?",
+            "zh": "做原型多了一步。它让总的开发力气怎么变？"
+          },
+          "options": [
+            {
+              "en": "It usually gets smaller",
+              "zh": "通常变少",
+              "why": "对。**reduced development effort**：少了返工。"
+            },
+            {
+              "en": "It always doubles",
+              "zh": "一定变成两倍",
+              "why": "always 太满，方向也反了。"
+            },
+            {
+              "en": "It stays exactly the same",
+              "zh": "完全一样",
+              "why": "课件说会减少。"
+            },
+            {
+              "en": "It moves to the customer",
+              "zh": "转给客户做",
+              "why": "客户只是看和说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "多一步，省了后面的**返工**。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n07",
+      "stem": {
+        "en": "What should be done first when a team develops a prototype?",
+        "zh": "团队做原型，第一步该做什么？"
+      },
+      "options": [
+        {
+          "en": "Set its objectives",
+          "zh": "定它的目的",
+          "why": "对。**establish prototype objectives**。"
+        },
+        {
+          "en": "Write its code",
+          "zh": "写它的代码",
+          "why": "做出来是第 3 步。"
+        },
+        {
+          "en": "Evaluate it with users",
+          "zh": "和用户一起评价",
+          "why": "评价是最后一步。"
+        },
+        {
+          "en": "Choose its functions",
+          "zh": "选它要有的功能",
+          "why": "这是第 2 步，要先知道目的，才选得出来。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**目的** → 功能 → 做 → 评价。",
+      "pages": "39",
+      "topic": "做原型的 4 步",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is the output of the last step, \"evaluate prototype\"?",
+            "zh": "最后一步“评价原型”，产出什么？"
+          },
+          "options": [
+            {
+              "en": "An evaluation report",
+              "zh": "评价报告",
+              "why": "对。"
+            },
+            {
+              "en": "A prototyping plan",
+              "zh": "原型计划",
+              "why": "它是**第 1 步**的产出。"
+            },
+            {
+              "en": "An outline definition",
+              "zh": "大概的定义",
+              "why": "它是**第 2 步**的产出。"
+            },
+            {
+              "en": "An executable prototype",
+              "zh": "能跑的原型",
+              "why": "它是**第 3 步**的产出。"
+            }
+          ],
+          "answer": 0,
+          "explain": "plan → definition → prototype → **report**。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n08",
+      "stem": {
+        "en": "A team makes a prototype of a payment app. Which part can it leave out?",
+        "zh": "一个团队给付款应用做原型。哪一部分可以不做？"
+      },
+      "options": [
+        {
+          "en": "Recovery after errors",
+          "zh": "出错以后的恢复",
+          "why": "对。**error checking and recovery** 可以省。"
+        },
+        {
+          "en": "The screens that users find confusing",
+          "zh": "用户觉得糊涂的画面",
+          "why": "这正是**没弄懂**的地方，最该做。"
+        },
+        {
+          "en": "The new way of paying that nobody has tried",
+          "zh": "没人试过的新付款方式",
+          "why": "同上，不清楚的才要试。"
+        },
+        {
+          "en": "All of the functions",
+          "zh": "所有的功能",
+          "why": "什么都不做，就没有东西可以试。"
+        }
+      ],
+      "answer": 0,
+      "explain": "做**不清楚的**，省**查错、可靠、安全**。",
+      "pages": "40",
+      "topic": "原型省什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "On which requirements should a prototype focus?",
+            "zh": "原型应该把重点放在哪一类需求上？"
+          },
+          "options": [
+            {
+              "en": "Functional requirements",
+              "zh": "功能需求",
+              "why": "对。先看**做什么**。"
+            },
+            {
+              "en": "Security requirements",
+              "zh": "安全需求",
+              "why": "它是非功能的，可以先不管。"
+            },
+            {
+              "en": "Reliability requirements",
+              "zh": "可靠性需求",
+              "why": "它也是非功能的。"
+            },
+            {
+              "en": "Legal requirements of every country",
+              "zh": "每个国家的法律要求",
+              "why": "课件没有说这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**functional** rather than non-functional。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n09",
+      "stem": {
+        "en": "A customer loves the prototype and wants to use it as the real system. Why should the team say no?",
+        "zh": "客户很喜欢原型，想直接当真的系统用。团队为什么要说不？"
+      },
+      "options": [
+        {
+          "en": "Its structure is poor and it has no documents",
+          "zh": "它结构差，也没有文档",
+          "why": "对。4 个原因里的两个。"
+        },
+        {
+          "en": "Its screens are too simple for the customer",
+          "zh": "画面对客户来说太简单",
+          "why": "客户很喜欢，问题不在画面。"
+        },
+        {
+          "en": "It was too expensive to give away",
+          "zh": "它太贵，不能送人",
+          "why": "和价钱无关。"
+        },
+        {
+          "en": "It has already been evaluated by users",
+          "zh": "用户已经评价过了",
+          "why": "评价过是好事，不是理由。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 个原因：调不好非功能、**没文档**、**结构坏了**、不合质量标准。",
+      "pages": "41",
+      "topic": "原型用完要扔",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is the internal structure of a prototype usually bad?",
+            "zh": "为什么原型的内部结构通常不好？"
+          },
+          "options": [
+            {
+              "en": "It has been changed many times very quickly",
+              "zh": "它很快地改了很多次",
+              "why": "对。**rapid change** 让结构变坏。"
+            },
+            {
+              "en": "It is written by customers who are not programmers",
+              "zh": "它是不会编程的客户写的",
+              "why": "客户不写代码。"
+            },
+            {
+              "en": "It follows strict quality standards",
+              "zh": "它照着严格的质量标准做",
+              "why": "反了，它多半**不合**标准。"
+            },
+            {
+              "en": "It has too many documents",
+              "zh": "它的文档太多",
+              "why": "它通常**没有**文档。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**degraded** through rapid change。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n10",
+      "stem": {
+        "en": "Work on increment 2 has started. Which requirements may still change?",
+        "zh": "第 2 块已经开工了。哪些需求还可以改？"
+      },
+      "options": [
+        {
+          "en": "Those of increments 3 and 4",
+          "zh": "第 3、4 块的",
+          "why": "对。**后面的**还能改。"
+        },
+        {
+          "en": "Those of increment 2",
+          "zh": "第 2 块的",
+          "why": "它一开工就**冻结**了。"
+        },
+        {
+          "en": "None of them",
+          "zh": "全都不能改",
+          "why": "冻结的只有正在做的那一块。"
+        },
+        {
+          "en": "Only those with the highest priority",
+          "zh": "只有最优先的",
+          "why": "最优先的早就放进前面的块了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**开工的冻结，后面的能改**。",
+      "pages": "42",
+      "topic": "增量交付",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which requirements go into the first increments?",
+            "zh": "哪些需求放进最早的几块？"
+          },
+          "options": [
+            {
+              "en": "The most important ones",
+              "zh": "最重要的",
+              "why": "对。**highest priority** 先做。"
+            },
+            {
+              "en": "The easiest ones",
+              "zh": "最容易的",
+              "why": "课件说的是优先级，不是难易。"
+            },
+            {
+              "en": "The ones that are least clear",
+              "zh": "最不清楚的",
+              "why": "那是**原型**的重点。"
+            },
+            {
+              "en": "The newest ones",
+              "zh": "最新的",
+              "why": "新不新不是标准。"
+            }
+          ],
+          "answer": 0,
+          "explain": "先 **prioritise**，再分块。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "gap",
+      "note": "n10",
+      "stem": {
+        "en": "Complete the sentence: once an increment is being developed, its requirements are ______ and cannot be changed.",
+        "zh": "填空：一块开始做以后，它的需求就“冻结”，不能改了。"
+      },
+      "answers": [
+        "frozen"
+      ],
+      "max": 1,
+      "explain": "freeze → froze → **frozen**。",
+      "pages": "42",
+      "topic": "增量交付"
+    },
+    {
+      "id": "q14",
+      "note": "n11",
+      "stem": {
+        "en": "Real users at three bus stations use version 1 every day while the team builds version 2. What is this?",
+        "zh": "三个车站的真实用户每天都在用第 1 版，同时团队在做第 2 版。这是什么？"
+      },
+      "options": [
+        {
+          "en": "Incremental delivery",
+          "zh": "增量交付",
+          "why": "对。真的**部署**给最终用户用。"
+        },
+        {
+          "en": "Incremental development only",
+          "zh": "只是增量开发",
+          "why": "开发只在团队里**评价**，不一定给用户用。"
+        },
+        {
+          "en": "Throw-away prototyping",
+          "zh": "用完就扔的原型",
+          "why": "它是真的在用，不是试完就扔。"
+        },
+        {
+          "en": "The waterfall model",
+          "zh": "瀑布模型",
+          "why": "瀑布到最后才有能用的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**deployed for end-users** → delivery。",
+      "pages": "43",
+      "topic": "开发和交付",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is incremental delivery difficult when a new system replaces an old one?",
+            "zh": "新系统要换掉旧系统时，增量交付为什么难？"
+          },
+          "options": [
+            {
+              "en": "The first parts do less than the old system",
+              "zh": "开头几块的功能比旧系统少",
+              "why": "对。用户不肯换成更差的。"
+            },
+            {
+              "en": "The old system has no users",
+              "zh": "旧系统没有用户",
+              "why": "有用户才难。"
+            },
+            {
+              "en": "The new parts cannot be tested by the team itself",
+              "zh": "新的几块，团队自己没法测试",
+              "why": "每一块都能测。"
+            },
+            {
+              "en": "The team cannot use agile methods",
+              "zh": "团队不能用敏捷方法",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**less functionality** than the system being replaced。"
+        },
+        {
+          "stem": {
+            "en": "In incremental development, who often evaluates each increment?",
+            "zh": "在增量开发里，常常由谁来评价每一块？"
+          },
+          "options": [
+            {
+              "en": "A person who represents the customer",
+              "zh": "代表客户的人",
+              "why": "对。**customer proxy**。"
+            },
+            {
+              "en": "All end-users in their daily work",
+              "zh": "所有最终用户在平时工作里",
+              "why": "那是**增量交付**。"
+            },
+            {
+              "en": "The company that sells the hardware",
+              "zh": "卖硬件的公司",
+              "why": "和它无关。"
+            },
+            {
+              "en": "Nobody, until the last increment",
+              "zh": "最后一块以前没有人评价",
+              "why": "每一块都要评价，再做下一块。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**proxy** = 代表。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n12",
+      "stem": {
+        "en": "In incremental delivery, when is the system architecture designed?",
+        "zh": "在增量交付里，系统架构什么时候定？"
+      },
+      "options": [
+        {
+          "en": "Before the first increment is developed",
+          "zh": "做第一块以前",
+          "why": "对。先有整体的架子。"
+        },
+        {
+          "en": "After the last increment has been deployed",
+          "zh": "部署最后一块以后",
+          "why": "那就太晚了。"
+        },
+        {
+          "en": "Again from zero for every increment",
+          "zh": "每一块都从零再定一次",
+          "why": "架构定一次，后面一块块放进去。"
+        },
+        {
+          "en": "Only if the customer asks for it",
+          "zh": "客户要求才定",
+          "why": "它是固定的一步。"
+        }
+      ],
+      "answer": 0,
+      "explain": "大概需求 → 分块 → **架构** → 循环。",
+      "pages": "44",
+      "topic": "增量交付的图",
+      "variants": [
+        {
+          "stem": {
+            "en": "An increment has been deployed, but the system is not complete. What happens next?",
+            "zh": "一块已经部署了，但系统还不完整。接着做什么？"
+          },
+          "options": [
+            {
+              "en": "The next increment is developed",
+              "zh": "做下一块",
+              "why": "对。**system incomplete** → 回去再做一块。"
+            },
+            {
+              "en": "The architecture is thrown away",
+              "zh": "把架构扔掉",
+              "why": "架构一直用。"
+            },
+            {
+              "en": "The project ends",
+              "zh": "项目结束",
+              "why": "**完整了**才结束。"
+            },
+            {
+              "en": "The old increment is deleted",
+              "zh": "删掉旧的那一块",
+              "why": "旧的留着，新的合进去。"
+            }
+          ],
+          "answer": 0,
+          "explain": "问一句：**complete?** 没有就再转一圈。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n13",
+      "stem": {
+        "en": "Why do the most important services usually receive the most testing in incremental delivery?",
+        "zh": "在增量交付里，为什么最重要的服务通常测得最多？"
+      },
+      "options": [
+        {
+          "en": "They are delivered first and tested again each time",
+          "zh": "它们最先交，每次又再测一遍",
+          "why": "对。做得**最早**，测的次数就多。"
+        },
+        {
+          "en": "They are delivered last, when testers have more time",
+          "zh": "它们最后交，那时测试的人比较有空",
+          "why": "反了，它们**最先**交。"
+        },
+        {
+          "en": "They are the only ones that are ever tested",
+          "zh": "只有它们会被测试",
+          "why": "only 错了，每一块都测。"
+        },
+        {
+          "en": "They contain more defects than all the others",
+          "zh": "它们的缺陷比别的都多",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**highest priority first** → 测得最多。",
+      "pages": "45",
+      "topic": "增量交付的好处",
+      "variants": [
+        {
+          "stem": {
+            "en": "How do early increments help with later requirements?",
+            "zh": "早的几块，怎么帮助后面的需求？"
+          },
+          "options": [
+            {
+              "en": "They act like a prototype",
+              "zh": "它们像原型一样",
+              "why": "对。用户用过，就知道还要什么。"
+            },
+            {
+              "en": "They freeze all later requirements",
+              "zh": "它们冻结后面所有需求",
+              "why": "冻结的只有正在做的那一块。"
+            },
+            {
+              "en": "They remove the need for a customer",
+              "zh": "它们让人不需要客户",
+              "why": "正好要客户来说。"
+            },
+            {
+              "en": "They contain every function already",
+              "zh": "它们已经有所有功能",
+              "why": "它们只有一部分。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**act as a prototype** to elicit requirements。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "note": "n14",
+      "stem": {
+        "en": "A government office can sign a contract only if it includes the complete specification. Why is this a problem for incremental delivery?",
+        "zh": "一个政府部门，合同里有完整的规格才能签。这对增量交付为什么是问题？"
+      },
+      "options": [
+        {
+          "en": "The specification is written along with the software",
+          "zh": "规格是和软件一起写出来的",
+          "why": "对。一开始**没有**完整的规格。"
+        },
+        {
+          "en": "Government offices do not use software",
+          "zh": "政府部门不用软件",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "Contracts are never used in iterative projects",
+          "zh": "迭代的项目从来不用合同",
+          "why": "never 太满，是合同的**写法**有冲突。"
+        },
+        {
+          "en": "The increments are delivered too slowly",
+          "zh": "每一块交得太慢",
+          "why": "增量交得**快**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**procurement model** 要完整规格，迭代的规格是边做边写的。",
+      "pages": "46",
+      "topic": "增量交付的问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "Three later increments all need the same login function, but nobody noticed this at the start. Which problem is this?",
+            "zh": "后面三块都要用同一个登录功能，但开头没有人发现。这是哪一个问题？"
+          },
+          "options": [
+            {
+              "en": "Common facilities are hard to identify",
+              "zh": "共用的功能很难看出来",
+              "why": "对。需求没写细，就看不出来。"
+            },
+            {
+              "en": "The contract is incomplete",
+              "zh": "合同不完整",
+              "why": "题目没有说合同。"
+            },
+            {
+              "en": "The prototype was not thrown away",
+              "zh": "原型没有扔掉",
+              "why": "题目没有说原型。"
+            },
+            {
+              "en": "The requirements were frozen much too late",
+              "zh": "需求冻结得太晚",
+              "why": "不是冻结的问题。"
+            }
+          ],
+          "answer": 0,
+          "explain": "很多块**共用** → common facilities。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n15",
+      "stem": {
+        "en": "A company removes unnecessary meetings and documents and delivers small parts every two weeks. Which approach to process improvement is this?",
+        "zh": "一家公司去掉不必要的会议和文档，每两周交一小部分。这是哪一种过程改进的办法？"
+      },
+      "options": [
+        {
+          "en": "The agile approach",
+          "zh": "敏捷的办法",
+          "why": "对。**减少额外的事**，交得快。"
+        },
+        {
+          "en": "The process maturity approach",
+          "zh": "成熟度的办法",
+          "why": "它重在**管理**和好的做法。"
+        },
+        {
+          "en": "The waterfall approach",
+          "zh": "瀑布的办法",
+          "why": "它不是过程改进的办法。"
+        },
+        {
+          "en": "The reuse-oriented approach",
+          "zh": "面向复用的办法",
+          "why": "它是用现成的部件。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**overheads** 少 + **rapid delivery** → agile。",
+      "pages": "49",
+      "topic": "过程改进",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which approach improves project management and introduces good engineering practice step by step?",
+            "zh": "哪一种办法改进项目管理，一步步引进好的工程做法？"
+          },
+          "options": [
+            {
+              "en": "The process maturity approach",
+              "zh": "成熟度的办法",
+              "why": "对。**management + good practice**。"
+            },
+            {
+              "en": "The agile approach",
+              "zh": "敏捷的办法",
+              "why": "它重在迭代、减少额外的事。"
+            },
+            {
+              "en": "Prototyping",
+              "zh": "做原型",
+              "why": "它是用来试想法的。"
+            },
+            {
+              "en": "Back-to-back testing",
+              "zh": "背靠背测试",
+              "why": "它是一种测试。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**management、practice** → maturity。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n16",
+      "stem": {
+        "en": "A company wants to improve its process. According to the improvement cycle, what comes first?",
+        "zh": "一家公司想改进过程。照改进的循环，先做什么？"
+      },
+      "options": [
+        {
+          "en": "Measuring the current process",
+          "zh": "量现在的过程",
+          "why": "对。先有**基线**。"
+        },
+        {
+          "en": "Changing the weakest activity",
+          "zh": "改最弱的那项活动",
+          "why": "还没量、没分析，不知道哪项最弱。"
+        },
+        {
+          "en": "Analysing the bottlenecks",
+          "zh": "分析瓶颈",
+          "why": "这是第 2 步，要有数据才能分析。"
+        },
+        {
+          "en": "Buying a new tool",
+          "zh": "买新工具",
+          "why": "循环里没有这一步。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**measure → analyse → change**。",
+      "pages": "50–51",
+      "topic": "改进的循环",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team studies its data and finds that code review takes too long. Which step is this?",
+            "zh": "团队看数据，发现代码审查花太多时间。这是哪一步？"
+          },
+          "options": [
+            {
+              "en": "Process analysis",
+              "zh": "过程分析",
+              "why": "对。找**弱点和瓶颈**。"
+            },
+            {
+              "en": "Process measurement",
+              "zh": "过程度量",
+              "why": "它是收集数据，数据这时已经有了。"
+            },
+            {
+              "en": "Process change",
+              "zh": "过程改变",
+              "why": "还没动手改。"
+            },
+            {
+              "en": "Process maturity",
+              "zh": "过程成熟度",
+              "why": "它说的是级别，不是一步。"
+            }
+          ],
+          "answer": 0,
+          "explain": "找 **bottleneck** → analysis。"
+        },
+        {
+          "stem": {
+            "en": "Why is a baseline needed before a process is changed?",
+            "zh": "改过程以前，为什么要有基线？"
+          },
+          "options": [
+            {
+              "en": "To see later whether the change helped",
+              "zh": "以后才看得出有没有用",
+              "why": "对。和**改之前**比一比。"
+            },
+            {
+              "en": "To make the change cheaper for the company",
+              "zh": "让公司改起来便宜一点",
+              "why": "基线不影响价钱。"
+            },
+            {
+              "en": "To stop people from changing it again",
+              "zh": "不让人再改",
+              "why": "循环是一直转的。"
+            },
+            {
+              "en": "To satisfy the customer's contract",
+              "zh": "为了客户的合同",
+              "why": "课件没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**baseline** = 比较的起点。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n17",
+      "stem": {
+        "en": "What should drive process improvement in a company?",
+        "zh": "在一家公司里，应该由什么来推动过程改进？"
+      },
+      "options": [
+        {
+          "en": "The goals of the organization",
+          "zh": "公司的目标",
+          "why": "对。**organizational objectives**。"
+        },
+        {
+          "en": "The numbers from the measurements",
+          "zh": "度量得到的数字",
+          "why": "很容易选它。数字只用来**评价**，不推动。"
+        },
+        {
+          "en": "The newest tool on the market",
+          "zh": "市场上最新的工具",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "The opinion of one engineer",
+          "zh": "一位工程师的意见",
+          "why": "也不是。"
+        }
+      ],
+      "answer": 0,
+      "explain": "measurements **assess**，objectives **drive**。",
+      "pages": "52",
+      "topic": "量过程",
+      "variants": [
+        {
+          "stem": {
+            "en": "A company has no clear process. Why is it hard to measure?",
+            "zh": "一家公司没有清楚的过程。为什么很难量？"
+          },
+          "options": [
+            {
+              "en": "Nobody knows what to measure",
+              "zh": "没有人知道该量什么",
+              "why": "对。要**先定好过程**。"
+            },
+            {
+              "en": "Measuring tools are too expensive",
+              "zh": "量的工具太贵",
+              "why": "课件没有说价钱。"
+            },
+            {
+              "en": "The customers do not allow it",
+              "zh": "客户不允许",
+              "why": "和客户无关。"
+            },
+            {
+              "en": "The process is already perfect",
+              "zh": "过程已经很完美",
+              "why": "没有清楚的过程，谈不上完美。"
+            }
+          ],
+          "answer": 0,
+          "explain": "先 **define**，再 measure。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n18",
+      "stem": {
+        "en": "Two people work on a task for five days, so the effort is ten person-days. Which type of process metric is this?",
+        "zh": "两个人做一件事做了五天，所以是十人天。这是哪一类过程指标？"
+      },
+      "options": [
+        {
+          "en": "Resources required",
+          "zh": "需要的资源",
+          "why": "对。**person-days** 算用了多少人力。"
+        },
+        {
+          "en": "Time taken",
+          "zh": "花的时间",
+          "why": "日历上只过了 5 天。10 是**人力**，不是时间。"
+        },
+        {
+          "en": "Number of occurrences",
+          "zh": "出现的次数",
+          "why": "没有数哪件事发生几次。"
+        },
+        {
+          "en": "Level of maturity",
+          "zh": "成熟度的级别",
+          "why": "它不是这 3 类指标。"
+        }
+      ],
+      "answer": 0,
+      "explain": "时间看**日历**，资源看**人天**。",
+      "pages": "53",
+      "topic": "3 类过程指标",
+      "variants": [
+        {
+          "stem": {
+            "en": "\"Twelve defects were found during code review.\" Which type of process metric is this?",
+            "zh": "“代码审查时发现了十二个缺陷。”这是哪一类过程指标？"
+          },
+          "options": [
+            {
+              "en": "Number of occurrences of an event",
+              "zh": "一件事出现的次数",
+              "why": "对。数**发生了几次**。"
+            },
+            {
+              "en": "Time taken for an activity",
+              "zh": "一项活动花的时间",
+              "why": "没有说时间。"
+            },
+            {
+              "en": "Resources needed for an activity",
+              "zh": "一项活动要的资源",
+              "why": "没有说人力。"
+            },
+            {
+              "en": "Cost of the final product",
+              "zh": "最后产品的成本",
+              "why": "不在 3 类里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**数几个、几次** → occurrences。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "note": "n19",
+      "stem": {
+        "en": "A company has no real control over how it develops software. At which maturity level is it?",
+        "zh": "一家公司开发软件，基本上没有人管。它在成熟度的哪一级？"
+      },
+      "options": [
+        {
+          "en": "Initial",
+          "zh": "初始",
+          "why": "对。第 1 级，**uncontrolled**。"
+        },
+        {
+          "en": "Repeatable",
+          "zh": "可重复",
+          "why": "第 2 级，已经有管**产品**的步骤。"
+        },
+        {
+          "en": "Defined",
+          "zh": "已定义",
+          "why": "第 3 级，已经有管**过程**的步骤。"
+        },
+        {
+          "en": "Optimising",
+          "zh": "持续优化",
+          "why": "第 5 级，最高。"
+        }
+      ],
+      "answer": 0,
+      "explain": "Initial → Repeatable → Defined → Managed → **Optimising**。",
+      "pages": "54–55",
+      "topic": "成熟度 5 级",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the list on the SEI model, a company has strategies for managing quality, but not yet for improving its process. Which level is this?",
+            "zh": "照 SEI 模型的列表，一家公司有管理质量的策略，但还没有改进过程的策略。这是哪一级？"
+          },
+          "options": [
+            {
+              "en": "Managed",
+              "zh": "已管理",
+              "why": "对。第 4 级：**质量**管理。"
+            },
+            {
+              "en": "Defined",
+              "zh": "已定义",
+              "why": "第 3 级管的是**过程**。"
+            },
+            {
+              "en": "Repeatable",
+              "zh": "可重复",
+              "why": "第 2 级管的是**产品**。"
+            },
+            {
+              "en": "Optimising",
+              "zh": "持续优化",
+              "why": "第 5 级才有**改进**过程的策略。"
+            }
+          ],
+          "answer": 0,
+          "explain": "产品 → 过程 → **质量** → 改进。"
+        },
+        {
+          "stem": {
+            "en": "What is special about the highest maturity level?",
+            "zh": "最高的那一级，特别在哪里？"
+          },
+          "options": [
+            {
+              "en": "It has strategies to keep improving the process",
+              "zh": "它有一直改进过程的策略",
+              "why": "对。**optimising**。"
+            },
+            {
+              "en": "It has no written procedures at all",
+              "zh": "它完全没有写下来的步骤",
+              "why": "那更像第 1 级。"
+            },
+            {
+              "en": "It tests only the final product each year",
+              "zh": "它每年只测最后的产品",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "It uses only agile methods and nothing else",
+              "zh": "它只用敏捷方法，别的都不用",
+              "why": "成熟度和敏捷是两种办法。"
+            }
+          ],
+          "answer": 0,
+          "explain": "第 5 级 = **process improvement** strategies。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "gap",
+      "note": "n19",
+      "stem": {
+        "en": "Complete the list of maturity levels: initial, repeatable, ______, managed, optimising.",
+        "zh": "填空，成熟度的级别：初始、可重复、“已定义”、已管理、持续优化。"
+      },
+      "answers": [
+        "defined"
+      ],
+      "max": 1,
+      "explain": "第 3 级 **defined**：过程写清楚了。",
+      "pages": "55",
+      "topic": "成熟度 5 级"
+    }
+  ]
+}
