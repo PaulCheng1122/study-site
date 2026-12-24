@@ -1004,8 +1004,7 @@
       "id": "t33",
       "en": "behavioural approach",
       "forms": [
-        "behavioral approach",
-        "behavioural"
+        "behavioral approach"
       ],
       "zh": "行为法：看谁参与什么行为",
       "spell": true
@@ -1019,9 +1018,6 @@
     {
       "id": "t35",
       "en": "structural model",
-      "forms": [
-        "structural"
-      ],
       "zh": "结构模型：静态的样子",
       "spell": true
     },

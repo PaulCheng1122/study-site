@@ -1,0 +1,2834 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "系统建模是做什么的",
+      "en": "system modeling",
+      "pages": "1–3",
+      "level": "should",
+      "gist": "把系统画成**简化的模型**，一张模型只看**一个角度**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "System modeling",
+          "zh": "给系统做**抽象模型**的过程。",
+          "en": "Making **abstract models** of a system. Each model shows a **different view or perspective**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "现在差不多都是**画图**，用 **UML** 的画法。",
+              "en": "Today this means a **graphical notation**, almost always based on the **Unified Modeling Language (UML)**."
+            },
+            {
+              "zh": "用处一：帮分析的人**弄懂系统有什么功能**。",
+              "en": "With a model, the analyst can **understand the functionality** more easily."
+            },
+            {
+              "zh": "用处二：拿来**和客户沟通**。",
+              "en": "Models are used to **communicate with customers**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**abstract** 是“简化的、略去细节的”。一张图**不会**写全部，要几张合着看。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "旧系统的模型，新系统的模型",
+      "en": "existing and planned systems",
+      "pages": "4",
+      "level": "should",
+      "gist": "画**旧的**，看清楚现状；画**新的**，说明要做什么。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Models of the existing system",
+              "name": "旧系统的模型",
+              "zh": "弄清楚现在**做什么**，谈它的**优点和弱点**，再得出新需求。",
+              "en": "They **clarify** what the system does now and show its **strengths and weaknesses**."
+            },
+            {
+              "term": "Models of the new system",
+              "name": "新系统的模型",
+              "zh": "跟大家**说明**打算要的需求；工程师拿来谈**设计**。",
+              "en": "They help to **explain the proposed requirements** to stakeholders, and engineers use them to discuss **design proposals**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用模型驱动的办法，还能从模型**生成**一部分或全部的系统。",
+              "en": "In a **model-driven** process, a complete or partial system can be **generated** from the model."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**strengths and weaknesses** → **旧**系统；**proposed requirements** → **新**系统。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "看系统的 4 个角度",
+      "en": "four system perspectives",
+      "pages": "5",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "“系统怎么组成”是哪个角度？“碰到事件怎么反应”是哪个？",
+        "zh": "怎么组成是**结构**；怎么反应是**行为**。",
+        "keys": [
+          {
+            "zh": "结构",
+            "en": "structural",
+            "alt": [
+              "structural perspective"
+            ]
+          },
+          {
+            "zh": "行为",
+            "en": "behavioral",
+            "alt": [
+              "behavioural",
+              "behavioral perspective"
+            ]
+          }
+        ]
+      },
+      "gist": "**外部**、**交互**、**结构**、**行为**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "External perspective",
+              "name": "外部角度",
+              "zh": "系统周围有什么：**环境**。",
+              "en": "The model shows the **context or environment** around the system."
+            },
+            {
+              "term": "Interaction perspective",
+              "name": "交互角度",
+              "zh": "系统和环境、部件和部件，**怎么来往**。",
+              "en": "The model shows **interactions**: with the **environment**, or between **components**."
+            },
+            {
+              "term": "Structural perspective",
+              "name": "结构角度",
+              "zh": "系统**怎么组成**，数据是什么结构。",
+              "en": "The model shows how a system is **organized**, or the **structure of its data**."
+            },
+            {
+              "term": "Behavioral perspective",
+              "name": "行为角度",
+              "zh": "跑起来**怎么动**，碰到事怎么反应。",
+              "en": "The model shows the **dynamic behavior**: how the system **responds to events**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“和环境**来往**”是 **interaction**，“周围**有什么**”才是 external。题目两边都会提到 environment。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "5 种 UML 图，各画什么",
+      "en": "UML diagram types",
+      "pages": "6–9",
+      "level": "must",
+      "basis": "有哪几样 · 老师考过",
+      "recall": {
+        "ask": "画类和关联，用什么图？画系统对事件的反应，用什么图？",
+        "zh": "画类用**类图**；画对事件的反应用**状态图**。",
+        "keys": [
+          {
+            "zh": "类图",
+            "en": "class diagram",
+            "alt": [
+              "class diagrams"
+            ]
+          },
+          {
+            "zh": "状态图",
+            "en": "state diagram",
+            "alt": [
+              "state diagrams",
+              "state chart diagram"
+            ]
+          }
+        ]
+      },
+      "gist": "**活动、用例、时序、类、状态**，看标志词就分得出。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Activity diagram",
+              "name": "活动图",
+              "zh": "一个过程里，有哪些**步骤**。",
+              "en": "It shows the **activities** in a **process** or in **data processing**."
+            },
+            {
+              "term": "Use case diagram",
+              "name": "用例图",
+              "zh": "系统和**外面**的来往。",
+              "en": "It shows how a system interacts with its **environment**."
+            },
+            {
+              "term": "Sequence diagram",
+              "name": "时序图",
+              "zh": "**参与者和系统**、**部件之间**的来往。",
+              "en": "It shows interactions of **actors with the system**, and of **components** with each other."
+            },
+            {
+              "term": "Class diagram",
+              "name": "类图",
+              "zh": "有哪些**类**，类之间什么**关联**。",
+              "en": "It shows the **object classes** and their **associations**."
+            },
+            {
+              "term": "State diagram",
+              "name": "状态图",
+              "zh": "系统对**事件**怎么反应。",
+              "en": "It shows how the system **reacts to events**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "用例图和时序图都画**来往**。只说“谁做什么”→ 用例图；有**先后、部件之间**→ 时序图。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "图拿来做什么，要多准",
+      "en": "uses of graphical models",
+      "pages": "10",
+      "level": "must",
+      "basis": "对照 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "拿来生成代码的模型，要怎样？",
+        "zh": "要**对**，也要**全**，两样都要。",
+        "keys": [
+          {
+            "zh": "对",
+            "en": "correct"
+          },
+          {
+            "zh": "全",
+            "en": "complete"
+          }
+        ]
+      },
+      "gist": "**讨论**：可以错；**存档**：要准；**生成代码**：又准又全。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "拿来做什么",
+            "要对吗",
+            "要全吗"
+          ],
+          "rows": [
+            [
+              {
+                "en": "facilitate discussion",
+                "zh": "帮忙讨论"
+              },
+              {
+                "en": "may be incorrect",
+                "zh": "可以有错"
+              },
+              {
+                "en": "may be incomplete",
+                "zh": "可以不全"
+              }
+            ],
+            [
+              {
+                "en": "document an existing system",
+                "zh": "给旧系统存档"
+              },
+              {
+                "en": "accurate",
+                "zh": "要准"
+              },
+              {
+                "en": "need not be complete",
+                "zh": "不用全"
+              }
+            ],
+            [
+              {
+                "en": "generate an implementation",
+                "zh": "生成系统"
+              },
+              {
+                "en": "correct",
+                "zh": "要对"
+              },
+              {
+                "en": "complete",
+                "zh": "要全"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**生成代码**才要两样都有：图上缺一块，代码就跟着缺一块。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "上下文模型",
+      "en": "context models",
+      "pages": "11–12",
+      "level": "should",
+      "gist": "画系统**外面**有什么，系统的**边界**在哪。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Context model",
+          "zh": "画出系统在什么**环境**里运行，边界**外面**有哪些东西。",
+          "en": "It illustrates the **operational context** of a system: what lies **outside the system boundaries**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**社会和组织**上的考虑，会影响边界画在哪。",
+              "en": "**Social and organizational concerns** may affect where the boundary is."
+            },
+            {
+              "zh": "架构模型也会画出它和**别的系统**的关系。",
+              "en": "**Architectural models** also show the relationship with **other systems**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "标志词是 **other systems**、**boundary**。它**不画**系统里面怎么做。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "系统边界",
+      "en": "system boundaries",
+      "pages": "13",
+      "level": "should",
+      "gist": "定下哪些在**里面**做，哪些在**外面**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "画出**用到**这个系统的、**依赖**它的别的系统。",
+              "en": "They show other systems that **use** the system or **depend on** it."
+            },
+            {
+              "zh": "边界画在哪，对**需求**的影响很大。",
+              "en": "The position of the boundary has a **profound effect** on the **requirements**."
+            },
+            {
+              "zh": "画边界是一个**政治上的判断**：谁的权力、谁的工作会变多变少。",
+              "en": "Defining it is a **political judgment**: it can change the **influence or workload** of parts of an organization."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "画边界**不是纯技术**的决定。看到“political”，答案是对的。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "例子：Mentcare 的上下文图",
+      "en": "the context of Mentcare",
+      "pages": "14",
+      "level": "should",
+      "gist": "中间是 **Mentcare**，外面连着 **6 个系统**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Around the clinic",
+              "zh": "诊所用的",
+              "items": [
+                {
+                  "term": "Patient record system",
+                  "name": "病历系统"
+                },
+                {
+                  "term": "Appointments system",
+                  "name": "预约系统"
+                },
+                {
+                  "term": "Prescription system",
+                  "name": "处方系统"
+                }
+              ]
+            },
+            {
+              "en": "Management",
+              "zh": "管理用的",
+              "items": [
+                {
+                  "term": "Admissions system",
+                  "name": "入院系统"
+                },
+                {
+                  "term": "Management reporting system",
+                  "name": "管理报告系统"
+                },
+                {
+                  "term": "HC statistics system",
+                  "name": "医疗统计系统"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每个框上写 **«system»**，中间用**没有箭头**的线。",
+              "en": "Each box is marked **«system»**; the lines have **no arrowheads**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "线只说“**有关系**”，不说谁先谁后、传什么。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "光有上下文图还不够",
+      "en": "the process perspective",
+      "pages": "15",
+      "level": "should",
+      "gist": "上下文图只说**有谁**，过程模型说**怎么用**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "上下文模型",
+            "过程模型"
+          ],
+          "rows": [
+            [
+              "画什么",
+              {
+                "en": "the other systems",
+                "zh": "外面有哪些系统"
+              },
+              {
+                "en": "how the system is used",
+                "zh": "系统怎么用在业务里"
+              }
+            ],
+            [
+              "用哪种图",
+              {
+                "en": "boxes and lines",
+                "zh": "框和线"
+              },
+              {
+                "en": "UML activity diagram",
+                "zh": "UML 活动图"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“**怎么用**在更大的业务过程里”→ **process model**，不是 context model。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "活动图的记号",
+      "en": "activity diagram notation",
+      "pages": "16–17",
+      "level": "must",
+      "basis": "会画 · 老师考过",
+      "recall": {
+        "ask": "二选一用什么画？几件事同时做用什么画？",
+        "zh": "二选一用**菱形**；同时做用**粗黑条**。",
+        "keys": [
+          {
+            "zh": "菱形",
+            "en": "diamond"
+          },
+          {
+            "zh": "分开同时做",
+            "en": "fork",
+            "alt": [
+              "bar",
+              "solid bar"
+            ]
+          }
+        ]
+      },
+      "gist": "**圆点**开始，**圆角框**是动作，**菱形**判断，**粗条**同时做。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "画什么",
+            "意思"
+          ],
+          "rows": [
+            [
+              {
+                "en": "filled circle",
+                "zh": "实心圆点"
+              },
+              {
+                "en": "start",
+                "zh": "开始"
+              }
+            ],
+            [
+              {
+                "en": "rounded rectangle",
+                "zh": "圆角框"
+              },
+              {
+                "en": "an activity",
+                "zh": "一个动作，动词开头"
+              }
+            ],
+            [
+              {
+                "en": "diamond",
+                "zh": "菱形"
+              },
+              {
+                "en": "a decision with [guards]",
+                "zh": "判断，每条线写 [条件]"
+              }
+            ],
+            [
+              {
+                "en": "solid bar",
+                "zh": "粗黑条"
+              },
+              {
+                "en": "fork / join",
+                "zh": "分开同时做，再等齐"
+              }
+            ],
+            [
+              {
+                "en": "circle in a ring",
+                "zh": "圆圈套圆点"
+              },
+              {
+                "en": "end",
+                "zh": "结束"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "还可以分**几栏**（泳道），一栏一个人做的事。",
+              "en": "The diagram can be split into **columns**, one for each person or system."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**菱形**是二选一，**粗条**是**都要做**。最后别漏了**结束**的圆圈。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "结构模型",
+      "en": "structural models",
+      "pages": "18–19",
+      "level": "should",
+      "gist": "画系统由哪些**部件**组成，部件之间什么**关系**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Static model",
+              "name": "静态模型",
+              "zh": "**设计**的结构，不会动。",
+              "en": "It shows the structure of the **system design**."
+            },
+            {
+              "term": "Dynamic model",
+              "name": "动态模型",
+              "zh": "**跑起来**时，怎么组织。",
+              "en": "It shows how the parts are organized **when the system is executing**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "什么时候画：讨论、设计**系统架构**的时候。",
+              "en": "You create structural models when you discuss and design the **system architecture**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**类图**是**静态**的结构模型。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "类图：类和关联",
+      "en": "class diagrams",
+      "pages": "20–21",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "两个类之间的连线叫什么？",
+        "zh": "叫**关联**。",
+        "keys": [
+          {
+            "zh": "关联",
+            "en": "association",
+            "alt": [
+              "associations"
+            ]
+          }
+        ]
+      },
+      "gist": "**类**是一种东西的通用样子，**关联**是两个类之间的线。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Object class",
+              "name": "类",
+              "zh": "系统里**一种对象**的通用定义。",
+              "en": "A **general definition** for objects of the same kind."
+            },
+            {
+              "term": "Association",
+              "name": "关联",
+              "zh": "两个类之间的**连线**：它们有关系。",
+              "en": "A **link between classes** that shows some **relationship**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用在开发**面向对象**的系统模型。",
+              "en": "Class diagrams are used for **object-oriented** system models."
+            },
+            {
+              "zh": "早期画的对象，是**真实世界**里的东西，比如病人、医生、处方。",
+              "en": "In the early stages, objects stand for **real-world** things: a **patient**, a **prescription**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "类图只说**有什么、什么关系**，不说**先后**，也不说怎么反应。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "线上的数字：几个对几个",
+      "en": "multiplicity",
+      "pages": "21–22",
+      "level": "should",
+      "gist": "线两头写**数量**：1、1..4、1..*。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "写法",
+            "意思"
+          ],
+          "rows": [
+            [
+              "1",
+              "正好一个"
+            ],
+            [
+              "1..4",
+              "一到四个"
+            ],
+            [
+              "1..*",
+              "一个或更多"
+            ],
+            [
+              "0..*",
+              "没有，或者很多个"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "Mentcare：一个**病人**对一份**病历**，两头都是 1。",
+              "en": "One **patient** has one **patient record**: 1 and 1."
+            },
+            {
+              "zh": "线中间写**关系的名字**：attends、prescribes、referred-to。",
+              "en": "The line can have a **name**, such as **attends** or **prescribes**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "数字写在**谁那头**，就是**谁**有几个。看“一个医生看几个病人”，数字在**病人**那头。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "一个类画成三格",
+      "en": "a class with details",
+      "pages": "23",
+      "level": "should",
+      "gist": "上面**名字**，中间**属性**，下面**操作**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Class name",
+              "zh": "名字：Consultation"
+            },
+            {
+              "en": "Attributes",
+              "zh": "属性：Date、Time、Reason"
+            },
+            {
+              "en": "Operations",
+              "zh": "操作：New ( )、Prescribe ( )"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**属性**是它**有什么资料**。",
+              "en": "**Attributes** are the data that an object holds."
+            },
+            {
+              "zh": "**操作**是它**能做什么**，后面有括号 **( )**。",
+              "en": "**Operations** are what it can do; they are written with **brackets ( )**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看**括号**：有 ( ) 的是操作，在最下面一格。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "泛化：把共同的放到上面",
+      "en": "generalization",
+      "pages": "24–25",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "子类从父类拿到属性和操作，叫什么？上面那个类叫什么？",
+        "zh": "叫**继承**；上面的叫**父类**。",
+        "keys": [
+          {
+            "zh": "继承",
+            "en": "inherit",
+            "alt": [
+              "inheritance",
+              "inherits"
+            ]
+          },
+          {
+            "zh": "父类",
+            "en": "superclass",
+            "alt": [
+              "super class"
+            ]
+          }
+        ]
+      },
+      "gist": "**共同的**写在**父类**，**子类**自动就有，再加自己的。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Generalization",
+          "zh": "把几样东西归到**更一般的类**，用来**对付复杂**。",
+          "en": "A technique to **manage complexity**: things are placed in **more general classes**, and their **common characteristics** are learned there."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Superclass",
+              "name": "父类",
+              "zh": "在**上面**的类，更一般。",
+              "en": "The **higher-level** class."
+            },
+            {
+              "term": "Subclass",
+              "name": "子类",
+              "zh": "在**下面**的类，**继承**父类的属性和操作，再**加**自己的。",
+              "en": "The **lower-level** class. It **inherits** the attributes and operations and **adds** more specific ones."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "Java 里用**类继承**来做。",
+              "en": "In languages such as **Java**, it is implemented with **class inheritance**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "子类**有**父类的全部；父类**没有**子类加的那些。方向别反。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "看懂泛化的图",
+      "en": "a generalization hierarchy",
+      "pages": "26–27",
+      "level": "should",
+      "gist": "**空心三角**指着**父类**，像一棵倒过来的树。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "Mentcare：**医生**下面分**医院医生**、**全科医生**。",
+              "en": "A **doctor** is a **hospital doctor** or a **general practitioner**."
+            },
+            {
+              "zh": "再往下：**会诊医生**、**团队医生**；团队医生又分**实习**、**合格**。",
+              "en": "A hospital doctor is a **consultant** or a **team doctor**; a team doctor is a **trainee** or a **qualified** doctor."
+            },
+            {
+              "zh": "**名字、电话**写在“医生”里，大家都有；**员工号**只有医院医生有。",
+              "en": "**Name** and **phone** are in Doctor; **staff number** is only in Hospital doctor."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "三角画在**父类那头**。画在子类那头，意思就反了。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "聚合：整体和部分",
+      "en": "aggregation",
+      "pages": "28–29",
+      "level": "should",
+      "gist": "一个类**由别的类组成**，菱形画在**整体**那头。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Aggregation",
+          "zh": "**集合**类的东西，由哪些别的类**组成**。",
+          "en": "Some classes are **collections**. This model shows which other classes they are **composed of**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "像数据模型里的“**是……的一部分**”。",
+              "en": "It is similar to the **part-of relationship** in data models."
+            },
+            {
+              "zh": "Mentcare：一份**病历**，由一个**病人**和一次以上的**看诊**组成。",
+              "en": "A **patient record** consists of one **patient** and one or more **consultations**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "聚合**不是继承**：继承说“**是一种**”，聚合说“**有、由……组成**”。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "6 种线，怎么认",
+      "en": "types of relationship",
+      "pages": "30",
+      "level": "should",
+      "gist": "看**线是实是虚**，再看**头上的形状**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "关系",
+            "怎么画"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Association",
+                "zh": "关联"
+              },
+              "实线"
+            ],
+            [
+              {
+                "en": "Aggregation",
+                "zh": "聚合"
+              },
+              "实线，空心菱形 ◇"
+            ],
+            [
+              {
+                "en": "Composition",
+                "zh": "组合"
+              },
+              "实线，实心菱形 ◆"
+            ],
+            [
+              {
+                "en": "Inheritance",
+                "zh": "继承"
+              },
+              "实线，空心三角 △"
+            ],
+            [
+              {
+                "en": "Realisation",
+                "zh": "实现"
+              },
+              "虚线，空心三角 △"
+            ],
+            [
+              {
+                "en": "Dependency",
+                "zh": "依赖"
+              },
+              "虚线，箭头"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**aggregation** 空心 ◇，**composition** 实心 ◆。两个都画在**整体**那头。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "画类图，最容易错的 4 处",
+      "en": "drawing a class diagram",
+      "pages": "30–32",
+      "level": "should",
+      "gist": "**三格、数量、三角、菱形**，画完照着查一遍。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "类画成**三格**，属性在中间，操作在下面。",
+              "en": "Draw a class with **three parts**."
+            },
+            {
+              "zh": "每条线两头，写上**数量**。",
+              "en": "Write the **multiplicity** at both ends."
+            },
+            {
+              "zh": "继承的**三角**，指着**父类**。",
+              "en": "The **triangle** points to the **superclass**."
+            },
+            {
+              "zh": "聚合的**菱形**，贴着**整体**。",
+              "en": "The **diamond** is on the side of the **whole**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 31 页是画图练习，第 32 页是延伸阅读的网址；工具可以用 drawio。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "system modeling",
+      "forms": [
+        "system modelling"
+      ],
+      "zh": "系统建模：把系统画成模型",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "abstract model",
+      "forms": [
+        "abstract models"
+      ],
+      "zh": "抽象模型：简化过的",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "view or perspective",
+      "zh": "看法或者角度"
+    },
+    {
+      "id": "t05",
+      "en": "Unified Modeling Language",
+      "zh": "统一建模语言 UML",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "system model of",
+      "zh": "……的系统模型"
+    },
+    {
+      "id": "t07",
+      "en": "strengths and weaknesses",
+      "forms": [
+        "strengths"
+      ],
+      "zh": "优点和弱点"
+    },
+    {
+      "id": "t08",
+      "en": "proposed requirement",
+      "forms": [
+        "proposed requirements"
+      ],
+      "zh": "打算要的需求"
+    },
+    {
+      "id": "t09",
+      "en": "design proposal",
+      "forms": [
+        "design proposals"
+      ],
+      "zh": "设计提案"
+    },
+    {
+      "id": "t10",
+      "en": "external perspective",
+      "zh": "外部角度：周围有什么",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "interaction perspective",
+      "zh": "交互角度：怎么来往",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "structural perspective",
+      "zh": "结构角度：怎么组成",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "behavioral perspective",
+      "zh": "行为角度：怎么反应",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "dynamic behavior",
+      "forms": [
+        "dynamic behaviour"
+      ],
+      "zh": "动态行为"
+    },
+    {
+      "id": "t15",
+      "en": "activity diagram",
+      "forms": [
+        "activity diagrams"
+      ],
+      "zh": "活动图：一步一步怎么做",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "use case diagram",
+      "forms": [
+        "use case diagrams"
+      ],
+      "zh": "用例图：谁用系统做什么",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "facilitate discussion",
+      "forms": [
+        "facilitating discussion"
+      ],
+      "zh": "帮忙讨论"
+    },
+    {
+      "id": "t20",
+      "en": "accurate representation",
+      "zh": "准确的样子"
+    },
+    {
+      "id": "t22",
+      "en": "operational context",
+      "zh": "系统在什么环境里运行"
+    },
+    {
+      "id": "t24",
+      "en": "architectural model",
+      "forms": [
+        "architectural models"
+      ],
+      "zh": "架构模型"
+    },
+    {
+      "id": "t25",
+      "en": "profound effect",
+      "forms": [
+        "profound"
+      ],
+      "zh": "很深的影响"
+    },
+    {
+      "id": "t26",
+      "en": "political judgment",
+      "zh": "政治上的判断"
+    },
+    {
+      "id": "t27",
+      "en": "workload",
+      "zh": "工作量"
+    },
+    {
+      "id": "t28",
+      "en": "admissions system",
+      "zh": "入院系统"
+    },
+    {
+      "id": "t29",
+      "en": "prescription",
+      "forms": [
+        "prescriptions"
+      ],
+      "zh": "处方"
+    },
+    {
+      "id": "t30",
+      "en": "statistics",
+      "zh": "统计"
+    },
+    {
+      "id": "t32",
+      "en": "guard condition",
+      "forms": [
+        "guard",
+        "guards"
+      ],
+      "zh": "菱形出去的条件"
+    },
+    {
+      "id": "t33",
+      "en": "solid bar",
+      "zh": "粗黑条：同时做"
+    },
+    {
+      "id": "t34",
+      "en": "fork",
+      "zh": "分开，同时做"
+    },
+    {
+      "id": "t35",
+      "en": "join",
+      "zh": "等齐了再往下"
+    },
+    {
+      "id": "t36",
+      "en": "diamond",
+      "zh": "菱形",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "rounded rectangle",
+      "zh": "圆角框"
+    },
+    {
+      "id": "t38",
+      "en": "filled circle",
+      "zh": "实心圆点"
+    },
+    {
+      "id": "t39",
+      "en": "rectangle",
+      "zh": "长方框"
+    },
+    {
+      "id": "t41",
+      "en": "static model",
+      "forms": [
+        "static models"
+      ],
+      "zh": "静态模型：设计的结构"
+    },
+    {
+      "id": "t44",
+      "en": "association",
+      "forms": [
+        "associations"
+      ],
+      "zh": "关联：两个类之间的线",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "real-world",
+      "forms": [
+        "real world"
+      ],
+      "zh": "真实世界的"
+    },
+    {
+      "id": "t46",
+      "en": "multiplicity",
+      "zh": "线两头的数量",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "class name",
+      "zh": "类的名字"
+    },
+    {
+      "id": "t49",
+      "en": "common characteristic",
+      "forms": [
+        "common characteristics"
+      ],
+      "zh": "共同的特点"
+    },
+    {
+      "id": "t50",
+      "en": "superclass",
+      "forms": [
+        "superclasses"
+      ],
+      "zh": "父类",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "subclass",
+      "forms": [
+        "subclasses"
+      ],
+      "zh": "子类",
+      "spell": true
+    },
+    {
+      "id": "t54",
+      "en": "generalization hierarchy",
+      "zh": "泛化的层次图"
+    },
+    {
+      "id": "t55",
+      "en": "general practitioner",
+      "zh": "全科医生"
+    },
+    {
+      "id": "t56",
+      "en": "consultant",
+      "zh": "会诊医生；顾问"
+    },
+    {
+      "id": "t57",
+      "en": "trainee",
+      "zh": "实习的人"
+    },
+    {
+      "id": "t58",
+      "en": "qualified",
+      "zh": "合格的"
+    },
+    {
+      "id": "t60",
+      "en": "part-of relationship",
+      "zh": "“是……的一部分”"
+    },
+    {
+      "id": "t61",
+      "en": "composition",
+      "zh": "组合：部分离不开整体 ◆",
+      "spell": true
+    },
+    {
+      "id": "t63",
+      "en": "realisation",
+      "forms": [
+        "realization"
+      ],
+      "zh": "实现：虚线加三角"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "particular view",
+      "zh": "某一个角度"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "analyst",
+      "forms": [
+        "analysts"
+      ],
+      "zh": "做分析的人"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "paper-based",
+      "zh": "用纸的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "surround",
+      "forms": [
+        "surrounds"
+      ],
+      "zh": "围着"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "booked",
+      "zh": "订了的"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "occupied",
+      "zh": "有人用着的"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "whiteboard",
+      "zh": "白板"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "argue",
+      "forms": [
+        "argues"
+      ],
+      "zh": "争论"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "stock control",
+      "zh": "管库存"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "dotted",
+      "zh": "点线的"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "dashed",
+      "zh": "虚线的"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "hollow",
+      "zh": "空心的"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "arrowhead",
+      "forms": [
+        "arrowheads"
+      ],
+      "zh": "箭头的头"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "lesson",
+      "zh": "一堂课"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "bracket",
+      "forms": [
+        "brackets"
+      ],
+      "zh": "括号"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "seat number",
+      "zh": "座位号"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "zoo",
+      "zh": "动物园"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "lion",
+      "zh": "狮子"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "zebra",
+      "zh": "斑马"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "animal",
+      "zh": "动物"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "higher-level",
+      "zh": "上面一层的"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "lower-level",
+      "zh": "下面一层的"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "football",
+      "zh": "足球"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "consist of",
+      "forms": [
+        "consists of"
+      ],
+      "zh": "由……构成"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "in the middle of",
+      "zh": "在……中间"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "both ends",
+      "zh": "两头"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "whole thing",
+      "zh": "整个东西"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "triangle",
+      "zh": "三角形"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "illustrate",
+      "forms": [
+        "illustrates"
+      ],
+      "zh": "画出来说明"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "attend",
+      "forms": [
+        "attends"
+      ],
+      "zh": "来看诊、参加"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "at the same time as",
+      "zh": "和……同时"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "diagram fits",
+      "zh": "图合适"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "indicate",
+      "zh": "表示"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "structural",
+      "zh": "结构上的"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "behavioral",
+      "forms": [
+        "behavioural"
+      ],
+      "zh": "行为上的"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "political",
+      "zh": "政治上的"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "circle",
+      "zh": "圆圈"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "partial",
+      "zh": "一部分的"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "filled",
+      "zh": "填满的、实心的"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "solid",
+      "zh": "实的、实心的"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "position",
+      "zh": "位置"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "discussion",
+      "zh": "一次讨论"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "What does each system model show?",
+        "zh": "每一张系统模型，画的是什么？"
+      },
+      "options": [
+        {
+          "en": "One particular view of the system",
+          "zh": "系统的一个角度",
+          "why": "对。**different perspective**。"
+        },
+        {
+          "en": "Every detail of the source code",
+          "zh": "源代码的每个细节",
+          "why": "模型是**抽象**的，会略去细节。"
+        },
+        {
+          "en": "The salary of each developer",
+          "zh": "每个开发者的工资",
+          "why": "和模型无关。"
+        },
+        {
+          "en": "The complete user manual",
+          "zh": "完整的使用手册",
+          "why": "模型不是手册。"
+        }
+      ],
+      "answer": 0,
+      "explain": "一张 = **一个角度**，几张合着看。",
+      "pages": "3",
+      "topic": "系统建模",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why do analysts draw system models?",
+            "zh": "分析的人为什么要画系统模型？"
+          },
+          "options": [
+            {
+              "en": "To understand the system and talk with customers",
+              "zh": "弄懂系统，和客户沟通",
+              "why": "对。两个用处。"
+            },
+            {
+              "en": "To replace all meetings with the customer",
+              "zh": "代替所有和客户的会",
+              "why": "all 太满；图是拿来**帮忙**沟通的。"
+            },
+            {
+              "en": "To make the computer run the programs much faster",
+              "zh": "让电脑跑得更快",
+              "why": "图不影响速度。"
+            },
+            {
+              "en": "To hide the functions of the system from customers",
+              "zh": "不让客户知道有什么功能",
+              "why": "反了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**understand functionality + communicate**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "Raj draws a model of the paper-based system that the canteen uses now. What is this model good for?",
+        "zh": "Raj 把食堂现在用纸的做法画成模型。这个模型有什么用？"
+      },
+      "options": [
+        {
+          "en": "Discussing strengths and weaknesses",
+          "zh": "谈优点和弱点",
+          "why": "对。**旧**系统的模型。"
+        },
+        {
+          "en": "Generating the code of the new system",
+          "zh": "生成新系统的代码",
+          "why": "那要用**新**系统的模型。"
+        },
+        {
+          "en": "Explaining the proposed requirements",
+          "zh": "说明打算要的需求",
+          "why": "那是**新**系统的模型。"
+        },
+        {
+          "en": "Testing the speed of the new database",
+          "zh": "测试新数据库的速度",
+          "why": "模型不能测速度。"
+        }
+      ],
+      "answer": 0,
+      "explain": "旧的 → 看现状、找弱点；新的 → 说明需求、谈设计。",
+      "pages": "4",
+      "topic": "旧系统和新系统"
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "A diagram shows which other systems surround the canteen system. Which perspective is this?",
+        "zh": "一张图画出食堂系统周围有哪些别的系统。这是哪个角度？"
+      },
+      "options": [
+        {
+          "en": "External",
+          "zh": "外部",
+          "why": "对。**context / environment**。"
+        },
+        {
+          "en": "Interaction",
+          "zh": "交互",
+          "why": "它画**怎么来往**，这里只画了**有谁**。"
+        },
+        {
+          "en": "Structural",
+          "zh": "结构",
+          "why": "它画系统**里面**怎么组成。"
+        },
+        {
+          "en": "Behavioral",
+          "zh": "行为",
+          "why": "它画跑起来怎么反应。"
+        }
+      ],
+      "answer": 0,
+      "explain": "周围**有什么** → external。",
+      "trap": "interaction 也会提到 environment，要看是“有谁”还是“怎么来往”。",
+      "pages": "5",
+      "topic": "4 个角度",
+      "variants": [
+        {
+          "stem": {
+            "en": "A diagram shows how the system reacts when the fire alarm rings. Which perspective is this?",
+            "zh": "一张图画出火警响时，系统怎么反应。这是哪个角度？"
+          },
+          "options": [
+            {
+              "en": "Behavioral",
+              "zh": "行为",
+              "why": "对。**responds to events**。"
+            },
+            {
+              "en": "Structural",
+              "zh": "结构",
+              "why": "结构不讲反应。"
+            },
+            {
+              "en": "External",
+              "zh": "外部",
+              "why": "火警虽然来自外面，但图画的是**怎么反应**。"
+            },
+            {
+              "en": "Physical",
+              "zh": "物理",
+              "why": "4 个角度里没有它。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**event → response** → behavioral。"
+        },
+        {
+          "stem": {
+            "en": "Which perspective models the organization of a system or of its data?",
+            "zh": "哪个角度，画系统或数据的组织方式？"
+          },
+          "options": [
+            {
+              "en": "Structural",
+              "zh": "结构",
+              "why": "对。**structure**。"
+            },
+            {
+              "en": "Behavioral",
+              "zh": "行为",
+              "why": "它画动态的反应。"
+            },
+            {
+              "en": "Interaction",
+              "zh": "交互",
+              "why": "它画来往。"
+            },
+            {
+              "en": "External",
+              "zh": "外部",
+              "why": "它画环境。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**organization / structure of data** → structural。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "gap",
+      "note": "n03",
+      "stem": {
+        "en": "Complete the sentence: a model of what a system does when an event happens has a ______ perspective.",
+        "zh": "填空：画系统碰到事件会怎么做的模型，用的是“行为”角度。"
+      },
+      "answers": [
+        "behavioral",
+        "behavioural"
+      ],
+      "max": 1,
+      "explain": "**behavior** → behavioral。英式拼法多一个 u，也对。",
+      "pages": "5",
+      "topic": "4 个角度"
+    },
+    {
+      "id": "q05",
+      "note": "n04",
+      "stem": {
+        "en": "Which UML diagram shows the steps of a process?",
+        "zh": "哪种 UML 图，画一个过程的步骤？"
+      },
+      "options": [
+        {
+          "en": "Activity diagram",
+          "zh": "活动图",
+          "why": "对。**activities in a process**。"
+        },
+        {
+          "en": "Class diagram",
+          "zh": "类图",
+          "why": "它画类和关联，没有先后。"
+        },
+        {
+          "en": "State diagram",
+          "zh": "状态图",
+          "why": "它画**状态**怎么变，不是步骤。"
+        },
+        {
+          "en": "Use case diagram",
+          "zh": "用例图",
+          "why": "它画谁做什么，不写步骤。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**process / steps** → activity。",
+      "pages": "6",
+      "topic": "5 种 UML 图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Wei wants to show which messages the order screen, the payment service and the printer send to each other, and in which order. Which diagram fits best?",
+            "zh": "Wei 想画点餐画面、付款服务和打印机之间传什么信息、谁先谁后。哪种图最合适？"
+          },
+          "options": [
+            {
+              "en": "Sequence diagram",
+              "zh": "时序图",
+              "why": "对。**部件之间** + **先后**。"
+            },
+            {
+              "en": "Use case diagram",
+              "zh": "用例图",
+              "why": "它只画谁做什么，没有部件之间的信息。"
+            },
+            {
+              "en": "Class diagram",
+              "zh": "类图",
+              "why": "它没有先后。"
+            },
+            {
+              "en": "Context model",
+              "zh": "上下文模型",
+              "why": "它只画周围有哪些系统。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**between components + order** → sequence。"
+        },
+        {
+          "stem": {
+            "en": "A hotel room can be free, booked or occupied. Which diagram shows how it moves from one to another?",
+            "zh": "酒店房间可以是空的、订了的、有人住的。哪种图画它怎么从一种变成另一种？"
+          },
+          "options": [
+            {
+              "en": "State diagram",
+              "zh": "状态图",
+              "why": "对。**状态** → 状态。"
+            },
+            {
+              "en": "Activity diagram",
+              "zh": "活动图",
+              "why": "它画**做事的步骤**，不是一样东西的状态。"
+            },
+            {
+              "en": "Sequence diagram",
+              "zh": "时序图",
+              "why": "它画信息来往的先后。"
+            },
+            {
+              "en": "Use case diagram",
+              "zh": "用例图",
+              "why": "它画谁做什么。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**free → booked → occupied** 都是状态。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n05",
+      "stem": {
+        "en": "A model will be used to generate the code of a system automatically. What must the model be?",
+        "zh": "一个模型要拿来自动生成系统的代码。模型一定要怎样？"
+      },
+      "options": [
+        {
+          "en": "Both correct and complete",
+          "zh": "又对又全",
+          "why": "对。缺一块，代码就缺一块。"
+        },
+        {
+          "en": "Correct, but it may be incomplete",
+          "zh": "要对，可以不全",
+          "why": "那是给旧系统**存档**时的要求。"
+        },
+        {
+          "en": "Complete, but it may be incorrect",
+          "zh": "要全，可以有错",
+          "why": "错的模型会生成错的代码。"
+        },
+        {
+          "en": "Neither correct nor complete",
+          "zh": "不用对，也不用全",
+          "why": "那是拿来**讨论**时的要求。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**generate** → correct + complete。",
+      "pages": "10",
+      "topic": "图的 3 个用途",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team draws a quick model on a whiteboard to start a discussion. Some parts are wrong. Is this a problem?",
+            "zh": "团队在白板上随手画个模型来讨论，有些地方画错了。有问题吗？"
+          },
+          "options": [
+            {
+              "en": "No, because it only supports a discussion",
+              "zh": "没有，它只是帮忙讨论",
+              "why": "对。这时**错、不全**都可以。"
+            },
+            {
+              "en": "Yes, because every model must always be exact",
+              "zh": "有，每个模型都一定要准",
+              "why": "every、always 太满。"
+            },
+            {
+              "en": "Yes, because the code will be generated from it",
+              "zh": "有，代码要从它生成",
+              "why": "题目说是讨论用的。"
+            },
+            {
+              "en": "No, because models are never used for anything",
+              "zh": "没有，模型根本没有用",
+              "why": "never 太满。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**facilitating discussion** → incomplete / incorrect 可以。"
+        },
+        {
+          "stem": {
+            "en": "A model documents an existing system. Which statement is correct?",
+            "zh": "一个模型是给现有系统存档的。哪一句对？"
+          },
+          "options": [
+            {
+              "en": "It must be accurate but not complete",
+              "zh": "要准，不用全",
+              "why": "对。"
+            },
+            {
+              "en": "It must be complete but not accurate",
+              "zh": "要全，不用准",
+              "why": "反了。存档的图错了，会骗到后来的人。"
+            },
+            {
+              "en": "It must be both accurate and complete",
+              "zh": "又准又全",
+              "why": "那是**生成代码**时的要求。"
+            },
+            {
+              "en": "It may be wrong in all of its parts",
+              "zh": "全部错都可以",
+              "why": "那连讨论都没用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "存档：**accurate，need not be complete**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n06",
+      "stem": {
+        "en": "What does a context model show?",
+        "zh": "上下文模型画的是什么？"
+      },
+      "options": [
+        {
+          "en": "What lies outside the system",
+          "zh": "系统外面有什么",
+          "why": "对。边界**外面**的。"
+        },
+        {
+          "en": "How each function is programmed",
+          "zh": "每个功能怎么写",
+          "why": "那在系统**里面**。"
+        },
+        {
+          "en": "How the system changes its state",
+          "zh": "系统怎么改变状态",
+          "why": "那是**状态图**。"
+        },
+        {
+          "en": "Which class inherits from another",
+          "zh": "哪个类继承哪个",
+          "why": "那是**类图**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**other systems + boundary** → context。",
+      "pages": "12",
+      "topic": "上下文模型"
+    },
+    {
+      "id": "q08",
+      "note": "n07",
+      "stem": {
+        "en": "Two departments argue whether stock control is inside or outside the new system. What does this show?",
+        "zh": "两个部门在争：库存管理算新系统里面，还是外面。这说明什么？"
+      },
+      "options": [
+        {
+          "en": "Defining a boundary is a political judgment",
+          "zh": "画边界是政治上的判断",
+          "why": "对。会改变谁的**权力和工作量**。"
+        },
+        {
+          "en": "The system has no boundary at all",
+          "zh": "系统完全没有边界",
+          "why": "有，只是还没说好。"
+        },
+        {
+          "en": "The boundary does not affect requirements",
+          "zh": "边界不影响需求",
+          "why": "反了，影响**很大**。"
+        },
+        {
+          "en": "Only programmers can define the boundary",
+          "zh": "只有程序员能定边界",
+          "why": "only 太满；不是纯技术的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**influence / workload** 会变 → political。",
+      "pages": "13",
+      "topic": "系统边界",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is the position of the system boundary important?",
+            "zh": "系统边界画在哪，为什么重要？"
+          },
+          "options": [
+            {
+              "en": "It strongly affects the requirements",
+              "zh": "它对需求影响很大",
+              "why": "对。**profound effect**。"
+            },
+            {
+              "en": "It decides the colour of the screens",
+              "zh": "它决定画面的颜色",
+              "why": "和颜色无关。"
+            },
+            {
+              "en": "It shows the names of all programmers",
+              "zh": "它写出所有程序员的名字",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "It replaces the contract with the client",
+              "zh": "它代替和客户的合同",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "划进来的就要做，划出去的就不用做。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n08",
+      "stem": {
+        "en": "In the context diagram of Mentcare, what does a line between two boxes mean?",
+        "zh": "在 Mentcare 的上下文图里，两个框之间的线是什么意思？"
+      },
+      "options": [
+        {
+          "en": "The two systems are related",
+          "zh": "两个系统有关系",
+          "why": "对。只说有关系。"
+        },
+        {
+          "en": "The first system starts earlier",
+          "zh": "第一个系统先开始",
+          "why": "图上**没有先后**。"
+        },
+        {
+          "en": "The second system is a subclass",
+          "zh": "第二个系统是子类",
+          "why": "那是类图的三角。"
+        },
+        {
+          "en": "The two systems will be deleted",
+          "zh": "两个系统会被删掉",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "没有箭头，所以没说方向、先后。",
+      "pages": "14",
+      "topic": "Mentcare 的上下文图"
+    },
+    {
+      "id": "q10",
+      "note": "n09",
+      "stem": {
+        "en": "A manager asks, \"How will people use the new system in their daily work?\" Which model answers this?",
+        "zh": "经理问：“大家每天的工作里，会怎么用新系统？”哪种模型答得了？"
+      },
+      "options": [
+        {
+          "en": "A process model",
+          "zh": "过程模型",
+          "why": "对。画系统**怎么用在业务里**。"
+        },
+        {
+          "en": "A context model",
+          "zh": "上下文模型",
+          "why": "它只画**有哪些别的系统**。"
+        },
+        {
+          "en": "A class diagram",
+          "zh": "类图",
+          "why": "它画类和关联。"
+        },
+        {
+          "en": "A cost model",
+          "zh": "成本模型",
+          "why": "它算钱。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**how … is used** → process model（用活动图画）。",
+      "pages": "15",
+      "topic": "过程视角"
+    },
+    {
+      "id": "q11",
+      "note": "n10",
+      "stem": {
+        "en": "In an activity diagram, two activities can be done at the same time. Which symbol shows this?",
+        "zh": "活动图里，两件事可以同时做。用哪个记号？"
+      },
+      "options": [
+        {
+          "en": "A solid bar",
+          "zh": "粗黑条",
+          "why": "对。**fork** 分开，**join** 等齐。"
+        },
+        {
+          "en": "A diamond",
+          "zh": "菱形",
+          "why": "菱形是**二选一**。"
+        },
+        {
+          "en": "A filled circle",
+          "zh": "实心圆点",
+          "why": "它是**开始**。"
+        },
+        {
+          "en": "A dotted rectangle",
+          "zh": "虚线方框",
+          "why": "活动图里没有这个意思。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**同时** → bar；**选一个** → diamond。",
+      "trap": "diamond 走一条，bar 每条都走。",
+      "pages": "16",
+      "topic": "活动图的记号",
+      "variants": [
+        {
+          "stem": {
+            "en": "In an activity diagram, what is written on the lines that leave a diamond?",
+            "zh": "活动图里，从菱形出去的线上写什么？"
+          },
+          "options": [
+            {
+              "en": "A condition such as [paid]",
+              "zh": "条件，比如 [paid]",
+              "why": "对。写在**方括号**里。"
+            },
+            {
+              "en": "The name of the programmer",
+              "zh": "程序员的名字",
+              "why": "不写。"
+            },
+            {
+              "en": "The number of classes, such as 1..*",
+              "zh": "类的数量，比如 1..*",
+              "why": "那是**类图**线上的。"
+            },
+            {
+              "en": "Nothing, because both lines are taken",
+              "zh": "什么都不写，两条都走",
+              "why": "都走的是**粗条**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**guard**：[条件]。"
+        },
+        {
+          "stem": {
+            "en": "A student draws an activity diagram but forgets one symbol: a small filled circle inside a ring. What is missing?",
+            "zh": "有人画活动图，漏了一个记号：圆圈里套一个实心圆点。漏了什么？"
+          },
+          "options": [
+            {
+              "en": "The end of the process",
+              "zh": "过程的结束",
+              "why": "对。画完要接到结束。"
+            },
+            {
+              "en": "The start of the process",
+              "zh": "过程的开始",
+              "why": "开始是**没有圈**的实心圆点。"
+            },
+            {
+              "en": "A decision between two paths",
+              "zh": "两条路之间的判断",
+              "why": "那是菱形。"
+            },
+            {
+              "en": "A person who does the work",
+              "zh": "做事的人",
+              "why": "那写在分栏上面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "● 开始，◉ 结束。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n11",
+      "stem": {
+        "en": "Which structural model shows the organization of the system while it is running?",
+        "zh": "哪种结构模型，画系统跑起来时的组织？"
+      },
+      "options": [
+        {
+          "en": "A dynamic model",
+          "zh": "动态模型",
+          "why": "对。**executing**。"
+        },
+        {
+          "en": "A static model",
+          "zh": "静态模型",
+          "why": "它画的是**设计**的结构。"
+        },
+        {
+          "en": "A context model",
+          "zh": "上下文模型",
+          "why": "它画外面。"
+        },
+        {
+          "en": "A goal model",
+          "zh": "目标模型",
+          "why": "课件没有它。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**static** = 设计；**dynamic** = 跑起来。",
+      "pages": "19",
+      "topic": "结构模型"
+    },
+    {
+      "id": "q13",
+      "note": "n12",
+      "stem": {
+        "en": "In a class diagram, what does a line between Cinema and Film show?",
+        "zh": "类图里，电影院和电影之间的一条线，表示什么？"
+      },
+      "options": [
+        {
+          "en": "An association between the classes",
+          "zh": "两个类之间的关联",
+          "why": "对。有某种**关系**。"
+        },
+        {
+          "en": "A message from one object to the other",
+          "zh": "一个对象传给另一个的信息",
+          "why": "那是**时序图**的箭头。"
+        },
+        {
+          "en": "A change from one state to the other",
+          "zh": "从一个状态变成另一个",
+          "why": "那是**状态图**的箭头。"
+        },
+        {
+          "en": "The next step of a longer process",
+          "zh": "过程的下一步",
+          "why": "那是**活动图**的箭头。"
+        }
+      ],
+      "answer": 0,
+      "explain": "同样是一条线，**在哪种图**里，意思就不同。",
+      "pages": "20",
+      "topic": "类和关联",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is an object class?",
+            "zh": "类（object class）是什么？"
+          },
+          "options": [
+            {
+              "en": "A general definition of one kind of object",
+              "zh": "一种对象的通用定义",
+              "why": "对。"
+            },
+            {
+              "en": "A lesson about object-oriented programming",
+              "zh": "一堂面向对象编程的课",
+              "why": "class 平时是“课”，按字面联想了。"
+            },
+            {
+              "en": "A line that connects two different objects",
+              "zh": "连着两个对象的线",
+              "why": "那是**关联**。"
+            },
+            {
+              "en": "A single student who uses the system today",
+              "zh": "今天用系统的某一个学生",
+              "why": "那是一个**对象**，不是类。"
+            }
+          ],
+          "answer": 0,
+          "explain": "类 = 样子；对象 = 具体的一个。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "gap",
+      "note": "n12",
+      "stem": {
+        "en": "Complete the sentence: a link between two classes that shows a relationship is called an ______.",
+        "zh": "填空：两个类之间表示有关系的连线，叫“关联”。"
+      },
+      "answers": [
+        "association"
+      ],
+      "max": 1,
+      "explain": "**associate**（有关联）→ association。",
+      "pages": "20",
+      "topic": "类和关联"
+    },
+    {
+      "id": "q15",
+      "note": "n13",
+      "stem": {
+        "en": "The line between Doctor and Patient has \"1\" at Doctor and \"1..*\" at Patient. What does this mean?",
+        "zh": "医生和病人之间的线，医生那头写 1，病人那头写 1..*。什么意思？"
+      },
+      "options": [
+        {
+          "en": "One doctor has one or more patients",
+          "zh": "一个医生有一个或更多病人",
+          "why": "对。数字在谁那头，就是**谁**有几个。"
+        },
+        {
+          "en": "One patient has one or more doctors",
+          "zh": "一个病人有一个或更多医生",
+          "why": "看反了，1..* 在**病人**那头。"
+        },
+        {
+          "en": "Each doctor has exactly one patient",
+          "zh": "每个医生正好一个病人",
+          "why": "那样病人那头要写 1。"
+        },
+        {
+          "en": "A doctor can have no patients at all",
+          "zh": "医生可以没有病人",
+          "why": "那要写 0..*。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**1..*** = 至少一个。",
+      "pages": "21–22",
+      "topic": "线上的数字",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which multiplicity means \"none, one or many\"?",
+            "zh": "哪个写法表示“没有、一个或很多个”？"
+          },
+          "options": [
+            {
+              "en": "0..*",
+              "zh": "0..*",
+              "why": "对。从 0 开始。"
+            },
+            {
+              "en": "1..*",
+              "zh": "1..*",
+              "why": "至少要一个。"
+            },
+            {
+              "en": "1..4",
+              "zh": "1..4",
+              "why": "一到四个。"
+            },
+            {
+              "en": "1",
+              "zh": "1",
+              "why": "正好一个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "两点前面是**最少**，后面是**最多**；* 是很多。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n14",
+      "stem": {
+        "en": "In the class Ticket, which one is an operation?",
+        "zh": "在 Ticket（票）这个类里，哪一个是操作？"
+      },
+      "options": [
+        {
+          "en": "cancel ( )",
+          "zh": "cancel ( )",
+          "why": "对。有**括号**，是它能做的事。"
+        },
+        {
+          "en": "price",
+          "zh": "price",
+          "why": "价钱是**资料**，属性。"
+        },
+        {
+          "en": "date",
+          "zh": "date",
+          "why": "日期是属性。"
+        },
+        {
+          "en": "seatNumber",
+          "zh": "seatNumber",
+          "why": "座位号是属性。"
+        }
+      ],
+      "answer": 0,
+      "explain": "有 **( )** → 操作，在最下面一格。",
+      "pages": "23",
+      "topic": "一个类的三格"
+    },
+    {
+      "id": "q17",
+      "note": "n15",
+      "stem": {
+        "en": "In a zoo system, Lion and Zebra both have a name and an age. Where should \"name\" and \"age\" be written?",
+        "zh": "动物园系统里，狮子和斑马都有名字和年龄。“name”和“age”应该写在哪？"
+      },
+      "options": [
+        {
+          "en": "In the superclass Animal",
+          "zh": "父类 Animal",
+          "why": "对。**共同的**放上面。"
+        },
+        {
+          "en": "Only in the subclass Lion",
+          "zh": "只写在子类 Lion",
+          "why": "那斑马就没有了。"
+        },
+        {
+          "en": "In both Lion and Zebra, twice",
+          "zh": "两个都写，写两遍",
+          "why": "能用，但没用到泛化的好处。"
+        },
+        {
+          "en": "On the line between Lion and Zebra",
+          "zh": "狮子和斑马之间的线上",
+          "why": "属性不写在线上。"
+        }
+      ],
+      "answer": 0,
+      "explain": "写一次，子类都**继承**。",
+      "pages": "24–25",
+      "topic": "泛化",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement about a subclass is correct?",
+            "zh": "关于子类，哪一句对？"
+          },
+          "options": [
+            {
+              "en": "It inherits attributes and can add its own",
+              "zh": "继承属性，还能加自己的",
+              "why": "对。"
+            },
+            {
+              "en": "It cannot have any attributes of its own",
+              "zh": "不能有自己的属性",
+              "why": "反了，可以加更具体的。"
+            },
+            {
+              "en": "It gives its own attributes to the superclass",
+              "zh": "把自己的属性给父类",
+              "why": "方向反了。"
+            },
+            {
+              "en": "It is always higher in the diagram than its superclass",
+              "zh": "在图上总比父类高",
+              "why": "父类在上面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**inherit + add**。"
+        },
+        {
+          "stem": {
+            "en": "Why does generalization help when changes are proposed?",
+            "zh": "有人提改动时，泛化为什么有帮助？"
+          },
+          "options": [
+            {
+              "en": "You do not have to look at every class",
+              "zh": "不用每个类都看一遍",
+              "why": "对。共同的只在**一个**地方。"
+            },
+            {
+              "en": "Changes are not allowed after generalization",
+              "zh": "泛化以后就不准改了",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "All the subclasses are deleted at once",
+              "zh": "子类一下子全删掉",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "The customer then writes the new classes",
+              "zh": "之后由客户写新的类",
+              "why": "不是客户的事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "改父类一处，子类都跟着变。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "gap",
+      "note": "n15",
+      "stem": {
+        "en": "Complete the sentence: a subclass ______ the attributes and operations of its superclass.",
+        "zh": "填空：子类“继承”父类的属性和操作。"
+      },
+      "answers": [
+        "inherits"
+      ],
+      "max": 1,
+      "explain": "**inherit**：继承。主语是单数，要加 s。",
+      "pages": "25",
+      "topic": "泛化"
+    },
+    {
+      "id": "q19",
+      "note": "n16",
+      "stem": {
+        "en": "In a generalization hierarchy, what does the triangle point to?",
+        "zh": "泛化的图里，三角指着谁？"
+      },
+      "options": [
+        {
+          "en": "The more general class",
+          "zh": "比较一般的那个类",
+          "why": "对。指着**父类**。"
+        },
+        {
+          "en": "The more specific class",
+          "zh": "比较具体的那个类",
+          "why": "那是子类，画反了。"
+        },
+        {
+          "en": "The class with most objects",
+          "zh": "对象最多的类",
+          "why": "和多少无关。"
+        },
+        {
+          "en": "The class that is drawn first",
+          "zh": "先画的那个类",
+          "why": "和先后无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "三角永远在**父类**那头。",
+      "pages": "26",
+      "topic": "泛化的图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Staff number is written in Hospital doctor, not in Doctor. Which statement is correct?",
+            "zh": "员工号写在“医院医生”里，不在“医生”里。哪一句对？"
+          },
+          "options": [
+            {
+              "en": "A general practitioner has no staff number",
+              "zh": "全科医生没有员工号",
+              "why": "对。它从“医生”继承，那里没有写。"
+            },
+            {
+              "en": "Every doctor in the diagram has a staff number",
+              "zh": "图里每个医生都有员工号",
+              "why": "只有医院医生和它**下面**的才有。"
+            },
+            {
+              "en": "Hospital doctors do not have a name in the system",
+              "zh": "医院医生没有名字",
+              "why": "名字从“医生”**继承**来。"
+            },
+            {
+              "en": "The staff number belongs to the patient record",
+              "zh": "员工号属于病历",
+              "why": "和病历无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "子类加的，**旁边**那支没有。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n17",
+      "stem": {
+        "en": "A football team consists of players. Players still exist if the team is closed. Which relationship is this?",
+        "zh": "一支足球队由球员组成。球队解散了，球员还在。这是哪种关系？"
+      },
+      "options": [
+        {
+          "en": "Aggregation",
+          "zh": "聚合",
+          "why": "对。整体**由**部分组成，部分可以**单独存在**。"
+        },
+        {
+          "en": "Inheritance",
+          "zh": "继承",
+          "why": "球员不是“一种”球队。"
+        },
+        {
+          "en": "Dependency",
+          "zh": "依赖",
+          "why": "它是虚线箭头，说的是“用到”。"
+        },
+        {
+          "en": "Realisation",
+          "zh": "实现",
+          "why": "它说的是类实现了接口。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**consists of** → 整体和部分 → aggregation ◇。",
+      "pages": "28–29",
+      "topic": "聚合",
+      "variants": [
+        {
+          "stem": {
+            "en": "Where is the diamond drawn in an aggregation?",
+            "zh": "聚合的菱形画在哪？"
+          },
+          "options": [
+            {
+              "en": "At the class that is the whole",
+              "zh": "整体那个类那头",
+              "why": "对。例如**病历**那头。"
+            },
+            {
+              "en": "At the class that is the part",
+              "zh": "部分那个类那头",
+              "why": "画反了。"
+            },
+            {
+              "en": "In the middle of the line",
+              "zh": "线的中间",
+              "why": "中间写关系的名字。"
+            },
+            {
+              "en": "At both ends of the line",
+              "zh": "线的两头",
+              "why": "只画一头。"
+            }
+          ],
+          "answer": 0,
+          "explain": "菱形贴着**整体**。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n18",
+      "stem": {
+        "en": "A diagram uses a solid line with a FILLED diamond. Which relationship is this?",
+        "zh": "图上是实线加实心菱形。这是哪种关系？"
+      },
+      "options": [
+        {
+          "en": "Composition",
+          "zh": "组合",
+          "why": "对。**实心** ◆。"
+        },
+        {
+          "en": "Aggregation",
+          "zh": "聚合",
+          "why": "它是**空心** ◇。"
+        },
+        {
+          "en": "Inheritance",
+          "zh": "继承",
+          "why": "它是三角 △。"
+        },
+        {
+          "en": "Association",
+          "zh": "关联",
+          "why": "它只有一条线。"
+        }
+      ],
+      "answer": 0,
+      "explain": "空心 ◇ → aggregation；**实心 ◆ → composition**。",
+      "pages": "30",
+      "topic": "6 种线",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which relationship is drawn with a dashed line and a hollow triangle?",
+            "zh": "虚线加空心三角，是哪种关系？"
+          },
+          "options": [
+            {
+              "en": "Realisation",
+              "zh": "实现",
+              "why": "对。**虚线** + 三角。"
+            },
+            {
+              "en": "Inheritance",
+              "zh": "继承",
+              "why": "它也是三角，不过是**实线**。"
+            },
+            {
+              "en": "Dependency",
+              "zh": "依赖",
+              "why": "虚线，但头上是**箭头**。"
+            },
+            {
+              "en": "Aggregation",
+              "zh": "聚合",
+              "why": "实线加菱形。"
+            }
+          ],
+          "answer": 0,
+          "explain": "三角：实线 → 继承；虚线 → 实现。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "note": "n19",
+      "stem": {
+        "en": "What is wrong if the triangle of an inheritance line touches the subclass?",
+        "zh": "继承线的三角贴着子类，错在哪？"
+      },
+      "options": [
+        {
+          "en": "It must point to the superclass",
+          "zh": "应该指着父类",
+          "why": "对。画反了，意思就变成“父类是子类的一种”。"
+        },
+        {
+          "en": "It must be a diamond, not a triangle",
+          "zh": "应该是菱形，不是三角",
+          "why": "菱形是聚合、组合。"
+        },
+        {
+          "en": "It must be drawn with a dashed line",
+          "zh": "应该用虚线",
+          "why": "虚线的三角是 realisation。"
+        },
+        {
+          "en": "Nothing is wrong with this diagram",
+          "zh": "没有错",
+          "why": "错了，方向反了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "△ → 父类；◇ → 整体。",
+      "pages": "30",
+      "topic": "画类图最容易错的地方"
+    }
+  ]
+}

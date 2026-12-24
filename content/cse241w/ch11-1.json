@@ -1051,7 +1051,7 @@
       "forms": [
         "dependencies"
       ],
-      "zh": "依赖：谁要等谁先做完",
+      "zh": "依赖：谁要等谁、谁用到谁",
       "spell": true
     },
     {

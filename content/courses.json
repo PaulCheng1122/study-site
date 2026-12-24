@@ -73,6 +73,12 @@
           "pic": "ch04-1/n10"
         },
         {
+          "name": "第 5 章",
+          "zh": "系统建模",
+          "en": "System modeling",
+          "pic": "ch05-1/n10"
+        },
+        {
           "name": "第 7 章",
           "zh": "设计和实现",
           "en": "Design and implementation",
@@ -180,6 +186,14 @@
           "en": "Use Cases, Requirements Document, Validation and Change",
           "zh": "用例、需求文档的 10 部分、检查需求的 5 项、3 种确认办法、变更管理的图",
           "source": "Lecture 4，第 63–87 页",
+          "scenes": true
+        },
+        {
+          "id": "ch05-1",
+          "label": "第 5 章 ①",
+          "en": "System Models: Perspectives, Context, Process and Class Diagrams",
+          "zh": "4 个角度、5 种 UML 图、上下文模型、活动图、类图、泛化、聚合",
+          "source": "Lecture 5，第 1–32 页",
           "scenes": true
         },
         {
