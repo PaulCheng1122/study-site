@@ -1446,9 +1446,6 @@
     {
       "id": "t50",
       "en": "undocumented",
-      "forms": [
-        "documented"
-      ],
       "zh": "没写进文档的"
     },
     {
@@ -1521,9 +1518,6 @@
       "id": "t60",
       "en": "commercial off-the-shelf",
       "abbr": "COTS",
-      "forms": [
-        "COTS"
-      ],
       "zh": "买来就能用的现成软件"
     },
     {
@@ -1978,12 +1972,6 @@
         "strategies"
       ],
       "zh": "办法、策略"
-    },
-    {
-      "id": "w62",
-      "kind": "word",
-      "en": "stable",
-      "zh": "稳定的"
     },
     {
       "id": "w63",

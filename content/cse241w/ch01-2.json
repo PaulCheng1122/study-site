@@ -395,7 +395,7 @@
               "term": "Sensor and clock",
               "name": "传感器和时钟",
               "zh": "把信息**送进**控制器。",
-              "en": "They send information **to** the controller."
+              "en": "They **send information** to the controller."
             },
             {
               "term": "Pump, alarm, displays",

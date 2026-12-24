@@ -1581,6 +1581,9 @@
     {
       "id": "t41",
       "en": "validated",
+      "forms": [
+        "validate"
+      ],
       "zh": "验证过的",
       "spell": true
     },

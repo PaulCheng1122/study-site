@@ -1932,6 +1932,10 @@
       "id": "w128",
       "kind": "word",
       "en": "offer",
+      "forms": [
+        "offered",
+        "offers"
+      ],
       "zh": "给、提供"
     },
     {

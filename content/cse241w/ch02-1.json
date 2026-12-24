@@ -1,0 +1,3314 @@
+{
+  "notes": [
+    {
+      "id": "n22",
+      "title": "这一章讲什么",
+      "en": "topics covered",
+      "pages": "1–2",
+      "level": "extra",
+      "gist": "四块：**过程模型**、**过程的活动**、**怎么应付变化**、**怎么改进过程**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "过程模型：做软件的几种排法。",
+              "en": "**Software process models**."
+            },
+            {
+              "zh": "过程的活动：4 件事分别怎么做。",
+              "en": "**Process activities**."
+            },
+            {
+              "zh": "应付变化：做到一半，要求变了怎么办。",
+              "en": "**Coping with change**."
+            },
+            {
+              "zh": "过程改进：把做事的办法变好。",
+              "en": "**Process improvement**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这一份讲前两块，后两块在“第 2 章 ②”。"
+        }
+      ]
+    },
+    {
+      "id": "n01",
+      "title": "软件过程和过程模型",
+      "en": "software process and process model",
+      "pages": "3, 56",
+      "level": "must",
+      "basis": "定义 · 绿字",
+      "recall": {
+        "ask": "软件过程是什么？过程模型又是什么？",
+        "zh": "过程是做软件的**一套活动**；模型是过程的**抽象表示**。",
+        "keys": [
+          {
+            "zh": "活动（复数）",
+            "en": "activities"
+          },
+          {
+            "zh": "抽象的",
+            "en": "abstract"
+          }
+        ]
+      },
+      "gist": "**过程**是一套**有条理的活动**；**过程模型**是对它的**简化描述**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software process",
+          "zh": "为了做出一个软件系统，要做的一整套活动。",
+          "en": "A **structured set of activities** that a team needs to **develop** a software system."
+        },
+        {
+          "type": "def",
+          "term": "Software process model",
+          "zh": "从**某一个角度**，把过程简单地画出来。",
+          "en": "An **abstract representation** of a process, seen from **one particular perspective**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "过程有很多种，但都有这 4 项：**规格**、**设计和实现**、**确认**、**演化**。",
+              "en": "Every process has **specification**, **design and implementation**, **validation** and **evolution**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第 1 章把第二项叫 **development**，这一章叫 **design and implementation**，说的是同一件事。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "描述一个过程，还要写 3 样",
+      "en": "software process descriptions",
+      "pages": "4",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "描述过程时，除了活动，还可以写哪 3 样？",
+        "zh": "**产物**、**角色**、**前置和后置条件**。",
+        "keys": [
+          {
+            "zh": "做出来的东西",
+            "en": "products",
+            "alt": [
+              "product"
+            ]
+          },
+          {
+            "zh": "各人的责任",
+            "en": "roles",
+            "alt": [
+              "role"
+            ]
+          }
+        ]
+      },
+      "gist": "除了**活动和顺序**，还可以写：**产物**、**角色**、**前后条件**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Products",
+              "name": "产物",
+              "zh": "一项活动**做出来的东西**。",
+              "en": "The **outcomes** of a process **activity**."
+            },
+            {
+              "term": "Roles",
+              "name": "角色",
+              "zh": "参加的人各有什么**责任**。",
+              "en": "They show the **responsibilities** of the people involved."
+            },
+            {
+              "term": "Pre- and post-conditions",
+              "name": "前置和后置条件",
+              "zh": "活动**之前和之后**，什么话一定是真的。",
+              "en": "Statements that must be **true before and after** an activity."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "活动“设计菜单页”。产物：一张设计图。角色：Aina 画图，Siti 点头。前置条件：需求已经定了；后置条件：设计图写好了。"
+        },
+        {
+          "type": "trap",
+          "text": "出题人常改一个词：roles 是**责任**，不是限制；conditions 是**前和后都要**，不是只有后。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "计划驱动和敏捷",
+      "en": "plan-driven and agile processes",
+      "pages": "5",
+      "level": "should",
+      "gist": "一种**先全计划好**，一种**一点一点计划**。多数是**混着用**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Plan-driven processes",
+              "name": "计划驱动的过程",
+              "zh": "所有活动**提前**计划好，拿进度去**对照计划**。",
+              "en": "The team plans every activity **in advance** and then **measures progress against** the plan."
+            },
+            {
+              "term": "Agile processes",
+              "name": "敏捷的过程",
+              "zh": "计划**一点一点**做，要求变了**容易跟着改**。",
+              "en": "Planning is **incremental**, so it is **easier to change** the process."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "实际的过程，多半**两种都有一点**。",
+              "en": "Most real processes mix **elements of both**."
+            },
+            {
+              "zh": "没有哪种过程是**对的**或**错的**。",
+              "en": "There is no **right or wrong** software process."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到“敏捷一定比计划驱动好”就是错的。**no right or wrong**。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "3 种过程模型",
+      "en": "software process models",
+      "pages": "6–7, 56",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "3 种过程模型是哪 3 种？哪一种一定是计划驱动？",
+        "zh": "**瀑布**、**增量开发**、**集成与配置**。**瀑布**一定是计划驱动。",
+        "keys": [
+          {
+            "zh": "一定是计划驱动的那种",
+            "en": "waterfall",
+            "alt": [
+              "waterfall model"
+            ]
+          },
+          {
+            "zh": "交织在一起的（形容词）",
+            "en": "interleaved",
+            "alt": [
+              "inter-leaved"
+            ]
+          }
+        ]
+      },
+      "gist": "**瀑布**一段接一段，**增量**交织着做，**集成与配置**拿现成的拼。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Waterfall model",
+              "name": "瀑布模型",
+              "zh": "规格和开发是**分开的阶段**。属于**计划驱动**。",
+              "en": "Specification and development are **separate, distinct phases**. It is **plan-driven**."
+            },
+            {
+              "term": "Incremental development",
+              "name": "增量开发",
+              "zh": "规格、开发、确认**交织**在一起。两种都行。",
+              "en": "The activities are **interleaved**. It may be **plan-driven or agile**."
+            },
+            {
+              "term": "Integration and configuration",
+              "name": "集成与配置",
+              "zh": "用**现成的、能设置的部件**拼起来。两种都行。",
+              "en": "Teams **assemble** the system from **existing components** that they can **configure**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "大系统多半**三种都用一点**。",
+              "en": "Most **large systems** use elements from **all of these models**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**敏捷不是第 4 种模型**，它是一种计划的方式。只有瀑布**一定**是计划驱动。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "瀑布模型：5 个阶段",
+      "en": "waterfall model phases",
+      "pages": "8–9",
+      "level": "must",
+      "basis": "过程图 · 绿字",
+      "recall": {
+        "ask": "瀑布模型有哪 5 个阶段？",
+        "zh": "**需求分析和定义** → **系统和软件设计** → **实现和单元测试** → **集成和系统测试** → **运行和维护**。",
+        "keys": [
+          {
+            "zh": "第 4 段的前半：合起来",
+            "en": "integration"
+          },
+          {
+            "zh": "第 5 段的后半：维护",
+            "en": "maintenance"
+          }
+        ]
+      },
+      "gist": "一段**做完**，才到下一段：定义 → 设计 → 实现 → 集成 → 运行。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Requirements analysis and definition",
+              "zh": "分析需求、定下来"
+            },
+            {
+              "en": "System and software design",
+              "zh": "系统和软件设计"
+            },
+            {
+              "en": "Implementation and unit testing",
+              "zh": "写代码、测小块"
+            },
+            {
+              "en": "Integration and system testing",
+              "zh": "合起来、测整个"
+            },
+            {
+              "en": "Operation and maintenance",
+              "zh": "用起来、维护"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "测试**分两次**：小块（**unit**）和写代码一起，整个（**system**）和集成一起。主要缺点：开工以后**很难改**。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "瀑布什么时候合适",
+      "en": "when to use the waterfall model",
+      "pages": "9–10",
+      "level": "should",
+      "gist": "只有需求**很清楚**、**不太会变**的时候才合适。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "阶段分得太死，客户的要求变了**很难应付**。",
+              "en": "The **inflexible** stages make it hard to **respond to changing requirements**."
+            },
+            {
+              "zh": "所以要求**弄得很清楚**、改动**不多**时才用。",
+              "en": "Use it when requirements are **well understood** and changes are **limited**."
+            },
+            {
+              "zh": "公司的业务系统，需求**很少是稳定的**。",
+              "en": "**Few** business systems have **stable** requirements."
+            },
+            {
+              "zh": "常用在**大型**系统工程：好几个**地点**一起做，计划能帮大家**协调**。",
+              "en": "It suits **large** projects built at **several sites**, because the plan helps to **coordinate** the work."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**few** 是“很少”，不是“有几个”。Few have stable requirements = 大多数**都会变**。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "增量开发的图",
+      "en": "incremental development",
+      "pages": "11",
+      "level": "must",
+      "basis": "过程图 · 老师出过填图",
+      "recall": {
+        "ask": "增量开发的图：中间那一框叫什么？右边 3 个版本是哪 3 个？",
+        "zh": "中间是**同时进行的活动**；右边是**最初版、中间版、最终版**。",
+        "keys": [
+          {
+            "zh": "同时进行的",
+            "en": "concurrent"
+          },
+          {
+            "zh": "中间的（版本）",
+            "en": "intermediate"
+          }
+        ]
+      },
+      "gist": "**大概的描述** → 三项活动**同时来回** → **一版接一版**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Outline description",
+              "name": "大概的描述",
+              "zh": "开头只有一个**粗略**的想法。",
+              "en": "The process starts from a **rough** idea."
+            },
+            {
+              "term": "Concurrent activities",
+              "name": "同时进行的活动",
+              "zh": "**规格、开发、确认**三项一起做，互相来回。",
+              "en": "**Specification**, **development** and **validation** happen together."
+            },
+            {
+              "term": "Initial version",
+              "name": "最初版",
+              "zh": "第一版，先给客户看。",
+              "en": "The first version, shown to the customer early."
+            },
+            {
+              "term": "Intermediate versions",
+              "name": "中间版",
+              "zh": "一版一版地改，有**很多个**。",
+              "en": "There are **many** of these."
+            },
+            {
+              "term": "Final version",
+              "name": "最终版",
+              "zh": "最后交出去的那一版。",
+              "en": "The version that is finally delivered."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "左边 1 个，中间 3 个，右边 3 个。中间那一框叫 **concurrent activities**，不是一个接一个。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "增量开发的 3 个好处",
+      "en": "incremental development benefits",
+      "pages": "12",
+      "level": "should",
+      "gist": "改起来**便宜**，**反馈**来得早，软件**交得快**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要求变了，要重做的分析和文档**比瀑布少很多**。",
+              "en": "The **cost** of changing requirements is **reduced**: much less work is **redone**."
+            },
+            {
+              "zh": "客户看得到、说得出意见，**容易拿到反馈**。",
+              "en": "It is easier to get **customer feedback**, because people can **comment** on a demonstration."
+            },
+            {
+              "zh": "有用的软件**更早**交给客户、更早用起来。",
+              "en": "Useful software is **delivered and deployed** more **rapidly**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它降低的是**改变的成本**（cost of change）。“要写的软件变少”是**复用**的好处，不是增量的。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "增量开发的 2 个问题",
+      "en": "incremental development problems",
+      "pages": "13",
+      "level": "should",
+      "gist": "经理**看不见**进度，代码结构**越来越乱**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "The process is not visible",
+              "name": "过程看不见",
+              "zh": "经理要**定期交的东西**才能量进度；做得快，就不值得每版都写文档。",
+              "en": "Managers need **regular deliverables** to measure progress, but documents for every version are **not cost-effective**."
+            },
+            {
+              "term": "System structure degrades",
+              "name": "结构变坏",
+              "zh": "一块块往上加，结构就**乱**了；不花时间和钱**重构**，以后越改越难。",
+              "en": "Structure tends to **degrade** as increments are added, unless time and money go into **refactoring**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看不见的是**过程**（process），不是软件。客户反而**早早看到**软件。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "集成与配置：复用现成的",
+      "en": "integration and configuration",
+      "pages": "14, 18",
+      "level": "should",
+      "gist": "**少写代码**：便宜、快、风险小；但需求要**妥协**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "好处",
+            "坏处"
+          ],
+          "rows": [
+            [
+              {
+                "en": "lower costs and risks",
+                "zh": "成本和风险低"
+              },
+              {
+                "en": "requirements compromises",
+                "zh": "需求要妥协"
+              }
+            ],
+            [
+              {
+                "en": "less software from scratch",
+                "zh": "从头写的软件少"
+              },
+              {
+                "en": "may not meet real needs",
+                "zh": "可能不合真正的需要"
+              }
+            ],
+            [
+              {
+                "en": "faster delivery",
+                "zh": "交得快"
+              },
+              {
+                "en": "no control over evolution",
+                "zh": "以后怎么变，管不了"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "建立在**软件复用**上，现成的系统常叫 **COTS**。",
+              "en": "It is based on **software reuse**; ready systems are often called **COTS**."
+            },
+            {
+              "zh": "现在做很多业务系统，这是**标准的做法**。",
+              "en": "It is now the **standard approach** for many business systems."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到“要开发的软件**变少**，成本和风险降低” → 集成与配置，不是增量。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "能复用的软件有 3 类",
+      "en": "types of reusable software",
+      "pages": "15",
+      "level": "should",
+      "gist": "**整个系统**、**一包对象**、**网络服务**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Stand-alone application systems",
+              "name": "单独的应用系统",
+              "zh": "买来**设置一下**就能用，也叫 COTS。",
+              "en": "They are **configured** for a particular environment, and are also called **COTS**."
+            },
+            {
+              "term": "Collections of objects",
+              "name": "一组对象",
+              "zh": "打成一**包**，装进**部件框架**，比如 .NET、J2EE。",
+              "en": "They form a **package** for a **component framework**, for example .NET or J2EE."
+            },
+            {
+              "term": "Web services",
+              "name": "网络服务",
+              "zh": "照服务标准做，可以**远程调用**。",
+              "en": "They follow **service standards** and can be **invoked remotely**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看词认：**configured** → 整个系统；**framework** → 一组对象；**remote** → 网络服务。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "复用的 5 个阶段",
+      "en": "reuse-oriented software engineering",
+      "pages": "16–17",
+      "level": "should",
+      "gist": "先写需求 → **找现成的** → **改需求**去配合 → 设置或改部件。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Requirements specification",
+              "zh": "写大概的需求"
+            },
+            {
+              "en": "Software discovery and evaluation",
+              "zh": "找现成的，看合不合适"
+            },
+            {
+              "en": "Requirements refinement",
+              "zh": "照找到的，修改需求"
+            },
+            {
+              "en": "Application system configuration",
+              "zh": "有整个系统：设置一下"
+            },
+            {
+              "en": "Component adaptation and integration",
+              "zh": "只有部件：改一改，合起来"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "和别的模型不一样的地方：找到东西以后，**回头改需求**（refinement）。最后两步是**二选一**：有现成系统就设置，只有部件就改了再拼。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "4 项活动，两种排法",
+      "en": "how process activities are organized",
+      "pages": "19–20",
+      "level": "should",
+      "gist": "活动都是那 4 项，**排法**不一样。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "瀑布",
+            "增量"
+          ],
+          "rows": [
+            [
+              {
+                "en": "in sequence",
+                "zh": "一个接一个"
+              },
+              {
+                "en": "interleaved",
+                "zh": "交织在一起"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "真的过程里，**技术、合作、管理**的活动是交织的。",
+              "en": "Real processes mix **technical, collaborative and managerial** activities."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**interleaved** 是你中有我、来回做，不是“同一时间只做一项”。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "需求工程过程：3 步",
+      "en": "the requirements engineering process",
+      "pages": "21–22, 56",
+      "level": "should",
+      "gist": "**问出来** → **写清楚** → **查对不对**，最后得到需求文档。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Requirements elicitation and analysis",
+              "name": "需求获取和分析",
+              "zh": "**利益相关者**要什么、期待什么？",
+              "en": "What do **stakeholders** **require or expect**?"
+            },
+            {
+              "term": "Requirements specification",
+              "name": "需求规格说明",
+              "zh": "把需求**详细写下来**。",
+              "en": "**Define** the requirements **in detail**."
+            },
+            {
+              "term": "Requirements validation",
+              "name": "需求确认",
+              "zh": "查需求**对不对**。",
+              "en": "**Check** that the requirements are **valid**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "软件规格说明：定要哪些**服务**、有什么**限制**。",
+              "en": "**Software specification** establishes the **services** and the **constraints**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "图里 3 步各出一样：系统描述、用户和系统需求，最后合成**需求文档**（requirements document）。"
+        },
+        {
+          "type": "trap",
+          "text": "**elicitation** 是“问出来、引出来”，不是写下来。写下来是 specification。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "设计和实现，4 项设计活动",
+      "en": "design activities",
+      "pages": "23, 25",
+      "level": "should",
+      "gist": "**设计**定结构，**实现**变成程序。设计要做 4 件事。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Architectural design",
+              "name": "架构设计",
+              "zh": "定**整体结构**：有哪些主要部件、怎么连。",
+              "en": "Decide the **overall structure** and the **principal components**."
+            },
+            {
+              "term": "Database design",
+              "name": "数据库设计",
+              "zh": "定**数据结构**，怎么放进数据库。",
+              "en": "Design the **data structures** and how a database holds them."
+            },
+            {
+              "term": "Interface design",
+              "name": "接口设计",
+              "zh": "定**部件之间**怎么打交道。",
+              "en": "Define the **interfaces between components**."
+            },
+            {
+              "term": "Component selection and design",
+              "name": "部件的挑选和设计",
+              "zh": "先**找能复用的**，没有才自己设计。",
+              "en": "**Search for reusable components** first; if there are none, design your own."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**interface** 这里是**部件之间**的接口，不是给用户看的界面。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "设计过程的图：进 3，做 4，出 4",
+      "en": "a general model of the design process",
+      "pages": "24",
+      "level": "must",
+      "basis": "过程图 · 老师考过填图",
+      "recall": {
+        "ask": "设计过程的图，3 个输入是哪 3 个？",
+        "zh": "**平台信息**、**需求规格**、**数据描述**。",
+        "keys": [
+          {
+            "zh": "平台信息",
+            "en": "platform information"
+          },
+          {
+            "zh": "架构设计的输出",
+            "en": "system architecture"
+          }
+        ]
+      },
+      "gist": "**输入 3 个** → **活动 4 个** → **输出 4 个**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Design inputs",
+              "zh": "输入",
+              "items": [
+                {
+                  "term": "Platform information",
+                  "name": "平台信息"
+                },
+                {
+                  "term": "Requirements specification",
+                  "name": "需求规格"
+                },
+                {
+                  "term": "Data description",
+                  "name": "数据描述"
+                }
+              ]
+            },
+            {
+              "en": "Design activities",
+              "zh": "活动",
+              "items": [
+                {
+                  "term": "Architectural design",
+                  "name": "架构设计"
+                },
+                {
+                  "term": "Interface design",
+                  "name": "接口设计"
+                },
+                {
+                  "term": "Component design",
+                  "name": "部件设计"
+                },
+                {
+                  "term": "Database design",
+                  "name": "数据库设计"
+                }
+              ]
+            },
+            {
+              "en": "Design outputs",
+              "zh": "输出",
+              "items": [
+                {
+                  "term": "System architecture",
+                  "name": "系统架构"
+                },
+                {
+                  "term": "Database specification",
+                  "name": "数据库规格"
+                },
+                {
+                  "term": "Interface specification",
+                  "name": "接口规格"
+                },
+                {
+                  "term": "Component specification",
+                  "name": "部件规格"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "做什么就出什么：架构设计出 **system architecture**，另外三个都出 **… specification**。**Requirements specification** 是输入，不是输出。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "测试的 3 个阶段",
+      "en": "testing stages",
+      "pages": "28–29",
+      "level": "must",
+      "basis": "过程图 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "测试的 3 个阶段，按顺序是哪 3 个？",
+        "zh": "**部件测试** → **系统测试** → **客户（验收）测试**。",
+        "keys": [
+          {
+            "zh": "第一个",
+            "en": "component testing",
+            "alt": [
+              "component"
+            ]
+          },
+          {
+            "zh": "第三个",
+            "en": "customer testing",
+            "alt": [
+              "acceptance testing",
+              "customer",
+              "acceptance"
+            ]
+          }
+        ]
+      },
+      "gist": "**小块** → **整个系统** → **客户来测**。查出问题，会**回头**再测。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Component testing",
+              "zh": "部件测试：一个个单独测"
+            },
+            {
+              "en": "System testing",
+              "zh": "系统测试：整个一起测"
+            },
+            {
+              "en": "Customer testing",
+              "zh": "客户测试：用客户的数据"
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Component testing",
+              "name": "部件测试",
+              "zh": "每个部件**单独**测：函数、对象，或者一小组。",
+              "en": "Each component is tested **independently**."
+            },
+            {
+              "term": "System testing",
+              "name": "系统测试",
+              "zh": "测**整个**，特别看**涌现特性**。",
+              "en": "The system is tested **as a whole**, especially its **emergent properties**."
+            },
+            {
+              "term": "Customer testing",
+              "name": "客户测试",
+              "zh": "用**客户的数据**，看合不合需要。图里叫 **acceptance testing**。",
+              "en": "It uses **customer data** to see whether the system **meets the customer's needs**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "图上的线最后**回到开头**：验收时查出问题，要从 **component testing** 再来一遍，不是回到 system testing。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "验证和确认（V & V）",
+      "en": "verification and validation",
+      "pages": "27, 57",
+      "level": "should",
+      "gist": "要证明两件事：**符合规格**，也**符合客户的要求**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "证明系统**照规格**做了，也**满足客户**。",
+              "en": "V & V shows two things: the system **conforms to its specification**, and it **meets the customer's requirements**."
+            },
+            {
+              "zh": "办法有：**检查、评审**，还有**系统测试**。",
+              "en": "It uses **checking and review** as well as **system testing**."
+            },
+            {
+              "zh": "**测试**用得最多。测试用例从规格来，照着真实的数据。",
+              "en": "**Testing** is the **most commonly used** activity; test cases come from the **specification** of the **real data**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "V & V **不只是测试**，看文档、看代码也算。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "写程序和调试",
+      "en": "system implementation",
+      "pages": "23, 26",
+      "level": "should",
+      "gist": "实现 = **写程序**，或者**设置现成的系统**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "设计和实现常常**交织**着做。",
+              "en": "Design and implementation are **interleaved** for most systems."
+            },
+            {
+              "zh": "写程序是**个人的活动**，没有标准的过程。",
+              "en": "**Programming** is an **individual activity**; there is **no standard process** for it."
+            },
+            {
+              "zh": "**调试**：找出程序的毛病，**改好**它。",
+              "en": "**Debugging** means **finding** program faults and **correcting** them."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**testing** 是看**有没有**毛病，**debugging** 是**找到在哪、改好**。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "V 模型",
+      "en": "V-model",
+      "pages": "30",
+      "level": "should",
+      "gist": "左边**每做一步**，就写好右边**对应的测试计划**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "左边做什么",
+            "写出哪份测试计划"
+          ],
+          "rows": [
+            [
+              {
+                "en": "requirements and system specification",
+                "zh": "需求和系统的规格"
+              },
+              {
+                "en": "acceptance test plan",
+                "zh": "验收测试计划"
+              }
+            ],
+            [
+              {
+                "en": "system specification and design",
+                "zh": "系统规格和设计"
+              },
+              {
+                "en": "system integration test plan",
+                "zh": "系统集成测试计划"
+              }
+            ],
+            [
+              {
+                "en": "system design and detailed design",
+                "zh": "系统设计和详细设计"
+              },
+              {
+                "en": "sub-system integration test plan",
+                "zh": "子系统集成测试计划"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "最底下是**写代码、测小块**，再从下往上一层层测。",
+              "en": "At the bottom is **module and unit code and test**; testing then goes back **up**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它属于**计划驱动**：测试计划在**写代码以前**就有了。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "软件演化",
+      "en": "software evolution",
+      "pages": "31–32, 57",
+      "level": "should",
+      "gist": "业务变了，软件也要**跟着变**，不然就没用了。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Define system requirements",
+              "zh": "定系统需求"
+            },
+            {
+              "en": "Assess existing systems",
+              "zh": "看看现有的系统"
+            },
+            {
+              "en": "Propose system changes",
+              "zh": "提出要改什么"
+            },
+            {
+              "en": "Modify systems",
+              "zh": "改系统，得到新系统"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "软件天生**灵活**，能改。",
+              "en": "Software is **flexible** and can change."
+            },
+            {
+              "zh": "开发和维护的**界线越来越不重要**：全新的系统越来越少。",
+              "en": "The line between **development** and **maintenance** matters less, as **fewer systems are completely new**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“开发和演化是两回事，要分得很清楚”是**旧的**想法。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "software process",
+      "zh": "软件过程：做软件的一套活动",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "software process model",
+      "zh": "过程模型：对过程的简化描述",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "structured set",
+      "zh": "有条理的一套"
+    },
+    {
+      "id": "t04",
+      "en": "abstract representation",
+      "zh": "抽象的表示、简化的描述"
+    },
+    {
+      "id": "t05",
+      "en": "perspective",
+      "zh": "看问题的角度",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "design and implementation",
+      "zh": "设计和实现"
+    },
+    {
+      "id": "t08",
+      "en": "pre-condition",
+      "forms": [
+        "pre-conditions"
+      ],
+      "zh": "前置条件：开始以前要成立的",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "post-condition",
+      "forms": [
+        "post-conditions",
+        "pre- and post-conditions"
+      ],
+      "zh": "后置条件：做完以后要成立的",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "plan-driven process",
+      "zh": "计划驱动的过程"
+    },
+    {
+      "id": "t11",
+      "en": "agile process",
+      "zh": "敏捷的过程"
+    },
+    {
+      "id": "t12",
+      "en": "in practice",
+      "zh": "实际上"
+    },
+    {
+      "id": "t13",
+      "en": "waterfall model",
+      "zh": "瀑布模型：一段做完再到下一段",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "distinct phase",
+      "forms": [
+        "distinct"
+      ],
+      "zh": "分得很开的阶段"
+    },
+    {
+      "id": "t16",
+      "en": "integration and configuration",
+      "zh": "集成与配置：拿现成的拼",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "configurable",
+      "zh": "可以设置的"
+    },
+    {
+      "id": "t18",
+      "en": "requirements definition",
+      "forms": [
+        "requirements analysis and definition"
+      ],
+      "zh": "定下需求"
+    },
+    {
+      "id": "t19",
+      "en": "system and software design",
+      "zh": "系统和软件设计"
+    },
+    {
+      "id": "t20",
+      "en": "implementation and unit testing",
+      "zh": "实现和单元测试"
+    },
+    {
+      "id": "t21",
+      "en": "integration and system testing",
+      "forms": [
+        "integration"
+      ],
+      "zh": "集成和系统测试",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "operation and maintenance",
+      "zh": "运行和维护",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "inflexible",
+      "zh": "死板的，改不动",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "well understood",
+      "forms": [
+        "well-understood"
+      ],
+      "zh": "弄得很清楚的"
+    },
+    {
+      "id": "t25",
+      "en": "limited change",
+      "zh": "不多的改动"
+    },
+    {
+      "id": "t26",
+      "en": "stable",
+      "zh": "稳定的、不太变的"
+    },
+    {
+      "id": "t27",
+      "en": "outline description",
+      "forms": [
+        "outline"
+      ],
+      "zh": "大概的描述",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "concurrent",
+      "forms": [
+        "concurrent activities"
+      ],
+      "zh": "同时进行的",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "initial version",
+      "zh": "最初版",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "intermediate version",
+      "forms": [
+        "intermediate versions"
+      ],
+      "zh": "中间版",
+      "spell": true
+    },
+    {
+      "id": "t31",
+      "en": "final version",
+      "zh": "最终版",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "redone",
+      "forms": [
+        "redo"
+      ],
+      "zh": "重做的"
+    },
+    {
+      "id": "t33",
+      "en": "customer feedback",
+      "zh": "客户的反馈"
+    },
+    {
+      "id": "t34",
+      "en": "demonstration",
+      "zh": "演示"
+    },
+    {
+      "id": "t36",
+      "en": "not visible",
+      "zh": "看不见的"
+    },
+    {
+      "id": "t37",
+      "en": "reuse-oriented",
+      "zh": "面向复用的",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "compromise",
+      "forms": [
+        "requirements compromise"
+      ],
+      "zh": "妥协、让步",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "loss of control",
+      "zh": "失去控制"
+    },
+    {
+      "id": "t40",
+      "en": "standard approach",
+      "zh": "标准的做法"
+    },
+    {
+      "id": "t42",
+      "en": "collection of objects",
+      "forms": [
+        "collections of objects"
+      ],
+      "zh": "一组对象"
+    },
+    {
+      "id": "t43",
+      "en": "invoke",
+      "forms": [
+        "invoked",
+        "invocation"
+      ],
+      "zh": "调用",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "software discovery",
+      "zh": "找现成的软件"
+    },
+    {
+      "id": "t45",
+      "en": "requirements refinement",
+      "forms": [
+        "refine",
+        "refined",
+        "refinement"
+      ],
+      "zh": "照找到的东西修改需求",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "component adaptation",
+      "zh": "改部件，让它合用"
+    },
+    {
+      "id": "t47",
+      "en": "application system",
+      "zh": "整个的应用系统"
+    },
+    {
+      "id": "t48",
+      "en": "in sequence",
+      "zh": "一个接一个"
+    },
+    {
+      "id": "t49",
+      "en": "collaborative",
+      "zh": "一起合作的"
+    },
+    {
+      "id": "t50",
+      "en": "requirements engineering",
+      "zh": "需求工程：弄清楚要做什么",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "requirements elicitation",
+      "forms": [
+        "elicitation",
+        "requirements elicitation and analysis"
+      ],
+      "zh": "需求获取：把需求问出来",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "requirements specification",
+      "zh": "需求规格说明：详细写下来",
+      "spell": true
+    },
+    {
+      "id": "t53",
+      "en": "requirements validation",
+      "zh": "需求确认：查需求对不对",
+      "spell": true
+    },
+    {
+      "id": "t54",
+      "en": "requirements document",
+      "zh": "需求文档"
+    },
+    {
+      "id": "t55",
+      "en": "system description",
+      "zh": "系统的描述"
+    },
+    {
+      "id": "t56",
+      "en": "architectural design",
+      "zh": "架构设计：定整体结构",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "database design",
+      "zh": "数据库设计",
+      "spell": true
+    },
+    {
+      "id": "t58",
+      "en": "interface design",
+      "zh": "接口设计：部件之间怎么打交道",
+      "spell": true
+    },
+    {
+      "id": "t59",
+      "en": "component selection",
+      "forms": [
+        "component selection and design"
+      ],
+      "zh": "挑选部件"
+    },
+    {
+      "id": "t60",
+      "en": "component design",
+      "zh": "部件设计"
+    },
+    {
+      "id": "t61",
+      "en": "overall structure",
+      "zh": "整体结构"
+    },
+    {
+      "id": "t62",
+      "en": "design input",
+      "zh": "设计的输入"
+    },
+    {
+      "id": "t63",
+      "en": "design activity",
+      "forms": [
+        "design activities"
+      ],
+      "zh": "设计活动"
+    },
+    {
+      "id": "t64",
+      "en": "design output",
+      "zh": "设计的输出"
+    },
+    {
+      "id": "t65",
+      "en": "platform information",
+      "zh": "平台信息",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "data description",
+      "zh": "数据描述",
+      "spell": true
+    },
+    {
+      "id": "t67",
+      "en": "database specification",
+      "zh": "数据库规格"
+    },
+    {
+      "id": "t68",
+      "en": "component specification",
+      "zh": "部件规格"
+    },
+    {
+      "id": "t69",
+      "en": "customer testing",
+      "zh": "客户测试：用客户的数据测",
+      "spell": true
+    },
+    {
+      "id": "t70",
+      "en": "test plan",
+      "zh": "测试计划"
+    },
+    {
+      "id": "t71",
+      "en": "V & V",
+      "zh": "验证和确认"
+    },
+    {
+      "id": "t72",
+      "en": "conform to",
+      "forms": [
+        "conforms to"
+      ],
+      "zh": "照着规格做、符合规格"
+    },
+    {
+      "id": "t73",
+      "en": "programming activity",
+      "zh": "写程序这项活动"
+    },
+    {
+      "id": "t74",
+      "en": "V-model",
+      "zh": "V 模型：左边做一步，右边写好测试计划",
+      "spell": true
+    },
+    {
+      "id": "t75",
+      "en": "acceptance test plan",
+      "zh": "验收测试计划"
+    },
+    {
+      "id": "t76",
+      "en": "system integration test plan",
+      "zh": "系统集成测试计划"
+    },
+    {
+      "id": "t77",
+      "en": "sub-system integration test plan",
+      "zh": "子系统集成测试计划"
+    },
+    {
+      "id": "t78",
+      "en": "detailed design",
+      "zh": "详细设计",
+      "spell": true
+    },
+    {
+      "id": "t79",
+      "en": "assess existing systems",
+      "zh": "看看现有的系统"
+    },
+    {
+      "id": "t80",
+      "en": "demarcation",
+      "zh": "分开两边的线"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "simplified",
+      "zh": "简化的"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "angle",
+      "zh": "角度"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "rough",
+      "zh": "粗略的"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "architect",
+      "zh": "架构师"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "overlap and repeat",
+      "zh": "重叠又重复"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "aircraft",
+      "zh": "飞机"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "frozen",
+      "zh": "不准改的"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "forever",
+      "zh": "永远"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "suitable software",
+      "zh": "合适的软件"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "button",
+      "zh": "按钮"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "seller",
+      "zh": "卖家"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "ready system",
+      "zh": "现成的系统"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "save time",
+      "zh": "省时间"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "middle",
+      "zh": "中间"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "hardly change",
+      "zh": "几乎不变"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "none",
+      "zh": "一个都没有"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "bottom",
+      "zh": "最底下"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "up",
+      "zh": "往上"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "line",
+      "zh": "线；界线"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "lower",
+      "zh": "更低的；降低"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "simply",
+      "zh": "就这么简单地"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "evaluation",
+      "zh": "评价、看好不好"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "independently",
+      "zh": "单独地"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "tend to",
+      "forms": [
+        "tends to"
+      ],
+      "zh": "往往会"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "timetable",
+      "zh": "课程表"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "finding",
+      "zh": "找到"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "box",
+      "zh": "方框"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "others",
+      "zh": "别的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Which description fits a software PROCESS MODEL?",
+        "zh": "哪一句说的是软件“过程模型”？"
+      },
+      "options": [
+        {
+          "en": "A simplified view of a process from one angle",
+          "zh": "从一个角度，对过程的简化描述",
+          "why": "对。**abstract representation**。"
+        },
+        {
+          "en": "The full set of activities needed to build a system",
+          "zh": "做出一个系统要做的全部活动",
+          "why": "这是**过程**本身，不是模型。"
+        },
+        {
+          "en": "A small copy of the product for customers to try",
+          "zh": "给客户试用的小样品",
+          "why": "这是**原型**（prototype）。model 这个词容易带错。"
+        },
+        {
+          "en": "A drawing of the classes inside the program",
+          "zh": "程序里面的类的图",
+          "why": "这是设计模型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "process = 一套**活动**；process **model** = 对它的**抽象表示**。",
+      "pages": "3",
+      "topic": "过程和过程模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "What is a software process?",
+            "zh": "软件过程是什么？"
+          },
+          "options": [
+            {
+              "en": "A structured set of activities to develop software",
+              "zh": "开发软件的一套有条理的活动",
+              "why": "对。"
+            },
+            {
+              "en": "A program that is running on a computer",
+              "zh": "电脑上正在跑的程序",
+              "why": "操作系统里的 process 才是这个意思。"
+            },
+            {
+              "en": "A document that lists the customer's requirements",
+              "zh": "列出客户需求的文档",
+              "why": "这是需求文档，是一项活动的**产物**。"
+            },
+            {
+              "en": "A diagram of the hardware",
+              "zh": "硬件的图",
+              "why": "和活动无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "关键词：**structured set of activities**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "gap",
+      "note": "n01",
+      "stem": {
+        "en": "Complete the sentence: a software process is a structured set of ______ for developing a system.",
+        "zh": "填空：软件过程是开发系统的一套有条理的“活动”。"
+      },
+      "answers": [
+        "activities"
+      ],
+      "max": 1,
+      "explain": "**activities**：activity 的复数，y 变 ies。",
+      "pages": "3",
+      "topic": "过程和过程模型"
+    },
+    {
+      "id": "q03",
+      "note": "n02",
+      "stem": {
+        "en": "A process description says: \"The architect is responsible for the design; the tester is responsible for the test report.\" Which part is this?",
+        "zh": "一份过程描述写着：“架构师负责设计，测试员负责测试报告。”这是哪一部分？"
+      },
+      "options": [
+        {
+          "en": "Roles",
+          "zh": "角色",
+          "why": "对。各人的**责任**。"
+        },
+        {
+          "en": "Products",
+          "zh": "产物",
+          "why": "test report 是产物，容易带错。但这句话说的是**谁负责**。"
+        },
+        {
+          "en": "Pre-conditions",
+          "zh": "前置条件",
+          "why": "它说的是开始以前什么要是真的。"
+        },
+        {
+          "en": "Activities",
+          "zh": "活动",
+          "why": "它说的是做什么事，不是谁负责。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**responsible** → roles。",
+      "pages": "4",
+      "topic": "过程描述",
+      "variants": [
+        {
+          "stem": {
+            "en": "\"Before coding starts, the design has been approved.\" Which part of a process description is this?",
+            "zh": "“开始写代码以前，设计已经批准了。”这是过程描述的哪一部分？"
+          },
+          "options": [
+            {
+              "en": "A pre-condition",
+              "zh": "前置条件",
+              "why": "对。活动**之前**一定是真的。"
+            },
+            {
+              "en": "A post-condition",
+              "zh": "后置条件",
+              "why": "它说的是活动**之后**。"
+            },
+            {
+              "en": "A product",
+              "zh": "产物",
+              "why": "设计是产物，但这句说的是**什么时候已经成立**。"
+            },
+            {
+              "en": "A role",
+              "zh": "角色",
+              "why": "没有说谁负责。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**before** → pre-；**after** → post-。"
+        },
+        {
+          "stem": {
+            "en": "In a process description, what are the products?",
+            "zh": "在过程描述里，products 是什么？"
+          },
+          "options": [
+            {
+              "en": "The outcomes of activities",
+              "zh": "活动的产物",
+              "why": "对。每项活动**做出来的东西**。"
+            },
+            {
+              "en": "The limits on the people",
+              "zh": "对人的限制",
+              "why": "roles 说的是责任，也不是限制。"
+            },
+            {
+              "en": "The software that customers can buy",
+              "zh": "客户能买的软件",
+              "why": "平时 product 是这个意思，这里不是。"
+            },
+            {
+              "en": "The order of the activities",
+              "zh": "活动的顺序",
+              "why": "顺序是活动那一部分。"
+            }
+          ],
+          "answer": 0,
+          "explain": "product = **outcome** of an activity，比如一张设计图。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "Complete the sentence: a statement that must be true after an activity has finished is called a ______.",
+        "zh": "填空：活动做完以后一定是真的那句话，叫“后置条件”。"
+      },
+      "answers": [
+        "post-condition",
+        "postcondition"
+      ],
+      "max": 2,
+      "explain": "post-（之后）+ condition。之前的叫 pre-condition。",
+      "pages": "4",
+      "topic": "过程描述"
+    },
+    {
+      "id": "q05",
+      "note": "n03",
+      "stem": {
+        "en": "A team decides the whole schedule at the start and checks its progress against it every week. Which kind of process is this?",
+        "zh": "一个团队一开始就定好整个进度，每周拿进度去对照。这是哪一种过程？"
+      },
+      "options": [
+        {
+          "en": "Plan-driven",
+          "zh": "计划驱动",
+          "why": "对。**提前**计划好，再对照。"
+        },
+        {
+          "en": "Agile",
+          "zh": "敏捷",
+          "why": "敏捷也常每周看进度，但计划是**一点一点**做的。"
+        },
+        {
+          "en": "Reuse-oriented",
+          "zh": "面向复用",
+          "why": "没有说用现成的。"
+        },
+        {
+          "en": "Throw-away",
+          "zh": "用完就扔",
+          "why": "这是一种原型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**planned in advance** + measured against the plan。",
+      "pages": "5",
+      "topic": "计划驱动和敏捷",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which statement about software processes is correct?",
+            "zh": "关于软件过程，哪一句是对的？"
+          },
+          "options": [
+            {
+              "en": "No process is simply right or wrong",
+              "zh": "没有哪种过程就是对的或错的",
+              "why": "对。"
+            },
+            {
+              "en": "Agile is always better than plan-driven",
+              "zh": "敏捷总是比计划驱动好",
+              "why": "always 太满。看情况。"
+            },
+            {
+              "en": "A real project uses only one kind",
+              "zh": "真的项目只用一种",
+              "why": "多半**两种都有一点**。"
+            },
+            {
+              "en": "Plan-driven processes can never change",
+              "zh": "计划驱动的过程永远不能改",
+              "why": "never 太满，只是改起来麻烦。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**no right or wrong** software processes。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n04",
+      "stem": {
+        "en": "In which process model do specification, development and validation overlap and repeat?",
+        "zh": "哪一种过程模型里，规格、开发、确认是重叠的、来回重复的？"
+      },
+      "options": [
+        {
+          "en": "Incremental development",
+          "zh": "增量开发",
+          "why": "对。**interleaved**。"
+        },
+        {
+          "en": "The waterfall model",
+          "zh": "瀑布模型",
+          "why": "它的阶段是**分开**的。"
+        },
+        {
+          "en": "The V-model",
+          "zh": "V 模型",
+          "why": "它也是一段段走，属于计划驱动。"
+        },
+        {
+          "en": "The capability maturity model",
+          "zh": "能力成熟度模型",
+          "why": "它说的是过程好不好，不是怎么排。"
+        }
+      ],
+      "answer": 0,
+      "explain": "overlap and repeat = **interleaved**。",
+      "pages": "7",
+      "topic": "3 种过程模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "A company builds its new sales system by connecting products that it buys. Which process model is this?",
+            "zh": "一家公司把买来的产品连起来，做成新的销售系统。这是哪一种过程模型？"
+          },
+          "options": [
+            {
+              "en": "Integration and configuration",
+              "zh": "集成与配置",
+              "why": "对。用**现成的**拼。"
+            },
+            {
+              "en": "Incremental development in many versions",
+              "zh": "分很多版的增量开发",
+              "why": "它一版一版地做，重点不是买现成的。"
+            },
+            {
+              "en": "The waterfall model",
+              "zh": "瀑布模型",
+              "why": "题目没有说一段接一段。"
+            },
+            {
+              "en": "Prototyping",
+              "zh": "做原型",
+              "why": "原型是先做样子来试。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**existing components** → integration and configuration。"
+        },
+        {
+          "stem": {
+            "en": "Which model is always plan-driven?",
+            "zh": "哪一种模型一定是计划驱动的？"
+          },
+          "options": [
+            {
+              "en": "Waterfall",
+              "zh": "瀑布",
+              "why": "对。"
+            },
+            {
+              "en": "Incremental development",
+              "zh": "增量开发",
+              "why": "它**两种都行**。"
+            },
+            {
+              "en": "Integration and configuration",
+              "zh": "集成与配置",
+              "why": "它也两种都行。"
+            },
+            {
+              "en": "None of the models",
+              "zh": "没有一种",
+              "why": "瀑布就是。"
+            }
+          ],
+          "answer": 0,
+          "explain": "另外两种都写着 **may be plan-driven or agile**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "In the waterfall model, what comes directly after \"system and software design\"?",
+        "zh": "在瀑布模型里，“系统和软件设计”后面紧接着是什么？"
+      },
+      "options": [
+        {
+          "en": "Implementation and unit testing",
+          "zh": "实现和单元测试",
+          "why": "对。设计好就写代码、测小块。"
+        },
+        {
+          "en": "Integration and system testing",
+          "zh": "集成和系统测试",
+          "why": "这是**再下一段**。小块还没写，没法合起来。"
+        },
+        {
+          "en": "Operation and maintenance",
+          "zh": "运行和维护",
+          "why": "这是最后一段。"
+        },
+        {
+          "en": "Requirements analysis and definition",
+          "zh": "需求分析和定义",
+          "why": "这是第一段，在设计**前面**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "定义 → 设计 → **实现（单元测试）** → 集成（系统测试）→ 运行。",
+      "pages": "8–9",
+      "topic": "瀑布 5 阶段",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the waterfall model, when is the whole system tested?",
+            "zh": "在瀑布模型里，整个系统什么时候测？"
+          },
+          "options": [
+            {
+              "en": "When the parts are integrated",
+              "zh": "把各部分合起来的时候",
+              "why": "对。**integration and system testing**。"
+            },
+            {
+              "en": "While each unit is being written",
+              "zh": "写每一小块的时候",
+              "why": "那时测的是**小块**（unit testing）。"
+            },
+            {
+              "en": "Before the design starts",
+              "zh": "设计开始以前",
+              "why": "还没有东西可以测。"
+            },
+            {
+              "en": "Only after customers have used it for a year",
+              "zh": "客户用了一年以后才测",
+              "why": "那是运行和维护。"
+            }
+          ],
+          "answer": 0,
+          "explain": "unit 跟实现，**system** 跟集成。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "Complete the list of waterfall phases: requirements definition, design, implementation, ______ and system testing, operation and maintenance.",
+        "zh": "填空，瀑布的阶段：定义需求、设计、实现、“集成”和系统测试、运行和维护。"
+      },
+      "answers": [
+        "integration"
+      ],
+      "max": 1,
+      "explain": "**integration**：把小块合起来。",
+      "pages": "8–9",
+      "topic": "瀑布 5 阶段"
+    },
+    {
+      "id": "q09",
+      "note": "n06",
+      "stem": {
+        "en": "When is the waterfall model a good choice?",
+        "zh": "什么时候选瀑布模型合适？"
+      },
+      "options": [
+        {
+          "en": "The requirements are clear and will hardly change",
+          "zh": "需求很清楚，几乎不会变",
+          "why": "对。"
+        },
+        {
+          "en": "The customer changes the requirements every week",
+          "zh": "客户每周都改需求",
+          "why": "这时最不合适，阶段分得太死。"
+        },
+        {
+          "en": "The customer wants a first version in two weeks",
+          "zh": "客户两周后就要第一版",
+          "why": "瀑布到最后才有能用的软件。"
+        },
+        {
+          "en": "The team wants to skip all documents",
+          "zh": "团队想省掉所有文档",
+          "why": "瀑布每段都要文档。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**well understood** + changes **limited**。",
+      "pages": "10",
+      "topic": "瀑布什么时候用",
+      "variants": [
+        {
+          "stem": {
+            "en": "Five teams in five countries build one very large aircraft system. How does the waterfall model help them?",
+            "zh": "五个国家的五个团队，一起做一个很大的飞机系统。瀑布模型怎么帮他们？"
+          },
+          "options": [
+            {
+              "en": "Its plan helps them coordinate the work",
+              "zh": "它的计划帮大家协调",
+              "why": "对。**several sites** → 计划帮忙协调。"
+            },
+            {
+              "en": "It lets every team change the plan at any time",
+              "zh": "它让每个团队随时改计划",
+              "why": "正好相反，它不好改。"
+            },
+            {
+              "en": "It removes the need for testing",
+              "zh": "它让人不用测试",
+              "why": "有单元测试，也有系统测试。"
+            },
+            {
+              "en": "It gives customers a new version every day",
+              "zh": "它每天给客户一个新版",
+              "why": "那更像增量、敏捷。"
+            }
+          ],
+          "answer": 0,
+          "explain": "大型 + 好几个地点 → **coordinate**。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n07",
+      "stem": {
+        "en": "In the incremental development diagram, which activities are inside the box of concurrent activities?",
+        "zh": "在增量开发的图里，“同时进行的活动”那个框里是哪几项？"
+      },
+      "options": [
+        {
+          "en": "Specification, development, validation",
+          "zh": "规格、开发、确认",
+          "why": "对。三项**来回**做。"
+        },
+        {
+          "en": "Initial, intermediate and final versions",
+          "zh": "最初版、中间版、最终版",
+          "why": "这是**右边**的 3 个版本。"
+        },
+        {
+          "en": "Design, coding, maintenance",
+          "zh": "设计、写代码、维护",
+          "why": "图里没有这样写。"
+        },
+        {
+          "en": "Outline, analysis, release",
+          "zh": "大概描述、分析、发布",
+          "why": "outline description 在**左边**，是起点。"
+        }
+      ],
+      "answer": 0,
+      "explain": "左 1（outline description）→ 中 3（活动）→ 右 3（版本）。",
+      "pages": "11",
+      "topic": "增量开发的图",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does incremental development start from?",
+            "zh": "增量开发从什么开始？"
+          },
+          "options": [
+            {
+              "en": "An outline description",
+              "zh": "一个大概的描述",
+              "why": "对。左边那一个框。"
+            },
+            {
+              "en": "A complete specification",
+              "zh": "一份完整的规格",
+              "why": "一开始写不全，这正是增量的理由。"
+            },
+            {
+              "en": "The final version",
+              "zh": "最终版",
+              "why": "这是最后才有的。"
+            },
+            {
+              "en": "A test report",
+              "zh": "测试报告",
+              "why": "图里没有。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**outline** = 大概的轮廓。"
+        },
+        {
+          "stem": {
+            "en": "Between the initial version and the final version there may be many others. What are they called?",
+            "zh": "最初版和最终版之间，可能还有很多版。它们叫什么？"
+          },
+          "options": [
+            {
+              "en": "Intermediate versions",
+              "zh": "中间版",
+              "why": "对。"
+            },
+            {
+              "en": "Concurrent activities",
+              "zh": "同时的活动",
+              "why": "concurrent 说的是那 3 项**活动**，不是版本。"
+            },
+            {
+              "en": "Outline versions",
+              "zh": "大概的版本",
+              "why": "outline 说的是开头的**描述**。"
+            },
+            {
+              "en": "Throw-away versions",
+              "zh": "用完就扔的版本",
+              "why": "那是原型。"
+            }
+          ],
+          "answer": 0,
+          "explain": "inter-（之间）→ **intermediate**。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "gap",
+      "note": "n07",
+      "stem": {
+        "en": "Complete the sentence: in incremental development, specification, development and validation are ______ activities, because they happen at the same time.",
+        "zh": "填空：在增量开发里，规格、开发、确认是“同时进行的”活动。"
+      },
+      "answers": [
+        "concurrent"
+      ],
+      "max": 1,
+      "explain": "**concurrent**：同时发生的。图中间那一框的名字。",
+      "pages": "11",
+      "topic": "增量开发的图"
+    },
+    {
+      "id": "q12",
+      "note": "n08",
+      "stem": {
+        "en": "A customer changes one requirement in the middle of the project. Why is this cheaper with incremental development than with waterfall?",
+        "zh": "项目做到一半，客户改了一条需求。为什么增量开发比瀑布便宜？"
+      },
+      "options": [
+        {
+          "en": "Less analysis and documentation must be redone",
+          "zh": "要重做的分析和文档比较少",
+          "why": "对。"
+        },
+        {
+          "en": "Less software has to be written in total",
+          "zh": "总共要写的软件比较少",
+          "why": "这是**复用**的好处。很多人会选错这一条。"
+        },
+        {
+          "en": "The customer is not allowed to change anything",
+          "zh": "客户什么都不准改",
+          "why": "反了，增量就是方便改。"
+        },
+        {
+          "en": "Testing is no longer needed",
+          "zh": "不用再测试了",
+          "why": "每一版都要测。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**cost of change** 降低：重做的少。",
+      "pages": "12",
+      "topic": "增量的好处",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which benefit of incremental development does this show? \"The shop owner tries version 2 and says the buttons are too small.\"",
+            "zh": "这说明增量开发的哪个好处？“店主试了第 2 版，说按钮太小。”"
+          },
+          "options": [
+            {
+              "en": "Early customer feedback",
+              "zh": "早早拿到客户反馈",
+              "why": "对。客户看得到，就说得出意见。"
+            },
+            {
+              "en": "Lower cost of buying components",
+              "zh": "买部件更便宜",
+              "why": "没有说买部件。"
+            },
+            {
+              "en": "A process that managers can see easily",
+              "zh": "经理很容易看见的过程",
+              "why": "正好相反，过程**看不见**是它的问题。"
+            },
+            {
+              "en": "A better system structure",
+              "zh": "系统结构更好",
+              "why": "结构会**变坏**，也是它的问题。"
+            }
+          ],
+          "answer": 0,
+          "explain": "能看、能试 → **feedback**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "note": "n09",
+      "stem": {
+        "en": "Why do managers say that the incremental process is \"not visible\"?",
+        "zh": "经理为什么说增量开发的过程“看不见”？"
+      },
+      "options": [
+        {
+          "en": "There are few regular documents",
+          "zh": "很少有定期的文档",
+          "why": "对。做得快，每版都写文档**不划算**。"
+        },
+        {
+          "en": "Customers never see the software early",
+          "zh": "客户从来不会早看到软件",
+          "why": "反了，客户**早早**就看到。"
+        },
+        {
+          "en": "The code is kept secret",
+          "zh": "代码是保密的",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "The team works in another country",
+          "zh": "团队在别的国家",
+          "why": "和地点无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看不见的是**过程**：没有 **regular deliverables**。",
+      "pages": "13",
+      "topic": "增量的问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "After many increments, each new change takes longer than the last one. What should the team do?",
+            "zh": "加了很多次以后，每次修改都比上一次更花时间。团队应该怎么做？"
+          },
+          "options": [
+            {
+              "en": "Spend time and money on refactoring",
+              "zh": "花时间和钱重构",
+              "why": "对。不重构，结构就越来越**坏**。"
+            },
+            {
+              "en": "Stop talking to the customer",
+              "zh": "不再和客户说话",
+              "why": "解决不了结构的问题。"
+            },
+            {
+              "en": "Add the next increments faster",
+              "zh": "更快地加下一块",
+              "why": "会更乱。"
+            },
+            {
+              "en": "Write a document for every version",
+              "zh": "每一版都写文档",
+              "why": "那解决的是**看不见**，不是结构变坏。"
+            }
+          ],
+          "answer": 0,
+          "explain": "structure **degrades** → **refactoring**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n10",
+      "stem": {
+        "en": "Which process model reduces the amount of software that has to be developed?",
+        "zh": "哪一种过程模型，能减少要开发的软件？"
+      },
+      "options": [
+        {
+          "en": "Integration and configuration",
+          "zh": "集成与配置",
+          "why": "对。用现成的，从头写的**少**。"
+        },
+        {
+          "en": "Incremental development in small steps",
+          "zh": "一小步一小步的增量开发",
+          "why": "它降低的是**改变的成本**，要写的没有少。"
+        },
+        {
+          "en": "The waterfall model",
+          "zh": "瀑布模型",
+          "why": "所有东西照样要写。"
+        },
+        {
+          "en": "The V-model",
+          "zh": "V 模型",
+          "why": "它说的是测试怎么安排。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**less software from scratch** → 成本、风险都低。",
+      "pages": "14, 18",
+      "topic": "集成与配置",
+      "variants": [
+        {
+          "stem": {
+            "en": "A clinic buys a ready system. Two of its forms cannot be entered, and the seller decides about all updates. Which two problems of reuse are these?",
+            "zh": "一家诊所买了现成的系统。有两张表填不进去，更新全由卖家决定。这是复用的哪两个问题？"
+          },
+          "options": [
+            {
+              "en": "Requirements compromises and loss of control",
+              "zh": "需求要妥协，失去控制",
+              "why": "对。不完全合需要，以后怎么变也**管不了**。"
+            },
+            {
+              "en": "Slow delivery and high development costs for the clinic",
+              "zh": "交得慢，诊所的开发费很贵",
+              "why": "反了，复用**快**又便宜。"
+            },
+            {
+              "en": "Poor structure and missing test reports",
+              "zh": "结构差，没有测试报告",
+              "why": "结构变差是**增量**的问题。"
+            },
+            {
+              "en": "Rigid phases and late testing",
+              "zh": "阶段太死，测得太晚",
+              "why": "这是瀑布的问题。"
+            }
+          ],
+          "answer": 0,
+          "explain": "坏处两条：**compromises**、**loss of control** over evolution。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n11",
+      "stem": {
+        "en": "A map function is offered on the internet, and other programs can call it remotely. Which type of reusable software is it?",
+        "zh": "网上有一个地图功能，别的程序可以远程调用。这是哪一类能复用的软件？"
+      },
+      "options": [
+        {
+          "en": "A web service",
+          "zh": "网络服务",
+          "why": "对。**remote invocation**。"
+        },
+        {
+          "en": "A stand-alone application system",
+          "zh": "单独的应用系统",
+          "why": "它是整个系统，买来**设置**。"
+        },
+        {
+          "en": "A collection of objects for a framework",
+          "zh": "装进框架的一组对象",
+          "why": "它要装进 .NET、J2EE 这类框架。"
+        },
+        {
+          "en": "A throw-away prototype",
+          "zh": "用完就扔的原型",
+          "why": "原型不是拿来复用的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**remotely** → web service。",
+      "pages": "15",
+      "topic": "3 类能复用的软件",
+      "variants": [
+        {
+          "stem": {
+            "en": "A school buys a complete timetable program and only changes its settings. Which type is it?",
+            "zh": "一所学校买了整套排课软件，只改了设置。这是哪一类？"
+          },
+          "options": [
+            {
+              "en": "A stand-alone application system",
+              "zh": "单独的应用系统",
+              "why": "对。也叫 **COTS**，**设置**一下就用。"
+            },
+            {
+              "en": "A web service",
+              "zh": "网络服务",
+              "why": "没有说远程调用。"
+            },
+            {
+              "en": "A collection of objects",
+              "zh": "一组对象",
+              "why": "它们要装进框架，自己还不是整个系统。"
+            },
+            {
+              "en": "A new component written by the school",
+              "zh": "学校自己写的新部件",
+              "why": "是买的，不是写的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**settings、configured** → stand-alone application system。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n12",
+      "stem": {
+        "en": "In reuse-oriented development, what happens after suitable software has been found and evaluated?",
+        "zh": "面向复用的开发里，找到合适的软件、评估过以后，做什么？"
+      },
+      "options": [
+        {
+          "en": "The requirements are refined to fit it",
+          "zh": "修改需求，去配合它",
+          "why": "对。**requirements refinement**。"
+        },
+        {
+          "en": "The requirements are frozen until the end",
+          "zh": "需求到最后都不准改",
+          "why": "正好相反。"
+        },
+        {
+          "en": "All the code is written from scratch",
+          "zh": "所有代码从头写",
+          "why": "用现成的，就是为了不从头写。"
+        },
+        {
+          "en": "The system is delivered at once",
+          "zh": "马上交系统",
+          "why": "还要设置或者改部件。"
+        }
+      ],
+      "answer": 0,
+      "explain": "找到什么，**回头改需求**。",
+      "pages": "16–17",
+      "topic": "复用的 5 步",
+      "variants": [
+        {
+          "stem": {
+            "en": "No complete system is available, but some useful components are. What does the team do next?",
+            "zh": "没有整个现成的系统，但有一些有用的部件。团队接着做什么？"
+          },
+          "options": [
+            {
+              "en": "Adapt the components and integrate them",
+              "zh": "改一改部件，再合起来",
+              "why": "对。**adaptation and integration**。"
+            },
+            {
+              "en": "Configure the complete application system",
+              "zh": "设置整个应用系统",
+              "why": "那是有**整个系统**的时候。"
+            },
+            {
+              "en": "Return to the waterfall model",
+              "zh": "改回瀑布模型",
+              "why": "图里没有这一步。"
+            },
+            {
+              "en": "Cancel the project",
+              "zh": "取消项目",
+              "why": "还有部件可以用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "整个系统 → **configure**；部件 → **adapt + integrate**。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "note": "n13",
+      "stem": {
+        "en": "How are the four process activities organized in the waterfall model and in incremental development?",
+        "zh": "4 项活动在瀑布和增量开发里，各是怎么排的？"
+      },
+      "options": [
+        {
+          "en": "In sequence; interleaved",
+          "zh": "一个接一个；交织",
+          "why": "对。瀑布按顺序，增量交织。"
+        },
+        {
+          "en": "Interleaved; in sequence",
+          "zh": "交织；一个接一个",
+          "why": "反了。"
+        },
+        {
+          "en": "Both in sequence",
+          "zh": "两种都一个接一个",
+          "why": "增量是交织的。"
+        },
+        {
+          "en": "Both interleaved",
+          "zh": "两种都交织",
+          "why": "瀑布的阶段是分开的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "活动一样，**排法**不同。",
+      "pages": "20",
+      "topic": "两种排法"
+    },
+    {
+      "id": "q18",
+      "note": "n14",
+      "stem": {
+        "en": "An engineer asks nurses what they expect from a new system. Which step of requirements engineering is this?",
+        "zh": "一位工程师问护士，对新系统有什么期待。这是需求工程的哪一步？"
+      },
+      "options": [
+        {
+          "en": "Elicitation and analysis",
+          "zh": "获取和分析",
+          "why": "对。把需求**问出来**。"
+        },
+        {
+          "en": "Specification",
+          "zh": "规格说明",
+          "why": "它是把需求详细**写下来**。"
+        },
+        {
+          "en": "Validation",
+          "zh": "确认",
+          "why": "它是**查**写好的需求对不对。"
+        },
+        {
+          "en": "Implementation",
+          "zh": "实现",
+          "why": "它是写程序，不在需求工程里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "问 → **elicitation**；写 → specification；查 → validation。",
+      "pages": "22",
+      "topic": "需求工程 3 步",
+      "variants": [
+        {
+          "stem": {
+            "en": "The team reads the written requirements with the customer to see whether they are right. Which step is this?",
+            "zh": "团队和客户一起读写好的需求，看对不对。这是哪一步？"
+          },
+          "options": [
+            {
+              "en": "Requirements validation",
+              "zh": "需求确认",
+              "why": "对。**查**对不对。"
+            },
+            {
+              "en": "Requirements elicitation",
+              "zh": "需求获取",
+              "why": "和客户坐在一起，容易选它。但需求已经**写好了**，现在是在查。"
+            },
+            {
+              "en": "Requirements specification",
+              "zh": "需求规格说明",
+              "why": "那是写的时候。"
+            },
+            {
+              "en": "System testing",
+              "zh": "系统测试",
+              "why": "系统还没做，测不了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "看**手上有什么**：需求已写好 → 在**查** → validation。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "gap",
+      "note": "n14",
+      "stem": {
+        "en": "Complete the sentence: finding out what stakeholders need is called requirements ______.",
+        "zh": "填空：弄清楚利益相关者需要什么，叫需求“获取”。"
+      },
+      "answers": [
+        "elicitation"
+      ],
+      "max": 1,
+      "explain": "**elicitation**：引出来。注意拼写：e-lic-i-ta-tion。",
+      "pages": "22",
+      "topic": "需求工程 3 步"
+    },
+    {
+      "id": "q20",
+      "note": "n15",
+      "stem": {
+        "en": "Which one is a design INPUT in the general model of the design process?",
+        "zh": "在设计过程的图里，哪一个是设计的“输入”？"
+      },
+      "options": [
+        {
+          "en": "Platform information",
+          "zh": "平台信息",
+          "why": "对。3 个输入之一。"
+        },
+        {
+          "en": "Interface specification",
+          "zh": "接口规格",
+          "why": "它是接口设计的**输出**。"
+        },
+        {
+          "en": "System architecture",
+          "zh": "系统架构",
+          "why": "它是架构设计的**输出**。"
+        },
+        {
+          "en": "Database design",
+          "zh": "数据库设计",
+          "why": "它是**活动**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "输入 3 个：platform information、requirements specification、data description。",
+      "trap": "带 specification 的不都是输出：**requirements** specification 是输入。",
+      "pages": "24",
+      "topic": "设计过程的图",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does the activity \"architectural design\" produce?",
+            "zh": "“架构设计”这项活动，产出什么？"
+          },
+          "options": [
+            {
+              "en": "System architecture",
+              "zh": "系统架构",
+              "why": "对。"
+            },
+            {
+              "en": "Component specification",
+              "zh": "部件规格",
+              "why": "它来自**部件设计**。"
+            },
+            {
+              "en": "Data description",
+              "zh": "数据描述",
+              "why": "它是**输入**。"
+            },
+            {
+              "en": "Platform information",
+              "zh": "平台信息",
+              "why": "它也是输入。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**做什么就出什么**。"
+        },
+        {
+          "stem": {
+            "en": "In the diagram, which design activity receives arrows from both architectural design and component design?",
+            "zh": "图里，哪一项设计活动，同时收到架构设计和部件设计来的箭头？"
+          },
+          "options": [
+            {
+              "en": "Database design",
+              "zh": "数据库设计",
+              "why": "对。它在下面那一排。"
+            },
+            {
+              "en": "Interface design",
+              "zh": "接口设计",
+              "why": "它在架构和部件**中间**，箭头从架构来，再到部件。"
+            },
+            {
+              "en": "System testing",
+              "zh": "系统测试",
+              "why": "它不是设计活动。"
+            },
+            {
+              "en": "Requirements specification",
+              "zh": "需求规格",
+              "why": "它是输入。"
+            }
+          ],
+          "answer": 0,
+          "explain": "上排：架构 → 接口 → 部件；两头都指向下面的**数据库设计**。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "note": "n16",
+      "stem": {
+        "en": "During design, a team first looks for a payment component that already exists. Which design activity is this?",
+        "zh": "设计的时候，团队先找有没有现成的付款部件。这是哪一项设计活动？"
+      },
+      "options": [
+        {
+          "en": "Component selection and design",
+          "zh": "部件的挑选和设计",
+          "why": "对。**先找**能复用的。"
+        },
+        {
+          "en": "Architectural design",
+          "zh": "架构设计",
+          "why": "它定的是**整体**结构。"
+        },
+        {
+          "en": "Interface design",
+          "zh": "接口设计",
+          "why": "它定部件**之间**怎么打交道。"
+        },
+        {
+          "en": "Database design",
+          "zh": "数据库设计",
+          "why": "它定数据怎么放。"
+        }
+      ],
+      "answer": 0,
+      "explain": "先找 reusable components，没有才自己设计。",
+      "pages": "25",
+      "topic": "4 项设计活动",
+      "variants": [
+        {
+          "stem": {
+            "en": "Raj decides that the system has three main parts and how they are connected. Which design activity is this?",
+            "zh": "Raj 决定系统分成三大块，以及它们怎么连。这是哪一项设计活动？"
+          },
+          "options": [
+            {
+              "en": "Architectural design",
+              "zh": "架构设计",
+              "why": "对。**overall structure**。"
+            },
+            {
+              "en": "Interface design",
+              "zh": "接口设计",
+              "why": "“怎么连”容易想到它。但它管的是接口的**细节**，整体结构归架构。"
+            },
+            {
+              "en": "Component design",
+              "zh": "部件设计",
+              "why": "它看的是**一个**部件里面。"
+            },
+            {
+              "en": "Database design",
+              "zh": "数据库设计",
+              "why": "没有说数据。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**主要部件 + 关系** → architectural design。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "note": "n17",
+      "stem": {
+        "en": "Acceptance testing finds a serious problem. According to the diagram of testing stages, where does the testing go next?",
+        "zh": "验收测试查出一个严重的问题。照测试阶段那张图，接着回到哪里测？"
+      },
+      "options": [
+        {
+          "en": "Component testing",
+          "zh": "部件测试",
+          "why": "对。线回到**开头**。"
+        },
+        {
+          "en": "System testing",
+          "zh": "系统测试",
+          "why": "它就在前一步，很容易选它。但图上的线回到最前面。"
+        },
+        {
+          "en": "Customer testing",
+          "zh": "客户测试",
+          "why": "这就是验收测试本身。"
+        },
+        {
+          "en": "Requirements validation",
+          "zh": "需求确认",
+          "why": "它不在测试的图里。"
+        }
+      ],
+      "answer": 0,
+      "explain": "component → system → acceptance → **回到 component**。改好的部件要从头测。",
+      "pages": "28–29",
+      "topic": "测试 3 阶段",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which stage looks at emergent properties of the whole system?",
+            "zh": "哪一个阶段，看整个系统的涌现特性？"
+          },
+          "options": [
+            {
+              "en": "System testing",
+              "zh": "系统测试",
+              "why": "对。测**整个**。"
+            },
+            {
+              "en": "Component testing",
+              "zh": "部件测试",
+              "why": "它一个个**单独**测，看不到整体的特性。"
+            },
+            {
+              "en": "Customer testing",
+              "zh": "客户测试",
+              "why": "它看的是合不合**客户的需要**。"
+            },
+            {
+              "en": "Unit testing",
+              "zh": "单元测试",
+              "why": "它测的是最小的一块。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**whole、emergent** → system testing。"
+        },
+        {
+          "stem": {
+            "en": "Which stage uses the customer's own data?",
+            "zh": "哪一个阶段用客户自己的数据？"
+          },
+          "options": [
+            {
+              "en": "Customer testing",
+              "zh": "客户测试",
+              "why": "对。"
+            },
+            {
+              "en": "Component testing",
+              "zh": "部件测试",
+              "why": "它由开发的人测小块。"
+            },
+            {
+              "en": "System testing",
+              "zh": "系统测试",
+              "why": "它测整个系统，但不一定用客户的数据。"
+            },
+            {
+              "en": "Debugging",
+              "zh": "调试",
+              "why": "它是找毛病、改好。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**customer data** → customer（acceptance）testing。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "gap",
+      "note": "n17",
+      "stem": {
+        "en": "Complete the sentence: testing each part of the system on its own is called ______ testing.",
+        "zh": "填空：把系统的每一部分单独测，叫“部件”测试。"
+      },
+      "answers": [
+        "component"
+      ],
+      "max": 1,
+      "explain": "**component** testing 是第一个阶段。",
+      "pages": "29",
+      "topic": "测试 3 阶段"
+    },
+    {
+      "id": "q24",
+      "note": "n18",
+      "stem": {
+        "en": "Which activity is used most often to verify and validate software?",
+        "zh": "验证和确认软件，用得最多的是哪一项活动？"
+      },
+      "options": [
+        {
+          "en": "Testing",
+          "zh": "测试",
+          "why": "对。**most commonly used**。"
+        },
+        {
+          "en": "Reviews of documents",
+          "zh": "评审文档",
+          "why": "也算 V & V，但用得没有测试多。"
+        },
+        {
+          "en": "Interviews with users",
+          "zh": "访谈用户",
+          "why": "这是**获取需求**的办法。"
+        },
+        {
+          "en": "Refactoring",
+          "zh": "重构",
+          "why": "它是整理代码结构。"
+        }
+      ],
+      "answer": 0,
+      "explain": "V & V = checking + review + testing，**testing** 最常用。",
+      "pages": "27",
+      "topic": "V & V",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does V & V try to show?",
+            "zh": "V & V 想证明什么？"
+          },
+          "options": [
+            {
+              "en": "The system matches its specification and the customer's needs",
+              "zh": "系统符合规格，也符合客户的需要",
+              "why": "对。两样**都要**。"
+            },
+            {
+              "en": "The system has no defects at all",
+              "zh": "系统一个缺陷都没有",
+              "why": "测试证明不了**没有**缺陷。"
+            },
+            {
+              "en": "The team followed the schedule",
+              "zh": "团队按进度做了",
+              "why": "这是项目管理。"
+            },
+            {
+              "en": "The system was cheaper than planned",
+              "zh": "系统比计划便宜",
+              "why": "和成本无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**conforms to specification** + **meets requirements**。"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "note": "n19",
+      "stem": {
+        "en": "What is debugging?",
+        "zh": "调试（debugging）是什么？"
+      },
+      "options": [
+        {
+          "en": "Finding faults in a program and correcting them",
+          "zh": "找出程序的毛病，改好",
+          "why": "对。**找 + 改**。"
+        },
+        {
+          "en": "Running a program with many different test cases",
+          "zh": "用很多不同的测试用例跑程序",
+          "why": "这是**测试**：看有没有毛病。"
+        },
+        {
+          "en": "Planning the tests before coding starts",
+          "zh": "写代码以前计划测试",
+          "why": "这更像 V 模型。"
+        },
+        {
+          "en": "Asking customers what they need",
+          "zh": "问客户需要什么",
+          "why": "这是获取需求。"
+        }
+      ],
+      "answer": 0,
+      "explain": "testing 看**有没有**，debugging **找到、改好**。",
+      "pages": "26",
+      "topic": "实现和调试"
+    },
+    {
+      "id": "q26",
+      "note": "n20",
+      "stem": {
+        "en": "In the V-model, when is the acceptance test plan written?",
+        "zh": "在 V 模型里，验收测试计划什么时候写？"
+      },
+      "options": [
+        {
+          "en": "During specification, before coding",
+          "zh": "写规格的时候，在写代码以前",
+          "why": "对。左边每做一步，就写好对应的测试计划。"
+        },
+        {
+          "en": "After the system has been delivered",
+          "zh": "系统交付以后",
+          "why": "那就太晚了。"
+        },
+        {
+          "en": "While the units are being coded",
+          "zh": "写小块代码的时候",
+          "why": "那是最底下，做的是单元测试。"
+        },
+        {
+          "en": "Only when the customer finds a defect",
+          "zh": "客户发现缺陷时才写",
+          "why": "only 太满，计划早就写好了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "V 模型：**测试计划提前写**。",
+      "pages": "30",
+      "topic": "V 模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which document does the V-model link to the detailed design?",
+            "zh": "V 模型把哪一份文档和详细设计连在一起？"
+          },
+          "options": [
+            {
+              "en": "The sub-system integration test plan",
+              "zh": "子系统集成测试计划",
+              "why": "对。越靠下，测得越细。"
+            },
+            {
+              "en": "The acceptance test plan",
+              "zh": "验收测试计划",
+              "why": "它连着**需求规格**，在最上面。"
+            },
+            {
+              "en": "The project schedule",
+              "zh": "项目进度表",
+              "why": "图里没有。"
+            },
+            {
+              "en": "The user manual",
+              "zh": "使用手册",
+              "why": "图里没有。"
+            }
+          ],
+          "answer": 0,
+          "explain": "需求 ↔ acceptance；系统设计 ↔ system integration；详细设计 ↔ **sub-system integration**。"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "note": "n21",
+      "stem": {
+        "en": "Why is the line between development and maintenance less important today?",
+        "zh": "为什么今天开发和维护的界线没那么重要了？"
+      },
+      "options": [
+        {
+          "en": "Few systems are completely new",
+          "zh": "全新的系统很少",
+          "why": "对。多半是在现有的系统上改。"
+        },
+        {
+          "en": "Software cannot be changed after delivery",
+          "zh": "软件交付以后不能改",
+          "why": "反了，软件很**灵活**。"
+        },
+        {
+          "en": "Maintenance is no longer needed",
+          "zh": "不需要维护了",
+          "why": "业务一变就要改。"
+        },
+        {
+          "en": "Developers are not allowed to do maintenance",
+          "zh": "开发的人不准做维护",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**fewer and fewer** systems are completely new。",
+      "pages": "31",
+      "topic": "软件演化",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the system evolution diagram, what happens after existing systems are assessed?",
+            "zh": "在系统演化的图里，看过现有的系统以后，做什么？"
+          },
+          "options": [
+            {
+              "en": "System changes are proposed",
+              "zh": "提出要改什么",
+              "why": "对。"
+            },
+            {
+              "en": "The systems are modified at once",
+              "zh": "马上改系统",
+              "why": "要**先提出**，再改。"
+            },
+            {
+              "en": "The old systems are deleted",
+              "zh": "删掉旧系统",
+              "why": "是改，不是删。"
+            },
+            {
+              "en": "Requirements are defined",
+              "zh": "定需求",
+              "why": "它在**前面**一步。"
+            }
+          ],
+          "answer": 0,
+          "explain": "定需求 → 看现有的 → **提出修改** → 改。"
+        }
+      ]
+    }
+  ]
+}

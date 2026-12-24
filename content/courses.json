@@ -54,6 +54,12 @@
           "pic": "ch01-1/n09"
         },
         {
+          "name": "第 2 章",
+          "zh": "软件过程",
+          "en": "Software processes",
+          "pic": "ch02-1/n07"
+        },
+        {
           "name": "第 7 章",
           "zh": "设计和实现",
           "en": "Design and implementation",
@@ -105,6 +111,14 @@
           "en": "Software Engineering Ethics and Case Studies",
           "zh": "道德、职业责任 4 个问题、8 条原则、4 个案例",
           "source": "Lecture 1，第 25–56 页",
+          "scenes": true
+        },
+        {
+          "id": "ch02-1",
+          "label": "第 2 章 ①",
+          "en": "Software Processes: Models and Activities",
+          "zh": "软件过程、3 种过程模型、瀑布、增量、复用、设计过程、测试阶段",
+          "source": "Lecture 2，第 1–32 页",
           "scenes": true
         },
         {

@@ -1918,6 +1918,10 @@
       "id": "w54",
       "kind": "word",
       "en": "propose",
+      "forms": [
+        "proposed",
+        "proposes"
+      ],
       "zh": "提出"
     },
     {
