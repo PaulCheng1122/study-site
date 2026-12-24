@@ -1,6 +1,6 @@
 // 第 11 章 ②：进度和估算。例子：Raj 和 Wei 给食堂做点餐系统
-import { box, tile, text, label, arrow, line, disc, each } from '../../../assets/draw.js';
-import { W, BIG, D, seq, cue, versus, item } from './parts.js';
+import { box, tile, text, label, arrow, line, disc, poly, each } from '../../../assets/draw.js';
+import { W, BIG, D, seq, cue, versus, item, vote } from './parts.js';
 
 const JOB = ['画菜单页', '写点餐', '测试'], DAY = ['2 天', '4 天', '1 天'];
 // 一棵小树：上面一个，下面三个
@@ -124,4 +124,209 @@ export const n22 = {
     { say: '看它[l:数的是什么]，就认得出模型。', en: 'match the **words** to the sub-model', draw: cue([['application\npoints', '应用组合', 'application composition', 'a'], ['function points', '早期设计', 'early design', 'b'], ['reused code', '复用', 'reuse', 'l'], ['lines of\nsource code', '架构之后', 'post-architecture', 'ok']], { w: 114 }) },
   ],
   after: 6, at: { 'q22.0': 2, 'q22.1': 1, 'q22.2': 3 },
+};
+
+// ===== 下面是应会的图 =====
+const DASH = { cls: 'word dash' };
+
+// ---- 规划和监控：5 项活动 ----
+const ACT5 = [['搭环境', 'a'], ['排进度', 'b'], ['安排人', 'l'], ['评办法', 'ok'], ['盯进展', 'bad']];
+const act5 = (on, more) => ({ ...each('s', seq(5), i => tile(6 + i * 72, 26, 58, 36, ACT5[i][0], on === null || on === i ? ACT5[i][1] : 'dim', W)), ...each('a', seq(4), i => arrow(66 + i * 72, 44, 76 + i * 72, 44, 'dim')), ...more });
+export const n01 = {
+  cover: [1, '4 20 352 226'],
+  frames: [
+    { say: '项目一批准，先[a:搭好环境]：怎么沟通、在哪干活、按什么步骤。', en: '[a:establish] the project **environment**', draw: act5(0, each('k', seq(3), i => tile(10 + i * 117, 114, 106, 84, ['怎么沟通\n每天 9 点碰头', '在哪干活\n2 台电脑', '按什么步骤\n先测，再交'][i], 'a', { ...W, wait: i * 200 }))) },
+    { say: '再[b:排进度]。', en: '[b:schedule] the work', draw: act5(1, { ...each('d', seq(7), i => label(109 + i * 34, 104, `${i + 1}`, 'dim')), ...each('n', seq(3), i => text(16, 139 + i * 38, JOB[i], '')), ...gantt(92, 120, 34, 'b', { wait: 250 }) }) },
+    { say: '然后[l:安排人和资源]。', en: '[l:staff] and **allocate resources**', draw: act5(2, { ...each('u', seq(3), i => disc(64, 112 + i * 60, 24, ['Raj', 'Wei', '平板'][i], '')), ...each('g', seq(3), i => arrow(94, 112 + i * 60, 142, 112 + i * 60, 'l')), ...each('k', seq(3), i => tile(150, 90 + i * 60, 170, 44, ['画菜单页、写点餐', '测试', '借给 Wei 测试用'][i], 'l', { ...W, wait: i * 200 })) }) },
+    { say: '做的时候，看看[ok:做事的办法]好不好。', en: '[ok:evaluate] **work processes**', draw: act5(3, { a: tile(90, 88, 180, 42, '每天 9 点碰头', '', W), ga: arrow(180, 134, 180, 152, 'dim'), b: tile(90, 156, 180, 42, '老有人赶不到', 'bad', W), gb: arrow(180, 202, 180, 220, 'ok'), c: tile(90, 224, 180, 42, '改成 10 点', 'ok', { ...W, wait: 300 }) }) },
+    { say: '还要[bad:盯着进展]，偏了就改。', en: '[bad:monitor] progress and **make corrections**', draw: act5(4, { h0: text(12, 121, '计划', 'dim', BIG), a: tile(60, 94, 120, 42, '写点餐：4 天', 'dim', W), h1: text(12, 185, '实际', 'bad', BIG), b: tile(60, 158, 180, 42, '写点餐：6 天', 'bad', { ...W, wait: 200 }), g: arrow(150, 204, 150, 222, 'ok'), c: tile(60, 226, 180, 40, '请 Wei 来帮忙', 'ok', { ...W, wait: 400 }) }) },
+    { say: '这一套[a:贯穿整个项目]：开头力气最大，后面每一轮都有。', en: 'it goes on until the [a:end] of the project', draw: act5(null, { ...each('b', seq(5), i => tile(24 + i * 66, 222 - [110, 62, 54, 48, 44][i], 48, [110, 62, 54, 48, 44][i], '', 'a', { wait: i * 150 })), ax: line(14, 223, 346, 223, 'dim'), ...each('t', seq(5), i => label(48 + i * 66, 248, `第 ${i + 1} 轮`, '')) }) },
+  ],
+  after: 5, at: { 'q01.0': 0, 'q01.1': 5 },
+};
+
+// ---- 两张进度表，一粗一细 ----
+const ROUND = [['学生能点餐', '学生能付款'], ['学生能退款', '经理能改菜单'], ['学生能预约', '经理能看账']];
+export const n03 = {
+  cover: [1, '6 44 348 200'],
+  frames: [
+    { say: '进度表有两张。[a:粗]的管全部几轮，[b:细]的只管一轮。', en: '[a:iteration schedule] and [b:detailed work schedule]', draw: { h0: text(14, 58, '粗的', 'a', BIG), ...each('k', seq(3), i => tile(14 + i * 112, 70, 108, 50, `第 ${i + 1} 轮`, 'a', W)), ga: line(126, 122, 30, 176, 'dim'), gb: line(234, 122, 330, 176, 'dim'), h1: label(180, 162, '细的', 'b', BIG), b: box(30, 178, 300, 66, '第 2 轮', 'b'), ...each('t', seq(6), i => tile(42 + i * 47, 204, 41, 28, '', 'b')) } },
+    { say: '[a:粗的]：有哪几轮，每一轮做哪些[a:用户故事]。', en: '[a:project iteration schedule]: **use cases** or [a:user stories]', draw: { ...each('n', seq(3), i => text(12, 91 + i * 62, `第 ${i + 1} 轮`, 'a', BIG)), ...each('k', seq(6), n => tile(78 + (n % 2) * 138, 62 + Math.floor(n / 2) * 62, 130, 46, ROUND[Math.floor(n / 2)][n % 2], 'a', { ...W, wait: Math.floor(n / 2) * 250 })) } },
+    { say: '[b:细的]：一轮之内有哪些任务，谁先谁后。', en: '[b:detailed work schedule]: tasks and their **dependencies**', draw: { b: box(10, 66, 340, 150, '第 2 轮', 'b'), ...each('t', seq(3), i => tile(24 + i * 110, 112, 92, 60, ['画退款页\n2 天', '写退款\n3 天', '测试\n1 天'][i], 'b', { ...W, wait: i * 200 })), ...each('g', seq(2), i => arrow(118 + i * 110, 142, 132 + i * 110, 142, 'b')), t: label(180, 198, '前一个做完，才能做后一个', 'b') } },
+    { say: '细的[b:一轮一轮]写：这一轮做完，才写下一轮的。', en: 'prepared when an iteration [b:is finished]', draw: { ...each('k', seq(3), i => tile(14 + i * 116, 60, 100, 50, `第 ${i + 1} 轮${i ? '' : ' ✓'}`, i ? 'dim' : 'ok', W)), ...each('g', seq(3), i => arrow(64 + i * 116, 114, 64 + i * 116, 146, i === 1 ? 'b' : 'dim')), ...each('v', seq(3), i => tile(14 + i * 116, 154, 100, 60, ['细的 ✓\n写过了', '细的\n现在写', '细的\n还不写'][i], ['ok', 'b', 'dim'][i], i === 2 ? DASH : { ...W, wait: i * 300 })) } },
+    { say: '写的时候，要看上一轮的[l:反馈]和[l:进展]。', en: 'uses the [l:feedback] and the [l:progress] so far', draw: { a: tile(12, 72, 160, 58, '反馈\nSiti：“退款更急”', 'l', W), b: tile(12, 162, 160, 58, '进展\n上一轮晚了 2 天', 'l', W), ga: arrow(178, 101, 214, 128, 'l'), gb: arrow(178, 191, 214, 164, 'l'), c: tile(222, 110, 126, 72, '第 2 轮\n细的进度表', 'b', { ...W, wait: 300 }) } },
+    { say: '项目刚开始，有的是[a:粗的]那张。细的还没写全。', en: 'which one exists at the **start**?', draw: vote([['全部几轮，各做什么\nproject iteration schedule', true], ['每一轮的详细任务\ndetailed work schedule', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 5, at: { 'q03.0': 1, 'q03.1': 3 },
+};
+
+// ---- 关键路径 ----
+// late：写点餐晚了几天；tone：三个任务的颜色；mx：说明书从第几天开始
+const track = ({ late = 0, tones = ['', '', ''], mx = 0, mt = 'dim' } = {}, more) => ({ ...each('d', seq(8), i => label(40 + i * 40, 70, `${i + 1}`, 'dim')), k0: tile(20, 86, 78, 50, '画菜单页', tones[0], W), k1: tile(100, 86, 158 + late * 40, 50, '写点餐', tones[1], W), k2: tile(260 + late * 40, 86, 38, 50, '测试', tones[2], W), m: tile(20 + mx * 40, 160, 118, 44, '写说明书', mt, W), h: text(20, 48, '第几天', 'dim'), ...more });
+export const n05 = {
+  cover: [3, '10 40 344 176'],
+  frames: [
+    { say: '画菜单页、写点餐、测试，[a:一个接一个]，一共 7 天。', en: 'a [a:sequence of tasks]', draw: track({ tones: ['a', 'a', 'a'] }, { e: line(299, 78, 299, 224, 'a'), t: label(299, 246, '第 7 天做完', 'a', BIG) }) },
+    { say: '写点餐晚一天，测试跟着晚，[bad:整个项目也晚一天]。', en: 'one is late → the [bad:entire project] is late', draw: track({ late: 1, tones: ['dim', 'bad', 'bad'] }, { e: line(339, 78, 339, 224, 'bad'), t: label(290, 246, '第 8 天才做完', 'bad', BIG) }) },
+    { say: '说明书只要 3 天。[ok:晚几天开始]，也不要紧。', en: 'a delay here does **not** delay the project', draw: track({ tones: ['dim', 'dim', 'dim'], mx: 3, mt: 'ok' }, { g: arrow(24, 182, 134, 182, 'ok'), e: line(299, 78, 299, 224, 'dim'), t: label(200, 246, '还是第 7 天做完 ✓', 'ok', BIG) }) },
+    { say: '[bad:拖不得]的那一串，就叫[bad:关键路径]。', en: '[bad:critical path]: cannot be **delayed**', draw: track({ tones: ['bad', 'bad', 'bad'], mx: 3 }, { t: label(160, 246, '关键路径：上面这 3 个', 'bad', BIG) }) },
+    { say: '关键，说的是[bad:拖不得]，不是重要，也不是难。', en: 'a [bad:delay] here delays the project', draw: vote([['拖了它，整个项目就拖', true], ['它是最重要的任务', false], ['它是最难的任务', false]], { y: 48, gap: 70, h: 50 }) },
+  ],
+  after: 4, at: { 'q05.0': 3, 'q05.1': 2 },
+};
+
+// ---- WBS：把项目拆成树 ----
+const PHASE = ['规划', '开发', '测试'], PACK = ['写需求', '做点餐页', '做付款页', '测点餐'], UP = [0, 1, 1, 2];
+const deep = (on, more) => { const t = (i, c) => (on === null || on === i ? c : 'dim'); return { top: tile(130, 34, 100, 42, '点餐系统', t(0, 'a'), W), ...each('x', seq(3), i => line(180, 76, 62 + i * 118, 112, 'dim')), ...each('p', seq(3), i => tile(18 + i * 118, 112, 88, 42, PHASE[i], t(1, 'b'), W)), ...each('y', seq(4), i => line(62 + UP[i] * 118, 154, 50 + i * 87, 190, 'dim')), ...each('q', seq(4), i => tile(11 + i * 87, 190, 78, 42, PACK[i], t(2, 'ok'), W)), ...more }; };
+export const n06 = {
+  cover: [0, '4 28 352 210'],
+  frames: [
+    { say: 'WBS 从大目标，一层层拆到小块。画出来像[l:一棵树]。', en: 'work breakdown structure: like a [l:tree]', draw: deep(null) },
+    { say: '最上面是[a:项目目标]：最后要交出什么。', en: '[a:project objective]: the final goal or **deliverable**', draw: deep(0) },
+    { say: '中间是[b:大阶段]：很大的几类活。', en: '[b:major phases]: broad categories of work', draw: deep(1) },
+    { say: '最下面是[ok:工作包]：小块的活，能分给一个人。', en: '[ok:work packages] can be **assigned** to people', draw: deep(2, each('u', seq(4), i => label(50 + i * 87, 260, ['Raj', 'Raj', 'Wei', 'Wei'][i], 'ok', { ...BIG, wait: i * 150 }))) },
+    { say: '还有[l:任务依赖]：工作包之间，谁先谁后。', en: '[l:task dependencies]', draw: deep(2, { ga: arrow(16, 250, 344, 250, 'l'), t: label(180, 276, '先写需求，再做页面，最后测', 'l', BIG) }) },
+    { say: '课件两页说法不一样。考对照题，按[ok:第 39 页]答。', en: 'in the comparison: **WBS** shows [bad:no] dependencies', draw: { a: tile(14, 90, 158, 76, '第 34 页\nWBS 里有任务依赖', 'dim', W), b: tile(188, 90, 158, 76, '第 39 页的对照表\nWBS 不显示依赖', 'ok', W), t: label(267, 196, '✓ 按这个答', 'ok', BIG) } },
+    { say: '[ok:work package] 是一块“活”，不是软件的安装包。', en: '[ok:work package] = a unit of **work**', draw: vote([['一块活：做付款页', true], ['软件的安装包', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 6, at: { q06: 3 },
+};
+
+// ---- 怎么做出 WBS：6 步 ----
+const STEP6 = [['定范围', 'a'], ['拆工作包', 'a'], ['分人、定先后', 'a'], ['定日期', 'b'], ['画甘特图', 'b'], ['跟进、调整', 'b']];
+const six = (on, more) => ({ ...each('s', seq(6), i => tile(8, 26 + i * 41, 104, 34, `${i + 1} ${STEP6[i][0]}`, i === on ? STEP6[i][1] : 'dim', W)), pg: box(128, 26, 224, 239, '', STEP6[on][1]), ...more });
+export const n07 = {
+  cover: [3, '4 22 352 248'],
+  frames: [
+    { say: '第 1 步：定[a:范围]和目标。做什么，不做什么。', en: 'define the project [a:scope] and objectives', draw: six(0, { a: tile(144, 52, 192, 46, '目标：中午不排长队', 'a', W), b: tile(144, 118, 192, 46, '做：点餐、付款', 'a', W), c: tile(144, 184, 192, 46, '不做：进货', 'dim', DASH) }) },
+    { say: '第 2 步：[a:拆]成工作包。', en: 'break down into [a:work packages]', draw: six(1, { t: tile(186, 56, 108, 42, '点餐系统', '', W), ...each('l', seq(3), i => line(240, 98, 170 + i * 70, 148, 'a')), ...each('k', seq(3), i => tile(138 + i * 70, 148, 64, 54, ['菜单页', '点餐页', '付款页'][i], 'a', { ...W, wait: i * 200 })) }) },
+    { say: '第 3 步：[a:分给谁]，谁先谁后。', en: 'assign tasks and [a:dependencies]', draw: six(2, { ...each('k', seq(3), i => tile(144, 48 + i * 70, 96, 46, ['菜单页', '点餐页', '付款页'][i], 'a', W)), ...each('g', seq(2), i => arrow(192, 97 + i * 70, 192, 115 + i * 70, 'a')), ...each('u', seq(3), i => disc(300, 71 + i * 70, 24, ['Raj', 'Raj', 'Wei'][i], '', { wait: i * 200 })), ...each('l', seq(3), i => line(242, 71 + i * 70, 274, 71 + i * 70, 'dim')) }) },
+    { say: '第 4 步：定起止日期，还有[b:里程碑]。', en: 'timelines and [b:milestones]', draw: six(3, { ...each('k', seq(3), i => tile(144, 48 + i * 48, 78, 38, ['菜单页', '点餐页', '付款页'][i], '', W)), ...each('d', seq(3), i => tile(230, 48 + i * 48, 106, 38, ['1 到 2 号', '3 到 6 号', '7 到 9 号'][i], 'b', { ...W, wait: i * 200 })), m: tile(144, 202, 192, 42, '6 号：能点餐了', 'l', { ...W, wait: 700 }) }) },
+    { say: '第 5 步：画成[b:甘特图]。', en: 'visualize with a [b:Gantt chart]', draw: six(4, { ...each('t', seq(3), i => label(162 + [0, 60, 120][i], 62, ['1 号', '4 号', '7 号'][i], 'dim')), ...each('v', seq(3), i => line(152 + i * 60, 72, 152 + i * 60, 236, 'dim')), ...each('b', seq(3), i => tile(152 + [0, 2, 6][i] * 20, 86 + i * 50, [2, 4, 3][i] * 20, 36, ['菜单', '点餐页', '付款页'][i], 'b', { ...W, wait: i * 250 })) }) },
+    { say: '第 6 步：跟着[b:进展]调整。', en: '**track** progress and [b:adjust]', draw: six(5, { h0: text(142, 58, '点餐页晚了 1 天', 'bad', BIG), a: tile(144, 76, 80, 38, '点餐页', 'bad', W), a1: tile(224, 76, 22, 38, '', 'bad', { wait: 200 }), g: arrow(239, 122, 239, 156, 'b'), t: text(250, 144, '往后挪', 'b', BIG), b: tile(224, 164, 66, 38, '付款页', 'dim', DASH), c: tile(246, 212, 66, 38, '付款页', 'b', { ...W, from: { x: 224, y: 164 }, wait: 500 }) }) },
+    { say: '前 3 步[a:拆和分]，后 3 步[b:排时间、画图、跟进]。', en: 'first of all: define the [a:scope]', draw: { ba: box(10, 36, 164, 220, '拆和分', 'a'), bb: box(186, 36, 164, 220, '排、画、跟', 'b'), ...each('k', seq(6), i => tile(24 + Math.floor(i / 3) * 176, 74 + (i % 3) * 58, 136, 44, `${i + 1} ${STEP6[i][0]}`, STEP6[i][1], W)) } },
+  ],
+  after: 6, at: { q07: 0 },
+};
+
+// ---- 甘特图 ----
+const day = i => 98 + i * 36;
+const gbar = (tone, names, more) => ({ ...each('d', seq(7), i => label(day(i) + 18, 58, `${i + 1} 号`, 'dim')), ...each('n', seq(3), i => text(12, 97 + i * 56, JOB[i], '', W)), ...each('b', seq(3), i => tile(day(BAR[i][0]), 74 + i * 56, BAR[i][1] * 36, 36, names[i], tone, W)), ...more });
+const NOTE = ['', '', ''];
+export const n08 = {
+  cover: [1, '4 40 352 192'],
+  frames: [
+    { say: '甘特图：日历上，一条条[b:横条]。', en: '[b:horizontal bars] on a **calendar**', draw: gbar('b', NOTE) },
+    { say: '条越[b:长]，任务要做得越[b:久]。', en: 'the length shows the [b:duration]', draw: gbar('b', ['2 天', '4 天', '1 天']) },
+    { say: '条从哪里开始，就是[a:哪天开始做]。', en: 'the [a:start date]', draw: gbar('b', NOTE, { ...each('g', seq(3), i => arrow(day(BAR[i][0]) + 4, 252, day(BAR[i][0]) + 4, 114 + i * 56, 'a')), ...each('t', seq(3), i => label([112, 176, 316][i], 272, ['1 号开始', '3 号开始', '7 号开始'][i], 'a')) }) },
+    { say: '[l:predecessor]：前面要先做完的那个。', en: 'the [l:predecessor] of a task', draw: gbar('dim', NOTE, { b0: tile(day(0), 74, 72, 36, '先做完', 'l', W), b1: tile(day(2), 130, 144, 36, '才能开始', '', { ...W, wait: 300 }), g: arrow(166, 112, 176, 127, 'l'), t: label(216, 246, '画菜单页，是写点餐的 predecessor', 'l') }) },
+    { say: '还看得到[ok:谁来做]。', en: 'the [ok:resources] assigned', draw: gbar('ok', ['Raj', 'Raj', 'Wei']) },
+    { say: '[bad:关键路径]也能标出来：拖不得的那一串。', en: 'the [bad:critical path]', draw: gbar('bad', NOTE, { n3: text(12, 253, '写说明书', 'dim', W), m: tile(day(0), 230, 108, 36, '晚一点没关系', 'dim', W) }) },
+    { say: '[l:predecessor] 说的是任务，不是人。', en: '[l:predecessor]: a **task** that must finish first', draw: vote([['排在前面、要先做完的任务', true], ['以前的员工', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 6, at: { 'q08.0': 1, 'q08.1': 3 },
+};
+
+// ---- 做事的办法好不好 ----
+export const n11 = {
+  cover: [4, '6 44 348 200'],
+  frames: [
+    { say: '停下来问自己。第 1 问：[a:沟通]够不够？', en: '[a:communication procedures]', draw: { a: disc(50, 146, 34, 'Raj', ''), t0: label(76, 88, '“菜单价钱我改了”', 'a'), g: arrow(90, 146, 164, 146, 'dim'), x: label(184, 152, '✕', 'bad', BIG), g1: line(204, 146, 266, 146, 'dim'), b: disc(306, 146, 34, 'Wei', 'a'), t1: label(284, 212, '“没人告诉我啊”', 'a', { wait: 400 }) } },
+    { say: '第 2 问：和[b:用户]合作得好不好？', en: 'do we work well with the [b:user]?', draw: { u: disc(50, 146, 34, 'Siti', 'b'), ...each('q', seq(3), i => tile(100, 58 + i * 62, 138, 46, ['周一：能退款吗？', '周三：能退款吗？', '周五：能退款吗？'][i], 'b', { ...W, wait: i * 250 })), ...each('t', seq(3), i => text(254, 86 + i * 62, '没人回', 'bad', { ...BIG, wait: i * 250 + 100 })) } },
+    { say: '第 3 问：[l:截止日]赶上了没有？为什么？', en: 'did we meet the [l:deadlines]? **why**?', draw: { l: arrow(16, 130, 348, 130, 'dim'), a: disc(130, 130, 10, '', 'l'), at: label(130, 100, '说好 10 号', 'l', BIG), b: disc(276, 130, 10, '', 'bad'), bt: label(276, 100, '其实 13 号', 'bad', BIG), w: tile(70, 180, 220, 46, '为什么？等价钱，等了 3 天', '', { ...W, wait: 400 }) } },
+    { say: '第 4 问：有没有漏掉[bad:大问题]？以后怎么避免？', en: 'did we miss any [bad:major issues]?', draw: { ...each('k', seq(3), i => tile(40, 56 + i * 64, 210, 48, ['点餐，想到了', '付款，想到了', '200 个人同时用，没想到'][i], i === 2 ? 'bad' : 'dim', { ...W, wait: i * 200 })), ...each('v', seq(3), i => label(290, 85 + i * 64, i === 2 ? '✕' : '✓', i === 2 ? 'bad' : 'ok', BIG)) } },
+    { say: '第 5 问：哪里做得[ok:特别好]？哪里[bad:卡住]了？', en: 'what [ok:went well]? where were the [bad:bottlenecks]?', draw: { ...each('n', seq(3), i => text(12, 87 + i * 62, ['设计', '写程序', '等批准'][i], '', BIG)), ...each('b', seq(3), i => tile(76, 58 + i * 62, [36, 72, 200][i], 46, ['1 天', '2 天', '8 天'][i], ['ok', 'ok', 'bad'][i], { ...W, wait: i * 250 })), t0: text(160, 87, '很顺', 'ok', BIG), t1: label(176, 250, '卡在这里', 'bad', BIG) } },
+    { say: '评的是[ok:做事的办法]，[bad:不是]软件好不好。', en: '[ok:processes], not the software', draw: vote([['沟通够不够？', true], ['截止日赶上了没有？', true], ['这个按钮好不好用？', false]], { y: 48, gap: 70, h: 50 }) },
+  ],
+  after: 5, at: { 'q11.0': 5, 'q11.1': 4 },
+};
+
+// ---- 来不及了：砍功能，不推日期 ----
+const LEFT4 = ['点餐 ✓', '付款 ✓', '小票', '换颜色'];
+const fence = (tone, t) => ({ e: line(262, 50, 262, 236, tone), et: label(262, 40, t, tone, BIG) });
+export const n13 = {
+  cover: [2, '6 26 348 220'],
+  frames: [
+    { say: '每一轮结束，都交出一个[a:增量]。', en: 'an [a:increment] at the **end of each iteration**', draw: { l: arrow(12, 110, 350, 110, 'dim'), ...each('k', seq(3), i => tile(14 + i * 108, 84, 92, 52, `第 ${i + 1} 轮`, '', W)), ...each('g', seq(3), i => arrow(104 + i * 108, 140, 104 + i * 108, 172, 'a')), ...each('v', seq(3), i => tile(66 + i * 108, 178, 76, 44, `增量 ${i + 1}`, 'a', { ...W, wait: i * 300 })) } },
+    { say: '两周的活，日子快到了，还有两样[bad:没做完]。', en: 'when **time is short**', draw: { ...fence('l', '交付日'), ...each('k', seq(4), i => tile(24, 62 + i * 44, 130, 36, LEFT4[i], i < 2 ? 'ok' : 'bad', i < 2 ? W : DASH)), ...each('t', seq(2), i => text(166, 173 + i * 44, '没做完', 'bad', BIG)) } },
+    { say: '那就[ok:缩小范围]，少放几个功能。', en: 'the [ok:scope is reduced]', draw: { ...fence('l', '交付日'), b: box(14, 54, 170, 96, '', 'ok'), ...each('k', seq(4), i => (i < 2 ? tile(34, 62 + i * 44, 130, 36, LEFT4[i], 'ok', W) : tile(34, 170 + (i - 2) * 38, 130, 32, LEFT4[i], 'dim', { ...DASH, from: { x: 24, y: 62 + i * 44 } }))), g: arrow(190, 102, 254, 102, 'ok', { wait: 300 }), t: label(222, 90, '按时交', 'ok', { wait: 300 }), t1: text(174, 210, '这次不放', 'dim', BIG) } },
+    { say: '交付日期，[bad:从来不往后推]。', en: 'the [bad:delivery schedule] is **never extended**', draw: { l: arrow(14, 150, 350, 150, 'dim'), a: disc(140, 150, 13, '', 'l'), at: label(140, 118, '说好 14 号', 'l', BIG), g: arrow(160, 190, 280, 190, 'bad'), x: label(220, 222, '✕ 不能推', 'bad', BIG), b: disc(290, 150, 13, '', 'dim'), bt: label(290, 118, '18 号？', 'dim', BIG) } },
+    { say: '做不完，砍的是[ok:功能]，不是[bad:日期]。', en: 'reduce the [ok:scope], not extend the [bad:schedule]', draw: vote([['少放两样，按时交\nreduce the scope', true], ['晚几天，全做完再交\nextend the schedule', false]], { y: 84, gap: 80, h: 56 }) },
+    { say: '平常看到 [b:never] 要怀疑。这里，课件真的这么说。', en: '[b:never] extended: true here', draw: { a: tile(20, 80, 146, 64, 'never\n平常要怀疑', 'dim', W), at: label(93, 176, '常常说得太满', 'dim', BIG), b: tile(194, 80, 146, 64, 'never extended\n这里是对的', 'ok', W), bt: label(267, 176, '✓ 交付日期不推', 'ok', BIG) } },
+  ],
+  after: 4,
+};
+
+// ---- 越早估，越不准 ----
+const CONE = [98, 62, 40, 20, 3], CX = i => 44 + i * 68, STAGE = ['可行性', '需求', '设计', '写代码', '交付'];
+const cone = (n, tone, more) => ({ mid: line(20, 140, 344, 140, 'dim'), ...each('b', seq(5), i => (i < n ? tile(CX(i) - 14, 140 - CONE[i], 28, CONE[i] * 2, '', tone(i), { wait: i * 120 }) : null)), ...each('t', seq(5), i => label(CX(i), 264, STAGE[i], i < n ? '' : 'dim', BIG)), ...more });
+export const n15 = {
+  cover: [4, '10 34 344 216'],
+  frames: [
+    { say: '刚开始就估，可能差得很远：[bad:四分之一，到 4 倍]。', en: '**feasibility**: from [bad:0.25x] to [bad:4x]', draw: cone(1, () => 'bad', { a: text(68, 50, '4x：估多了', 'bad', BIG), m: text(68, 126, 'x：真实的数', 'ok', BIG), b: text(68, 240, '0.25x：估少了', 'bad', BIG) }) },
+    { say: '比如真的要 [ok:40 天]，一开始可能估成 [bad:10 天，也可能 160 天]。', en: '**0.25** × 40 = [bad:10], **4** × 40 = [bad:160]', draw: { ...each('n', seq(3), i => text(12, 89 + i * 62, ['最少', '真的', '最多'][i], ['bad', 'ok', 'bad'][i], BIG)), ...each('b', seq(3), i => tile(64, 62 + i * 62, [17, 68, 272][i], 44, ['', '40 天', '160 天'][i], ['bad', 'ok', 'bad'][i], { ...W, wait: i * 250 })), t: text(90, 89, '10 天', 'bad', BIG) } },
+    { say: '[a:越往后]，知道得越多，范围越窄。', en: 'requirements → design → code: the range gets [a:narrower]', draw: cone(4, i => (i ? 'a' : 'dim')) },
+    { say: '到了[ok:交付]，才完全知道真正花了多少。', en: 'at [ok:delivery]: the real value **x**', draw: cone(5, i => (i === 4 ? 'ok' : 'dim'), { t: label(300, 112, '就是 x', 'ok', BIG) }) },
+    { say: '连起来像个[l:漏斗]：[bad:左边宽]，[ok:右边窄]。', en: 'an early estimate is the [bad:least accurate]', draw: { mid: line(20, 140, 344, 140, 'dim'), f: poly(CX(0), 140, [...CONE.map((h, i) => [i * 68, -h]), ...[...CONE].map((h, i) => [i * 68, h]).reverse()], 'l'), ...each('t', seq(5), i => label(CX(i), 264, STAGE[i], ['bad', '', '', '', 'ok'][i], BIG)), a: text(56, 146, '最不准', 'bad', BIG), b: label(312, 112, '最准', 'ok', BIG) } },
+    { say: 'x 是[ok:最后真正]花掉的力气，不是第一次估的数。', en: '**x** = the [ok:real effort]', draw: vote([['最后真正花掉的\nthe real effort', true], ['第一次估的数\nthe first estimate', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 4, at: { 'q15.0': 4, 'q15.1': 1 },
+};
+
+// ---- 凭经验估：怎么做 ----
+const PIECE = ['菜单页', '点餐页', '付款页', '说明书'], COST = [2, 4, 5, 1];
+const sheet = (tone, tc, more) => ({ h0: tile(60, 34, 130, 32, '要做的', 'dim', W), h1: tile(192, 34, 108, 32, '几天', 'dim', W), ...each('r', seq(4), i => tile(60, 68 + i * 38, 130, 36, PIECE[i], tone, W)), ...each('c', seq(4), i => tile(192, 68 + i * 38, 108, 36, tc === null ? '' : `${COST[i]}`, tc === null ? 'dim' : tc, { ...W, wait: tc === null ? 0 : i * 250 })), ...more });
+export const n16 = {
+  cover: [3, '50 28 260 240'],
+  frames: [
+    { say: '先[a:列出]要交的东西和部件。', en: 'identify [a:deliverables] and **components**', draw: { u: disc(52, 146, 34, 'Raj', ''), ...each('g', seq(4), i => arrow(90, 146, 156, 64 + i * 54, 'dim')), ...each('r', seq(4), i => tile(164, 42 + i * 54, 150, 44, PIECE[i], 'a', { ...W, wait: i * 200 })) } },
+    { say: '写进一张[a:表格]。', en: 'document them in a [a:spreadsheet]', draw: sheet('a', null) },
+    { say: '再[b:一个一个]估。', en: 'estimate them [b:individually]', draw: sheet('', 'b') },
+    { say: '最后[ok:加起来]，就是总的工作量。', en: 'compute the [ok:total effort]', draw: sheet('', '', { s0: tile(60, 226, 130, 40, '一共', 'ok', BIG), s1: tile(192, 226, 108, 40, '12 天', 'ok', { ...W, wait: 300 }) }) },
+    { say: '最好找[l:几个人]一起估，让每个人[l:说说为什么]。', en: 'a [l:group]: each member [l:explains] the estimate', draw: { t: label(180, 48, '付款页要几天？', '', BIG), ...each('u', seq(3), i => disc(44, 98 + i * 68, 28, ['Raj', 'Wei', '经理'][i], 'l')), ...each('k', seq(3), i => tile(84, 76 + i * 68, 64, 44, ['5 天', '8 天', '5 天'][i], 'l', W)), ...each('v', seq(3), i => tile(158, 76 + i * 68, 188, 44, ['“上次做付款，用了 5 天”', '“还有退款，别忘了”', '“和考勤差不多大”'][i], '', { ...W, wait: i * 300 })) } },
+    { say: '是一个个估再加，不是对整个项目[bad:随口说一个数]。', en: 'estimate each part, then **add**', draw: vote([['一个个估，再加起来\nindividually', true], ['整个项目，“大概两个月吧”', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 5, at: { q16: 4 },
+};
+
+// ---- 大小要到最后才知道 ----
+export const n19 = {
+  cover: [4, '6 40 348 200'],
+  frames: [
+    { say: '软件[ok:做完了]，才知道到底有多大。', en: 'the exact size is known when it is [ok:finished]', draw: { ...each('k', seq(3), i => tile(14 + i * 118, 100, 96, 70, ['刚开始\n说不准', '做到一半\n说不准', '做完\n8200 行'][i], i === 2 ? 'ok' : 'dim', { ...W, wait: i * 250 })), ...each('g', seq(2), i => arrow(113 + i * 118, 135, 128 + i * 118, 135, 'dim')) } },
+    { say: '多大，看 3 样。第 1 样：用了多少[a:现成的]。', en: '[a:reused systems and components]', draw: { h0: text(12, 89, '全自己写', '', BIG), a: tile(94, 62, 250, 44, '自己写 8000 行', '', W), h1: text(12, 171, '付款用', 'a', BIG), h2: text(12, 189, '现成的', 'a', BIG), b: tile(94, 156, 156, 44, '自己写 5000 行', '', W), c: tile(254, 156, 90, 44, '现成的', 'a', { ...DASH, wait: 300 }) } },
+    { say: '第 2 样：用哪种[b:编程语言]。', en: '[b:programming language]', draw: { t: label(180, 50, '同一个功能：算总价', '', BIG), ...each('n', seq(2), i => text(12, 111 + i * 78, ['语言 1', '语言 2'][i], 'b', BIG)), a: tile(76, 82, 264, 48, '300 行', 'b', W), b: tile(76, 160, 92, 48, '100 行', 'b', { ...W, wait: 250 }) } },
+    { say: '第 3 样：系统[l:分布在几个地方]。', en: '[l:distribution] of the system', draw: { a: tile(26, 116, 96, 64, '只在\n一个食堂', '', W), l: line(150, 60, 150, 236, 'dim'), k0: tile(214, 50, 86, 46, '食堂 1', 'l', W), k1: tile(166, 176, 86, 46, '食堂 2', 'l', W), k2: tile(264, 176, 86, 46, '食堂 3', 'l', W), ga: line(238, 98, 214, 174, 'l'), gb: line(276, 98, 302, 174, 'l'), gc: line(254, 199, 262, 199, 'l'), t: label(258, 250, '还要互相传数据', 'l', BIG) } },
+    { say: '开发越往后，大小估得[ok:越准]。', en: 'the [ok:size estimate] becomes more **accurate**', draw: { ...each('n', seq(3), i => text(12, 89 + i * 62, ['刚开始', '设计完', '快做完'][i], '', BIG)), ...each('b', seq(3), i => tile([76, 130, 192][i], 62 + i * 62, [270, 150, 40][i], 44, ['3000 到 15000 行', '6000 到 11000 行', ''][i], ['dim', 'a', 'ok'][i], { ...W, wait: i * 250 })), t: text(242, 213, '约 8000 行', 'ok', BIG) } },
+    { say: '公式里的 [bad:B 和 M] 是主观的：换个人估，结果就不一样。', en: '[bad:B and M] are **subjective**', draw: { t: label(180, 44, '同一个项目，同一条公式', '', BIG), ...each('u', seq(2), i => disc(42, 106 + i * 90, 30, ['Raj', 'Wei'][i], '')), ...each('b', seq(2), i => tile(86, 82 + i * 90, 70, 48, ['B = 1.1', 'B = 1.2'][i], 'bad', W)), ...each('m', seq(2), i => tile(164, 82 + i * 90, 70, 48, ['M = 1.0', 'M = 1.3'][i], 'bad', W)), ...each('g', seq(2), i => arrow(240, 106 + i * 90, 262, 106 + i * 90, 'dim')), ...each('r', seq(2), i => tile(270, 82 + i * 90, 78, 48, ['30', '47'][i], 'b', { ...W, wait: 300 })), rt: label(309, 252, '算出来的工作量', 'b') } },
+  ],
+  after: 5, at: { 'q19.0': 5, 'q19.1': 0 },
+};
+
+// ---- 公式法为什么少人用 ----
+const ASK = ['多大？', '多可靠？', '人熟不熟？', '工具好吗？', '期限紧吗？', '用过没有？', '会变吗？', '多复杂？', '几个地方？'];
+export const n20 = {
+  cover: [2, '6 40 348 200'],
+  frames: [
+    { say: '用公式估，好处是[ok:有条理]：一步一步算出来。', en: 'a [ok:systematic] way', draw: { ...each('k', seq(3), i => tile(12 + i * 120, 108, 96, 68, ['填好\n每个数', '放进\n公式', '得出\n工作量'][i], 'ok', { ...W, wait: i * 250 })), ...each('g', seq(2), i => arrow(112 + i * 120, 142, 128 + i * 120, 142, 'ok')) } },
+    { say: '坏处：[bad:复杂]，难用。', en: '[bad:complex] and **difficult to use**', draw: { f: tile(60, 60, 240, 54, 'Effort = A × Size^B × M', 'bad', W), u: disc(180, 190, 34, 'Raj', ''), ...each('q', seq(3), i => label([76, 180, 284][i], [176, 144, 176][i], ['“B 填多少？”', '“M 又是什么？”', '“对不对啊？”'][i], 'bad', { wait: i * 250 })) } },
+    { say: '要估的[b:属性]太多，[b:拿不准]的也多。', en: 'many [b:attributes], much [b:uncertainty]', draw: each('k', seq(9), i => tile(16 + (i % 3) * 112, 56 + Math.floor(i / 3) * 62, 104, 50, ASK[i], 'b', { ...DASH, wait: i * 100 })) },
+    { say: '所以只有[l:少数大公司]在用，多半做[l:国防、航天]。', en: 'some [l:large companies]: **defense** and **aerospace**', draw: { ...each('k', seq(12), i => tile(14 + (i % 4) * 84, 56 + Math.floor(i / 4) * 60, 78, 48, i === 5 ? '国防' : i === 6 ? '航天' : '不用', i === 5 || i === 6 ? 'l' : 'dim', W)) } },
+    { say: '“大多数公司都在用”，是[bad:错的]。', en: '**some** large companies, not **most** companies', draw: vote([['少数大公司在用\nsome large companies', true], ['大多数公司在用\nmost companies', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 4, at: { q20: 1 },
+};
+
+// ---- 里程碑和交付物 ----
+export const n23 = {
+  cover: [3, '6 60 348 176'],
+  frames: [
+    { say: '[l:里程碑]：几项活动做完，到了[l:预期的一步]。', en: '[l:milestone]: a **predictable outcome** of activities', draw: { l: line(16, 180, 346, 180, 'dim'), ...each('k', seq(3), i => tile(16 + i * 76, 156, 70, 48, ['画页面', '写点餐', '测点餐'][i], '', W)), p: poly(272, 180, [[0, -20], [20, 0], [0, 20], [-20, 0]], 'l'), t: label(272, 138, '点餐能用了', 'l', BIG), t1: label(272, 226, '里程碑 1', 'l', BIG) } },
+    { say: '到了里程碑，就向[l:上级]正式汇报。', en: 'a [l:formal report of progress] goes to **management**', draw: { a: disc(50, 146, 34, 'Raj', ''), g: arrow(90, 146, 116, 146, 'l'), p: tile(122, 108, 118, 76, '进度报告\n点餐能用了', 'l', W), g1: arrow(246, 146, 272, 146, 'l'), b: disc(312, 146, 34, '经理', 'l'), t: label(312, 210, '上级', 'l', BIG) } },
+    { say: '[b:交付物]：交给[b:客户]的东西。', en: '[b:deliverable]: a **work product** for the [b:customer]', draw: { a: disc(50, 146, 34, 'Raj', ''), g: arrow(90, 146, 116, 146, 'b'), p: tile(122, 108, 118, 76, '点餐系统\n第 1 版', 'b', W), g1: arrow(246, 146, 272, 146, 'b'), b: disc(312, 146, 34, 'Siti', 'b'), t: label(312, 210, '客户', 'b', BIG) } },
+    { say: '分不清时，看东西[a:最后交给谁]。', en: '**management** or **customer**?', draw: { ...each('p', seq(2), i => tile(10, 74 + i * 84, 100, 56, ['进度报告', '点餐系统\n第 1 版'][i], '', W)), ...each('g', seq(2), i => arrow(114, 102 + i * 84, 132, 102 + i * 84, ['l', 'b'][i])), ...each('w', seq(2), i => tile(138, 74 + i * 84, 80, 56, ['给上级', '给客户'][i], ['l', 'b'][i], W)), ...each('h', seq(2), i => arrow(222, 102 + i * 84, 240, 102 + i * 84, ['l', 'b'][i])), ...each('v', seq(2), i => tile(246, 74 + i * 84, 104, 56, ['里程碑\nmilestone', '交付物\ndeliverable'][i], ['l', 'b'][i], { ...W, wait: 300 })) } },
+    { say: '总结还有两句：敏捷规划是[a:全队一起]做；最常用的图是[b:横条图]。', en: 'the [a:whole team]; [b:bar charts]', draw: { l: line(180, 60, 180, 230, 'dim'), ...each('u', seq(3), i => disc([50, 128, 89][i], [104, 104, 168][i], 28, ['Raj', 'Wei', '小林'][i], 'a')), t: label(89, 226, '敏捷规划', 'a', BIG), ...each('b', seq(3), i => tile(200 + [0, 40, 100][i], 78 + i * 38, [40, 60, 40][i], 28, '', 'b', { wait: i * 200 })), t1: label(270, 226, '最常用的进度图', 'b', BIG) } },
+    { say: '看词认是哪一个。', en: 'match the **words**', draw: cue([['outcome,\nformal report', '里程碑', 'milestone', 'l'], ['work product,\ncustomer', '交付物', 'deliverable', 'b']], { w: 126 }) },
+  ],
+  after: 5, at: { 'q23.0': 2, 'q23.1': 1 },
 };
