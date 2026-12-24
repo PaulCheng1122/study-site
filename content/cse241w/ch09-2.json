@@ -2099,7 +2099,11 @@
       "id": "w72",
       "kind": "word",
       "en": "sign",
-      "zh": "迹象、说明"
+      "forms": [
+        "signed",
+        "signing"
+      ],
+      "zh": "迹象、说明；签名"
     },
     {
       "id": "w73",

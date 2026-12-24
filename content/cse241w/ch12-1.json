@@ -1221,9 +1221,6 @@
     {
       "id": "t08",
       "en": "independent check",
-      "forms": [
-        "independent"
-      ],
       "zh": "独立的检查",
       "spell": true
     },
@@ -1549,9 +1546,6 @@
     {
       "id": "t56",
       "en": "pair reputation",
-      "forms": [
-        "reputation"
-      ],
       "zh": "怕拖慢进度、丢面子",
       "spell": true
     },

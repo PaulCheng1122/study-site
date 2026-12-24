@@ -100,6 +100,14 @@
           "scenes": true
         },
         {
+          "id": "ch01-2",
+          "label": "第 1 章 ②",
+          "en": "Software Engineering Ethics and Case Studies",
+          "zh": "道德、职业责任 4 个问题、8 条原则、4 个案例",
+          "source": "Lecture 1，第 25–56 页",
+          "scenes": true
+        },
+        {
           "id": "ch07-1",
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",

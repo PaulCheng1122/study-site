@@ -962,9 +962,6 @@
     {
       "id": "t12",
       "en": "interface misuse",
-      "forms": [
-        "misuse"
-      ],
       "zh": "误用接口：用错了",
       "spell": true
     },

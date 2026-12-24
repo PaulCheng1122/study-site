@@ -1,0 +1,2471 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "道德不只是守法",
+      "en": "software engineering ethics",
+      "pages": "25–26",
+      "level": "must",
+      "basis": "概念 · 老师考过这个点",
+      "recall": {
+        "ask": "为什么说道德不只是守法？工程师要怎么做，才被当成专业人员尊重？",
+        "zh": "还要照**道德上对**的原则做；要**诚实**、负责任。",
+        "keys": [
+          {
+            "zh": "诚实的",
+            "en": "honest"
+          },
+          {
+            "zh": "被尊重的",
+            "en": "respected",
+            "alt": [
+              "respect"
+            ]
+          }
+        ]
+      },
+      "gist": "光有技术不够：还要**诚实**、**负责任**，这比守法**更多**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "责任比“会用技术”**更宽**。",
+              "en": "The job has **wider responsibilities** than using **technical skills**."
+            },
+            {
+              "zh": "要**诚实**、有道德，别人才把你当**专业人员**尊重。",
+              "en": "Engineers must be **honest** and **ethically responsible** to be **respected as professionals**."
+            },
+            {
+              "zh": "道德**不只是守法**，还要照**道德上对**的原则做。",
+              "en": "Ethics is **more than upholding the law**: it means following principles that are **morally correct**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“守法就够了”是错的，关键词是 **more than**。诚实是为了被**尊重**（respected），不是为了升职。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "职业责任的 4 个问题",
+      "en": "issues of professional responsibility",
+      "pages": "27–28",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "职业责任有哪 4 个问题？",
+        "zh": "**保密**、**能力**、**知识产权**、**滥用电脑**。",
+        "keys": [
+          {
+            "zh": "不说出去",
+            "en": "confidentiality"
+          },
+          {
+            "zh": "有没有本事",
+            "en": "competence"
+          }
+        ]
+      },
+      "gist": "**保密**、**能力**、**知识产权**、**不乱用电脑**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Confidentiality",
+              "name": "保密",
+              "zh": "雇主和客户的事不说出去，**没签保密协议也一样**。",
+              "en": "Respect the **confidentiality** of employers and clients, **even without** a formal agreement."
+            },
+            {
+              "term": "Competence",
+              "name": "能力",
+              "zh": "**不夸大**自己会什么；做不来的活，不要明知还接。",
+              "en": "Do not **misrepresent** your **level of competence** or knowingly take work **beyond** it."
+            },
+            {
+              "term": "Intellectual property rights",
+              "name": "知识产权",
+              "zh": "知道当地的**专利、版权**法律，保护雇主和客户的东西。",
+              "en": "Know the **local laws** on **patents and copyright**, and protect what belongs to employers and clients."
+            },
+            {
+              "term": "Computer misuse",
+              "name": "滥用电脑",
+              "zh": "不用技术去**乱动别人的电脑**：小到上班玩游戏，大到**传病毒**。",
+              "en": "Do not use your skills to **misuse** other people's computers, from playing games to spreading **viruses**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Raj 没做过付款安全，却跟 Siti 说“我做过很多次”：这是 competence 的问题。Wei 把别人的图标直接拿来用：这是 intellectual property 的问题。"
+        },
+        {
+          "type": "trap",
+          "text": "**confidentiality** 是不说出去，**competence** 是有没有本事。两个都是 c 开头，别看混。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "ACM/IEEE 道德守则",
+      "en": "ACM/IEEE Code of Ethics",
+      "pages": "29–31",
+      "level": "should",
+      "gist": "美国两个专业学会一起写的，里面有 **8 条原则**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "两个**专业学会**合写；会员**加入时**就要签。",
+              "en": "**Professional societies** wrote it together, and members **sign up** to it when they **join**."
+            },
+            {
+              "zh": "8 条原则管的不只是写代码的：老师、经理、**学生**也算。",
+              "en": "The **eight Principles** cover practitioners, educators, managers and also **students**."
+            },
+            {
+              "zh": "为什么要有？工程师能**做好事**，也能**害人**。",
+              "en": "Why? Engineers can **do good or cause harm**, and can influence others."
+            },
+            {
+              "zh": "前言是**短版**：大目标。**完整版**有例子和细节。",
+              "en": "The **short version** gives high-level **aspirations**; the **full version** adds examples and details."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "大目标和细节**都要有**：只有细节太死板，只有目标是空话。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "8 条原则：前 4 条",
+      "en": "ethical principles (1–4)",
+      "pages": "32",
+      "level": "should",
+      "gist": "先记前 4 条：**公众、客户和雇主、产品、判断**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Public",
+              "name": "公众",
+              "zh": "做的事要符合**公众利益**。",
+              "en": "Act in line with the **public interest**."
+            },
+            {
+              "term": "Client and employer",
+              "name": "客户和雇主",
+              "zh": "为**客户和雇主**好，但不能违背公众利益。",
+              "en": "Serve the **client and employer**, as long as it fits the **public interest**."
+            },
+            {
+              "term": "Product",
+              "name": "产品",
+              "zh": "产品和修改都要达到尽量**高的专业标准**。",
+              "en": "Products and changes should meet the **highest professional standards** possible."
+            },
+            {
+              "term": "Judgment",
+              "name": "判断",
+              "zh": "做判断时**正直、独立**，不被人左右。",
+              "en": "Keep **integrity and independence** when you judge."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第 2 条有条件：**consistent with the public interest**。老板的要求会伤到大家时，**公众在前**。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "8 条原则：后 4 条",
+      "en": "ethical principles (5–8)",
+      "pages": "32",
+      "level": "should",
+      "gist": "再记后 4 条：**管理、专业、同事、自己**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Management",
+              "name": "管理",
+              "zh": "当经理的，要用**有道德的办法**管项目。",
+              "en": "Managers use and promote an **ethical approach**."
+            },
+            {
+              "term": "Profession",
+              "name": "专业",
+              "zh": "维护这一行的**名声**。",
+              "en": "Protect the **integrity and reputation** of the profession."
+            },
+            {
+              "term": "Colleagues",
+              "name": "同事",
+              "zh": "对同事**公平**，**支持**他们。",
+              "en": "Be **fair** to colleagues and **support** them."
+            },
+            {
+              "term": "Self",
+              "name": "自己",
+              "zh": "**一辈子学习**。",
+              "en": "Take part in **lifelong learning**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**profession** 是这一**行**，**product** 是做出来的**东西**。一个讲名声，一个讲标准。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "道德上的两难",
+      "en": "ethical dilemmas",
+      "pages": "34",
+      "level": "should",
+      "gist": "课件举了 **3 种**：和上司不同意、没测完就发布、做武器。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "原则上**不同意**高层的政策。",
+              "en": "You **disagree** in principle with **senior management**'s policies."
+            },
+            {
+              "zh": "雇主没测完，就发布**出错会伤人**的系统。",
+              "en": "Your employer releases a **safety-critical** system **before testing is finished**."
+            },
+            {
+              "zh": "要不要参加做**武器**或**核**系统。",
+              "en": "Should you work on **weapons** or **nuclear** systems?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两难（**dilemma**）是**没有简单的答案**，不是“犯法”。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "4 个案例，4 种系统",
+      "en": "case studies",
+      "pages": "33, 35",
+      "level": "should",
+      "gist": "课件用 4 个系统当例子，**种类都不一样**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "案例",
+            "是哪一种"
+          ],
+          "rows": [
+            [
+              {
+                "en": "insulin pump",
+                "zh": "胰岛素泵"
+              },
+              {
+                "en": "embedded system",
+                "zh": "嵌入式系统"
+              }
+            ],
+            [
+              {
+                "en": "Mentcare",
+                "zh": "心理病人的系统"
+              },
+              {
+                "en": "patient information system",
+                "zh": "病人信息系统"
+              }
+            ],
+            [
+              {
+                "en": "wilderness weather station",
+                "zh": "荒野气象站"
+              },
+              {
+                "en": "data collection system",
+                "zh": "数据采集系统"
+              }
+            ],
+            [
+              {
+                "en": "iLearn",
+                "zh": "数字学习环境"
+              },
+              {
+                "en": "a system to support learning",
+                "zh": "帮助学习的系统"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "后面几章会一直用这 4 个。看到名字，先想它是**哪一种**系统。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "胰岛素泵做什么",
+      "en": "insulin pump control system",
+      "pages": "36, 39",
+      "level": "should",
+      "gist": "测**血糖** → 算**要多少胰岛素** → 让小泵**打进去**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Read the blood sugar sensor",
+              "zh": "读血糖传感器"
+            },
+            {
+              "en": "Calculate the insulin needed",
+              "zh": "算要多少胰岛素"
+            },
+            {
+              "en": "Send signals to a micro-pump",
+              "zh": "给小泵发信号"
+            },
+            {
+              "en": "Deliver the correct dose",
+              "zh": "打进正确的量"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "算的时候看血糖**变得多快**。",
+              "en": "The calculation uses the **rate of change** of blood sugar."
+            },
+            {
+              "zh": "两条最要紧的要求：要用时**能用**，给的量**要对**。",
+              "en": "It must be **available** when needed and deliver the **correct amount** **reliably**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它是**安全攸关**的系统：血糖太**低**马上有危险（昏迷、死亡），太**高**伤的是长期（眼睛、肾）。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "胰岛素泵的硬件",
+      "en": "insulin pump hardware",
+      "pages": "37",
+      "level": "extra",
+      "gist": "中间是**控制器**，它连着传感器、泵、时钟、警报、屏幕。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Controller",
+              "name": "控制器",
+              "zh": "在正中间，别的都连着它。",
+              "en": "It sits in the middle and connects the other parts."
+            },
+            {
+              "term": "Sensor and clock",
+              "name": "传感器和时钟",
+              "zh": "把信息**送进**控制器。",
+              "en": "They send information **to** the controller."
+            },
+            {
+              "term": "Pump, alarm, displays",
+              "name": "泵、警报、两个屏幕",
+              "zh": "由控制器**指挥**。",
+              "en": "The controller tells them what to do."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "外面还有装胰岛素的瓶子（reservoir）、针头（needle assembly）和电源（power supply）。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "胰岛素泵的活动图",
+      "en": "activity model of the insulin pump",
+      "pages": "38",
+      "level": "extra",
+      "gist": "一步接一步，最后**分成两条**：打胰岛素、记下来。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Analyse sensor reading",
+              "zh": "分析读数"
+            },
+            {
+              "en": "Compute insulin",
+              "zh": "算胰岛素"
+            },
+            {
+              "en": "Compute pump commands",
+              "zh": "算给泵的命令"
+            },
+            {
+              "en": "Control insulin pump",
+              "zh": "控制泵"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "算好剂量以后，**同时**走另一条：把剂量**记进日志**（log dose），下次计算会用到这份日志。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "Mentcare 怎么搭起来",
+      "en": "the organization of Mentcare",
+      "pages": "40–41, 43",
+      "level": "should",
+      "gist": "诊所的电脑 → **网络** → 服务器 → **病人数据库**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "存心理病人的资料和治疗记录，给**诊所**用。",
+              "en": "It keeps information about **patients** and their **treatments**, for use in **clinics**."
+            },
+            {
+              "zh": "资料放在一个**集中的数据库**。",
+              "en": "It uses a **centralized database**."
+            },
+            {
+              "zh": "**没有安全网络**的地方，先用下载到本地的**副本**。",
+              "en": "Where there is **no secure network**, staff use **local copies** they downloaded."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它**断网也能用**：平时用集中的数据库，断开时用本地的副本。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "Mentcare 的目标和 3 个功能",
+      "en": "Mentcare goals and key features",
+      "pages": "42, 44",
+      "level": "extra",
+      "gist": "给**管理的人**看数字，给**医护**及时的资料。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Individual care management",
+              "name": "个人护理管理",
+              "zh": "给每个病人**建记录、改、看历史**。",
+              "en": "Staff **create and edit** records and view a patient's history."
+            },
+            {
+              "term": "Patient monitoring",
+              "name": "病人监测",
+              "zh": "盯着记录，发现问题就**发警告**。",
+              "en": "The system checks records and **issues warnings**."
+            },
+            {
+              "term": "Administrative reporting",
+              "name": "管理报告",
+              "zh": "**每月**出报告：多少人、用什么药、花多少钱。",
+              "en": "It makes **monthly** reports on patients, drugs and costs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "Mentcare 的隐私和安全",
+      "en": "Mentcare system concerns",
+      "pages": "45",
+      "level": "should",
+      "gist": "**隐私**：资料不能乱给人看。**安全**：别让人受伤。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Privacy",
+              "name": "隐私",
+              "zh": "只有**有权限的医护**和**病人自己**能看。",
+              "en": "Only **authorised medical staff** and the **patient** may see the information."
+            },
+            {
+              "term": "Safety",
+              "name": "人身安全",
+              "zh": "病人可能伤到自己或别人时，**提醒**医护；要用的时候系统**一定要能用**。",
+              "en": "It **warns** staff about patients at risk, and it must be **available** when needed."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**privacy** 管**资料给谁看**，**safety** 管**人会不会受伤**。系统开不了，药可能开错，这也是 **safety**。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "荒野气象站：3 个系统",
+      "en": "wilderness weather station",
+      "pages": "46–48",
+      "level": "should",
+      "gist": "**收数据** → **处理和存** → 还有一个**管机器好不好**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Weather station system",
+              "name": "气象站系统",
+              "zh": "在野外**收集**数据，先简单处理，再送出去。",
+              "en": "It **collects** weather data, does some **initial processing** and **transmits** it."
+            },
+            {
+              "term": "Data management and archiving system",
+              "name": "数据管理和存档系统",
+              "zh": "收所有气象站的数据，**处理、分析、存档**。",
+              "en": "It gathers data from **all** stations, then **analyses and archives** it."
+            },
+            {
+              "term": "Station maintenance system",
+              "name": "气象站维护系统",
+              "zh": "用**卫星**联系，看机器**好不好**，报告问题。",
+              "en": "It uses **satellite** links to **monitor the health** of the stations."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“**health** of these systems”说的是机器的状况，不是人的健康。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "气象站软件还要做的事",
+      "en": "additional software functionality",
+      "pages": "49",
+      "level": "extra",
+      "gist": "没人在旁边，所以软件要**自己看着自己**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "看着**仪器、电源、通信**，坏了就报告。",
+              "en": "**Monitor** the instruments, power and communication, and **report faults**."
+            },
+            {
+              "zh": "管电：天气好时**充电**；风太大时**关掉**发电机。",
+              "en": "Manage power: **charge** batteries in good weather, **shut down** generators in high wind."
+            },
+            {
+              "zh": "**边跑边换**：换新版软件，坏了换上备用仪器。",
+              "en": "**Dynamic reconfiguration**: swap in new software versions or **backup instruments**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "iLearn：数字学习环境",
+      "en": "iLearn",
+      "pages": "50–51",
+      "level": "extra",
+      "gist": "一个**框架**，里面放各种学习工具；工具由**老师和学生**选。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "里面有**通用**的工具，也有**专门**为学习做的。",
+              "en": "It holds **general-purpose** and **specially designed** learning tools."
+            },
+            {
+              "zh": "每个部件都是一项**能换掉的服务**。",
+              "en": "Every component is a **replaceable service**."
+            },
+            {
+              "zh": "所以能**一点一点更新**，也能很快给不同的人配不同的版本。",
+              "en": "So it can be **updated incrementally** and quickly **configured** for different groups."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "iLearn 的 3 种服务",
+      "en": "iLearn services",
+      "pages": "52–53",
+      "level": "extra",
+      "gist": "**底下**的基本服务、**中间**的应用、**上面**的配置。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Utility services",
+              "name": "基本服务",
+              "zh": "和哪个应用**无关**的基本功能，比如**登录、搜索**。",
+              "en": "**Basic, application-independent** functions that other services use."
+            },
+            {
+              "term": "Application services",
+              "name": "应用服务",
+              "zh": "**具体的应用**，比如电邮、视频会议。",
+              "en": "**Specific applications** such as email and conferencing."
+            },
+            {
+              "term": "Configuration services",
+              "name": "配置服务",
+              "zh": "决定**放哪些**应用、怎么**分享**给学生、老师、家长。",
+              "en": "They **adapt** the environment and define how services are **shared**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "图上最顶层是**界面**：浏览器或者 iLearn 的 app。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "集成的服务，独立的服务",
+      "en": "integrated vs independent services",
+      "pages": "54",
+      "level": "should",
+      "gist": "差在能不能通过 **API** 直接互相说话。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "集成的 integrated",
+            "独立的 independent"
+          ],
+          "rows": [
+            [
+              {
+                "en": "offers an API",
+                "zh": "有 API"
+              },
+              {
+                "en": "only a browser interface",
+                "zh": "只有浏览器界面"
+              }
+            ],
+            [
+              {
+                "en": "services talk directly",
+                "zh": "服务之间直接通信"
+              },
+              {
+                "en": "the user copies and pastes",
+                "zh": "用户自己复制、粘贴"
+              }
+            ],
+            [
+              {
+                "en": "no extra step",
+                "zh": "不用多做一步"
+              },
+              {
+                "en": "may need to log in again",
+                "zh": "可能要再登录一次"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **API** → integrated；看到 **copy and paste** → independent。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "这一章的要点",
+      "en": "key points",
+      "pages": "55–56",
+      "level": "extra",
+      "gist": "三句话：**都适用**、**看种类选方法**、**有责任**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "基本的想法对**所有**软件系统都适用。",
+              "en": "The fundamental ideas apply to **all types** of software system."
+            },
+            {
+              "zh": "系统有很多种，**各用合适的**工具和技术。",
+              "en": "Each type needs **appropriate** tools and techniques."
+            },
+            {
+              "zh": "对这一行和社会有责任，不能**只管技术**。",
+              "en": "Engineers have **responsibilities** to the profession and **society**, not only technical ones."
+            },
+            {
+              "zh": "专业学会写**行为守则**，说明会员该怎么做。",
+              "en": "Professional societies publish **codes of conduct** for their members."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "wider responsibilities",
+      "forms": [
+        "wider"
+      ],
+      "zh": "更宽的责任"
+    },
+    {
+      "id": "t02",
+      "en": "ethically responsible",
+      "forms": [
+        "ethical",
+        "ethically"
+      ],
+      "zh": "在道德上负责任的",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "uphold the law",
+      "forms": [
+        "upholding the law"
+      ],
+      "zh": "遵守、维护法律"
+    },
+    {
+      "id": "t04",
+      "en": "morally correct",
+      "forms": [
+        "morally"
+      ],
+      "zh": "道德上对的"
+    },
+    {
+      "id": "t05",
+      "en": "professional responsibility",
+      "zh": "职业责任",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "confidentiality",
+      "forms": [
+        "confidential"
+      ],
+      "zh": "保密：不把客户的事说出去",
+      "spell": true
+    },
+    {
+      "id": "t07",
+      "en": "competence",
+      "zh": "能力：有没有本事做",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "misrepresent",
+      "zh": "说得和真实不一样"
+    },
+    {
+      "id": "t09",
+      "en": "intellectual property",
+      "forms": [
+        "intellectual property rights"
+      ],
+      "zh": "知识产权",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "patent",
+      "zh": "专利",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "copyright",
+      "zh": "版权",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "computer misuse",
+      "zh": "滥用电脑",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "virus",
+      "forms": [
+        "viruses"
+      ],
+      "zh": "病毒"
+    },
+    {
+      "id": "t14",
+      "en": "Code of Ethics",
+      "zh": "道德守则",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "professional society",
+      "forms": [
+        "professional societies"
+      ],
+      "zh": "专业学会"
+    },
+    {
+      "id": "t16",
+      "en": "sign up",
+      "zh": "签名加入"
+    },
+    {
+      "id": "t17",
+      "en": "practitioner",
+      "zh": "做这一行的人"
+    },
+    {
+      "id": "t18",
+      "en": "educator",
+      "zh": "教育工作者"
+    },
+    {
+      "id": "t19",
+      "en": "cause harm",
+      "forms": [
+        "harm"
+      ],
+      "zh": "造成伤害"
+    },
+    {
+      "id": "t20",
+      "en": "aspiration",
+      "zh": "想达到的大目标"
+    },
+    {
+      "id": "t21",
+      "en": "public interest",
+      "zh": "公众利益",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "professional standards",
+      "zh": "专业标准"
+    },
+    {
+      "id": "t23",
+      "en": "integrity",
+      "zh": "正直；完好",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "ethical approach",
+      "zh": "有道德的做法"
+    },
+    {
+      "id": "t25",
+      "en": "reputation",
+      "zh": "名声",
+      "spell": true
+    },
+    {
+      "id": "t26",
+      "en": "profession",
+      "zh": "这一行、专业",
+      "spell": true
+    },
+    {
+      "id": "t27",
+      "en": "colleague",
+      "zh": "一起工作的同事",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "lifelong learning",
+      "forms": [
+        "lifelong"
+      ],
+      "zh": "一辈子学习",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "ethical dilemma",
+      "forms": [
+        "dilemma"
+      ],
+      "zh": "道德上的两难",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "senior management",
+      "zh": "高层管理的人"
+    },
+    {
+      "id": "t31",
+      "en": "weapon",
+      "zh": "武器"
+    },
+    {
+      "id": "t32",
+      "en": "nuclear",
+      "zh": "核的"
+    },
+    {
+      "id": "t33",
+      "en": "insulin pump",
+      "forms": [
+        "insulin",
+        "pump"
+      ],
+      "zh": "胰岛素泵"
+    },
+    {
+      "id": "t34",
+      "en": "Mentcare",
+      "zh": "心理病人信息系统的名字"
+    },
+    {
+      "id": "t35",
+      "en": "wilderness weather station",
+      "zh": "荒野气象站"
+    },
+    {
+      "id": "t36",
+      "en": "iLearn",
+      "zh": "一个数字学习环境的名字"
+    },
+    {
+      "id": "t37",
+      "en": "patient information system",
+      "zh": "病人信息系统"
+    },
+    {
+      "id": "t38",
+      "en": "blood sugar",
+      "zh": "血糖"
+    },
+    {
+      "id": "t39",
+      "en": "micro-pump",
+      "zh": "很小的泵"
+    },
+    {
+      "id": "t40",
+      "en": "rate of change",
+      "zh": "变化有多快"
+    },
+    {
+      "id": "t41",
+      "en": "activity model",
+      "zh": "活动图：画出一步步做什么"
+    },
+    {
+      "id": "t42",
+      "en": "treatment",
+      "zh": "治疗"
+    },
+    {
+      "id": "t43",
+      "en": "centralized database",
+      "forms": [
+        "centralized",
+        "central database"
+      ],
+      "zh": "集中的数据库",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "secure network",
+      "forms": [
+        "secure"
+      ],
+      "zh": "安全的网络"
+    },
+    {
+      "id": "t45",
+      "en": "local copy",
+      "forms": [
+        "local copies"
+      ],
+      "zh": "本地的副本"
+    },
+    {
+      "id": "t46",
+      "en": "administrative reporting",
+      "forms": [
+        "administrative"
+      ],
+      "zh": "给管理的人出报告"
+    },
+    {
+      "id": "t47",
+      "en": "privacy",
+      "zh": "隐私：资料给谁看",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "authorised staff",
+      "forms": [
+        "authorised medical staff",
+        "authorised"
+      ],
+      "zh": "有权限的员工"
+    },
+    {
+      "id": "t49",
+      "en": "archiving",
+      "forms": [
+        "archive",
+        "archives"
+      ],
+      "zh": "存档",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "station maintenance",
+      "zh": "气象站的维护"
+    },
+    {
+      "id": "t51",
+      "en": "monitor the health",
+      "zh": "看机器的状况好不好"
+    },
+    {
+      "id": "t52",
+      "en": "dynamic reconfiguration",
+      "zh": "边跑边换部件"
+    },
+    {
+      "id": "t53",
+      "en": "backup instrument",
+      "forms": [
+        "backup"
+      ],
+      "zh": "备用的仪器"
+    },
+    {
+      "id": "t54",
+      "en": "generator",
+      "zh": "发电机"
+    },
+    {
+      "id": "t55",
+      "en": "battery",
+      "forms": [
+        "batteries"
+      ],
+      "zh": "电池"
+    },
+    {
+      "id": "t56",
+      "en": "digital learning environment",
+      "forms": [
+        "learning environment"
+      ],
+      "zh": "数字学习环境"
+    },
+    {
+      "id": "t57",
+      "en": "replaceable service",
+      "forms": [
+        "replaceable"
+      ],
+      "zh": "能换掉的服务"
+    },
+    {
+      "id": "t58",
+      "en": "utility service",
+      "forms": [
+        "utility"
+      ],
+      "zh": "基本服务：登录、搜索这些",
+      "spell": true
+    },
+    {
+      "id": "t59",
+      "en": "application-independent",
+      "zh": "和哪个应用无关的"
+    },
+    {
+      "id": "t60",
+      "en": "application service",
+      "zh": "应用服务：具体的应用"
+    },
+    {
+      "id": "t61",
+      "en": "configuration service",
+      "zh": "配置服务：决定放哪些、怎么分享"
+    },
+    {
+      "id": "t62",
+      "en": "integrated service",
+      "forms": [
+        "integrated services"
+      ],
+      "zh": "集成的服务：能通过 API 直接连",
+      "spell": true
+    },
+    {
+      "id": "t63",
+      "en": "independent service",
+      "forms": [
+        "independent services"
+      ],
+      "zh": "独立的服务：只能用浏览器打开",
+      "spell": true
+    },
+    {
+      "id": "t64",
+      "en": "API",
+      "zh": "程序之间互相调用的接口"
+    },
+    {
+      "id": "t65",
+      "en": "copy and paste",
+      "forms": [
+        "copies and pastes",
+        "paste"
+      ],
+      "zh": "复制和粘贴"
+    },
+    {
+      "id": "t66",
+      "en": "code of conduct",
+      "forms": [
+        "codes of conduct"
+      ],
+      "zh": "行为守则",
+      "spell": true
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "obey",
+      "forms": [
+        "obeying"
+      ],
+      "zh": "遵守"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "promote",
+      "forms": [
+        "promoted",
+        "promotes"
+      ],
+      "zh": "推动、提倡；提升职位"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "neighbour",
+      "zh": "邻居"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "icon",
+      "zh": "图标"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "spread",
+      "forms": [
+        "spreading"
+      ],
+      "zh": "传播"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "knowingly",
+      "zh": "明知道还……"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "beyond",
+      "zh": "超出"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "disagree",
+      "zh": "不同意"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "in principle",
+      "zh": "原则上"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "in line with",
+      "zh": "符合"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "critical system",
+      "zh": "关键的系统"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "village",
+      "zh": "村子"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "meal",
+      "zh": "一顿饭"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "old",
+      "zh": "岁数大的；多少岁"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "full",
+      "zh": "满的"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "seriously",
+      "zh": "严重地"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "medicine",
+      "zh": "药"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "drug",
+      "zh": "药物"
+    },
+    {
+      "id": "w22",
+      "kind": "word",
+      "en": "correct amount",
+      "zh": "正确的量"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "controller",
+      "zh": "控制器"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "clock",
+      "zh": "时钟"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "alarm",
+      "zh": "警报"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "needle",
+      "zh": "针"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "reading",
+      "zh": "读数；阅读"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "signal",
+      "zh": "信号"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "harmful",
+      "zh": "有害的"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "history",
+      "zh": "历史、以前的记录"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "warning",
+      "zh": "警告"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "at risk",
+      "zh": "有危险的"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "initial processing",
+      "zh": "初步的处理"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "swap",
+      "zh": "换"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "specially",
+      "zh": "专门地"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "email",
+      "zh": "电邮"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "conferencing",
+      "zh": "开网上会议"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "truth",
+      "zh": "真话"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "down",
+      "zh": "坏了、开不了"
+    },
+    {
+      "id": "w49",
+      "kind": "word",
+      "en": "open",
+      "zh": "公开的；打开"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "stranger",
+      "zh": "陌生人"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "doctor",
+      "zh": "医生"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "united states",
+      "zh": "美国"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "everyday work",
+      "zh": "平时的工作"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "employer",
+      "zh": "雇主：请你做事的公司"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "protect",
+      "zh": "保护"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "independent",
+      "zh": "独立的"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "misuse",
+      "zh": "用错、乱用"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "charge batteries",
+      "zh": "给电池充电"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "keep up with the field",
+      "zh": "跟上这一行的发展"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "consistent with",
+      "zh": "和……一致"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "agreement",
+      "zh": "协议"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "fair",
+      "zh": "公平的"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "learning",
+      "zh": "学习"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "lecture",
+      "zh": "课、课件"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "school",
+      "zh": "学校"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "calculation",
+      "zh": "算的过程、算出来的数"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "command",
+      "zh": "命令"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "incrementally",
+      "zh": "一点一点地"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "serve",
+      "zh": "为……做事"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "example",
+      "zh": "例子"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "highest",
+      "zh": "最高的"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "poor design",
+      "zh": "差的设计"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Which statement about ethics in software engineering is correct?",
+        "zh": "关于软件工程的道德，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "It asks for more than obeying the law",
+          "zh": "它要求的，比守法更多",
+          "why": "对。**more than** upholding the law。"
+        },
+        {
+          "en": "It is the same as obeying the law",
+          "zh": "它和守法是一回事",
+          "why": "守法只是一部分，还要照道德上对的原则做。"
+        },
+        {
+          "en": "It matters only for managers and team leaders",
+          "zh": "它只和经理、组长有关",
+          "why": "**only** 错了，每个工程师都要。"
+        },
+        {
+          "en": "It is only about using technical skills well",
+          "zh": "它只是把技术用好",
+          "why": "责任比技术**更宽**（wider）。"
+        }
+      ],
+      "answer": 0,
+      "explain": "道德 > 守法；责任 > 技术。",
+      "pages": "26",
+      "topic": "道德",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why should software engineers be honest and responsible?",
+            "zh": "软件工程师为什么要诚实、负责任？"
+          },
+          "options": [
+            {
+              "en": "To be respected as professionals",
+              "zh": "为了被当成专业人员尊重",
+              "why": "对。"
+            },
+            {
+              "en": "To be promoted to manager sooner",
+              "zh": "为了早点升经理",
+              "why": "听着有道理，但课件说的是**尊重**，不是升职。"
+            },
+            {
+              "en": "To write code with fewer defects",
+              "zh": "为了写出缺陷更少的代码",
+              "why": "那是技术上的事。"
+            },
+            {
+              "en": "To avoid paying for software tools",
+              "zh": "为了不用付软件工具的钱",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "honest + responsible → **respected as professionals**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "gap",
+      "note": "n01",
+      "stem": {
+        "en": "Complete the sentence: engineers must be honest if they want to be ______ as professionals.",
+        "zh": "填空：工程师要诚实，才会被当成专业人员“尊重”。"
+      },
+      "answers": [
+        "respected"
+      ],
+      "max": 1,
+      "explain": "respect → **respected**。",
+      "pages": "26",
+      "topic": "道德"
+    },
+    {
+      "id": "q03",
+      "note": "n02",
+      "stem": {
+        "en": "A developer has never built a medical system, but tells the client that she is an expert. Which responsibility does she ignore?",
+        "zh": "一位开发者从来没做过医疗系统，却对客户说自己是专家。她没做到哪一项责任？"
+      },
+      "options": [
+        {
+          "en": "Competence",
+          "zh": "能力",
+          "why": "对。**夸大**了自己的本事。"
+        },
+        {
+          "en": "Confidentiality",
+          "zh": "保密",
+          "why": "没有把谁的秘密说出去。两个词都是 c 开头，别看混。"
+        },
+        {
+          "en": "Computer misuse",
+          "zh": "滥用电脑",
+          "why": "没有乱动别人的电脑。"
+        },
+        {
+          "en": "Intellectual property rights",
+          "zh": "知识产权",
+          "why": "没有拿别人的东西。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**misrepresent** 自己的水平 → competence。",
+      "pages": "27",
+      "topic": "职业责任",
+      "variants": [
+        {
+          "stem": {
+            "en": "Wei tells his friends about a client's secret new product. No agreement was signed. Which responsibility does he ignore?",
+            "zh": "Wei 把客户还没公开的新产品告诉朋友。双方没签过协议。他没做到哪一项责任？"
+          },
+          "options": [
+            {
+              "en": "Confidentiality",
+              "zh": "保密",
+              "why": "对。**没签协议也要保密**。"
+            },
+            {
+              "en": "Competence",
+              "zh": "能力",
+              "why": "它说的是有没有本事。"
+            },
+            {
+              "en": "None, because no agreement was signed",
+              "zh": "没有，因为没签协议",
+              "why": "这就是陷阱：**不管签没签**都要保密。"
+            },
+            {
+              "en": "Computer misuse",
+              "zh": "滥用电脑",
+              "why": "没有动别人的电脑。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**irrespective of** 有没有签 → 都要保密。"
+        },
+        {
+          "stem": {
+            "en": "A programmer copies another company's icons into his own app without asking. Which responsibility does he ignore?",
+            "zh": "一个程序员没问过，就把别家公司的图标放进自己的应用。他没做到哪一项责任？"
+          },
+          "options": [
+            {
+              "en": "Intellectual property rights",
+              "zh": "知识产权",
+              "why": "对。**版权**是别人的。"
+            },
+            {
+              "en": "Confidentiality",
+              "zh": "保密",
+              "why": "没有把秘密说出去。"
+            },
+            {
+              "en": "Competence",
+              "zh": "能力",
+              "why": "和会不会做没关系。"
+            },
+            {
+              "en": "Computer misuse",
+              "zh": "滥用电脑",
+              "why": "它说的是乱动别人的电脑，比如传病毒。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**copyright、patents** → intellectual property。"
+        },
+        {
+          "stem": {
+            "en": "An engineer uses his skills to read files on a neighbour's computer. Which responsibility does he ignore?",
+            "zh": "一位工程师用自己的技术，偷看邻居电脑里的文件。他没做到哪一项责任？"
+          },
+          "options": [
+            {
+              "en": "Computer misuse",
+              "zh": "滥用电脑",
+              "why": "对。用技术去动**别人的电脑**。"
+            },
+            {
+              "en": "Competence",
+              "zh": "能力",
+              "why": "他有本事，问题是用错地方。"
+            },
+            {
+              "en": "Confidentiality",
+              "zh": "保密",
+              "why": "它说的是**雇主和客户**的事不说出去。"
+            },
+            {
+              "en": "Intellectual property rights",
+              "zh": "知识产权",
+              "why": "没有说抄或者卖别人的作品。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**other people's computers** → computer misuse。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "Complete the sentence: not telling others about your client's private business is called ______.",
+        "zh": "填空：不把客户的内部事情告诉别人，这叫“保密”。"
+      },
+      "answers": [
+        "confidentiality"
+      ],
+      "max": 1,
+      "explain": "confidentiality：confidential（保密的）+ -ity。",
+      "pages": "27",
+      "topic": "职业责任"
+    },
+    {
+      "id": "q05",
+      "note": "n03",
+      "stem": {
+        "en": "Who should follow the ACM/IEEE Code of Ethics?",
+        "zh": "谁要遵守 ACM/IEEE 的道德守则？"
+      },
+      "options": [
+        {
+          "en": "Engineers, managers, teachers and students",
+          "zh": "工程师、经理、老师和学生",
+          "why": "对。整个行业的人，**学生**也算。"
+        },
+        {
+          "en": "Only programmers who write code every day",
+          "zh": "只有每天写代码的程序员",
+          "why": "**only** 错了。"
+        },
+        {
+          "en": "Only companies in the United States",
+          "zh": "只有美国的公司",
+          "why": "学会在美国，但守则管的是人。"
+        },
+        {
+          "en": "Only people who broke the law before",
+          "zh": "只有以前犯过法的人",
+          "why": "和犯法没关系。"
+        }
+      ],
+      "answer": 0,
+      "explain": "practitioners、educators、managers、**students** 都包括。",
+      "pages": "29",
+      "topic": "道德守则",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why does the profession need a code of ethics?",
+            "zh": "这个行业为什么需要道德守则？"
+          },
+          "options": [
+            {
+              "en": "Engineers can do good or cause harm",
+              "zh": "工程师能做好事，也能害人",
+              "why": "对。所以要约定怎么做。"
+            },
+            {
+              "en": "It makes programs run faster",
+              "zh": "它让程序跑得更快",
+              "why": "和速度没关系。"
+            },
+            {
+              "en": "It replaces the law in every country",
+              "zh": "它在每个国家代替法律",
+              "why": "守则不是法律，every 也太满。"
+            },
+            {
+              "en": "It tells engineers which language to use",
+              "zh": "它告诉工程师用哪种编程语言",
+              "why": "它不管技术上的选择。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**do good or cause harm** → 所以要有守则。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n04",
+      "stem": {
+        "en": "A company wants to hide that its new product can hurt users. Which principle should come first for the engineer?",
+        "zh": "一家公司想隐瞒新产品会伤到用户。对工程师来说，哪一条原则应该在前？"
+      },
+      "options": [
+        {
+          "en": "Public",
+          "zh": "公众",
+          "why": "对。为雇主做事，也要符合**公众利益**。"
+        },
+        {
+          "en": "Client and employer",
+          "zh": "客户和雇主",
+          "why": "它有条件：要**符合公众利益**。"
+        },
+        {
+          "en": "Colleagues",
+          "zh": "同事",
+          "why": "题目没有说同事。"
+        },
+        {
+          "en": "Self",
+          "zh": "自己",
+          "why": "它说的是一辈子学习。"
+        }
+      ],
+      "answer": 0,
+      "explain": "第 2 条后面跟着一句：consistent with the **public interest**。",
+      "pages": "32",
+      "topic": "8 条原则",
+      "variants": [
+        {
+          "stem": {
+            "en": "A manager asks Wei to say that a weak design is good. Wei refuses and gives his honest opinion. Which principle is this?",
+            "zh": "经理要 Wei 说一个很弱的设计是好的。Wei 不肯，说了真实的看法。这是哪一条原则？"
+          },
+          "options": [
+            {
+              "en": "Judgment",
+              "zh": "判断",
+              "why": "对。**正直、独立**地判断。"
+            },
+            {
+              "en": "Management",
+              "zh": "管理",
+              "why": "它说的是**当经理的人**怎么管项目。"
+            },
+            {
+              "en": "Profession",
+              "zh": "专业",
+              "why": "它说的是这一行的名声。"
+            },
+            {
+              "en": "Self",
+              "zh": "自己",
+              "why": "它说的是继续学习。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**integrity and independence** → judgment。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "An engineer takes a new course every year to keep up with the field. Which principle is this?",
+        "zh": "一位工程师每年都上一门新课，跟上这一行的发展。这是哪一条原则？"
+      },
+      "options": [
+        {
+          "en": "Self",
+          "zh": "自己",
+          "why": "对。**一辈子学习**。"
+        },
+        {
+          "en": "Profession",
+          "zh": "专业",
+          "why": "看到“这一行”容易选它。但它说的是维护这一行的**名声**。"
+        },
+        {
+          "en": "Product",
+          "zh": "产品",
+          "why": "它说的是产品的标准。"
+        },
+        {
+          "en": "Colleagues",
+          "zh": "同事",
+          "why": "它说的是公平对待同事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**lifelong learning** → self。",
+      "pages": "32",
+      "topic": "8 条原则",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which pair is matched correctly?",
+            "zh": "哪一对配对了？"
+          },
+          "options": [
+            {
+              "en": "Colleagues: be fair and give support",
+              "zh": "同事：公平，给予支持",
+              "why": "对。"
+            },
+            {
+              "en": "Product: keep learning all your life",
+              "zh": "产品：一辈子学习",
+              "why": "一辈子学习是 **self**。"
+            },
+            {
+              "en": "Management: protect the public first of all",
+              "zh": "管理：先保护公众",
+              "why": "保护公众是 **public**。"
+            },
+            {
+              "en": "Profession: meet high product standards",
+              "zh": "专业：达到高的产品标准",
+              "why": "高标准是 **product**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**profession** 讲名声，**product** 讲标准，**self** 讲学习。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "Complete the sentence: the principle called \"self\" asks engineers to keep ______ for their whole life.",
+        "zh": "填空：“自己”这条原则，要工程师一辈子“学习”。"
+      },
+      "answers": [
+        "learning"
+      ],
+      "max": 1,
+      "explain": "lifelong **learning**。",
+      "pages": "32",
+      "topic": "8 条原则"
+    },
+    {
+      "id": "q09",
+      "note": "n06",
+      "stem": {
+        "en": "Which situation is an example of an ethical dilemma from the lecture?",
+        "zh": "哪一种情况，是课件里道德两难的例子？"
+      },
+      "options": [
+        {
+          "en": "A critical system is released before testing ends",
+          "zh": "关键系统没测完就发布",
+          "why": "对。会伤到人的系统，没测完就放出去。"
+        },
+        {
+          "en": "A team chooses between two programming languages",
+          "zh": "一个团队在两种编程语言里选",
+          "why": "这是技术上的选择。"
+        },
+        {
+          "en": "A tester finds more defects than she expected",
+          "zh": "测试的人发现缺陷比预计的多",
+          "why": "这是平常的工作。"
+        },
+        {
+          "en": "A customer asks for a change in the schedule",
+          "zh": "客户要求改进度",
+          "why": "这是项目管理的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "3 种：不同意高层政策、**没测完就发布**、武器和核系统。",
+      "pages": "34",
+      "topic": "道德两难"
+    },
+    {
+      "id": "q10",
+      "note": "n07",
+      "stem": {
+        "en": "Which case study is an example of a data collection system?",
+        "zh": "哪一个案例是数据采集系统？"
+      },
+      "options": [
+        {
+          "en": "The wilderness weather station",
+          "zh": "荒野气象站",
+          "why": "对。用仪器收集天气数据。"
+        },
+        {
+          "en": "The insulin pump",
+          "zh": "胰岛素泵",
+          "why": "它也有传感器，但它还**控制**泵，是嵌入式系统。"
+        },
+        {
+          "en": "The Mentcare system",
+          "zh": "Mentcare 系统",
+          "why": "它是病人**信息系统**。"
+        },
+        {
+          "en": "The iLearn environment",
+          "zh": "iLearn 学习环境",
+          "why": "它是帮助学习的系统。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 个案例、4 种系统。",
+      "pages": "35",
+      "topic": "案例",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which kind of system is the insulin pump?",
+            "zh": "胰岛素泵是哪一种系统？"
+          },
+          "options": [
+            {
+              "en": "An embedded system",
+              "zh": "嵌入式系统",
+              "why": "对。软件装在设备里，**控制**硬件。"
+            },
+            {
+              "en": "A patient information system",
+              "zh": "病人信息系统",
+              "why": "这是 Mentcare。“病人”两个字容易带错。"
+            },
+            {
+              "en": "A batch processing system",
+              "zh": "批处理系统",
+              "why": "它一直在测、在算，不是攒一大批。"
+            },
+            {
+              "en": "A data collection system",
+              "zh": "数据采集系统",
+              "why": "它不只收集，还会打胰岛素。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**controls** the pump → embedded。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n08",
+      "stem": {
+        "en": "What does the insulin pump use to work out the dose?",
+        "zh": "胰岛素泵根据什么算剂量？"
+      },
+      "options": [
+        {
+          "en": "How fast the blood sugar changes",
+          "zh": "血糖变得多快",
+          "why": "对。**rate of change**。"
+        },
+        {
+          "en": "How old the patient is",
+          "zh": "病人多少岁",
+          "why": "课件没有说年龄。"
+        },
+        {
+          "en": "How many meals the patient eats each day",
+          "zh": "病人每天吃几顿",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "How full the battery is",
+          "zh": "电池还有多少电",
+          "why": "那是硬件的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "传感器 → 算（看**变化有多快**）→ 小泵。",
+      "pages": "36",
+      "topic": "胰岛素泵",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is the insulin pump called a safety-critical system?",
+            "zh": "为什么说胰岛素泵是安全攸关的系统？"
+          },
+          "options": [
+            {
+              "en": "A wrong dose can seriously harm the patient",
+              "zh": "剂量错了，会严重伤到病人",
+              "why": "对。血糖太低，可能昏迷、死亡。"
+            },
+            {
+              "en": "It costs more than most other devices",
+              "zh": "它比大多数设备贵",
+              "why": "和价钱无关。"
+            },
+            {
+              "en": "It keeps private information about the patient",
+              "zh": "它存着病人的隐私",
+              "why": "那是 **privacy**，不是 safety。"
+            },
+            {
+              "en": "It must be used only inside a hospital",
+              "zh": "它只能在医院里用",
+              "why": "它是病人自己带着的，only 也太满。"
+            }
+          ],
+          "answer": 0,
+          "explain": "出错**会伤人** → safety-critical。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n11",
+      "stem": {
+        "en": "A nurse visits a village where there is no secure network. How can she still use Mentcare?",
+        "zh": "一位护士去一个没有安全网络的村子。她怎么还能用 Mentcare？"
+      },
+      "options": [
+        {
+          "en": "With local copies of the records",
+          "zh": "用本地的记录副本",
+          "why": "对。断开时用**下载好的副本**。"
+        },
+        {
+          "en": "She cannot use it at all",
+          "zh": "完全不能用",
+          "why": "它就是为这种情况设计的，断网也能用。"
+        },
+        {
+          "en": "By sending every record in an open email",
+          "zh": "用没加密的电邮发每一份记录",
+          "why": "这会泄露隐私。"
+        },
+        {
+          "en": "By building a new patient database in the village",
+          "zh": "在村里建一个新的病人数据库",
+          "why": "资料放在**一个集中的**数据库。"
+        }
+      ],
+      "answer": 0,
+      "explain": "平时：集中的数据库；断网：**local copies**。",
+      "pages": "41",
+      "topic": "Mentcare",
+      "variants": [
+        {
+          "stem": {
+            "en": "Where does Mentcare normally keep patient information?",
+            "zh": "Mentcare 平时把病人资料放在哪？"
+          },
+          "options": [
+            {
+              "en": "In one central database",
+              "zh": "一个集中的数据库",
+              "why": "对。**centralized database**。"
+            },
+            {
+              "en": "Only on each doctor's phone",
+              "zh": "只放在每个医生的手机里",
+              "why": "课件说的是集中存。"
+            },
+            {
+              "en": "On paper in each clinic",
+              "zh": "各个诊所的纸上",
+              "why": "它是信息系统，不是纸。"
+            },
+            {
+              "en": "In a different database for every single patient",
+              "zh": "每个病人一个不同的数据库",
+              "why": "所有病人在**同一个**里面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "client → network → server → **patient database**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "note": "n13",
+      "stem": {
+        "en": "Only a patient and authorised staff may read the patient's record. Which concern is this?",
+        "zh": "只有病人自己和有权限的医护能看病人的记录。这是哪一个问题？"
+      },
+      "options": [
+        {
+          "en": "Privacy",
+          "zh": "隐私",
+          "why": "对。管**资料给谁看**。"
+        },
+        {
+          "en": "Safety",
+          "zh": "人身安全",
+          "why": "它管**人会不会受伤**。"
+        },
+        {
+          "en": "Efficiency",
+          "zh": "效率",
+          "why": "它是不浪费资源。"
+        },
+        {
+          "en": "Scale",
+          "zh": "规模",
+          "why": "它是有多大。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**who can see** → privacy。",
+      "pages": "45",
+      "topic": "隐私和安全",
+      "variants": [
+        {
+          "stem": {
+            "en": "The system is down, so a doctor cannot check which medicine a patient needs. Which concern is this?",
+            "zh": "系统开不了，医生查不到病人要用什么药。这是哪一个问题？"
+          },
+          "options": [
+            {
+              "en": "Safety",
+              "zh": "人身安全",
+              "why": "对。可能开错药，**人会受伤**。"
+            },
+            {
+              "en": "Privacy",
+              "zh": "隐私",
+              "why": "资料没有泄露。"
+            },
+            {
+              "en": "Copyright",
+              "zh": "版权",
+              "why": "和抄作品没关系。"
+            },
+            {
+              "en": "Diversity",
+              "zh": "多样性",
+              "why": "和种类没关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "不能用 → 可能伤到人 → **safety**。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n14",
+      "stem": {
+        "en": "Which system checks by satellite whether the weather stations are working well?",
+        "zh": "哪一个系统，用卫星检查气象站好不好？"
+      },
+      "options": [
+        {
+          "en": "Station maintenance system",
+          "zh": "气象站维护系统",
+          "why": "对。看机器的 **health**。"
+        },
+        {
+          "en": "Data management system",
+          "zh": "数据管理系统",
+          "why": "它收数据、分析、存档。"
+        },
+        {
+          "en": "Weather station system",
+          "zh": "气象站系统",
+          "why": "它在野外**收集**天气数据。"
+        },
+        {
+          "en": "Patient information system",
+          "zh": "病人信息系统",
+          "why": "这是 Mentcare。看到 health 别想到病人。"
+        }
+      ],
+      "answer": 0,
+      "explain": "机器的 **health** → maintenance。",
+      "pages": "48",
+      "topic": "气象站",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which system analyses and stores the data from all the stations?",
+            "zh": "哪一个系统，分析和保存所有气象站的数据？"
+          },
+          "options": [
+            {
+              "en": "Data management and archiving system",
+              "zh": "数据管理和存档系统",
+              "why": "对。**archive** 就是存档。"
+            },
+            {
+              "en": "Station maintenance system",
+              "zh": "气象站维护系统",
+              "why": "它看机器好不好。"
+            },
+            {
+              "en": "Weather station system",
+              "zh": "气象站系统",
+              "why": "它只做**一点**初步处理，然后送出去。"
+            },
+            {
+              "en": "Configuration service for schools",
+              "zh": "给学校的配置服务",
+              "why": "这是 iLearn 里的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**all** stations + archive → data management。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "Complete the sentence: engineers should not take work that is beyond their level of ______.",
+        "zh": "填空：超出自己“能力”水平的活，工程师不应该接。"
+      },
+      "answers": [
+        "competence"
+      ],
+      "max": 1,
+      "explain": "**competence**：能力、本事。形容词是 competent。",
+      "pages": "27",
+      "topic": "职业责任"
+    },
+    {
+      "id": "q17",
+      "type": "gap",
+      "note": "n13",
+      "stem": {
+        "en": "Complete the sentence: a hospital must not show patient records to strangers, because this breaks their ______.",
+        "zh": "填空：医院不能把病人的记录给陌生人看，不然就侵犯了他们的“隐私”。"
+      },
+      "answers": [
+        "privacy"
+      ],
+      "max": 1,
+      "explain": "**privacy**：资料给谁看。",
+      "pages": "45",
+      "topic": "隐私和安全"
+    },
+    {
+      "id": "q15",
+      "note": "n18",
+      "stem": {
+        "en": "Two learning services exchange data directly through an API. What are they called?",
+        "zh": "两个学习服务通过 API 直接交换数据。它们叫什么？"
+      },
+      "options": [
+        {
+          "en": "Integrated services",
+          "zh": "集成的服务",
+          "why": "对。有 **API**，直接通信。"
+        },
+        {
+          "en": "Independent services",
+          "zh": "独立的服务",
+          "why": "它们要靠用户**复制粘贴**。"
+        },
+        {
+          "en": "Utility services",
+          "zh": "基本服务",
+          "why": "它说的是功能的种类（登录、搜索），不是怎么连。"
+        },
+        {
+          "en": "Stand-alone applications",
+          "zh": "单机应用",
+          "why": "单机的不和别的连。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**API** → integrated。",
+      "pages": "54",
+      "topic": "服务怎么连",
+      "variants": [
+        {
+          "stem": {
+            "en": "A student must log in again and paste her text into another tool. What kind of service is the other tool?",
+            "zh": "一个学生要再登录一次，把文字粘贴到另一个工具里。另一个工具是哪一种服务？"
+          },
+          "options": [
+            {
+              "en": "Independent",
+              "zh": "独立的",
+              "why": "对。没有直接连上。"
+            },
+            {
+              "en": "Integrated",
+              "zh": "集成的",
+              "why": "集成的不用粘贴，也不用再登录。"
+            },
+            {
+              "en": "Embedded",
+              "zh": "嵌入式的",
+              "why": "它说的是装在设备里。"
+            },
+            {
+              "en": "Batch",
+              "zh": "批处理的",
+              "why": "它说的是一大批一起处理。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**paste、log in again** → independent。"
+        }
+      ]
+    }
+  ]
+}
