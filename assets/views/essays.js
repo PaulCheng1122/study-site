@@ -5,7 +5,7 @@
 // - 漏了、看了英文词、看完再补的，都不算会，明天再写。规则在 store.js 的 essayDone。
 
 import { h, crumbs, empty, put, mark, verdict, progressHead, fullScreen } from '../dom.js';
-import { course as loadCourse, essaysOf, scene } from '../content.js';
+import { course as loadCourse, essaysOf, groupsOf, scene } from '../content.js';
 import * as store from '../store.js';
 import { rich, closePop } from '../gloss.js';
 import { check, marked } from '../essay.js';
@@ -22,6 +22,8 @@ export default async function essays(root, [cid]) {
 
   const learn = () => store.settings().mode === 'learn';
   const opt = { gloss: c.gloss };
+  const chapterOf = e => e.ch.split('-')[0];
+  const nth = e => all.filter(x => chapterOf(x) === chapterOf(e)).indexOf(e);
   const worth = e => e.marks / e.points.length;
   const button = (text, fn, cls = 'primary') => h('button', { type: 'button', class: `btn ${cls}`, onclick: fn }, text);
   let off = null, saveLater = 0, flush = () => {}; // flush：把正在写的马上存好
@@ -32,14 +34,17 @@ export default async function essays(root, [cid]) {
     scrollTo(0, 0);
     if (listen) off = listen();
   };
+  let last = null; // 刚写过的那一道：回到清单时，它那一章是打开的
   list();
   return () => { flush(); if (off) off(); };
 
   // ---------- 有哪些题 ----------
-  // 先写哪一道：写到一半的 → 到日子的 → 没写过的。都写过、都没到日子，就从最早到日子的开始
+  // 先写哪一道：写到一半的 → 到日子的 → 没写过的（每一章轮着来，一章里按文件里的先后）。都写过、都没到日子，就从最早到日子的开始。
+  // 目录里写了 only 的课，“开始”只从那几章里出，和“今天这一轮”一样；想写别的章，在下面点
   function order() {
     const rank = e => { const r = store.essay(e.key); return r?.draft ? 0 : r?.n ? (r.due <= store.today() ? 1 : 3) : 2; };
-    return [...all].sort((a, b) => rank(a) - rank(b) || (rank(a) % 2 ? store.essay(a.key).due - store.essay(b.key).due : 0));
+    return all.filter(e => !c.only || c.only.includes(chapterOf(e)) || rank(e) < 2)
+      .sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? nth(a) - nth(b) : rank(a) ? store.essay(a.key).due - store.essay(b.key).due : 0));
   }
   function when(e) {
     const r = store.essay(e.key);
@@ -54,8 +59,12 @@ export default async function essays(root, [cid]) {
     screen([
       h('div', null, h('h1', null, '写大题'), h('p', { class: 'lead' }, '先自己用英文写，写完一条一条对照。')),
       h('div', { class: 'go' }, button(order().some(e => store.essay(e.key)?.draft) ? '接着写' : '开始', () => run(order())), h('span', { class: 'small muted' }, '一次一题，随时能停')),
-      [['explain', '解释几样'], ['steps', '按顺序写过程']].map(([kind, name]) => [name, all.filter(e => e.kind === kind)]).filter(([, es]) => es.length)
-        .map(([name, es]) => h('section', { class: 'group' }, h('h2', null, name), h('ul', { class: 'todo' }, es.map(line)))),
+      h('ul', { class: 'lines' }, groupsOf(c).map(g => [g, all.filter(e => g.chs.some(x => x.id === e.ch))]).filter(([, es]) => es.length).map(([g, es]) => {
+        const did = es.filter(e => store.essay(e.key)?.n).length;
+        return h('li', null, h('details', { class: 'fold essays', open: es.some(e => e === last || store.essay(e.key)?.draft) },
+          h('summary', null, h('span', { class: 'no' }, g.name), h('b', null, g.zh || g.chs[0].zh), did ? h('span', { class: 'r' }, `写过 ${did} 道`) : null),
+          h('ul', { class: 'todo' }, es.map(line))));
+      })),
       h('p', { class: 'small muted' }, '分数按每一点一样多来算，只是练习用的，考试给几分看题目。'),
     ]);
     dispatchEvent(new Event('progress'));
@@ -64,7 +73,7 @@ export default async function essays(root, [cid]) {
   function line(e, i) {
     const good = !!store.essay(e.key)?.last?.ok;
     return h('li', { class: good ? 'did' : null }, h('a', { href: `#/c/${cid}/write`, role: 'button', onclick: x => { x.preventDefault(); run([e, ...order().filter(y => y !== e)]); } },
-      mark(good, i + 1), h('span', { class: 't' }, e.title), when(e) ? h('span', { class: 'r' }, when(e)) : null));
+      mark(good, i + 1), h('span', { class: 't' }, e.title), h('span', { class: 'r' }, when(e) || (e.kind === 'steps' ? '写过程' : ''))));
   }
 
   // ---------- 一道一道写 ----------
@@ -74,6 +83,7 @@ export default async function essays(root, [cid]) {
     one(queue[0]);
 
     function one(e) {
+      last = e;
       const at = Date.now();
       let helped = 0;     // 0 没看提示；1 看了怎么答；2 看了英文词
       let first = null;   // 第一次对照时漏了哪几点。补写的时候用

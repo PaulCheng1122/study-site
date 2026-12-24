@@ -2212,7 +2212,7 @@
     {
       "id": "w100",
       "kind": "word",
-      "en": "upgrade",
+      "en": "upgrade", "forms": ["upgraded"],
       "zh": "升级"
     },
     {

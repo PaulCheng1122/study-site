@@ -1,6 +1,1249 @@
 {
  "essays": [
   {
+   "id": "e09",
+   "title": "租车系统：面向对象设计的 5 件事",
+   "ch": "ch07-1",
+   "note": "n04",
+   "kind": "steps",
+   "marks": 10,
+   "stem": {
+    "en": "A team uses object-oriented design for a car rental system. Write the FIVE activities of the design process in the right order. (10 marks)",
+    "zh": "一个团队用面向对象的方法设计租车系统。按正确的顺序写出设计过程的 5 件事。（10 分）"
+   },
+   "how": "从**外**到**内**：先看系统的环境，再定架构，再找对象，再画模型，最后定接口。",
+   "points": [
+    {
+     "term": "Define the context",
+     "name": "弄清环境和用法",
+     "en": "First, **define the context** and the modes of use of the system.",
+     "zh": "先弄清系统的环境和用法。",
+     "keys": [
+      "context",
+      "modes of use"
+     ]
+    },
+    {
+     "term": "Design the architecture",
+     "name": "设计架构",
+     "en": "Next, **design the system architecture**.",
+     "zh": "再设计系统架构。",
+     "keys": [
+      "architecture"
+     ]
+    },
+    {
+     "term": "Identify the objects",
+     "name": "找出主要对象",
+     "en": "Then **identify the principal system objects**.",
+     "zh": "然后找出主要的系统对象。",
+     "keys": [
+      "principal system object",
+      "principal object",
+      "identify the object",
+      "identify object",
+      "main object"
+     ]
+    },
+    {
+     "term": "Develop design models",
+     "name": "做设计模型",
+     "en": "After that, **develop the design models**.",
+     "zh": "接着做设计模型。",
+     "keys": [
+      "design model",
+      "develop* model",
+      "develop the model"
+     ]
+    },
+    {
+     "term": "Specify the interfaces",
+     "name": "定好接口",
+     "en": "Finally, **specify the object interfaces**.",
+     "zh": "最后定好对象的接口。",
+     "keys": [
+      "interface"
+     ]
+    }
+   ],
+   "trap": "写代码、测试都**不在**这 5 件里。第 1 件看外面，最后 1 件才是接口。",
+   "pages": "7",
+   "topic": "面向对象设计的 5 件事"
+  },
+  {
+   "id": "e10",
+   "title": "酒店系统：找对象类的 4 种方法",
+   "ch": "ch07-1",
+   "note": "n10",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "You have a written description of a hotel system. Explain FOUR ways to find the object classes for the design. (8 marks)",
+    "zh": "你手上有一份酒店系统的文字描述。解释找对象类的 4 种方法。（8 分）"
+   },
+   "how": "从 4 个方向找：文字里的**词**、看得见的**东西**、谁做什么**行为**、一个一个的**场景**。",
+   "points": [
+    {
+     "term": "Grammatical approach",
+     "name": "语法法",
+     "en": "**Grammatical approach**: read the natural language description and look for nouns.",
+     "zh": "读自然语言的描述，找里面的名词。",
+     "keys": [
+      "grammatical",
+      "grammar",
+      "natural language",
+      "noun"
+     ]
+    },
+    {
+     "term": "Tangible things",
+     "name": "看得见的实物",
+     "en": "**Tangible things**: look for real things in the application domain, such as rooms and keys.",
+     "zh": "从应用领域里找摸得着的东西，比如房间和钥匙。",
+     "keys": [
+      "tangible",
+      "application domain",
+      "real thing"
+     ]
+    },
+    {
+     "term": "Behavioural approach",
+     "name": "行为法",
+     "en": "**Behavioural approach**: look at who takes part in which behaviour.",
+     "zh": "看谁参与了什么行为。",
+     "keys": [
+      "behavioural",
+      "behavioral",
+      "behaviour",
+      "behavior"
+     ]
+    },
+    {
+     "term": "Scenario-based analysis",
+     "name": "场景分析",
+     "en": "**Scenario-based analysis**: for each scenario, find the objects, attributes and methods.",
+     "zh": "逐个场景找出对象、属性和方法。",
+     "keys": [
+      "scenario"
+     ]
+    }
+   ],
+   "trap": "“圈出名词”是 **grammatical**；“列出房间、钥匙这些东西”是 **tangible things**。",
+   "pages": "17",
+   "topic": "找对象类的 4 种方法"
+  },
+  {
+   "id": "e11",
+   "title": "结构模型和动态模型",
+   "ch": "ch07-1",
+   "note": "n12",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "Explain the difference between structural models and dynamic models in object-oriented design. Give one example of each. (4 marks)",
+    "zh": "解释面向对象设计里结构模型和动态模型的不同。每种举一个例子。（4 分）"
+   },
+   "how": "一种看系统**静止**的样子，一种看对象之间**来往**。想想哪张 UML 图属于哪边。",
+   "points": [
+    {
+     "term": "Structural models",
+     "name": "结构模型",
+     "en": "**Structural models** describe the **static structure**: the object classes and their relationships. Example: a class diagram.",
+     "zh": "描述静态结构：对象类和它们的关系。例子：类图。",
+     "keys": [
+      "static",
+      "relationship",
+      "class diagram"
+     ]
+    },
+    {
+     "term": "Dynamic models",
+     "name": "动态模型",
+     "en": "**Dynamic models** describe the **interactions** between objects. Example: a sequence diagram.",
+     "zh": "描述对象之间的交互。例子：时序图。",
+     "keys": [
+      "interact*",
+      "sequence diagram",
+      "sequence model",
+      "state diagram",
+      "state machine"
+     ]
+    }
+   ],
+   "trap": "看图里有没有“先后”和“变化”：有就是动态，没有就是结构。",
+   "pages": "20",
+   "topic": "设计模型分两种"
+  },
+  {
+   "id": "e12",
+   "title": "设计模式要写的 4 样",
+   "ch": "ch07-2",
+   "note": "n02",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "A team has a good design idea and wants to record it as a design pattern. Explain the FOUR elements they must write. (8 marks)",
+    "zh": "一个团队有个好的设计想法，想把它记成一个设计模式。解释必须写的 4 样东西。（8 分）"
+   },
+   "how": "4 样：叫**什么**，什么时候用，**怎么**做，用了以后**会怎样**。",
+   "points": [
+    {
+     "term": "Name",
+     "name": "名字",
+     "en": "**Name**: a meaningful name for the pattern.",
+     "zh": "给模式起一个有意义的名字。",
+     "keys": [
+      "name",
+      "meaningful"
+     ]
+    },
+    {
+     "term": "Problem description",
+     "name": "问题描述",
+     "en": "**Problem description**: it says when the pattern can be used.",
+     "zh": "说明什么情况下可以用。",
+     "keys": [
+      "problem"
+     ]
+    },
+    {
+     "term": "Solution description",
+     "name": "解法描述",
+     "en": "**Solution description**: a template that can be used in different ways. It is not a concrete design.",
+     "zh": "一个可以做成不同样子的模板，不是具体的设计。",
+     "keys": [
+      "solution",
+      "template"
+     ]
+    },
+    {
+     "term": "Consequences",
+     "name": "后果",
+     "en": "**Consequences**: the results and trade-offs of using the pattern.",
+     "zh": "用了这个模式的结果和取舍。",
+     "keys": [
+      "consequence",
+      "trade-off"
+     ]
+    }
+   ],
+   "trap": "**Solution** 是**模板**，不是能直接抄的成品。这一点常拿来考。",
+   "pages": "32",
+   "topic": "一个模式要写 4 样"
+  },
+  {
+   "id": "e13",
+   "title": "软件复用的 4 个层次",
+   "ch": "ch07-2",
+   "note": "n09",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "A company does not want to write all its software from the beginning. Explain the FOUR levels of software reuse. Give one example for each level. (8 marks)",
+    "zh": "一家公司不想所有软件都从头写。解释软件复用的 4 个层次，每层举一个例子。（8 分）"
+   },
+   "how": "从小到大：只用**知识**、用**库**里的对象、用一**组**对象、用**整个**系统。",
+   "points": [
+    {
+     "term": "Abstraction level",
+     "name": "抽象层",
+     "en": "**Abstraction level**: reuse the knowledge of a good design. Example: design patterns.",
+     "zh": "复用好设计的知识。例子：设计模式。",
+     "keys": [
+      "abstraction",
+      "design pattern",
+      "architectural pattern"
+     ]
+    },
+    {
+     "term": "Object level",
+     "name": "对象层",
+     "en": "**Object level**: use objects from a library. Example: a programming language library.",
+     "zh": "直接用库里的对象。例子：编程语言的库。",
+     "keys": [
+      "object level",
+      "librar*"
+     ]
+    },
+    {
+     "term": "Component level",
+     "name": "部件层",
+     "en": "**Component level**: use a collection of objects and classes. Example: a component framework.",
+     "zh": "用一组对象和类。例子：部件框架。",
+     "keys": [
+      "component"
+     ]
+    },
+    {
+     "term": "System level",
+     "name": "系统层",
+     "en": "**System level**: use an entire application system. Example: COTS.",
+     "zh": "用整个应用系统。例子：买来就能用的现成软件。",
+     "keys": [
+      "system level",
+      "entire application",
+      "application system",
+      "whole application",
+      "entire system",
+      "whole system",
+      "COTS"
+     ]
+    }
+   ],
+   "trap": "**设计模式**属于 **abstraction level**，不是 object level：用的是知识，没有直接用代码。",
+   "pages": "42–43",
+   "topic": "复用的 4 个层次"
+  },
+  {
+   "id": "e14",
+   "title": "十个人改同一个 App：配置管理的 3 项活动",
+   "ch": "ch07-2",
+   "note": "n12",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "Ten programmers work on the same app, and they often lose each other's changes. Explain the THREE activities of configuration management. (6 marks)",
+    "zh": "十个程序员做同一个 App，常常把别人改的东西弄丢。解释配置管理的 3 项活动。（6 分）"
+   },
+   "how": "一项管**版本**，一项管怎么**拼成**系统，一项管 **bug** 谁在修。",
+   "points": [
+    {
+     "term": "Version management",
+     "name": "版本管理",
+     "en": "**Version management** keeps track of the different versions of each component.",
+     "zh": "记住每个部件的不同版本。",
+     "keys": [
+      "version management",
+      "keep* track",
+      "different version",
+      "version control"
+     ]
+    },
+    {
+     "term": "System integration",
+     "name": "系统集成",
+     "en": "**System integration** defines what makes up each version of the system, then builds it automatically.",
+     "zh": "说清系统的每个版本由什么组成，再自动做出来。",
+     "keys": [
+      "system integration",
+      "integrat*",
+      "automatic*",
+      "build*"
+     ]
+    },
+    {
+     "term": "Problem tracking",
+     "name": "问题跟踪",
+     "en": "**Problem tracking** lets users report bugs, and shows who is fixing them.",
+     "zh": "用户可以报告 bug，也看得到谁在修。",
+     "keys": [
+      "problem tracking",
+      "report* bug",
+      "report* problem",
+      "bug"
+     ]
+    }
+   ],
+   "trap": "管**一个部件**的各个版本，是 version management；管**系统由哪些版本拼成**，是 system integration。",
+   "pages": "46",
+   "topic": "配置管理的 3 项活动"
+  },
+  {
+   "id": "e08",
+   "title": "软件测试过程",
+   "ch": "ch08-1",
+   "note": "n14",
+   "kind": "steps",
+   "marks": 8,
+   "stem": {
+    "en": "Describe the software testing process. Write its FOUR steps in the right order. For each step, say what it produces. (8 marks)",
+    "zh": "描述软件测试过程。按正确的顺序写出 4 步，每一步写出它产出什么。（8 分）"
+   },
+   "how": "先**设计**，再**准备**，再**运行**，最后**比对**。每一步都会交出一样东西，写在箭头后面，比如 step → output。",
+   "points": [
+    {
+     "term": "Design test cases",
+     "name": "设计测试用例",
+     "en": "**Design test cases**. The output is the test cases.",
+     "zh": "设计测试用例，产出是测试用例。",
+     "keys": [
+      "design test case",
+      "design the test case",
+      "design*"
+     ]
+    },
+    {
+     "term": "Prepare test data",
+     "name": "准备测试数据",
+     "en": "**Prepare test data**. The output is the test data.",
+     "zh": "准备测试数据，产出是测试数据。",
+     "keys": [
+      "prepare test data",
+      "prepare the test data",
+      "prepar*"
+     ]
+    },
+    {
+     "term": "Run program with test data",
+     "name": "用数据运行程序",
+     "en": "**Run the program** with the test data. The output is the test results.",
+     "zh": "用测试数据运行程序，产出是测试结果。",
+     "keys": [
+      "run the program",
+      "run program",
+      "run*",
+      "execut*",
+      "test result"
+     ]
+    },
+    {
+     "term": "Compare results to test cases",
+     "name": "拿结果和用例比对",
+     "en": "**Compare the results** to the test cases. The output is the test reports.",
+     "zh": "拿结果和测试用例比对，产出是测试报告。",
+     "keys": [
+      "compare the results",
+      "compare results",
+      "compar*",
+      "test report"
+     ]
+    }
+   ],
+   "trap": "**Test cases** 用两次：第 2 步用它准备数据，最后一步再拿它来比对。",
+   "pages": "28",
+   "topic": "软件测试过程",
+   "step": 4
+  },
+  {
+   "id": "e22",
+   "title": "验收测试的 6 步",
+   "ch": "ch08-2",
+   "note": "n18",
+   "kind": "steps",
+   "marks": 12,
+   "stem": {
+    "en": "A customer has ordered a new system and must decide if it is good enough. Write the SIX stages of acceptance testing in the right order. (12 marks)",
+    "zh": "一位客户订做了一个新系统，要决定它够不够好。按正确的顺序写出验收测试的 6 步。（12 分）"
+   },
+   "how": "先定**标准**，再**计划**，再**写**测试，再**跑**，再**商量**，最后决定**收不收**。",
+   "points": [
+    {
+     "term": "Define acceptance criteria",
+     "name": "定好验收标准",
+     "en": "First, **define the acceptance criteria**.",
+     "zh": "先定好验收标准。",
+     "keys": [
+      "criteria",
+      "criterion"
+     ]
+    },
+    {
+     "term": "Plan acceptance testing",
+     "name": "计划验收测试",
+     "en": "Then **plan** the acceptance testing.",
+     "zh": "再计划验收测试。",
+     "keys": [
+      "plan*"
+     ]
+    },
+    {
+     "term": "Derive acceptance tests",
+     "name": "写出验收测试",
+     "en": "**Derive** the acceptance tests.",
+     "zh": "写出验收测试。",
+     "keys": [
+      "derive*",
+      "deriving",
+      "write test",
+      "design test",
+      "create test",
+      "write the test",
+      "design the test"
+     ]
+    },
+    {
+     "term": "Run acceptance tests",
+     "name": "运行验收测试",
+     "en": "**Run** the acceptance tests.",
+     "zh": "运行验收测试。",
+     "keys": [
+      "run*",
+      "execut*"
+     ]
+    },
+    {
+     "term": "Negotiate test results",
+     "name": "商量测试结果",
+     "en": "**Negotiate** the test results with the customer.",
+     "zh": "和客户商量测试结果。",
+     "keys": [
+      "negotiat*"
+     ]
+    },
+    {
+     "term": "Accept or reject system",
+     "name": "收下或拒绝系统",
+     "en": "Finally, **accept or reject** the system.",
+     "zh": "最后收下或拒绝系统。",
+     "keys": [
+      "accept or reject",
+      "reject*"
+     ]
+    }
+   ],
+   "trap": "跑完测试**不是**马上决定，中间还有一步 **negotiate**。",
+   "pages": "81",
+   "topic": "验收测试的 6 步"
+  },
+  {
+   "id": "e03",
+   "title": "公交追踪系统：3 种用户测试",
+   "ch": "ch08-2",
+   "note": "n17",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A company has almost finished a bus tracking system for a city. Real users will now join the testing. Explain THREE types of user testing it can use, and what the users do in each one. (6 marks)",
+    "zh": "一家公司快做完一个给市里用的公交追踪系统，现在要让真正的用户参加测试。解释可以用的 3 种用户测试，以及每一种里用户做什么。（6 分）"
+   },
+   "how": "3 种的差别在**在哪里测**、**为什么测**：一种在开发者那里，一种发给用户自己试，一种决定收不收。",
+   "points": [
+    {
+     "term": "Alpha testing",
+     "name": "alpha 测试",
+     "en": "In **alpha testing**, users test the system together with the development team at the developer's site.",
+     "zh": "用户在开发者那里，和开发团队一起测。",
+     "keys": [
+      "alpha",
+      "developer's site"
+     ]
+    },
+    {
+     "term": "Beta testing",
+     "name": "beta 测试",
+     "en": "In **beta testing**, users get a release and try it on their own. They report the problems to the developers.",
+     "zh": "用户拿到一个版本自己试，把问题告诉开发者。",
+     "keys": [
+      "beta"
+     ]
+    },
+    {
+     "term": "Acceptance testing",
+     "name": "验收测试",
+     "en": "In **acceptance testing**, the customer decides if the system can be accepted and deployed.",
+     "zh": "客户决定系统能不能收下、装上去用。",
+     "keys": [
+      "acceptance",
+      "accept*"
+     ]
+    }
+   ],
+   "trap": "这个系统是给一个客户**定做**的，所以最后一定要写 **acceptance testing**。",
+   "pages": "80",
+   "topic": "3 种用户测试"
+  },
+  {
+   "id": "e15",
+   "title": "收费两次的故事：error、defect、failure",
+   "ch": "ch08-1",
+   "note": "n03",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A programmer misreads a rule and writes one wrong line of code. Later, the program charges a customer twice. Use this story to explain THREE testing terms. (6 marks)",
+    "zh": "一个程序员看错了规则，写错了一行代码。后来程序收了客户两次钱。用这个故事解释 3 个测试术语。（6 分）"
+   },
+   "how": "三个词按顺序来：**人**犯的，**软件里**留下的，**运行时**看到的。",
+   "points": [
+    {
+     "term": "Error",
+     "name": "错误（人）",
+     "en": "An **error** is a human action that gives an incorrect result. Here, the programmer misreads the rule.",
+     "zh": "人做的动作，产生不正确的结果。这里是程序员看错了规则。",
+     "keys": [
+      "error"
+     ]
+    },
+    {
+     "term": "Defect",
+     "name": "缺陷（软件里）",
+     "en": "A **defect** is a flaw in the software. Here, it is the wrong line of code.",
+     "zh": "软件里的毛病。这里是写错的那行代码。",
+     "keys": [
+      "defect",
+      "fault",
+      "bug"
+     ]
+    },
+    {
+     "term": "Failure",
+     "name": "失效（运行时）",
+     "en": "A **failure** means the system does not give the expected result. Here, the customer pays twice.",
+     "zh": "系统没有给出预期的结果。这里是客户付了两次钱。",
+     "keys": [
+      "failure"
+     ]
+    }
+   ],
+   "trap": "**error** 说的是**人**，不是程序弹出的错误提示。另外，有 defect **不一定**有 failure：要运行到那里才会。",
+   "pages": "8–10",
+   "topic": "错误、缺陷、失效"
+  },
+  {
+   "id": "e16",
+   "title": "照规格做了，客户却不满意：V&V",
+   "ch": "ch08-1",
+   "note": "n06",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "An app follows its specification, but the customers say it is not what they need. Explain verification and validation. Which one has failed? (4 marks)",
+    "zh": "一个 App 完全照规格做了，客户却说这不是他们要的。解释验证和确认。哪一个没通过？（4 分）"
+   },
+   "how": "两个问句：我们把产品**做对了**吗？我们做的是**对的产品**吗？",
+   "points": [
+    {
+     "term": "Verification",
+     "name": "验证",
+     "en": "**Verification**: are we building the **product right**? The app follows its specification, so this has passed.",
+     "zh": "我们把产品做对了吗？App 照规格做了，所以这个通过了。",
+     "keys": [
+      "product right",
+      "verification pass*",
+      "verification has pass*",
+      "defined functionality",
+      "correctly"
+     ]
+    },
+    {
+     "term": "Validation",
+     "name": "确认",
+     "en": "**Validation**: are we building the **right product**? The customers need something different, so this has failed.",
+     "zh": "我们做的是对的产品吗？客户要的不一样，所以这个没通过。",
+     "keys": [
+      "right product",
+      "validation fail*",
+      "validation has fail*",
+      "validation is fail*",
+      "customer requirement",
+      "customer's requirement"
+     ]
+    }
+   ],
+   "trap": "看 **right** 放在哪：**right product** 是 validation，**product right** 是 verification。",
+   "pages": "14–15",
+   "topic": "确认和验证"
+  },
+  {
+   "id": "e17",
+   "title": "静态测试和动态测试",
+   "ch": "ch08-1",
+   "note": "n08",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "Explain the difference between static testing and dynamic testing. Give one example of each. (4 marks)",
+    "zh": "解释静态测试和动态测试的不同。每种举一个例子。（4 分）"
+   },
+   "how": "只看一点：程序有没有**运行**。",
+   "points": [
+    {
+     "term": "Static testing",
+     "name": "静态测试",
+     "en": "**Static testing** checks the software **without execution**. Example: a review.",
+     "zh": "不运行就检查软件。例子：审查。",
+     "keys": [
+      "without execut*",
+      "without running",
+      "without running the program",
+      "not run*",
+      "not execut*",
+      "review",
+      "inspection",
+      "static analysis"
+     ]
+    },
+    {
+     "term": "Dynamic testing",
+     "name": "动态测试",
+     "en": "**Dynamic testing** **executes** the program and observes it. Example: black-box testing.",
+     "zh": "运行程序，观察它。例子：黑盒测试。",
+     "keys": [
+      "execut*",
+      "run* the program",
+      "running",
+      "observ*",
+      "black-box",
+      "white-box"
+     ]
+    }
+   ],
+   "trap": "**Static analysis** 用的是工具，但还是静态：工具只读代码，没有运行它。",
+   "pages": "18–19",
+   "topic": "静态测试和动态测试"
+  },
+  {
+   "id": "e18",
+   "title": "黑盒和白盒：3 点不同",
+   "ch": "ch08-1",
+   "note": "n15",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "Explain THREE differences between black-box testing and white-box testing. (6 marks)",
+    "zh": "解释黑盒测试和白盒测试的 3 点不同。（6 分）"
+   },
+   "how": "比 3 样：输入值**怎么来**、测试**根据什么**、在里面还是外面**观察**。",
+   "points": [
+    {
+     "term": "Input values",
+     "name": "输入值怎么来",
+     "en": "Black-box input values are chosen **without knowledge of the program logic**. White-box testing uses this knowledge.",
+     "zh": "黑盒选输入值时不知道程序逻辑，白盒知道。",
+     "keys": [
+      "program logic",
+      "input value",
+      "internal logic",
+      "know* the code",
+      "knowledge of the code",
+      "know* the program"
+     ]
+    },
+    {
+     "term": "Basis of the tests",
+     "name": "根据什么",
+     "en": "Black-box tests are based on the **requirements**. White-box tests are based on the **code structure**.",
+     "zh": "黑盒根据需求，白盒根据代码结构。",
+     "keys": [
+      "code structure",
+      "structure of the code",
+      "requirement",
+      "UML model",
+      "UML"
+     ]
+    },
+    {
+     "term": "Point of observation",
+     "name": "在哪里观察",
+     "en": "In black-box testing, the **point of observation** is **outside** the test object. In white-box testing, it is **inside**.",
+     "zh": "黑盒的观察点在测试对象外面，白盒在里面。",
+     "keys": [
+      "point of observation",
+      "PoO",
+      "outside",
+      "inside"
+     ]
+    }
+   ],
+   "trap": "**PoO** 是在哪里**看**，**PoC** 是在哪里**控制**。黑盒两个都在外面。",
+   "pages": "30–34",
+   "topic": "黑盒和白盒"
+  },
+  {
+   "id": "e19",
+   "title": "医院系统：开发测试的 3 级",
+   "ch": "ch08-2",
+   "note": "n01",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A development team tests its new hospital system before other people see it. Explain the THREE levels of development testing, and the focus of each level. (6 marks)",
+    "zh": "一个开发团队在别人看到之前，先测自己的新医院系统。解释开发测试的 3 级，以及每一级的重点。（6 分）"
+   },
+   "how": "从小到大：一个**单元**，几个合起来的**部件**，**整个**系统。每一级的重点不一样。",
+   "points": [
+    {
+     "term": "Unit testing",
+     "name": "单元测试",
+     "en": "**Unit testing** tests individual units or classes. The focus is on their **functionality**.",
+     "zh": "测单个的单元或类，重点是功能。",
+     "keys": [
+      "unit testing",
+      "unit test",
+      "individual unit",
+      "single unit",
+      "functionality"
+     ]
+    },
+    {
+     "term": "Component testing",
+     "name": "部件测试",
+     "en": "**Component testing** tests units that are put together. The focus is on the **interfaces**.",
+     "zh": "把单元合起来测，重点是接口。",
+     "keys": [
+      "component testing",
+      "integration test*",
+      "interface"
+     ]
+    },
+    {
+     "term": "System testing",
+     "name": "系统测试",
+     "en": "**System testing** tests the system as a whole. The focus is on the **interactions** between components.",
+     "zh": "把系统当成一个整体来测，重点是部件之间的交互。",
+     "keys": [
+      "system testing",
+      "as a whole",
+      "whole system",
+      "interaction"
+     ]
+    }
+   ],
+   "trap": "三个重点对号入座：unit 是 **functionality**，component 是 **interfaces**，system 是 **interactions**。",
+   "pages": "51–52",
+   "topic": "开发测试分 3 级"
+  },
+  {
+   "id": "e20",
+   "title": "网店大促：性能测试和压力测试",
+   "ch": "ch08-2",
+   "note": "n15",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "An online shop expects a big sale next week. Explain performance testing and stress testing for this shop. (4 marks)",
+    "zh": "一家网店下周有大促销。为这家网店解释性能测试和压力测试。（4 分）"
+   },
+   "how": "一种是**慢慢**加量，一种是**故意**加到受不了。",
+   "points": [
+    {
+     "term": "Performance testing",
+     "name": "性能测试",
+     "en": "**Performance testing** increases the load **steadily** until the performance is unacceptable.",
+     "zh": "负载一点点加，直到性能不能接受。",
+     "keys": [
+      "steadily",
+      "increas*",
+      "gradually",
+      "unacceptable"
+     ]
+    },
+    {
+     "term": "Stress testing",
+     "name": "压力测试",
+     "en": "**Stress testing** **deliberately overloads** the system and tests its failure behaviour.",
+     "zh": "故意让系统超载，看它失效时的表现。",
+     "keys": [
+      "deliberately",
+      "overload*",
+      "failure behaviour",
+      "failure behavior"
+     ]
+    }
+   ],
+   "trap": "看副词：**steadily** 是 performance，**deliberately** 是 stress。压力测试是性能测试的一种。",
+   "pages": "77",
+   "topic": "性能测试和压力测试"
+  },
+  {
+   "id": "e21",
+   "title": "银行 App：系统测试和发布测试的 3 点不同",
+   "ch": "ch08-2",
+   "note": "n13",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A bank wants a last check of its app before the customers get it. Explain THREE differences between release testing and the system testing done by the development team. (6 marks)",
+    "zh": "一家银行想在客户用到之前，最后检查一次 App。解释发布测试和开发团队做的系统测试有哪 3 点不同。（6 分）"
+   },
+   "how": "比 3 样：**谁**来测、**为了什么**测、属于**哪一种**测试。",
+   "points": [
+    {
+     "term": "Who does it",
+     "name": "谁来测",
+     "en": "A **separate team** does release testing. The developers do system testing.",
+     "zh": "发布测试由另一个团队做，系统测试由开发者做。",
+     "keys": [
+      "separate team",
+      "another team",
+      "different team",
+      "other team",
+      "developer"
+     ]
+    },
+    {
+     "term": "The goal",
+     "name": "为了什么",
+     "en": "Release testing checks that the system **meets its requirements**. System testing tries to **discover bugs**.",
+     "zh": "发布测试看系统符不符合需求，系统测试想找出 bug。",
+     "keys": [
+      "requirement",
+      "bug"
+     ]
+    },
+    {
+     "term": "The type of testing",
+     "name": "属于哪一种",
+     "en": "Release testing is **validation testing**. System testing is **defect testing**.",
+     "zh": "发布测试是确认测试，系统测试是缺陷测试。",
+     "keys": [
+      "validation",
+      "defect test*"
+     ]
+    }
+   ],
+   "trap": "发布测试其实也是系统测试的**一种**，但谁来做、为什么做都不同。",
+   "pages": "71",
+   "topic": "发布测试和系统测试的区别"
+  },
+  {
+   "id": "e07",
+   "title": "软件演化过程",
+   "ch": "ch09-1",
+   "note": "n08",
+   "kind": "steps",
+   "marks": 10,
+   "stem": {
+    "en": "A shopping app has been released, and people keep asking the team to change it. Describe the software evolution process. Write its FIVE steps in the right order and say what happens in each step. (10 marks)",
+    "zh": "一个购物 App 已经发布了，大家一直要求团队改它。描述软件演化过程。按正确的顺序写出 5 步，并写出每一步做什么。（10 分）"
+   },
+   "how": "有人**要求改** → 先算**影响** → 排进**哪一版** → **动手改** → **发出去**。每一步写名字，再写一句做什么。",
+   "points": [
+    {
+     "term": "Change requests",
+     "name": "改动请求",
+     "en": "**Change requests**: users or developers say what they want to change.",
+     "zh": "用户或开发者提出想改什么。",
+     "keys": [
+      "change request",
+      "request*"
+     ]
+    },
+    {
+     "term": "Impact analysis",
+     "name": "影响分析",
+     "en": "**Impact analysis**: find which modules are affected, how much effort is needed, and if the change is feasible.",
+     "zh": "找出影响哪些模块、要花多少力气、做不做得到。",
+     "keys": [
+      "impact analysis",
+      "impact",
+      "affected"
+     ]
+    },
+    {
+     "term": "Release planning",
+     "name": "发布计划",
+     "en": "**Release planning**: prioritise the changes and decide which release each one goes into.",
+     "zh": "给改动排先后，决定每个改动放进哪一版。",
+     "keys": [
+      "release planning",
+      "prioriti*",
+      "plan* the release"
+     ]
+    },
+    {
+     "term": "Change implementation",
+     "name": "实现改动",
+     "en": "**Change implementation**: modify the code, update the documentation and test the system.",
+     "zh": "改代码、更新文档、测试系统。",
+     "keys": [
+      "change implementation",
+      "implement*",
+      "modify the code"
+     ]
+    },
+    {
+     "term": "System release",
+     "name": "发布系统",
+     "en": "**System release**: give the new version to the users.",
+     "zh": "把新版本交给用户。",
+     "keys": [
+      "system release",
+      "release the system",
+      "release the new version",
+      "new version"
+     ]
+    }
+   ],
+   "trap": "**Impact analysis** 在动手改之前。先算清影响和花费，再决定做不做。",
+   "pages": "10",
+   "topic": "软件演化过程"
+  },
+  {
+   "id": "e24",
+   "title": "螺旋模型的一圈",
+   "ch": "ch09-1",
+   "note": "n03",
+   "kind": "steps",
+   "marks": 8,
+   "stem": {
+    "en": "Development and evolution can be drawn as a spiral. Write the FOUR stages of one turn in the right order, and say what happens in each stage. (8 marks)",
+    "zh": "开发和演化可以画成一个螺旋。按正确的顺序写出转一圈的 4 个阶段，并写出每个阶段做什么。（8 分）"
+   },
+   "how": "先弄清**要改什么**，再**动手**，再**测**，最后**上线**给人用。",
+   "points": [
+    {
+     "term": "Specification",
+     "name": "规格",
+     "en": "**Specification**: decide what the system must do.",
+     "zh": "定好系统要做什么。",
+     "keys": [
+      "specif*"
+     ]
+    },
+    {
+     "term": "Implementation",
+     "name": "实现",
+     "en": "**Implementation**: write the code.",
+     "zh": "写代码。",
+     "keys": [
+      "implement*"
+     ]
+    },
+    {
+     "term": "Validation",
+     "name": "确认",
+     "en": "**Validation**: check that it is what the customer wants.",
+     "zh": "检查这是不是客户要的。",
+     "keys": [
+      "validat*"
+     ]
+    },
+    {
+     "term": "Operation",
+     "name": "运行",
+     "en": "**Operation**: people use the new release, and their new needs start the next turn.",
+     "zh": "大家用上新版本，新的需要开始下一圈。",
+     "keys": [
+      "operation",
+      "operat*"
+     ]
+    }
+   ],
+   "trap": "**Validation 在 Operation 之前**：先测好，再上线。",
+   "pages": "5",
+   "topic": "螺旋模型：4 步转一圈"
+  },
+  {
+   "id": "e25",
+   "title": "什么时候可以紧急改",
+   "ch": "ch09-1",
+   "note": "n11",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "Sometimes a team skips the normal steps and changes the software at once. Explain THREE situations that need an urgent change. (6 marks)",
+    "zh": "有时候团队会跳过正常的步骤，马上改软件。解释 3 种需要紧急改的情况。（6 分）"
+   },
+   "how": "3 种：**系统**出大事了、**环境**变了、**业务**很急。",
+   "points": [
+    {
+     "term": "Serious system fault",
+     "name": "严重故障",
+     "en": "A **serious fault** must be repaired, or the system cannot work normally.",
+     "zh": "有严重故障，不修系统就没法正常用。",
+     "keys": [
+      "serious",
+      "fault"
+     ]
+    },
+    {
+     "term": "Environment change",
+     "name": "环境变了",
+     "en": "A change to the **environment** has unexpected effects. For example, the operating system is upgraded.",
+     "zh": "环境变了，出了意外。比如操作系统升级了。",
+     "keys": [
+      "environment",
+      "unexpected",
+      "operating system",
+      "upgrad*"
+     ]
+    },
+    {
+     "term": "Business change",
+     "name": "业务很急",
+     "en": "A **business change** needs a very rapid response. For example, a competitor has a new product.",
+     "zh": "业务要求马上反应。比如对手出了新产品。",
+     "keys": [
+      "business",
+      "competit*",
+      "rapid"
+     ]
+    }
+   ],
+   "trap": "紧急改是**不走完全部阶段**，不是“不用测、不用管”。",
+   "pages": "13",
+   "topic": "什么时候可以紧急改"
+  },
+  {
+   "id": "e27",
+   "title": "十年没改的程序：Lehman 的 4 条定律",
+   "ch": "ch09-1",
+   "note": "n14",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "A program has been in use for ten years, and nobody has improved it. Explain FOUR of Lehman's laws that describe this problem. (8 marks)",
+    "zh": "一个程序用了十年，没有人改进过它。解释 Lehman 定律里说到这个问题的 4 条。（8 分）"
+   },
+   "how": "不管它，会有 4 种结果：越来越**没用**、越来越**乱**、功能越来越**不够**、**质量**越来越差。",
+   "points": [
+    {
+     "term": "Continuing change",
+     "name": "持续变化",
+     "en": "**Continuing change**: a program must change, or it becomes **less useful**.",
+     "zh": "程序必须改，不然越来越没用。",
+     "keys": [
+      "continuing change",
+      "less useful"
+     ]
+    },
+    {
+     "term": "Increasing complexity",
+     "name": "复杂度增加",
+     "en": "**Increasing complexity**: its structure becomes more complex, and extra work is needed to simplify it.",
+     "zh": "结构越来越复杂，要多花力气去简化。",
+     "keys": [
+      "complexity",
+      "more complex",
+      "simplif*"
+     ]
+    },
+    {
+     "term": "Continuing growth",
+     "name": "持续增长",
+     "en": "**Continuing growth**: its functions must increase, or users will not be **satisfied**.",
+     "zh": "功能要不断增加，不然用户不满意。",
+     "keys": [
+      "growth",
+      "satisf*"
+     ]
+    },
+    {
+     "term": "Declining quality",
+     "name": "质量下降",
+     "en": "**Declining quality**: the quality goes down if the program is not adapted to its environment.",
+     "zh": "不跟着环境改，质量就下降。",
+     "keys": [
+      "declining",
+      "quality"
+     ]
+    }
+   ],
+   "trap": "**change** 说有没有用，**growth** 说功能够不够，**quality** 说质量。三条别写混。",
+   "pages": "16–17",
+   "topic": "Lehman 定律：会变差的 4 条"
+  },
+  {
+   "id": "e28",
+   "title": "四个旧系统，各怎么办",
+   "ch": "ch09-1",
+   "note": "n22",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "A company has four old systems. They have different business value and different quality. Say what the company should do with each one. (8 marks)",
+    "zh": "一家公司有 4 个旧系统，业务价值和质量都不一样。写出每一个该怎么办。（8 分）"
+   },
+   "how": "画一个 2 × 2 的格子：先看**价值**高不高，再看**质量**好不好。",
+   "points": [
+    {
+     "term": "Low quality, low value",
+     "name": "质量低，价值低",
+     "en": "**Low quality, low value**: **scrap** the system.",
+     "zh": "质量低、价值低：扔掉。",
+     "keys": [
+      "scrap*"
+     ]
+    },
+    {
+     "term": "Low quality, high value",
+     "name": "质量低，价值高",
+     "en": "**Low quality, high value**: **reengineer** it, or replace it if there is a suitable system.",
+     "zh": "质量低、价值高：再工程；有合适的系统就换掉。",
+     "keys": [
+      "reengineer*",
+      "re-engineer*"
+     ]
+    },
+    {
+     "term": "High quality, low value",
+     "name": "质量高，价值低",
+     "en": "**High quality, low value**: replace it with **COTS**, or keep it.",
+     "zh": "质量高、价值低：换成现成软件，或者留着。",
+     "keys": [
+      "COTS",
+      "off-the-shelf"
+     ]
+    },
+    {
+     "term": "High quality, high value",
+     "name": "质量高，价值高",
+     "en": "**High quality, high value**: continue **normal maintenance**.",
+     "zh": "质量高、价值高：照常维护。",
+     "keys": [
+      "normal maintenance",
+      "keep* maintain*",
+      "continue* to maintain",
+      "continue* maintenance",
+      "continue*"
+     ]
+    }
+   ],
+   "trap": "质量高、价值低的有 3 个选择：换成 COTS、扔掉、接着维护。重要但很旧的，是**再工程**，不是扔掉。",
+   "pages": "29–30",
+   "topic": "四象限：看价值和质量选办法"
+  },
+  {
+   "id": "e26",
+   "title": "半夜坏了：紧急修复的 4 步",
+   "ch": "ch09-1",
+   "note": "n12",
+   "kind": "steps",
+   "marks": 8,
+   "stem": {
+    "en": "An airport system stops at night, and the team must repair it now. Write the FOUR steps of the emergency repair process in the right order. (8 marks)",
+    "zh": "机场的系统半夜停了，团队必须马上修好。按正确的顺序写出紧急修复的 4 步。（8 分）"
+   },
+   "how": "没有时间改文档，直接碰**代码**：有人报告 → **查**代码 → **改**代码 → **交**出去。",
+   "points": [
+    {
+     "term": "Change requests",
+     "name": "出事了",
+     "en": "**Change request**: someone says that the system does not work.",
+     "zh": "有人说系统不能用了。",
+     "keys": [
+      "change request",
+      "request*"
+     ]
+    },
+    {
+     "term": "Analyze source code",
+     "name": "查代码",
+     "en": "**Analyze the source code** to find the cause.",
+     "zh": "查源代码，找出原因。",
+     "keys": [
+      "analy*"
+     ]
+    },
+    {
+     "term": "Modify source code",
+     "name": "改代码",
+     "en": "**Modify the source code**.",
+     "zh": "改源代码。",
+     "keys": [
+      "modif*",
+      "change the code",
+      "fix the code",
+      "change the source code"
+     ]
+    },
+    {
+     "term": "Deliver the system",
+     "name": "交出系统",
+     "en": "**Deliver** the repaired system to the users.",
+     "zh": "把修好的系统交给用户。",
+     "keys": [
+      "deliver*"
+     ]
+    }
+   ],
+   "trap": "这里**没有** impact analysis，也**没有** release planning。那两步是正常演化过程才有的。",
+   "pages": "14",
+   "topic": "紧急修复的 4 步",
+   "step": 3
+  },
+  {
    "id": "e01",
    "title": "诊所的预约系统：3 种维护",
    "ch": "ch09-2",
@@ -55,96 +1298,6 @@
    "trap": "“换了新系统以后打不开”，起因是**环境变了**，算 environmental adaptation，不算 fault repair。",
    "pages": "42",
    "topic": "3 种维护"
-  },
-  {
-   "id": "e02",
-   "title": "健身房 App：敏捷规划的 2 个阶段",
-   "ch": "ch11-1",
-   "note": "n08",
-   "kind": "explain",
-   "marks": 4,
-   "stem": {
-    "en": "A team is building a gym app with an agile method. Explain the TWO stages of planning in this project. For each stage, say how far ahead the team looks and what it decides. (4 marks)",
-    "zh": "一个团队用敏捷方法做健身房 App。解释这个项目里规划的 2 个阶段。每个阶段写出：往前看多远、决定什么。（4 分）"
-   },
-   "how": "一个阶段看得**远**，看几个月；另一个看得**近**，只看几周。每个阶段写两件事：看多远，决定什么。",
-   "points": [
-    {
-     "term": "Release planning",
-     "name": "发布规划",
-     "en": "**Release planning** looks several months ahead. The team decides which features will be in the next release.",
-     "zh": "往前看几个月，决定下一次发布有哪些功能。",
-     "keys": [
-      "release planning",
-      "several months",
-      "months",
-      "plan* the release"
-     ]
-    },
-    {
-     "term": "Iteration planning",
-     "name": "迭代规划",
-     "en": "**Iteration planning** has a shorter view. The team only plans the next increment, which is about 2–4 weeks of work.",
-     "zh": "看得比较近，只计划下一个增量，大约 2–4 周的工作。",
-     "keys": [
-      "iteration planning",
-      "next increment",
-      "2-4 weeks",
-      "weeks",
-      "plan* the iteration"
-     ]
-    }
-   ],
-   "trap": "看时间就分得出：**months** 是 release planning，**weeks** 是 iteration planning。",
-   "pages": "11",
-   "topic": "敏捷分两步规划"
-  },
-  {
-   "id": "e03",
-   "title": "公交追踪系统：3 种用户测试",
-   "ch": "ch08-2",
-   "note": "n17",
-   "kind": "explain",
-   "marks": 6,
-   "stem": {
-    "en": "A company has almost finished a bus tracking system for a city. Real users will now join the testing. Explain THREE types of user testing it can use, and what the users do in each one. (6 marks)",
-    "zh": "一家公司快做完一个给市里用的公交追踪系统，现在要让真正的用户参加测试。解释可以用的 3 种用户测试，以及每一种里用户做什么。（6 分）"
-   },
-   "how": "3 种的差别在**在哪里测**、**为什么测**：一种在开发者那里，一种发给用户自己试，一种决定收不收。",
-   "points": [
-    {
-     "term": "Alpha testing",
-     "name": "alpha 测试",
-     "en": "In **alpha testing**, users test the system together with the development team at the developer's site.",
-     "zh": "用户在开发者那里，和开发团队一起测。",
-     "keys": [
-      "alpha",
-      "developer's site"
-     ]
-    },
-    {
-     "term": "Beta testing",
-     "name": "beta 测试",
-     "en": "In **beta testing**, users get a release and try it on their own. They report the problems to the developers.",
-     "zh": "用户拿到一个版本自己试，把问题告诉开发者。",
-     "keys": [
-      "beta"
-     ]
-    },
-    {
-     "term": "Acceptance testing",
-     "name": "验收测试",
-     "en": "In **acceptance testing**, the customer decides if the system can be accepted and deployed.",
-     "zh": "客户决定系统能不能收下、装上去用。",
-     "keys": [
-      "acceptance",
-      "accept*"
-     ]
-    }
-   ],
-   "trap": "这个系统是给一个客户**定做**的，所以最后一定要写 **acceptance testing**。",
-   "pages": "80",
-   "topic": "3 种用户测试"
   },
   {
    "id": "e04",
@@ -203,46 +1356,367 @@
    "topic": "重构和再工程，差在哪"
   },
   {
-   "id": "e05",
-   "title": "酒店 App：SQA 的 2 类任务",
-   "ch": "ch12-1",
-   "note": "n17",
+   "id": "e23",
+   "title": "“写得好就不用改”：软件要改的 5 个原因",
+   "ch": "ch09-1",
+   "note": "n01",
    "kind": "explain",
-   "marks": 4,
+   "marks": 10,
    "stem": {
-    "en": "A team wants its hotel app to meet the quality requirements. Explain the TWO groups of SQA tasks. Give one example for each. (4 marks)",
-    "zh": "一个团队想让自己的酒店 App 达到质量要求。解释 SQA 的 2 类任务，每类举一个例子。（4 分）"
+    "en": "A manager says: “If we write good software, we will never need to change it.” Give FIVE reasons why this is wrong. (10 marks)",
+    "zh": "一位经理说：“软件写得好，就永远不用改。”写出 5 个原因，说明这句话不对。（10 分）"
    },
-   "how": "一类是**查**：东西做出来了，看合不合要求。一类是**防**：开发的时候就保证做得到。",
+   "how": "想 5 样：**需求**、**业务环境**、**错误**、**设备**、**快不快稳不稳**。",
    "points": [
     {
-     "term": "Analytical tasks",
-     "name": "分析类：查",
-     "en": "**Analytical tasks** evaluate and verify the product, to see if it conforms to the requirements. For example, the team tests the app.",
-     "zh": "评估、验证产品，看它合不合要求。比如测试这个 App。",
+     "term": "New requirements",
+     "name": "新需求",
+     "en": "**New requirements** emerge after people start to use the software.",
+     "zh": "大家开始用以后，会冒出新需求。",
      "keys": [
-      "analytical",
-      "evaluat*",
-      "verif*",
-      "conform*"
+      "new requirement",
+      "new need",
+      "new function*",
+      "new feature"
      ]
     },
     {
-     "term": "Constructive tasks",
-     "name": "建设类：防",
-     "en": "**Constructive tasks** use technical and organizational means during development. For example, the team is trained before it starts.",
-     "zh": "开发的时候用技术和组织上的办法。比如开工前先培训组员。",
+     "term": "Business environment",
+     "name": "业务环境变了",
+     "en": "The **business environment** changes. For example, there is a new law.",
+     "zh": "业务环境会变，比如有了新法规。",
      "keys": [
-      "constructive",
-      "organizational means",
-      "organisational means",
-      "during development"
+      "business environment",
+      "business change*",
+      "new law",
+      "law",
+      "regulation"
+     ]
+    },
+    {
+     "term": "Errors",
+     "name": "错误要修",
+     "en": "**Errors** are found in use, and they must be repaired.",
+     "zh": "用的时候发现错误，必须修。",
+     "keys": [
+      "error",
+      "bug",
+      "repair*"
+     ]
+    },
+    {
+     "term": "New equipment",
+     "name": "加了新设备",
+     "en": "**New computers and equipment** join the system.",
+     "zh": "系统里加进了新电脑、新设备。",
+     "keys": [
+      "equipment",
+      "new computer",
+      "new hardware"
+     ]
+    },
+    {
+     "term": "Performance or reliability",
+     "name": "性能或可靠性",
+     "en": "The **performance or reliability** needs to be improved.",
+     "zh": "性能或可靠性需要提升。",
+     "keys": [
+      "performance",
+      "reliab*"
      ]
     }
    ],
-   "trap": "看时间：已经有东西可以查，是 **analytical**；一边做一边保证，是 **constructive**。",
-   "pages": "20",
-   "topic": "SQA 的两类任务"
+   "trap": "5 个原因里只有**一个**是“有错要修”。写得再好，环境和需求也会变。",
+   "pages": "1–3",
+   "topic": "软件为什么一定要改"
+  },
+  {
+   "id": "e29",
+   "title": "旧工资系统：再工程的 5 件事",
+   "ch": "ch09-2",
+   "note": "n20",
+   "kind": "explain",
+   "marks": 10,
+   "stem": {
+    "en": "A company wants to improve its old payroll system, but the functions must stay the same. Explain the FIVE activities of the reengineering process. (10 marks)",
+    "zh": "一家公司想改进旧的工资系统，但功能不能变。解释再工程过程的 5 件事。（10 分）"
+   },
+   "how": "4 件和**程序**有关：换语言、看懂它、改结构、分模块。最后 1 件和**数据**有关。",
+   "points": [
+    {
+     "term": "Source code translation",
+     "name": "翻译源代码",
+     "en": "**Source code translation**: convert the code to a new language.",
+     "zh": "把代码换成新的语言。",
+     "keys": [
+      "source code translation",
+      "code translation",
+      "translat*",
+      "new language"
+     ]
+    },
+    {
+     "term": "Reverse engineering",
+     "name": "逆向工程",
+     "en": "**Reverse engineering**: analyse the old program until you understand it.",
+     "zh": "分析程序，弄懂它。",
+     "keys": [
+      "reverse engineering",
+      "analys*",
+      "analyz*"
+     ]
+    },
+    {
+     "term": "Program structure improvement",
+     "name": "改进程序结构",
+     "en": "**Program structure improvement**: make the control structure easier to read.",
+     "zh": "让控制结构更好读。",
+     "keys": [
+      "structure improvement",
+      "program structure",
+      "control structure",
+      "improv* the structure",
+      "easier to read"
+     ]
+    },
+    {
+     "term": "Program modularisation",
+     "name": "模块化",
+     "en": "**Program modularisation**: group related parts and remove redundancy.",
+     "zh": "把相关的部分放在一起，去掉重复。",
+     "keys": [
+      "modularisation",
+      "modularization",
+      "modular*",
+      "related part",
+      "redundan*"
+     ]
+    },
+    {
+     "term": "Data reengineering",
+     "name": "数据再工程",
+     "en": "**Data reengineering**: clean up and restructure the data.",
+     "zh": "清理、重组数据。",
+     "keys": [
+      "data reengineering",
+      "data re-engineering",
+      "clean* up",
+      "clean* the data"
+     ]
+    }
+   ],
+   "trap": "**Reverse engineering** 只是其中**一步**，目的是看懂，还没有动手改。",
+   "pages": "54–55",
+   "topic": "再工程的 5 件事"
+  },
+  {
+   "id": "e30",
+   "title": "代码的 5 种坏味道",
+   "ch": "ch09-2",
+   "note": "n24",
+   "kind": "explain",
+   "marks": 10,
+   "stem": {
+    "en": "You read some old code and look for places that need refactoring. Explain FIVE “bad smells”, and say how to repair each one. (10 marks)",
+    "zh": "你在看一段旧代码，找需要重构的地方。解释 5 种“坏味道”，并写出每一种怎么改。（10 分）"
+   },
+   "how": "5 种：**重复**的、**太长**的、**switch** 太多的、老是一起出现的**数据**、为**以后**写的。",
+   "points": [
+    {
+     "term": "Duplicate code",
+     "name": "重复代码",
+     "en": "**Duplicate code**: the same code is in several places. Put it in one method.",
+     "zh": "同样的代码在好几处。合成一个方法。",
+     "keys": [
+      "duplicat*",
+      "same code"
+     ]
+    },
+    {
+     "term": "Long methods",
+     "name": "方法太长",
+     "en": "**Long methods**: split them into shorter methods.",
+     "zh": "拆成几个短的方法。",
+     "keys": [
+      "long method",
+      "shorter method"
+     ]
+    },
+    {
+     "term": "Switch (case) statements",
+     "name": "switch 语句",
+     "en": "**Switch statements** are scattered in the program. Use **polymorphism** instead.",
+     "zh": "switch 语句散在各处。改用多态。",
+     "keys": [
+      "switch",
+      "polymorphism",
+      "case statement"
+     ]
+    },
+    {
+     "term": "Data clumping",
+     "name": "数据扎堆",
+     "en": "**Data clumping**: the same group of data appears many times. Put it in one object.",
+     "zh": "同一组数据老是一起出现。包成一个对象。",
+     "keys": [
+      "clump*",
+      "group of data"
+     ]
+    },
+    {
+     "term": "Speculative generality",
+     "name": "想太多的通用",
+     "en": "**Speculative generality**: code is written in case it is needed later. Remove it.",
+     "zh": "为以后可能要用而写的代码。删掉。",
+     "keys": [
+      "speculative",
+      "generality",
+      "in case",
+      "needed later"
+     ]
+    }
+   ],
+   "trap": "**Duplicate code** 是**代码**重复，**data clumping** 是**一组数据**老是一起出现。",
+   "pages": "60–64",
+   "topic": "代码的 5 种坏味道"
+  },
+  {
+   "id": "e32",
+   "title": "6 类风险，各举一个例子",
+   "ch": "ch10-1",
+   "note": "n10",
+   "kind": "explain",
+   "marks": 12,
+   "stem": {
+    "en": "You are the leader of a project to build an airline app. Explain SIX types of risk, and give one example for each type. (12 marks)",
+    "zh": "你带一个做航空公司 App 的项目。解释 6 类风险，每类举一个例子。（12 分）"
+   },
+   "how": "6 类：**估**少了、**公司**有事、**人**不够、**需求**变了、系统里的**技术**、手上的**工具**。",
+   "points": [
+    {
+     "term": "Estimation",
+     "name": "估计",
+     "en": "**Estimation**: the development time is underestimated.",
+     "zh": "开发时间估少了。",
+     "keys": [
+      "estimation",
+      "estimat*",
+      "underestimat*"
+     ]
+    },
+    {
+     "term": "Organizational",
+     "name": "组织",
+     "en": "**Organizational**: the company has financial problems.",
+     "zh": "公司没钱了。",
+     "keys": [
+      "organizational",
+      "organisational",
+      "financial",
+      "restructur*"
+     ]
+    },
+    {
+     "term": "People",
+     "name": "人",
+     "en": "**People**: key staff are ill, or skilled people cannot be found.",
+     "zh": "关键的人病了，或者招不到会的人。",
+     "keys": [
+      "people",
+      "staff",
+      "recruit*"
+     ]
+    },
+    {
+     "term": "Requirements",
+     "name": "需求",
+     "en": "**Requirements**: the requirements change, and this causes major rework.",
+     "zh": "需求改了，要大返工。",
+     "keys": [
+      "requirement"
+     ]
+    },
+    {
+     "term": "Technology",
+     "name": "技术",
+     "en": "**Technology**: the database is too slow for the system.",
+     "zh": "数据库太慢，系统用不了。",
+     "keys": [
+      "technolog*",
+      "database"
+     ]
+    },
+    {
+     "term": "Tools",
+     "name": "工具",
+     "en": "**Tools**: the software tools do not work together.",
+     "zh": "开发工具互相配不上。",
+     "keys": [
+      "tool"
+     ]
+    }
+   ],
+   "trap": "**Technology** 是系统**里面用的**东西，**tools** 是开发的人**手上用的**东西。",
+   "pages": "17",
+   "topic": "看类型：6 类风险"
+  },
+  {
+   "id": "e35",
+   "title": "新经理：管人要做到的 4 点",
+   "ch": "ch10-2",
+   "note": "n02",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "A new manager asks you how to manage people well. Explain FOUR important factors. (8 marks)",
+    "zh": "一位新经理问你怎么管好人。解释 4 个重要的因素。（8 分）"
+   },
+   "how": "4 个词：对大家**一样**、**看重**每个人会的、让大家**参与**、说**实话**。",
+   "points": [
+    {
+     "term": "Consistency",
+     "name": "一致",
+     "en": "**Consistency**: treat everyone in a similar way, with no favourites.",
+     "zh": "对每个人差不多一样，不偏心。",
+     "keys": [
+      "consisten*",
+      "favourite",
+      "favorite"
+     ]
+    },
+    {
+     "term": "Respect",
+     "name": "尊重",
+     "en": "**Respect**: people have different skills, and everyone can contribute.",
+     "zh": "大家会的不一样，每个人都能出力。",
+     "keys": [
+      "respect*",
+      "different skill"
+     ]
+    },
+    {
+     "term": "Inclusion",
+     "name": "包容",
+     "en": "**Inclusion**: involve everyone and consider their views.",
+     "zh": "让所有人参与，考虑大家的意见。",
+     "keys": [
+      "inclusi*",
+      "involv*"
+     ]
+    },
+    {
+     "term": "Honesty",
+     "name": "诚实",
+     "en": "**Honesty**: tell people both the good news and the bad news.",
+     "zh": "好消息、坏消息都照实说。",
+     "keys": [
+      "honest*"
+     ]
+    }
+   ],
+   "trap": "**Respect** 说的是“每个人会的不一样”，**inclusion** 说的是“听大家的意见”。最容易写混。",
+   "pages": "35–36",
+   "topic": "管人要做到的 4 点"
   },
   {
    "id": "e06",
@@ -319,143 +1793,1170 @@
    "step": 4
   },
   {
-   "id": "e07",
-   "title": "软件演化过程",
-   "ch": "ch09-1",
-   "note": "n08",
+   "id": "e36",
+   "title": "需求层次：从下到上 5 层",
+   "ch": "ch10-2",
+   "note": "n05",
    "kind": "steps",
    "marks": 10,
    "stem": {
-    "en": "A shopping app has been released, and people keep asking the team to change it. Describe the software evolution process. Write its FIVE steps in the right order and say what happens in each step. (10 marks)",
-    "zh": "一个购物 App 已经发布了，大家一直要求团队改它。描述软件演化过程。按正确的顺序写出 5 步，并写出每一步做什么。（10 分）"
+    "en": "Write the FIVE levels of the human needs hierarchy, from the lowest to the highest. For each level, say how a manager can help at work. (10 marks)",
+    "zh": "从最低到最高，写出人的需求层次的 5 层。每一层写出经理在工作里能怎么帮。（10 分）"
    },
-   "how": "有人**要求改** → 先算**影响** → 排进**哪一版** → **动手改** → **发出去**。每一步写名字，再写一句做什么。",
+   "how": "从下往上：**身体**舒服 → 工作**稳** → 有**朋友** → 有人**夸** → **成长**。",
    "points": [
     {
-     "term": "Change requests",
-     "name": "改动请求",
-     "en": "**Change requests**: users or developers say what they want to change.",
-     "zh": "用户或开发者提出想改什么。",
+     "term": "Physiological needs",
+     "name": "生理",
+     "en": "**Physiological** needs: give people a comfortable workspace and enough rest.",
+     "zh": "工位舒服、休息够。",
      "keys": [
-      "change request",
-      "request*"
+      "physiological",
+      "physical need"
      ]
     },
     {
-     "term": "Impact analysis",
-     "name": "影响分析",
-     "en": "**Impact analysis**: find which modules are affected, how much effort is needed, and if the change is feasible.",
-     "zh": "找出影响哪些模块、要花多少力气、做不做得到。",
+     "term": "Safety needs",
+     "name": "安全",
+     "en": "**Safety** needs: give people job security.",
+     "zh": "工作稳定。",
      "keys": [
-      "impact analysis",
-      "impact",
-      "affected"
+      "safety",
+      "job security"
      ]
     },
+    {
+     "term": "Social needs",
+     "name": "社交",
+     "en": "**Social** needs: build a friendly team culture.",
+     "zh": "团队气氛友好。",
+     "keys": [
+      "social"
+     ]
+    },
+    {
+     "term": "Esteem needs",
+     "name": "尊重",
+     "en": "**Esteem** needs: praise people for their achievements.",
+     "zh": "做得好就夸。",
+     "keys": [
+      "esteem",
+      "praise*"
+     ]
+    },
+    {
+     "term": "Self-realization needs",
+     "name": "自我实现",
+     "en": "**Self-realization** needs: give people training and career development.",
+     "zh": "给培训，让人有发展。",
+     "keys": [
+      "self-realization",
+      "self-realisation",
+      "self-actualization",
+      "career"
+     ]
+    }
+   ],
+   "trap": "**Safety** 在公司里说的是“工作稳不稳”，不是“会不会受伤”。",
+   "pages": "39",
+   "topic": "需求层次：5 层"
+  },
+  {
+   "id": "e31",
+   "title": "项目算不算成功：4 条标准",
+   "ch": "ch10-1",
+   "note": "n02",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "Your project has just ended. Explain FOUR criteria that show if it was a success. (8 marks)",
+    "zh": "你的项目刚结束。解释 4 条标准，看它算不算成功。（8 分）"
+   },
+   "how": "**时间**、**钱**、**客户**，还有一条最容易忘：做事的**人**。",
+   "points": [
+    {
+     "term": "Time",
+     "name": "按时",
+     "en": "**Time**: the customer gets the software at the **agreed time**.",
+     "zh": "客户在约好的时间拿到软件。",
+     "keys": [
+      "agreed time",
+      "on time",
+      "time"
+     ]
+    },
+    {
+     "term": "Costs",
+     "name": "不超预算",
+     "en": "**Costs**: the total cost stays **within budget**.",
+     "zh": "总花费不超预算。",
+     "keys": [
+      "budget",
+      "cost"
+     ]
+    },
+    {
+     "term": "Customer's expectations",
+     "name": "客户的期望",
+     "en": "**Expectations**: the software meets what the customer expected.",
+     "zh": "软件符合客户的期望。",
+     "keys": [
+      "expect*",
+      "satisf*"
+     ]
+    },
+    {
+     "term": "Team",
+     "name": "团队",
+     "en": "**Team**: the development team is **coherent** and works well.",
+     "zh": "开发团队团结，运作得好。",
+     "keys": [
+      "team"
+     ]
+    }
+   ],
+   "trap": "第 4 条最容易忘：**团队**合得来也是一条。",
+   "pages": "6",
+   "topic": "项目成功的 4 条标准"
+  },
+  {
+   "id": "e33",
+   "title": "对付风险的 3 种对策",
+   "ch": "ch10-1",
+   "note": "n13",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A key programmer may leave in the middle of a project. Explain THREE strategies to manage this risk, and give one example for each. (6 marks)",
+    "zh": "项目做到一半，一个关键的程序员可能会走。解释管理这个风险的 3 种对策，每种举一个例子。（6 分）"
+   },
+   "how": "3 种：让它**别发生**，发生了**少受伤**，**真发生了**照着做。",
+   "points": [
+    {
+     "term": "Avoidance strategies",
+     "name": "规避策略",
+     "en": "**Avoidance** reduces the **probability** of the risk. For example, give the programmer interesting work.",
+     "zh": "降低它发生的可能。比如给他有意思的工作。",
+     "keys": [
+      "avoidance",
+      "avoid*",
+      "probability"
+     ]
+    },
+    {
+     "term": "Minimization strategies",
+     "name": "最小化策略",
+     "en": "**Minimization** reduces the **impact** of the risk. For example, two people know the same code.",
+     "zh": "减轻它的影响。比如让两个人都懂同一段代码。",
+     "keys": [
+      "minimization",
+      "minimisation",
+      "minimiz*",
+      "minimis*",
+      "impact"
+     ]
+    },
+    {
+     "term": "Contingency plans",
+     "name": "应急计划",
+     "en": "A **contingency plan** says what to do **if the risk happens**. For example, hire a new programmer quickly.",
+     "zh": "写明真的发生了怎么办。比如赶快请一个新的。",
+     "keys": [
+      "contingency",
+      "if it happens",
+      "if the risk happens"
+     ]
+    }
+   ],
+   "trap": "降 **probability** 是 avoidance，降 **impact** 是 minimization，写着 **if it happens** 是 contingency。",
+   "pages": "21",
+   "topic": "第 3 步：3 种对策"
+  },
+  {
+   "id": "e34",
+   "title": "风险伤到谁：3 种",
+   "ch": "ch10-1",
+   "note": "n07",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "Risks can be grouped by what they affect. Explain THREE kinds of risk in this way, and give one example for each. (6 marks)",
+    "zh": "可以按“伤到什么”来给风险分类。解释这样分出来的 3 种风险，每种举一个例子。（6 分）"
+   },
+   "how": "看最后伤到谁：**进度和人手**、**软件本身**、**公司**。",
+   "points": [
+    {
+     "term": "Project risks",
+     "name": "项目风险",
+     "en": "**Project risks** affect the **schedule or resources**. Example: an experienced designer leaves.",
+     "zh": "影响进度或资源。例子：有经验的设计师走了。",
+     "keys": [
+      "project risk",
+      "schedule",
+      "resource"
+     ]
+    },
+    {
+     "term": "Product risks",
+     "name": "产品风险",
+     "en": "**Product risks** affect the **quality or performance** of the software. Example: a component is too slow.",
+     "zh": "影响软件的质量或性能。例子：一个部件太慢。",
+     "keys": [
+      "product risk",
+      "quality",
+      "performance"
+     ]
+    },
+    {
+     "term": "Business risks",
+     "name": "业务风险",
+     "en": "**Business risks** affect the **organisation** that makes or buys the software. Example: a competitor is faster.",
+     "zh": "影响开发或买软件的公司。例子：对手更快。",
+     "keys": [
+      "business risk",
+      "organisation",
+      "organization",
+      "competitor"
+     ]
+    }
+   ],
+   "trap": "别看“是什么坏了”，看**最后伤到谁**。",
+   "pages": "14",
+   "topic": "看影响：项目、产品、业务"
+  },
+  {
+   "id": "e37",
+   "title": "三个人都很拼：3 种性格类型",
+   "ch": "ch10-2",
+   "note": "n07",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "Three people in a team all work hard, but for different reasons. Explain THREE personality types, and say what motivates each one. (6 marks)",
+    "zh": "一个团队里 3 个人都很努力，但原因不一样。解释 3 种性格类型，写出每一种的动力是什么。（6 分）"
+   },
+   "how": "为**活**来的，为**人**来的，为**自己**来的。",
+   "points": [
+    {
+     "term": "Task-oriented",
+     "name": "看重任务",
+     "en": "**Task-oriented** people are motivated by the **work itself**.",
+     "zh": "动力是工作本身。",
+     "keys": [
+      "task-oriented",
+      "work itself"
+     ]
+    },
+    {
+     "term": "Interaction-oriented",
+     "name": "看重来往",
+     "en": "**Interaction-oriented** people are motivated by their **co-workers**.",
+     "zh": "动力是同事。",
+     "keys": [
+      "interaction-oriented",
+      "co-worker",
+      "coworker",
+      "colleague"
+     ]
+    },
+    {
+     "term": "Self-oriented",
+     "name": "看重自己",
+     "en": "**Self-oriented** people are motivated by **personal success**.",
+     "zh": "动力是个人成功。",
+     "keys": [
+      "self-oriented",
+      "personal success",
+      "own success"
+     ]
+    }
+   ],
+   "trap": "都很努力，要看**为了什么**：喜欢这个活、喜欢这些人，还是为了升职出名。",
+   "pages": "41–42",
+   "topic": "3 种人，3 种动力"
+  },
+  {
+   "id": "e40",
+   "title": "做详细进度表的 3 步",
+   "ch": "ch11-2",
+   "note": "n04",
+   "kind": "steps",
+   "marks": 6,
+   "stem": {
+    "en": "A project manager has to make a detailed work schedule. Write the THREE steps in the right order. (6 marks)",
+    "zh": "项目经理要做一份详细的进度表。按正确的顺序写出 3 步。（6 分）"
+   },
+   "how": "先**拆**，再**估**，最后**画**。",
+   "points": [
+    {
+     "term": "Develop a WBS",
+     "name": "拆任务",
+     "en": "First, develop a **WBS**. It breaks the work into tasks.",
+     "zh": "先做 WBS，把活拆成任务。",
+     "keys": [
+      "WBS",
+      "work breakdown",
+      "break* the work"
+     ]
+    },
+    {
+     "term": "Estimate effort, identify dependencies",
+     "name": "估时间，找先后",
+     "en": "Then **estimate the effort** for each task and identify the **dependencies**.",
+     "zh": "再估每个任务要多少力气，找出谁先谁后。",
+     "keys": [
+      "estimat*",
+      "dependenc*"
+     ]
+    },
+    {
+     "term": "Create a Gantt chart",
+     "name": "画甘特图",
+     "en": "Finally, create a **Gantt chart**.",
+     "zh": "最后画甘特图。",
+     "keys": [
+      "gantt"
+     ]
+    }
+   ],
+   "trap": "**先拆再估**。还没拆成任务，就没有东西可以估。",
+   "pages": "33",
+   "topic": "详细进度表：3 步"
+  },
+  {
+   "id": "e02",
+   "title": "健身房 App：敏捷规划的 2 个阶段",
+   "ch": "ch11-1",
+   "note": "n08",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "A team is building a gym app with an agile method. Explain the TWO stages of planning in this project. For each stage, say how far ahead the team looks and what it decides. (4 marks)",
+    "zh": "一个团队用敏捷方法做健身房 App。解释这个项目里规划的 2 个阶段。每个阶段写出：往前看多远、决定什么。（4 分）"
+   },
+   "how": "一个阶段看得**远**，看几个月；另一个看得**近**，只看几周。每个阶段写两件事：看多远，决定什么。",
+   "points": [
     {
      "term": "Release planning",
-     "name": "发布计划",
-     "en": "**Release planning**: prioritise the changes and decide which release each one goes into.",
-     "zh": "给改动排先后，决定每个改动放进哪一版。",
+     "name": "发布规划",
+     "en": "**Release planning** looks several months ahead. The team decides which features will be in the next release.",
+     "zh": "往前看几个月，决定下一次发布有哪些功能。",
      "keys": [
       "release planning",
-      "prioriti*",
+      "several months",
+      "months",
       "plan* the release"
      ]
     },
     {
-     "term": "Change implementation",
-     "name": "实现改动",
-     "en": "**Change implementation**: modify the code, update the documentation and test the system.",
-     "zh": "改代码、更新文档、测试系统。",
+     "term": "Iteration planning",
+     "name": "迭代规划",
+     "en": "**Iteration planning** has a shorter view. The team only plans the next increment, which is about 2–4 weeks of work.",
+     "zh": "看得比较近，只计划下一个增量，大约 2–4 周的工作。",
      "keys": [
-      "change implementation",
-      "implement*",
-      "modify the code"
-     ]
-    },
-    {
-     "term": "System release",
-     "name": "发布系统",
-     "en": "**System release**: give the new version to the users.",
-     "zh": "把新版本交给用户。",
-     "keys": [
-      "system release",
-      "release the system",
-      "release the new version",
-      "new version"
+      "iteration planning",
+      "next increment",
+      "2-4 weeks",
+      "weeks",
+      "plan* the iteration"
      ]
     }
    ],
-   "trap": "**Impact analysis** 在动手改之前。先算清影响和花费，再决定做不做。",
-   "pages": "10",
-   "topic": "软件演化过程"
+   "trap": "看时间就分得出：**months** 是 release planning，**weeks** 是 iteration planning。",
+   "pages": "11",
+   "topic": "敏捷分两步规划"
   },
   {
-   "id": "e08",
-   "title": "软件测试过程",
-   "ch": "ch08-1",
-   "note": "n14",
-   "kind": "steps",
-   "marks": 8,
+   "id": "e38",
+   "title": "银行项目先全部计划好：2 个好处，3 个坏处",
+   "ch": "ch11-1",
+   "note": "n06",
+   "kind": "explain",
+   "marks": 10,
    "stem": {
-    "en": "Describe the software testing process. Write its FOUR steps in the right order. For each step, say what it produces. (8 marks)",
-    "zh": "描述软件测试过程。按正确的顺序写出 4 步，每一步写出它产出什么。（8 分）"
+    "en": "A bank plans a whole project in detail before the work starts. Explain TWO advantages and THREE disadvantages of this way of working. (10 marks)",
+    "zh": "一家银行在开工之前，把整个项目都仔细计划好。解释这种做法的 2 个好处和 3 个坏处。（10 分）"
    },
-   "how": "先**设计**，再**准备**，再**运行**，最后**比对**。每一步都会交出一样东西，写在箭头后面，比如 step → output。",
+   "how": "好处：**人手**能提前安排，**问题**能早发现。坏处都和“**变**”有关：计划要改、要返工、后面难改。",
    "points": [
     {
-     "term": "Design test cases",
-     "name": "设计测试用例",
-     "en": "**Design test cases**. The output is the test cases.",
-     "zh": "设计测试用例，产出是测试用例。",
+     "term": "Pro: organizational issues",
+     "name": "好处：公司的事早安排",
+     "en": "**Pro**: organizational issues, such as the availability of staff, are considered early.",
+     "zh": "公司的事能提前考虑，比如有没有人手。",
      "keys": [
-      "design test case",
-      "design the test case",
-      "design*"
+      "organizational issue",
+      "organisational issue",
+      "availab*",
+      "staff"
      ]
     },
     {
-     "term": "Prepare test data",
-     "name": "准备测试数据",
-     "en": "**Prepare test data**. The output is the test data.",
-     "zh": "准备测试数据，产出是测试数据。",
+     "term": "Pro: early discovery",
+     "name": "好处：问题早发现",
+     "en": "**Pro**: problems and **dependencies** are discovered early.",
+     "zh": "问题和依赖很早就能发现。",
      "keys": [
-      "prepare test data",
-      "prepare the test data",
-      "prepar*"
+      "discover*",
+      "dependenc*",
+      "find problem*"
      ]
     },
     {
-     "term": "Run program with test data",
-     "name": "用数据运行程序",
-     "en": "**Run the program** with the test data. The output is the test results.",
-     "zh": "用测试数据运行程序，产出是测试结果。",
+     "term": "Con: revision",
+     "name": "坏处：计划常要改",
+     "en": "**Con**: the plan needs **revision** when requirements or the environment change.",
+     "zh": "需求或环境一变，计划就要改。",
      "keys": [
-      "run the program",
-      "run program",
-      "run*",
-      "execut*",
-      "test result"
+      "revis*",
+      "requirement",
+      "environment"
      ]
     },
     {
-     "term": "Compare results to test cases",
-     "name": "拿结果和用例比对",
-     "en": "**Compare the results** to the test cases. The output is the test reports.",
-     "zh": "拿结果和测试用例比对，产出是测试报告。",
+     "term": "Con: rework",
+     "name": "坏处：要返工",
+     "en": "**Con**: **rework** is needed when the assumptions are wrong.",
+     "zh": "当初的假设错了，就要返工。",
      "keys": [
-      "compare the results",
-      "compare results",
-      "compar*",
-      "test report"
+      "rework",
+      "assumption"
+     ]
+    },
+    {
+     "term": "Con: less flexible",
+     "name": "坏处：不灵活",
+     "en": "**Con**: it is **less flexible** when changes come late.",
+     "zh": "后面才来的改动，很难处理。",
+     "keys": [
+      "flexib*",
+      "late change"
      ]
     }
    ],
-   "trap": "**Test cases** 用两次：第 2 步用它准备数据，最后一步再拿它来比对。",
-   "pages": "28",
-   "topic": "软件测试过程",
-   "step": 4
+   "trap": "“开工前就发现问题”是**计划驱动**的好处，不是敏捷的。",
+   "pages": "9",
+   "topic": "计划驱动：好处和坏处"
+  },
+  {
+   "id": "e43",
+   "title": "照旧项目估，还是估错：3 个原因",
+   "ch": "ch11-2",
+   "note": "n17",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A manager uses old projects to estimate a new one, but the result is far from the real cost. Explain THREE reasons for this problem. (6 marks)",
+    "zh": "一位经理照以前的项目来估新项目，结果和真正的花费差很远。解释 3 个原因。（6 分）"
+   },
+   "how": "经验是**旧的**，项目是**新的**：两个项目**不像**，**技术**没用过，所以估不**准**。",
+   "points": [
+    {
+     "term": "Little in common",
+     "name": "和以前不像",
+     "en": "The new project may have **little in common** with the old ones.",
+     "zh": "新项目和以前的可能没多少共同点。",
+     "keys": [
+      "little in common",
+      "in common",
+      "not similar"
+     ]
+    },
+    {
+     "term": "Unfamiliar techniques",
+     "name": "技术不熟",
+     "en": "Software changes quickly, so the team may use **unfamiliar techniques**.",
+     "zh": "软件变得快，团队可能用没用过的技术。",
+     "keys": [
+      "unfamiliar",
+      "new technique",
+      "new technolog*",
+      "changes quickly"
+     ]
+    },
+    {
+     "term": "Hard to be accurate",
+     "name": "很难估准",
+     "en": "Without the right experience, it is hard to be **accurate**.",
+     "zh": "没有对得上的经验，很难估准。",
+     "keys": [
+      "accura*",
+      "right experience"
+     ]
+    }
+   ],
+   "trap": "问题**不是**“经理经验太少”。经验再多，碰上新技术、新项目一样估不准。",
+   "pages": "49",
+   "topic": "凭经验估：为什么不够好"
+  },
+  {
+   "id": "e39",
+   "title": "做不做得成：4 种可行性",
+   "ch": "ch11-1",
+   "note": "n18",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "Before a company approves a project, it checks if the project is possible. Explain FOUR kinds of feasibility, and write one question for each. (8 marks)",
+    "zh": "公司批准一个项目之前，要看做不做得成。解释 4 种可行性，每种写一个要问的问题。（8 分）"
+   },
+   "how": "4 样：合不合**公司**、**技术**会不会、**人和东西**够不够、**时间**够不够。",
+   "points": [
+    {
+     "term": "Organizational",
+     "name": "组织",
+     "en": "**Organizational** feasibility: does the system fit the culture of the company?",
+     "zh": "系统合不合公司的文化？",
+     "keys": [
+      "organizational",
+      "organisational",
+      "culture"
+     ]
+    },
+    {
+     "term": "Technological",
+     "name": "技术",
+     "en": "**Technological** feasibility: can the team build it with this technology?",
+     "zh": "用这种技术，团队做得出来吗？",
+     "keys": [
+      "technolog*",
+      "technical"
+     ]
+    },
+    {
+     "term": "Resource",
+     "name": "资源",
+     "en": "**Resource** feasibility: are the resources and the skilled people available?",
+     "zh": "资源和会的人都有吗？",
+     "keys": [
+      "resource",
+      "skilled people"
+     ]
+    },
+    {
+     "term": "Schedule",
+     "name": "进度",
+     "en": "**Schedule** feasibility: can it be finished in the available time?",
+     "zh": "时间够不够做完？",
+     "keys": [
+      "schedule",
+      "deadline",
+      "time"
+     ]
+    }
+   ],
+   "trap": "缺**人**是 resource；人有，但**新技术不会**，是 technological。",
+   "pages": "25",
+   "topic": "做不做得成：看 4 样"
+  },
+  {
+   "id": "e41",
+   "title": "WBS 和甘特图：4 点不同",
+   "ch": "ch11-2",
+   "note": "n09",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "A new team member mixes up the WBS and the Gantt chart. Explain FOUR differences between them. (8 marks)",
+    "zh": "一个新组员分不清 WBS 和甘特图。解释它们的 4 点不同。（8 分）"
+   },
+   "how": "比 4 样：说明**什么**、**长什么样**、有没有**日期**、看不看得出**先后**。",
+   "points": [
+    {
+     "term": "What it shows",
+     "name": "说明什么",
+     "en": "A WBS shows **what the project delivers**. A Gantt chart shows **when tasks happen**.",
+     "zh": "WBS 说交出什么，甘特图说什么时候做。",
+     "keys": [
+      "deliver*",
+      "when task*",
+      "when the task*"
+     ]
+    },
+    {
+     "term": "Shape",
+     "name": "长什么样",
+     "en": "A WBS is **hierarchical**, like a tree. A Gantt chart has **horizontal bars**.",
+     "zh": "WBS 分层，像树。甘特图是横条。",
+     "keys": [
+      "hierarch*",
+      "tree",
+      "horizontal",
+      "bar"
+     ]
+    },
+    {
+     "term": "Dates",
+     "name": "有没有日期",
+     "en": "A WBS has **no dates**. A Gantt chart shows dates and durations.",
+     "zh": "WBS 没有日期。甘特图有日期和长短。",
+     "keys": [
+      "date",
+      "duration"
+     ]
+    },
+    {
+     "term": "Dependencies",
+     "name": "看不看得出先后",
+     "en": "A WBS does not show **dependencies**. A Gantt chart shows them, and also the critical path.",
+     "zh": "WBS 看不出先后。甘特图看得出，还有关键路径。",
+     "keys": [
+      "dependenc*",
+      "critical path"
+     ]
+    }
+   ],
+   "trap": "看到 **date、duration、critical path** 是甘特图，看到 **scope、tree、deliverable** 是 WBS。",
+   "pages": "39",
+   "topic": "WBS 和甘特图，差在哪"
+  },
+  {
+   "id": "e42",
+   "title": "估算花费的 2 种办法",
+   "ch": "ch11-2",
+   "note": "n14",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "A manager must tell a customer how much a new project will cost. Explain TWO techniques for making this estimate. (4 marks)",
+    "zh": "经理要告诉客户新项目要花多少钱。解释 2 种估算的办法。（4 分）"
+   },
+   "how": "一种靠**人的经验**，一种靠**公式**。",
+   "points": [
+    {
+     "term": "Experience-based techniques",
+     "name": "凭经验估",
+     "en": "**Experience-based techniques**: the manager makes a judgment from **past projects**.",
+     "zh": "经理看以前的项目，做判断。",
+     "keys": [
+      "experience-based",
+      "experience",
+      "past project",
+      "previous project",
+      "judgment",
+      "judgement"
+     ]
+    },
+    {
+     "term": "Algorithmic cost modeling",
+     "name": "用公式算",
+     "en": "**Algorithmic cost modeling**: a **formula** computes the effort from numbers such as the size of the product.",
+     "zh": "用公式算，填进去产品大小这些数。",
+     "keys": [
+      "algorithmic",
+      "formula"
+     ]
+    }
+   ],
+   "trap": "两种都是**估**的。公式里填的数也是估出来的，所以不等于准确。",
+   "pages": "45–46",
+   "topic": "估算：两种办法"
+  },
+  {
+   "id": "e47",
+   "title": "三种质量：看代码、看运行、看用户",
+   "ch": "ch12-2",
+   "note": "n01",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "ISO/IEC 9126 looks at software quality in THREE ways. Explain each one. (6 marks)",
+    "zh": "ISO/IEC 9126 从 3 个角度看软件质量。解释每一个。（6 分）"
+   },
+   "how": "3 个角度：**不运行**，只看代码；**运行**起来看表现；**用户**拿去做事。",
+   "points": [
+    {
+     "term": "Internal quality",
+     "name": "内部质量",
+     "en": "**Internal quality** is about the **static properties** of the code.",
+     "zh": "看代码本身的静态特性。",
+     "keys": [
+      "internal",
+      "static propert*"
+     ]
+    },
+    {
+     "term": "External quality",
+     "name": "外部质量",
+     "en": "**External quality** is about the behaviour of the software when it is **executed**.",
+     "zh": "看软件运行时的表现。",
+     "keys": [
+      "external",
+      "executed",
+      "running"
+     ]
+    },
+    {
+     "term": "Quality in use",
+     "name": "使用质量",
+     "en": "**Quality in use** shows how well the software **meets the needs** of its users.",
+     "zh": "看软件多能满足用户的需要。",
+     "keys": [
+      "quality in use",
+      "in use",
+      "need* of"
+     ]
+    }
+   ],
+   "trap": "没运行是 **internal**，运行了是 **external**，用户拿去做事是 **quality in use**。",
+   "pages": "30",
+   "topic": "三种质量"
+  },
+  {
+   "id": "e48",
+   "title": "ISO 9126 的 6 个质量特征",
+   "ch": "ch12-2",
+   "note": "n03",
+   "kind": "explain",
+   "marks": 12,
+   "stem": {
+    "en": "You must judge the quality of a map app. Explain the SIX quality characteristics in ISO/IEC 9126. (12 marks)",
+    "zh": "你要评一个地图 App 的质量。解释 ISO/IEC 9126 里的 6 个质量特征。（12 分）"
+   },
+   "how": "6 个：**功能**有没有、**稳不稳**、**好不好用**、**省不省**、**好不好改**、**能不能搬**。",
+   "points": [
+    {
+     "term": "Functionality",
+     "name": "功能性",
+     "en": "**Functionality**: the needed functions exist.",
+     "zh": "该有的功能都有。",
+     "keys": [
+      "functionality",
+      "function"
+     ]
+    },
+    {
+     "term": "Reliability",
+     "name": "可靠性",
+     "en": "**Reliability**: the app keeps its level of performance for a period of time.",
+     "zh": "一段时间里表现一直稳。",
+     "keys": [
+      "reliab*"
+     ]
+    },
+    {
+     "term": "Usability",
+     "name": "可用性",
+     "en": "**Usability**: how much effort people need to use it.",
+     "zh": "用起来要花多少力气。",
+     "keys": [
+      "usability"
+     ]
+    },
+    {
+     "term": "Efficiency",
+     "name": "效率",
+     "en": "**Efficiency**: its performance compared with the equipment it uses.",
+     "zh": "表现和用掉的设备比。",
+     "keys": [
+      "efficien*"
+     ]
+    },
+    {
+     "term": "Maintainability",
+     "name": "可维护性",
+     "en": "**Maintainability**: how much effort is needed to change it.",
+     "zh": "改起来要花多少力气。",
+     "keys": [
+      "maintainab*"
+     ]
+    },
+    {
+     "term": "Portability",
+     "name": "可移植性",
+     "en": "**Portability**: it can be moved to another environment.",
+     "zh": "能搬到别的环境。",
+     "keys": [
+      "portab*"
+     ]
+    }
+   ],
+   "trap": "**usability** 和 **maintainability** 都说“花力气”：一个是**用**的力气，一个是**改**的力气。",
+   "pages": "30, 32–37",
+   "topic": "外部和内部质量：6 个特征"
+  },
+  {
+   "id": "e45",
+   "title": "用过程保证质量：一张流程图",
+   "ch": "ch12-1",
+   "note": "n11",
+   "kind": "steps",
+   "marks": 10,
+   "stem": {
+    "en": "Describe process-based quality. Write the first THREE steps in the right order. Then say what the team does when the quality is not good, and when it is good. (10 marks)",
+    "zh": "描述“用过程保证质量”。按正确的顺序写出前 3 步，再写出质量不好时怎么做、质量好时怎么做。（10 分）"
+   },
+   "how": "定**过程** → 做**产品** → **评**质量。不好就**改过程**，好了就把过程**定成标准**。",
+   "points": [
+    {
+     "term": "Define process",
+     "name": "定过程",
+     "en": "First, **define the process**.",
+     "zh": "先定过程。",
+     "keys": [
+      "define*",
+      "defining"
+     ]
+    },
+    {
+     "term": "Develop product",
+     "name": "做产品",
+     "en": "Then **develop the product**.",
+     "zh": "再做产品。",
+     "keys": [
+      "develop the product",
+      "develop product",
+      "develop* a product"
+     ]
+    },
+    {
+     "term": "Assess product quality",
+     "name": "评产品质量",
+     "en": "**Assess** the product quality.",
+     "zh": "评产品的质量。",
+     "keys": [
+      "assess*",
+      "evaluat*"
+     ]
+    },
+    {
+     "term": "Not OK: improve process",
+     "name": "不行：改进过程",
+     "en": "If the quality is not OK, **improve the process** and try again.",
+     "zh": "质量不行，就改进过程，再来一次。",
+     "keys": [
+      "improv*"
+     ]
+    },
+    {
+     "term": "OK: standardize process",
+     "name": "行：定成标准",
+     "en": "If the quality is OK, **standardize the process**.",
+     "zh": "质量行，就把过程定成标准。",
+     "keys": [
+      "standardi*"
+     ]
+    }
+   ],
+   "trap": "不行的时候，改的是**过程**，不是直接改产品。改完回到**做产品**，不是回到定过程。",
+   "pages": "14",
+   "topic": "用过程保证质量：一张流程图"
+  },
+  {
+   "id": "e49",
+   "title": "难学又慢的售票机",
+   "ch": "ch12-2",
+   "note": "n05",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "A ticket machine is hard to learn, and it takes a minute to answer. Name the TWO quality characteristics that are poor. List what each one includes. (4 marks)",
+    "zh": "一台售票机很难学会，而且要等一分钟才有反应。写出是哪 2 个质量特征不好，并列出每个特征包括什么。（4 分）"
+   },
+   "how": "“难学”是人用起来的事，“等很久”是时间的事。每个特征下面再列几样。",
+   "points": [
+    {
+     "term": "Usability",
+     "name": "可用性",
+     "en": "The machine has poor **usability**. This includes understandability, learnability, operability and attractiveness.",
+     "zh": "可用性不好。它包括看得懂、好学、好操作、好看。",
+     "keys": [
+      "usability",
+      "learnability",
+      "understandability",
+      "operability"
+     ]
+    },
+    {
+     "term": "Efficiency",
+     "name": "效率",
+     "en": "The machine has poor **efficiency**. This includes time behavior and resource utilization.",
+     "zh": "效率不好。它包括反应时间和用掉多少资源。",
+     "keys": [
+      "efficien*",
+      "time behavior",
+      "time behaviour",
+      "resource utilization",
+      "resource utilisation"
+     ]
+    }
+   ],
+   "trap": "两边都还有一样 **compliance**（守不守规定）。题目要你列全的时候别漏。",
+   "pages": "34–35",
+   "topic": "细分：可用性、效率"
+  },
+  {
+   "id": "e50",
+   "title": "公司为什么不爱做度量：5 个问题",
+   "ch": "ch12-2",
+   "note": "n14",
+   "kind": "explain",
+   "marks": 10,
+   "stem": {
+    "en": "Many software companies do not measure their work in a systematic way. Explain FIVE problems that cause this. (10 marks)",
+    "zh": "很多软件公司没有系统地度量自己的工作。解释造成这个情况的 5 个问题。（10 分）"
+   },
+   "how": "5 个：赚不赚得回**算不出**、没有**标准**、**过程**本来就乱、只会量**代码**、又**多一份工作**。",
+   "points": [
+    {
+     "term": "Return on investment",
+     "name": "回报算不出来",
+     "en": "The **return on investment** cannot be calculated.",
+     "zh": "投进去能赚回多少，算不出来。",
+     "keys": [
+      "return on investment",
+      "ROI"
+     ]
+    },
+    {
+     "term": "No standards",
+     "name": "没有标准",
+     "en": "There are **no standards** for metrics and analysis.",
+     "zh": "指标和分析都没有标准。",
+     "keys": [
+      "standard"
+     ]
+    },
+    {
+     "term": "Poorly defined processes",
+     "name": "过程没定好",
+     "en": "The software processes are **poorly defined**.",
+     "zh": "软件过程没有定好。",
+     "keys": [
+      "poorly",
+      "not well defined",
+      "badly defined"
+     ]
+    },
+    {
+     "term": "Code-based metrics",
+     "name": "只看代码",
+     "en": "Most metrics are about **code**, but much software now is configured from **COTS** or ERP.",
+     "zh": "多数指标只看代码，可是现在很多软件是用现成的配置出来的。",
+     "keys": [
+      "code",
+      "COTS",
+      "ERP",
+      "configur*"
+     ]
+    },
+    {
+     "term": "Overhead",
+     "name": "多一份工作",
+     "en": "Measurement **adds overhead** to the work.",
+     "zh": "度量又多一份工作。",
+     "keys": [
+      "overhead",
+      "extra work",
+      "more work"
+     ]
+    }
+   ],
+   "trap": "第 1 点说的是回报**算不出来**，不是“一定没有回报”。",
+   "pages": "45",
+   "topic": "公司里做度量，有什么问题"
+  },
+  {
+   "id": "e05",
+   "title": "酒店 App：SQA 的 2 类任务",
+   "ch": "ch12-1",
+   "note": "n17",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "A team wants its hotel app to meet the quality requirements. Explain the TWO groups of SQA tasks. Give one example for each. (4 marks)",
+    "zh": "一个团队想让自己的酒店 App 达到质量要求。解释 SQA 的 2 类任务，每类举一个例子。（4 分）"
+   },
+   "how": "一类是**查**：东西做出来了，看合不合要求。一类是**防**：开发的时候就保证做得到。",
+   "points": [
+    {
+     "term": "Analytical tasks",
+     "name": "分析类：查",
+     "en": "**Analytical tasks** evaluate and verify the product, to see if it conforms to the requirements. For example, the team tests the app.",
+     "zh": "评估、验证产品，看它合不合要求。比如测试这个 App。",
+     "keys": [
+      "analytical",
+      "evaluat*",
+      "verif*",
+      "conform*"
+     ]
+    },
+    {
+     "term": "Constructive tasks",
+     "name": "建设类：防",
+     "en": "**Constructive tasks** use technical and organizational means during development. For example, the team is trained before it starts.",
+     "zh": "开发的时候用技术和组织上的办法。比如开工前先培训组员。",
+     "keys": [
+      "constructive",
+      "organizational means",
+      "organisational means",
+      "during development"
+     ]
+    }
+   ],
+   "trap": "看时间：已经有东西可以查，是 **analytical**；一边做一边保证，是 **constructive**。",
+   "pages": "20",
+   "topic": "SQA 的两类任务"
+  },
+  {
+   "id": "e44",
+   "title": "质量管理的 4 类活动",
+   "ch": "ch12-1",
+   "note": "n13",
+   "kind": "explain",
+   "marks": 8,
+   "stem": {
+    "en": "A game company wants to manage the quality of its software. Explain the FOUR activities of software quality management. (8 marks)",
+    "zh": "一家游戏公司想管好软件的质量。解释软件质量管理的 4 类活动。（8 分）"
+   },
+   "how": "4 个词：**计划**、**保证**、**控制**、**改进**。保证看过程，控制看东西。",
+   "points": [
+    {
+     "term": "Quality planning",
+     "name": "质量计划",
+     "en": "**Quality planning** chooses the standards and sets the quality goals.",
+     "zh": "选标准，定质量目标。",
+     "keys": [
+      "planning",
+      "plan*",
+      "quality goal"
+     ]
+    },
+    {
+     "term": "Quality assurance",
+     "name": "质量保证",
+     "en": "**Quality assurance** checks if the **processes** are adequate.",
+     "zh": "看过程合不合适。",
+     "keys": [
+      "assurance",
+      "SQA",
+      "adequate"
+     ]
+    },
+    {
+     "term": "Quality control",
+     "name": "质量控制",
+     "en": "**Quality control** examines **specific artifacts**, such as documents and programs.",
+     "zh": "查具体的东西，比如文档和程序。",
+     "keys": [
+      "quality control",
+      "SQC",
+      "artifact",
+      "artefact"
+     ]
+    },
+    {
+     "term": "Process improvement",
+     "name": "过程改进",
+     "en": "**Process improvement** makes the process more effective and efficient.",
+     "zh": "让过程更有效、更省力。",
+     "keys": [
+      "improvement",
+      "improv*",
+      "more effective"
+     ]
+    }
+   ],
+   "trap": "**SQA 看过程，SQC 看东西**。检查一份文档合不合标准，是 SQC。",
+   "pages": "16",
+   "topic": "质量管理的 4 类活动"
+  },
+  {
+   "id": "e46",
+   "title": "产品标准和过程标准",
+   "ch": "ch12-1",
+   "note": "n21",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "Explain the difference between product standards and process standards. Give one example of each. (4 marks)",
+    "zh": "解释产品标准和过程标准的不同。每种举一个例子。（4 分）"
+   },
+   "how": "一种管东西**长什么样**，一种管事情**怎么做**。",
+   "points": [
+    {
+     "term": "Product standards",
+     "name": "产品标准",
+     "en": "**Product standards** say **what** the software product should look like. Example: coding standards.",
+     "zh": "说产品该长什么样。例子：编码标准。",
+     "keys": [
+      "look like",
+      "coding standard",
+      "documentation standard",
+      "structure"
+     ]
+    },
+    {
+     "term": "Process standards",
+     "name": "过程标准",
+     "en": "**Process standards** say **how** the software should be developed. Example: the steps of the validation process.",
+     "zh": "说软件该怎么做出来。例子：确认过程的步骤。",
+     "keys": [
+      "should be developed",
+      "be developed",
+      "how to develop",
+      "validation process",
+      "design process"
+     ]
+    }
+   ],
+   "trap": "两边都有“文档”：文档**怎么排**是产品标准，开发时**要写哪几份**是过程标准。",
+   "pages": "25–26",
+   "topic": "产品标准，过程标准"
+  },
+  {
+   "id": "e51",
+   "title": "动态指标和静态指标：3 点不同",
+   "ch": "ch12-2",
+   "note": "n15",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "Explain THREE differences between dynamic metrics and static metrics. (6 marks)",
+    "zh": "解释动态指标和静态指标的 3 点不同。（6 分）"
+   },
+   "how": "比 3 样：从**哪里**量、量**什么**、和质量的关系**近不近**。",
+   "points": [
+    {
+     "term": "How they are collected",
+     "name": "从哪里量",
+     "en": "Dynamic metrics are taken from a program **in execution**. Static metrics are taken from code or documents.",
+     "zh": "动态指标从正在跑的程序上量，静态指标从代码或文档上量。",
+     "keys": [
+      "in execution",
+      "execut*",
+      "running",
+      "document"
+     ]
+    },
+    {
+     "term": "What they show",
+     "name": "量什么",
+     "en": "Dynamic metrics show **efficiency and reliability**. Static metrics show **complexity and maintainability**.",
+     "zh": "动态指标看效率和可靠性，静态指标看复杂度和可维护性。",
+     "keys": [
+      "efficien*",
+      "reliab*",
+      "complex*",
+      "maintainab*",
+      "response time"
+     ]
+    },
+    {
+     "term": "Link to quality",
+     "name": "和质量的关系",
+     "en": "Dynamic metrics are **closely related** to quality. Static metrics have only an **indirect** link to it.",
+     "zh": "动态指标和质量关系很近，静态指标只有间接的关系。",
+     "keys": [
+      "closely",
+      "indirect*",
+      "direct*"
+     ]
+    }
+   ],
+   "trap": "**Response time** 和 **number of failures** 要跑起来才量得到，是 dynamic。",
+   "pages": "46–47",
+   "topic": "动态指标，静态指标"
   }
  ]
 }

@@ -467,6 +467,11 @@ mark { background: var(--hit); color: inherit; padding: .15em .1em; }
 .err code { display: block; margin: .8rem 0 1.2rem; font-size: .9rem; color: var(--ink2); white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ---- 写大题 ---- */
+.essays summary { gap: .9rem; } .essays summary .no { flex: none; color: var(--ink2); font-size: .95rem; } .essays summary b { font-weight: 600; }
+.essays summary::after { content: ""; flex: none; align-self: center; width: .42rem; height: .42rem; margin: -.2rem .3rem 0 auto; border-right: 1.5px solid var(--edge); border-bottom: 1.5px solid var(--edge); transform: rotate(45deg); }
+.essays summary:has(.r)::after { margin-left: 0; } .essays[open] summary::after { margin-top: .2rem; transform: rotate(-135deg); }
+.essays .todo { padding: 0 0 1rem; }
+.essays .todo a { padding: .4rem 0; font-size: 1rem; }
 .essay-in { min-height: 15rem; padding: .9rem 1rem; font-size: 1.1rem; line-height: 1.7; }
 .tips { margin-top: .9rem; }
 .tips > * + * { margin-top: .7rem; }
