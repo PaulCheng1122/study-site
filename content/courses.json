@@ -67,6 +67,12 @@
           "pic": "ch03-1/n08"
         },
         {
+          "name": "第 4 章",
+          "zh": "需求工程",
+          "en": "Requirements engineering",
+          "pic": "ch04-1/n10"
+        },
+        {
           "name": "第 7 章",
           "zh": "设计和实现",
           "en": "Design and implementation",
@@ -150,6 +156,14 @@
           "en": "Scrum and Scaling Agile Methods",
           "zh": "Scrum、冲刺循环、敏捷和维护、10 个因素、大型系统的 6 个因素",
           "source": "Lecture 3，第 31–64 页",
+          "scenes": true
+        },
+        {
+          "id": "ch04-1",
+          "label": "第 4 章 ①",
+          "en": "Requirements: Types, Classification and the RE Process",
+          "zh": "需求的种类、谁来读、功能和非功能、3 类非功能需求、需求工程 4 件事",
+          "source": "Lecture 4，第 1–29 页",
           "scenes": true
         },
         {

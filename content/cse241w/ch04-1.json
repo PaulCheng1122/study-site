@@ -1,0 +1,3811 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "需求工程是做什么的",
+      "en": "requirements engineering",
+      "pages": "1–3",
+      "level": "should",
+      "gist": "弄清楚客户要什么**服务**，系统受什么**限制**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Requirements engineering",
+          "zh": "一个过程：定下客户要的**服务**，还有做和用的时候受的**限制**。",
+          "en": "The process of finding out which **services** a customer needs and which **constraints** apply to the system."
+        },
+        {
+          "type": "def",
+          "term": "System requirements",
+          "zh": "这个过程**写出来的东西**：服务和限制的描述。",
+          "en": "The result: **descriptions** of the **services** and **constraints**."
+        },
+        {
+          "type": "trap",
+          "text": "一个是**过程**（process），一个是写出来的**描述**（descriptions）。限制有两种：**用**的时候的，**开发**的时候的。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "一条需求，可以很粗，也可以很细",
+      "en": "what a requirement is",
+      "pages": "4",
+      "level": "should",
+      "gist": "需求有**两个用处**：拿来**招标**就写粗，拿来**当合同**就写细。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Basis for a bid",
+              "name": "拿来招标",
+              "zh": "要写得**粗**，留空间，让几家公司各出主意。",
+              "en": "It must be **open to interpretation**, so that companies can offer different ideas."
+            },
+            {
+              "term": "Basis for the contract",
+              "name": "拿来当合同",
+              "zh": "要写得**细**，免得以后吵架。",
+              "en": "It must be **defined in detail**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "粗到细都叫需求：从一句**很抽象的话**，到一份**数学写的**规格。",
+              "en": "It ranges from a **high-level abstract statement** to a **detailed mathematical specification**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**dual function** = 两个用处。粗的、细的，**都叫**需求。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "先招标，再写细",
+      "en": "requirements abstraction",
+      "pages": "5",
+      "level": "should",
+      "gist": "得标**以前**写得粗，得标**以后**写得细。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Abstract needs",
+              "zh": "客户写得粗，不指定做法"
+            },
+            {
+              "en": "Several bids",
+              "zh": "几家公司来投标"
+            },
+            {
+              "en": "Contract awarded",
+              "zh": "选中一家"
+            },
+            {
+              "en": "Detailed definition",
+              "zh": "这一家写细"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "写得粗，是为了**不先定死**做法。",
+              "en": "The needs are abstract, so that no solution is **pre-defined**."
+            },
+            {
+              "zh": "写得细，是为了客户**看得懂、查得到**软件会做什么。",
+              "en": "The details let the client **understand and validate** what the software will do."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "写粗的是**客户**（client），写细的是得标的**承包商**（contractor）。两份都可以叫需求文档。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "用户需求和系统需求",
+      "en": "user and system requirements",
+      "pages": "6",
+      "level": "must",
+      "basis": "对照 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "哪一种需求写给客户看？哪一种可以当合同？",
+        "zh": "写给客户看的是**用户需求**；可以当合同的是**系统需求**。",
+        "keys": [
+          {
+            "zh": "用户需求",
+            "en": "user requirements",
+            "alt": [
+              "user requirement"
+            ]
+          },
+          {
+            "zh": "系统需求",
+            "en": "system requirements",
+            "alt": [
+              "system requirement"
+            ]
+          }
+        ]
+      },
+      "gist": "**用户需求**写给客户看，粗；**系统需求**写得细，可以当合同。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "比什么",
+            "用户需求",
+            "系统需求"
+          ],
+          "rows": [
+            [
+              "英文",
+              {
+                "en": "user requirements",
+                "zh": "用户需求"
+              },
+              {
+                "en": "system requirements",
+                "zh": "系统需求"
+              }
+            ],
+            [
+              "怎么写",
+              {
+                "en": "natural language + diagrams",
+                "zh": "日常语言加图"
+              },
+              {
+                "en": "a structured document",
+                "zh": "有结构的文档"
+              }
+            ],
+            [
+              "写什么",
+              {
+                "en": "services and constraints",
+                "zh": "服务和限制"
+              },
+              {
+                "en": "detailed descriptions",
+                "zh": "很细的描述"
+              }
+            ],
+            [
+              "给谁",
+              {
+                "en": "written for customers",
+                "zh": "写给客户"
+              },
+              {
+                "en": "may be part of a contract",
+                "zh": "可以是合同的一部分"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **contract** 或 **detailed** → system；看到 **customers** 或 **natural language** → user。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "一条用户需求，拆成几条系统需求",
+      "en": "from one to several",
+      "pages": "7",
+      "level": "should",
+      "gist": "用户需求**一句话**，系统需求把它**拆开写细**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "课件的例子：每个月出一份**药费报告**。",
+              "en": "The example: the system produces a **monthly report** on the cost of drugs."
+            },
+            {
+              "zh": "拆成 5 条：**哪天**出、**几点**后能印、报告里**有什么**。",
+              "en": "It becomes five requirements: **which day**, **what time** and **what the report shows**."
+            },
+            {
+              "zh": "还有：单位不同就**分开出**，**谁能看**也要写。",
+              "en": "They also cover **separate reports** for each unit and **who may read** them."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看编号：用户需求是 **1**，拆出来的是 **1.1、1.2……** 细的都从同一条粗的来。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "谁读用户需求，谁读系统需求",
+      "en": "readers of requirements",
+      "pages": "8",
+      "level": "must",
+      "basis": "图 · 对照 · 老师考过",
+      "recall": {
+        "ask": "哪一种人只读系统需求？哪一种人只读用户需求？",
+        "zh": "**软件开发者**只读系统需求；**两种经理**只读用户需求。",
+        "keys": [
+          {
+            "zh": "开发者",
+            "en": "software developers",
+            "alt": [
+              "developers",
+              "developer",
+              "software developer"
+            ]
+          },
+          {
+            "zh": "经理",
+            "en": "managers",
+            "alt": [
+              "manager",
+              "client managers",
+              "contractor managers"
+            ]
+          }
+        ]
+      },
+      "gist": "**经理**只读用户需求；**写程序的**只读系统需求。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "User requirements",
+              "zh": "用户需求的读者",
+              "items": [
+                {
+                  "term": "Client managers",
+                  "name": "客户经理"
+                },
+                {
+                  "term": "Contractor managers",
+                  "name": "承包商经理"
+                },
+                {
+                  "term": "System end-users",
+                  "name": "最终用户"
+                },
+                {
+                  "term": "Client engineers",
+                  "name": "客户的工程师"
+                },
+                {
+                  "term": "System architects",
+                  "name": "系统架构师"
+                }
+              ]
+            },
+            {
+              "en": "System requirements",
+              "zh": "系统需求的读者",
+              "items": [
+                {
+                  "term": "System end-users",
+                  "name": "最终用户"
+                },
+                {
+                  "term": "Client engineers",
+                  "name": "客户的工程师"
+                },
+                {
+                  "term": "System architects",
+                  "name": "系统架构师"
+                },
+                {
+                  "term": "Software developers",
+                  "name": "软件开发者"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两边都有的 3 种：**end-users、client engineers、architects**。只在一边的：两种 **manager** 读粗的，**developer** 读细的。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "利益相关者",
+      "en": "system stakeholders",
+      "pages": "9",
+      "level": "should",
+      "gist": "**受系统影响**、有正当理由**关心**它的人或组织。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Stakeholder",
+          "zh": "受系统影响的**人或组织**，所以有**正当的利益**。",
+          "en": "Any person or organization that is **affected by the system** and so has a **legitimate interest** in it."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "End users",
+              "name": "最终用户"
+            },
+            {
+              "term": "System managers",
+              "name": "管系统的人"
+            },
+            {
+              "term": "System owners",
+              "name": "系统的主人"
+            },
+            {
+              "term": "External stakeholders",
+              "name": "外面的相关者"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不用自己**用**系统也算：审批机关、家长，只要**受影响**就是。组织也算，不只是人。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "Mentcare 有哪些利益相关者",
+      "en": "stakeholders in Mentcare",
+      "pages": "10–11",
+      "level": "should",
+      "gist": "一个诊所系统，就有 **8 种**人关心它。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "In the clinic",
+              "zh": "诊所里",
+              "items": [
+                {
+                  "term": "Patients",
+                  "name": "病人",
+                  "zh": "资料在系统里。",
+                  "en": "Their information is **recorded** in it."
+                },
+                {
+                  "term": "Doctors",
+                  "name": "医生",
+                  "zh": "看病、治疗。",
+                  "en": "They **assess and treat** patients."
+                },
+                {
+                  "term": "Nurses",
+                  "name": "护士",
+                  "zh": "安排看诊，也做一些治疗。",
+                  "en": "They **coordinate consultations**."
+                },
+                {
+                  "term": "Medical receptionists",
+                  "name": "前台",
+                  "zh": "管预约。",
+                  "en": "They manage **appointments**."
+                }
+              ]
+            },
+            {
+              "en": "Behind the scenes",
+              "zh": "后面的人",
+              "items": [
+                {
+                  "term": "IT staff",
+                  "name": "IT 人员"
+                },
+                {
+                  "term": "Medical ethics manager",
+                  "name": "医疗道德经理"
+                },
+                {
+                  "term": "Health care managers",
+                  "name": "医护管理人员"
+                },
+                {
+                  "term": "Medical records staff",
+                  "name": "病历人员"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "后面 4 种各管：**装和维护**、**合不合道德规定**、**看管理数据**、**保存病历**。",
+              "en": "They look after **installation and maintenance**, **ethical guidelines**, **management information** and **record keeping**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**病人**自己不用这个系统，也是利益相关者：系统里有他们的资料。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "敏捷怎么看需求",
+      "en": "agile methods and requirements",
+      "pages": "12",
+      "level": "should",
+      "gist": "需求变得快，写很细的文档**浪费时间**，用**用户故事**就好。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "很细的系统需求，写完就**过时**了。",
+              "en": "Detailed requirements **change so quickly** that the document is always **out of date**."
+            },
+            {
+              "zh": "敏捷的做法：需求**一点一点**来，写成**用户故事**。",
+              "en": "Agile methods use **incremental** requirements engineering and **user stories**."
+            },
+            {
+              "zh": "**业务系统**这样做，行得通。",
+              "en": "This is practical for **business systems**."
+            },
+            {
+              "zh": "两种系统有麻烦：**交付前要先分析**的，**几个团队**一起做的。",
+              "en": "It is a problem for **critical systems** that need **analysis before delivery** and for systems built by **several teams**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "敏捷不是**不要需求**，是不写**很细的文档**。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "3 种需求：功能、非功能、领域",
+      "en": "three kinds of requirements",
+      "pages": "13–14",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "“系统做什么”是哪一种需求？“受什么限制”是哪一种？",
+        "zh": "做什么是**功能需求**；受什么限制是**非功能需求**。",
+        "keys": [
+          {
+            "zh": "功能需求",
+            "en": "functional requirements",
+            "alt": [
+              "functional",
+              "functional requirement"
+            ]
+          },
+          {
+            "zh": "非功能需求",
+            "en": "non-functional requirements",
+            "alt": [
+              "non-functional",
+              "non-functional requirement"
+            ]
+          }
+        ]
+      },
+      "gist": "**功能**：系统**做什么**。**非功能**：受什么**限制**。**领域**：这一行的规矩。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Functional requirements",
+              "name": "功能需求",
+              "zh": "系统提供什么**服务**，碰到某个输入、某种情况**怎么反应**。",
+              "en": "They state the **services** the system provides and **how it reacts** to inputs and situations."
+            },
+            {
+              "term": "Non-functional requirements",
+              "name": "非功能需求",
+              "zh": "对服务的**限制**：时间、开发过程、标准。多半管**整个系统**。",
+              "en": "They are **constraints** on the services, such as **timing**, **process** and **standards**, and often apply to the **whole system**."
+            },
+            {
+              "term": "Domain requirements",
+              "name": "领域需求",
+              "zh": "从**这一行**来的限制。",
+              "en": "They are constraints from the **domain of operation**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "功能需求也可以写系统**不该做什么**（should not do）。看到“不”字，不等于非功能。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "功能需求，也分粗和细",
+      "en": "functional requirements",
+      "pages": "15–16",
+      "level": "should",
+      "gist": "功能的**用户需求**可以粗；功能的**系统需求**要写细。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Functional user requirements",
+              "name": "功能的用户需求",
+              "zh": "可以是**高层次**的一句话。",
+              "en": "They may say, in **high-level statements**, what is needed."
+            },
+            {
+              "term": "Functional system requirements",
+              "name": "功能的系统需求",
+              "zh": "要把服务**写细**。",
+              "en": "They describe the services **in detail**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "写什么，看 3 样：**软件的种类**、**谁会用**、**用在什么系统上**。",
+              "en": "They depend on the **type of software**, the **expected users** and the **type of system**."
+            },
+            {
+              "zh": "Mentcare 的例子：查**预约**、每天出**名单**、职员有**自己的编号**。",
+              "en": "Examples: **search** appointments, make a **daily list** and **identify** each member of staff."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**functional** 和 **user** 不冲突：一个说写的是**功能**，一个说写给**谁**看。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "需求说不清楚，会怎样",
+      "en": "imprecise requirements",
+      "pages": "17",
+      "level": "should",
+      "gist": "一句话有**两种读法**，开发者和用户就会**各想各的**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Ambiguous",
+          "zh": "有歧义的：一句话可以有**不同的理解**。",
+          "en": "It can be **interpreted in different ways**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "谁",
+            "“搜索”是什么意思"
+          ],
+          "rows": [
+            [
+              "用户",
+              {
+                "en": "search all clinics",
+                "zh": "在所有诊所里找这个病人"
+              }
+            ],
+            [
+              "开发者",
+              {
+                "en": "choose a clinic, then search",
+                "zh": "先选一家诊所，再在里面找"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "出问题是因为需求**没写准**（not precisely stated）。说“写得准才会出问题”，就反了。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "完整和一致",
+      "en": "completeness and consistency",
+      "pages": "18",
+      "level": "should",
+      "gist": "**完整**：该有的都写了。**一致**：前后**不打架**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Complete",
+              "name": "完整",
+              "zh": "要的功能**全都**写到了。",
+              "en": "It includes descriptions of **all the facilities** that are required."
+            },
+            {
+              "term": "Consistent",
+              "name": "一致",
+              "zh": "没有**冲突**，没有**矛盾**。",
+              "en": "There are **no conflicts or contradictions**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**原则上**两样都要。",
+              "en": "**In principle**, requirements should be both."
+            },
+            {
+              "zh": "**实际上**做不到：系统和环境都太**复杂**。",
+              "en": "**In practice**, this is impossible, because the system and its environment are **complex**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**complete** 看有没有**漏**，**consistent** 看有没有**打架**。题目常把两个对调。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "非功能需求，有时更要紧",
+      "en": "non-functional requirements",
+      "pages": "19",
+      "level": "should",
+      "gist": "它说的是系统的**性质和限制**。达不到，系统可能**没法用**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**系统的性质**：可靠性、反应时间、存储空间。",
+              "en": "**System properties**: **reliability**, **response time** and **storage**."
+            },
+            {
+              "zh": "**限制**：输入输出设备做得到什么、数据怎么表示。",
+              "en": "**Constraints**: what the **devices** can do and how data is **represented**."
+            },
+            {
+              "zh": "**过程需求**也算：规定用哪个 **IDE、语言、开发方法**。",
+              "en": "**Process requirements** also belong here: a given **IDE**, **language** or **development method**."
+            },
+            {
+              "zh": "它可能比功能需求**更关键**。",
+              "en": "They may be **more critical** than functional requirements."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“一定要用极限编程来做”，是对**过程**的限制，属于**非功能**，不是领域需求。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "非功能需求会牵动整个系统",
+      "en": "effect on the architecture",
+      "pages": "20",
+      "level": "should",
+      "gist": "它影响的是**整体架构**，不只是一个部件。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "想跑得快，就要**少让部件来回传话**，整个架构都要改。",
+              "en": "For good **performance**, the system may have to **minimize communication** between components."
+            },
+            {
+              "zh": "一条**安全**需求，会带出好几条**功能需求**。",
+              "en": "One **security** requirement may **generate** several related **functional requirements**."
+            },
+            {
+              "zh": "它还会**限制**原来的需求。",
+              "en": "It may also **restrict** existing requirements."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**architecture** 是整体，**individual components** 是一个个部件。非功能需求多半管**整体**。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "非功能需求分 3 类",
+      "en": "types of non-functional requirement",
+      "pages": "21–22",
+      "level": "must",
+      "basis": "分类 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "公司的规定带来的，是哪一类？法律带来的，是哪一类？",
+        "zh": "公司规定是**组织需求**；法律是**外部需求**。",
+        "keys": [
+          {
+            "zh": "组织需求",
+            "en": "organizational requirements",
+            "alt": [
+              "organizational",
+              "organisational",
+              "organisational requirements"
+            ]
+          },
+          {
+            "zh": "外部需求",
+            "en": "external requirements",
+            "alt": [
+              "external"
+            ]
+          }
+        ]
+      },
+      "gist": "看**规矩从哪来**：从**产品**、从**公司**、从**外面**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Product requirements",
+              "name": "产品需求",
+              "zh": "做出来的东西**要怎么表现**：多快、多可靠。",
+              "en": "The product must **behave in a particular way**, for example its **speed** or **reliability**."
+            },
+            {
+              "term": "Organizational requirements",
+              "name": "组织需求",
+              "zh": "从公司的**政策和步骤**来：用什么标准、怎么做。",
+              "en": "They come from **policies and procedures** in the organization, such as **process standards**."
+            },
+            {
+              "term": "External requirements",
+              "name": "外部需求",
+              "zh": "从系统**外面**来：法律、要和别的系统配合。",
+              "en": "They come from **outside** the system and its development, such as **legislation** or **interoperability**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "别看它**讲什么话题**。讲“隐私”，可是**照某条法律**来的，就是 external。"
+        }
+      ]
+    },
+    {
+      "id": "n16b",
+      "title": "3 类再往下分",
+      "en": "the classification tree",
+      "pages": "21",
+      "level": "must",
+      "basis": "分类图 · 老师考过",
+      "recall": {
+        "ask": "外部需求再分哪 3 种？挑两种写英文。",
+        "zh": "**审批法规**、**道德**、**法律**。",
+        "keys": [
+          {
+            "zh": "审批法规",
+            "en": "regulatory",
+            "alt": [
+              "regulatory requirements"
+            ]
+          },
+          {
+            "zh": "道德",
+            "en": "ethical",
+            "alt": [
+              "ethical requirements"
+            ]
+          }
+        ]
+      },
+      "gist": "**产品 4 个**、**组织 3 个**、**外部 3 个**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Product",
+              "zh": "产品",
+              "items": [
+                {
+                  "term": "Usability",
+                  "name": "好不好用"
+                },
+                {
+                  "term": "Efficiency",
+                  "name": "效率：性能、空间"
+                },
+                {
+                  "term": "Dependability",
+                  "name": "可信赖"
+                },
+                {
+                  "term": "Security",
+                  "name": "安全"
+                }
+              ]
+            },
+            {
+              "en": "Organizational",
+              "zh": "组织",
+              "items": [
+                {
+                  "term": "Environmental",
+                  "name": "使用环境"
+                },
+                {
+                  "term": "Operational",
+                  "name": "怎么运行"
+                },
+                {
+                  "term": "Development",
+                  "name": "怎么开发"
+                }
+              ]
+            },
+            {
+              "en": "External",
+              "zh": "外部",
+              "items": [
+                {
+                  "term": "Regulatory",
+                  "name": "审批法规"
+                },
+                {
+                  "term": "Ethical",
+                  "name": "道德"
+                },
+                {
+                  "term": "Legislative",
+                  "name": "法律：会计、安全"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**environmental** 听着像“外面”，其实是**组织**的。**security** 在产品下面；**safety / security** 又在外部的“法律”下面。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "3 类各看一条例子",
+      "en": "examples",
+      "pages": "23",
+      "level": "should",
+      "gist": "一条讲**能不能用**，一条讲**公司的证件**，一条讲**照规定保密**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "哪一类",
+            "例子",
+            "为什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Product",
+                "zh": "产品"
+              },
+              {
+                "en": "the system is available during working hours",
+                "zh": "上班时间都能用"
+              },
+              "讲系统怎么表现"
+            ],
+            [
+              {
+                "en": "Organizational",
+                "zh": "组织"
+              },
+              {
+                "en": "staff log in with an identity card",
+                "zh": "用机构的证件登录"
+              },
+              "机构自己的规定"
+            ],
+            [
+              {
+                "en": "External",
+                "zh": "外部"
+              },
+              {
+                "en": "privacy rules in a health standard",
+                "zh": "照一份医疗标准保密"
+              },
+              "规矩从外面来"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "句子里有“照某某标准、某某法律”（**as set out in** …），多半是 **external**。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "目标，和能检验的需求",
+      "en": "goals and verifiable requirements",
+      "pages": "24, 26",
+      "level": "must",
+      "basis": "对照 · 绿字",
+      "recall": {
+        "ask": "“好用”算哪一种？怎样才算能检验？",
+        "zh": "“好用”是**目标**；要有量法，可以**客观地测**。",
+        "keys": [
+          {
+            "zh": "目标",
+            "en": "goal",
+            "alt": [
+              "goals"
+            ]
+          },
+          {
+            "zh": "客观地",
+            "en": "objectively",
+            "alt": [
+              "objectively tested"
+            ]
+          }
+        ]
+      },
+      "gist": "**目标**说心愿，**能检验的需求**有数字，**测得出来**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Goal",
+              "name": "目标",
+              "zh": "用户大概的**心愿**，比如“好用”。",
+              "en": "What users hope for: a **general intention**, for example **ease of use**."
+            },
+            {
+              "term": "Verifiable requirement",
+              "name": "能检验的需求",
+              "zh": "用一个**量法**，可以**客观地测**。",
+              "en": "It uses some **measure** that can be **objectively tested**."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "目标",
+            "能检验的写法"
+          ],
+          "rows": [
+            [
+              {
+                "en": "easy to use",
+                "zh": "好用"
+              },
+              {
+                "en": "after four hours of training",
+                "zh": "训练 4 小时就全会用"
+              }
+            ],
+            [
+              {
+                "en": "few errors",
+                "zh": "少出错"
+              },
+              {
+                "en": "no more than two errors per hour",
+                "zh": "每小时出错不超过 2 次"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "目标**不是没用**：它告诉开发者用户想要什么。只是**没法检验**。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "用什么来量",
+      "en": "metrics for non-functional requirements",
+      "pages": "25",
+      "level": "should",
+      "gist": "每一种性质，都有**自己的量法**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "性质",
+            "用什么量"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Speed",
+                "zh": "速度"
+              },
+              {
+                "en": "transactions per second, response time",
+                "zh": "每秒几笔、反应时间"
+              }
+            ],
+            [
+              {
+                "en": "Size",
+                "zh": "大小"
+              },
+              {
+                "en": "Mbytes",
+                "zh": "多少 MB"
+              }
+            ],
+            [
+              {
+                "en": "Ease of use",
+                "zh": "好用"
+              },
+              {
+                "en": "training time, number of help frames",
+                "zh": "训练多久、几页帮助"
+              }
+            ],
+            [
+              {
+                "en": "Reliability",
+                "zh": "可靠"
+              },
+              {
+                "en": "mean time to failure, rate of failure",
+                "zh": "多久坏一次、多常坏"
+              }
+            ],
+            [
+              {
+                "en": "Robustness",
+                "zh": "健壮"
+              },
+              {
+                "en": "time to restart after failure",
+                "zh": "坏了多久能恢复"
+              }
+            ],
+            [
+              {
+                "en": "Portability",
+                "zh": "可移植"
+              },
+              {
+                "en": "number of target systems",
+                "zh": "能在几种系统上跑"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**reliability** 看**多久坏一次**；**robustness** 看**坏了以后**多久能恢复。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "需求工程都有的 4 件事",
+      "en": "generic RE activities",
+      "pages": "27–28",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "把需求问出来叫什么？查是不是客户要的叫什么？",
+        "zh": "问出来叫**获取**；查对不对叫**确认**。",
+        "keys": [
+          {
+            "zh": "获取",
+            "en": "elicitation",
+            "alt": [
+              "requirements elicitation"
+            ]
+          },
+          {
+            "zh": "确认",
+            "en": "validation",
+            "alt": [
+              "requirements validation"
+            ]
+          }
+        ]
+      },
+      "gist": "**获取** → **分析** → **确认** → **管理**，每个项目都有。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Elicitation",
+              "zh": "获取：问出来"
+            },
+            {
+              "en": "Analysis",
+              "zh": "分析：理清楚"
+            },
+            {
+              "en": "Validation",
+              "zh": "确认：是不是客户要的"
+            },
+            {
+              "en": "Management",
+              "zh": "管理：需求变了怎么办"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "具体怎么做，每个项目差很多：看**行业、人、公司**。",
+              "en": "The process **varies**: it depends on the **application domain**, the **people** and the **organization**."
+            },
+            {
+              "zh": "实际上反复做，几件事**交织**着。",
+              "en": "In practice, it is **iterative**, and the activities are **interleaved**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**成本**不在里面。看到“把开发成本交给……”，就是多出来的那个。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "需求工程的螺旋图",
+      "en": "a spiral view of RE",
+      "pages": "29",
+      "level": "should",
+      "gist": "3 块扇区，一圈一圈往外转，最后出来**系统需求文档**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Requirements specification",
+              "name": "写下来（上面）",
+              "zh": "从里到外：**业务** → **用户** → **系统**需求。",
+              "en": "From the centre: **business**, **user** and **system** requirements."
+            },
+            {
+              "term": "Requirements elicitation",
+              "name": "问出来（左下）",
+              "zh": "先问**用户**需求，再问**系统**需求。",
+              "en": "First the **user** requirements, then the **system** requirements."
+            },
+            {
+              "term": "Requirements validation",
+              "name": "查对不对（右下）",
+              "zh": "**可行性研究** → **做原型** → **审查**。",
+              "en": "**Feasibility study**, **prototyping** and **reviews**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "越往外**越细**。中间是 Start，出口是 **system requirements document**。图里只有 **3 块**，没有 management。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "requirements engineer",
+      "zh": "做需求工程的人"
+    },
+    {
+      "id": "t02",
+      "en": "high-level abstract statement",
+      "forms": [
+        "abstract statement",
+        "high-level statement",
+        "high-level statements"
+      ],
+      "zh": "很抽象、很粗的一句话"
+    },
+    {
+      "id": "t03",
+      "en": "dual function",
+      "zh": "两个用处",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "open to interpretation",
+      "zh": "留着理解的空间",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "defined in detail",
+      "zh": "写得很细"
+    },
+    {
+      "id": "t06",
+      "en": "pre-defined",
+      "zh": "事先定死的"
+    },
+    {
+      "id": "t07",
+      "en": "contractor",
+      "forms": [
+        "contractors"
+      ],
+      "zh": "承包商：来做系统的公司",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "award a contract",
+      "forms": [
+        "contract awarded",
+        "awarded"
+      ],
+      "zh": "把合同给某家"
+    },
+    {
+      "id": "t09",
+      "en": "user requirement",
+      "forms": [
+        "user requirements"
+      ],
+      "zh": "用户需求：写给客户看的",
+      "spell": true
+    },
+    {
+      "id": "t10",
+      "en": "system requirement",
+      "forms": [
+        "system requirements"
+      ],
+      "zh": "系统需求：写得很细的",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "structured document",
+      "zh": "有结构的文档"
+    },
+    {
+      "id": "t12",
+      "en": "natural language",
+      "zh": "日常语言",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "client manager",
+      "forms": [
+        "client managers"
+      ],
+      "zh": "客户经理"
+    },
+    {
+      "id": "t14",
+      "en": "contractor manager",
+      "forms": [
+        "contractor managers"
+      ],
+      "zh": "承包商经理"
+    },
+    {
+      "id": "t15",
+      "en": "client engineer",
+      "forms": [
+        "client engineers"
+      ],
+      "zh": "客户的工程师"
+    },
+    {
+      "id": "t16",
+      "en": "system architect",
+      "forms": [
+        "system architects"
+      ],
+      "zh": "系统架构师"
+    },
+    {
+      "id": "t17",
+      "en": "system end-user",
+      "forms": [
+        "system end-users"
+      ],
+      "zh": "系统的最终用户"
+    },
+    {
+      "id": "t18",
+      "en": "software developer",
+      "forms": [
+        "software developers"
+      ],
+      "zh": "软件开发者"
+    },
+    {
+      "id": "t19",
+      "en": "legitimate interest",
+      "forms": [
+        "legitimate"
+      ],
+      "zh": "正当的利益、正当的理由关心",
+      "spell": true
+    },
+    {
+      "id": "t20",
+      "en": "system owner",
+      "forms": [
+        "system owners"
+      ],
+      "zh": "系统的主人"
+    },
+    {
+      "id": "t21",
+      "en": "system manager",
+      "forms": [
+        "system managers"
+      ],
+      "zh": "管系统的人"
+    },
+    {
+      "id": "t22",
+      "en": "external stakeholder",
+      "forms": [
+        "external stakeholders"
+      ],
+      "zh": "外面的利益相关者",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "ethical guideline",
+      "forms": [
+        "ethical guidelines"
+      ],
+      "zh": "道德规定"
+    },
+    {
+      "id": "t24",
+      "en": "management information",
+      "zh": "给管理层看的数据"
+    },
+    {
+      "id": "t25",
+      "en": "record keeping",
+      "zh": "保存记录"
+    },
+    {
+      "id": "t26",
+      "en": "medical ethics",
+      "zh": "医疗道德"
+    },
+    {
+      "id": "t27",
+      "en": "IT staff",
+      "zh": "管电脑系统的职员"
+    },
+    {
+      "id": "t28",
+      "en": "incremental requirements engineering",
+      "zh": "一点一点做的需求工程"
+    },
+    {
+      "id": "t29",
+      "en": "pre-delivery analysis",
+      "forms": [
+        "analysis before delivery"
+      ],
+      "zh": "交付前的分析"
+    },
+    {
+      "id": "t30",
+      "en": "critical system",
+      "forms": [
+        "critical systems"
+      ],
+      "zh": "关键系统：出错后果很严重"
+    },
+    {
+      "id": "t31",
+      "en": "domain requirement",
+      "forms": [
+        "domain requirements"
+      ],
+      "zh": "领域需求：这一行的规矩",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "timing constraint",
+      "forms": [
+        "timing"
+      ],
+      "zh": "时间上的限制"
+    },
+    {
+      "id": "t33",
+      "en": "domain of operation",
+      "zh": "系统用在哪一行"
+    },
+    {
+      "id": "t34",
+      "en": "process requirement",
+      "forms": [
+        "process requirements"
+      ],
+      "zh": "过程需求：规定怎么开发",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "development method",
+      "zh": "开发方法"
+    },
+    {
+      "id": "t36",
+      "en": "functional user requirement",
+      "forms": [
+        "functional user requirements"
+      ],
+      "zh": "功能的用户需求"
+    },
+    {
+      "id": "t37",
+      "en": "functional system requirement",
+      "forms": [
+        "functional system requirements"
+      ],
+      "zh": "功能的系统需求"
+    },
+    {
+      "id": "t38",
+      "en": "ambiguous",
+      "forms": [
+        "ambiguity"
+      ],
+      "zh": "有歧义的：能有两种理解",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "imprecise",
+      "forms": [
+        "imprecision"
+      ],
+      "zh": "没写准的",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "contradiction",
+      "forms": [
+        "contradictions",
+        "contradictory"
+      ],
+      "zh": "矛盾",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "in principle",
+      "zh": "按道理说、原则上"
+    },
+    {
+      "id": "t43",
+      "en": "system property",
+      "forms": [
+        "system properties"
+      ],
+      "zh": "系统的性质"
+    },
+    {
+      "id": "t45",
+      "en": "storage requirement",
+      "forms": [
+        "storage requirements"
+      ],
+      "zh": "存储空间的需求"
+    },
+    {
+      "id": "t46",
+      "en": "overall architecture",
+      "zh": "整体架构",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "individual component",
+      "forms": [
+        "individual components"
+      ],
+      "zh": "单独一个部件"
+    },
+    {
+      "id": "t48",
+      "en": "product requirement",
+      "forms": [
+        "product requirements"
+      ],
+      "zh": "产品需求：系统怎么表现",
+      "spell": true
+    },
+    {
+      "id": "t49",
+      "en": "organizational requirement",
+      "forms": [
+        "organizational requirements",
+        "organisational requirement",
+        "organisational requirements"
+      ],
+      "zh": "组织需求：公司自己的规定",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "external requirement",
+      "forms": [
+        "external requirements"
+      ],
+      "zh": "外部需求：法律这类外面的规矩",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "policies and procedures",
+      "zh": "政策和步骤"
+    },
+    {
+      "id": "t54",
+      "en": "efficiency requirement",
+      "forms": [
+        "efficiency requirements"
+      ],
+      "zh": "效率需求"
+    },
+    {
+      "id": "t55",
+      "en": "environmental requirement",
+      "forms": [
+        "environmental requirements"
+      ],
+      "zh": "环境需求：在什么环境里用",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "operational requirement",
+      "forms": [
+        "operational requirements"
+      ],
+      "zh": "运行需求：平时怎么操作",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "development requirement",
+      "forms": [
+        "development requirements"
+      ],
+      "zh": "开发需求：用什么语言、方法"
+    },
+    {
+      "id": "t58",
+      "en": "regulatory requirement",
+      "forms": [
+        "regulatory requirements"
+      ],
+      "zh": "审批法规的需求",
+      "spell": true
+    },
+    {
+      "id": "t59",
+      "en": "ethical requirement",
+      "forms": [
+        "ethical requirements"
+      ],
+      "zh": "道德需求",
+      "spell": true
+    },
+    {
+      "id": "t60",
+      "en": "legislative requirement",
+      "forms": [
+        "legislative requirements",
+        "legislative"
+      ],
+      "zh": "法律需求",
+      "spell": true
+    },
+    {
+      "id": "t61",
+      "en": "identity card",
+      "zh": "证件"
+    },
+    {
+      "id": "t62",
+      "en": "as set out in",
+      "zh": "照……里写的",
+      "spell": true
+    },
+    {
+      "id": "t63",
+      "en": "general intention",
+      "forms": [
+        "intention"
+      ],
+      "zh": "大概的心愿"
+    },
+    {
+      "id": "t64",
+      "en": "ease of use",
+      "zh": "好用的程度",
+      "spell": true
+    },
+    {
+      "id": "t65",
+      "en": "verifiable requirement",
+      "forms": [
+        "verifiable"
+      ],
+      "zh": "能检验的需求",
+      "spell": true
+    },
+    {
+      "id": "t66",
+      "en": "objectively tested",
+      "zh": "客观地测",
+      "spell": true
+    },
+    {
+      "id": "t67",
+      "en": "mean time to failure",
+      "zh": "平均多久坏一次",
+      "spell": true
+    },
+    {
+      "id": "t68",
+      "en": "rate of failure",
+      "forms": [
+        "rate of failure occurrence"
+      ],
+      "zh": "多常坏"
+    },
+    {
+      "id": "t69",
+      "en": "transactions per second",
+      "zh": "每秒处理几笔"
+    },
+    {
+      "id": "t70",
+      "en": "help frame",
+      "forms": [
+        "help frames"
+      ],
+      "zh": "帮助页"
+    },
+    {
+      "id": "t71",
+      "en": "time to restart",
+      "zh": "多久能恢复"
+    },
+    {
+      "id": "t72",
+      "en": "target system",
+      "forms": [
+        "target systems"
+      ],
+      "zh": "要跑在上面的系统"
+    },
+    {
+      "id": "t73",
+      "en": "requirements analysis",
+      "zh": "需求分析：理清楚",
+      "spell": true
+    },
+    {
+      "id": "t74",
+      "en": "requirements management",
+      "zh": "需求管理：需求变了怎么办",
+      "spell": true
+    },
+    {
+      "id": "t75",
+      "en": "generic activity",
+      "forms": [
+        "generic activities"
+      ],
+      "zh": "每个项目都有的活动"
+    },
+    {
+      "id": "t76",
+      "en": "feasibility study",
+      "zh": "可行性研究",
+      "spell": true
+    },
+    {
+      "id": "t77",
+      "en": "business requirement",
+      "forms": [
+        "business requirements"
+      ],
+      "zh": "业务需求"
+    },
+    {
+      "id": "t78",
+      "en": "system requirements document",
+      "zh": "系统需求文档"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "firm",
+      "forms": [
+        "firms"
+      ],
+      "zh": "公司、厂商"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "interpretation",
+      "forms": [
+        "interpret",
+        "interpreted"
+      ],
+      "zh": "理解、解释"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "range from",
+      "forms": [
+        "ranges from"
+      ],
+      "zh": "从……到……都有"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "sales report",
+      "zh": "销售报告"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "unit of",
+      "zh": "……的单位"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "fact",
+      "forms": [
+        "facts"
+      ],
+      "zh": "事实、内容"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "receptionist",
+      "forms": [
+        "receptionists"
+      ],
+      "zh": "前台"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "appointment",
+      "forms": [
+        "appointments"
+      ],
+      "zh": "预约"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "coordinate consultations",
+      "forms": [
+        "consultation",
+        "consultations"
+      ],
+      "zh": "安排看诊"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "tax office",
+      "zh": "税务局"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "sales figures",
+      "zh": "营业额"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "waste of time",
+      "zh": "浪费时间"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "café",
+      "zh": "咖啡店"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "salary of",
+      "zh": "……的工资"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "conflict",
+      "forms": [
+        "conflicts"
+      ],
+      "zh": "冲突、打架"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "facility",
+      "zh": "功能、设施"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "complexity of",
+      "zh": "……的复杂"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "canteen",
+      "zh": "食堂"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "useless",
+      "zh": "没有用的"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "password",
+      "zh": "密码"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "national",
+      "zh": "国家的"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "data protection act",
+      "zh": "资料保护法"
+    },
+    {
+      "id": "w50",
+      "kind": "word",
+      "en": "in less than",
+      "zh": "不到……"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "badge",
+      "zh": "证件牌"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "pleasant",
+      "zh": "让人舒服的"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "kitchen",
+      "zh": "厨房"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "convey",
+      "zh": "传达"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "exact",
+      "zh": "确切的"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "strictly",
+      "zh": "严格地"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "represented",
+      "zh": "表示出来"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "compete",
+      "forms": [
+        "competes"
+      ],
+      "zh": "竞争"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "colour",
+      "zh": "颜色"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "pre-delivery",
+      "zh": "交付以前的"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "classification",
+      "zh": "分类"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "operational",
+      "zh": "运行上的；正在用的"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "environmental",
+      "zh": "环境上的"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "practical",
+      "zh": "实际可行的"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "second",
+      "forms": [
+        "seconds"
+      ],
+      "zh": "秒；第二"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "cook",
+      "forms": [
+        "cooks"
+      ],
+      "zh": "厨师；煮"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "reader",
+      "forms": [
+        "readers"
+      ],
+      "zh": "读的人"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "web page",
+      "zh": "网页"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "behind the scenes",
+      "zh": "在后面、看不到的地方"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "lunch",
+      "zh": "午餐"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "fully",
+      "zh": "完全地"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "helpful",
+      "zh": "有帮助的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "What does requirements engineering establish?",
+        "zh": "需求工程要定下什么？"
+      },
+      "options": [
+        {
+          "en": "The services a customer needs and the constraints",
+          "zh": "客户要的服务，和各种限制",
+          "why": "对。**services + constraints**。"
+        },
+        {
+          "en": "The programming language, the tools and the test data",
+          "zh": "编程语言、工具和测试数据",
+          "why": "这是后面开发和测试的事。"
+        },
+        {
+          "en": "The salaries of the people in the team",
+          "zh": "团队里每个人的工资",
+          "why": "和需求无关。"
+        },
+        {
+          "en": "The number of classes in the final design",
+          "zh": "最后的设计有几个类",
+          "why": "那是设计的事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "两样都要：要什么**服务**，受什么**限制**。",
+      "pages": "3",
+      "topic": "需求工程",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which one is a constraint on how a system is developed?",
+            "zh": "哪一个是“怎么开发系统”的限制？"
+          },
+          "options": [
+            {
+              "en": "The team must write it in Java",
+              "zh": "团队一定要用 Java 写",
+              "why": "对。限制的是**开发**。"
+            },
+            {
+              "en": "Students can order lunch by phone",
+              "zh": "学生能用手机点午餐",
+              "why": "这是一项**服务**。"
+            },
+            {
+              "en": "The system prints a daily report",
+              "zh": "系统每天印一份报告",
+              "why": "这也是服务。"
+            },
+            {
+              "en": "Cooks can see the next order",
+              "zh": "厨师看得到下一张单",
+              "why": "这也是服务。"
+            }
+          ],
+          "answer": 0,
+          "explain": "限制有两种：**运行**时的，**开发**时的。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "A company wants several firms to offer different solutions. How should it write its requirements?",
+        "zh": "一家公司想让几家厂商各提各的方案。需求应该怎么写？"
+      },
+      "options": [
+        {
+          "en": "In an abstract way, open to interpretation",
+          "zh": "写得抽象，留理解的空间",
+          "why": "对。用来**招标**，就写粗。"
+        },
+        {
+          "en": "In full detail, like a finished legal contract",
+          "zh": "写得很细，像定好的法律合同",
+          "why": "写死了，几家就提不出不同的办法。"
+        },
+        {
+          "en": "As a list of classes and methods",
+          "zh": "写成类和方法的清单",
+          "why": "那是设计。"
+        },
+        {
+          "en": "As a set of test results",
+          "zh": "写成一堆测试结果",
+          "why": "还没做，没有结果。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**bid** → 粗；**contract** → 细。",
+      "trap": "bid 是投标，contract 是合同。一个在**前**，一个在**后**。",
+      "pages": "4",
+      "topic": "需求的两个用处",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why must requirements be detailed when they are the contract itself?",
+            "zh": "需求本身就是合同时，为什么要写得很细？"
+          },
+          "options": [
+            {
+              "en": "Both sides must agree on what is built",
+              "zh": "两边要说好到底做什么",
+              "why": "对。**defined in detail**。"
+            },
+            {
+              "en": "More firms can then offer their own ideas",
+              "zh": "这样更多厂商能出主意",
+              "why": "那是**招标**时写粗的理由。"
+            },
+            {
+              "en": "The document must have many pages by law",
+              "zh": "法律规定文档要很多页",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "The developers can then skip the design",
+              "zh": "这样开发者就不用设计",
+              "why": "设计还是要做。"
+            }
+          ],
+          "answer": 0,
+          "explain": "合同要写清楚，以后才不会吵。"
+        },
+        {
+          "stem": {
+            "en": "What is the \"dual function\" of requirements?",
+            "zh": "需求的“dual function”是什么？"
+          },
+          "options": [
+            {
+              "en": "They can support a bid or be the contract",
+              "zh": "可以用来招标，也可以就是合同",
+              "why": "对。**两个用处**。"
+            },
+            {
+              "en": "They are written by two people",
+              "zh": "由两个人写",
+              "why": "dual 说的是用处，不是人。"
+            },
+            {
+              "en": "They describe the code as well as the tests",
+              "zh": "写代码，也写测试",
+              "why": "不是这个意思。"
+            },
+            {
+              "en": "They must be written twice",
+              "zh": "一定要写两遍",
+              "why": "不是写两遍，是有两种用法。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**dual** = 双重的。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "A company has just won the contract for a new system. What does it write next?",
+        "zh": "一家公司刚拿到新系统的合同。接下来它要写什么？"
+      },
+      "options": [
+        {
+          "en": "A more detailed definition for the client",
+          "zh": "给客户的、更细的定义",
+          "why": "对。得标以后**写细**，客户才查得了。"
+        },
+        {
+          "en": "A more abstract statement for other firms",
+          "zh": "给别家厂商的、更抽象的说明",
+          "why": "那是得标**以前**，由客户写的。"
+        },
+        {
+          "en": "A bid that competes with other firms",
+          "zh": "和别家竞争的投标书",
+          "why": "已经得标了。"
+        },
+        {
+          "en": "A user manual for the finished system",
+          "zh": "做好的系统的使用手册",
+          "why": "系统还没做。"
+        }
+      ],
+      "answer": 0,
+      "explain": "粗 → 投标 → 得标 → **细**。",
+      "pages": "5",
+      "topic": "先粗后细"
+    },
+    {
+      "id": "q04",
+      "note": "n04",
+      "stem": {
+        "en": "Which requirements are written mainly for customers, in natural language with diagrams?",
+        "zh": "哪一种需求主要写给客户看，用日常语言加上图？"
+      },
+      "options": [
+        {
+          "en": "User requirements",
+          "zh": "用户需求",
+          "why": "对。**natural language** + customers。"
+        },
+        {
+          "en": "System requirements",
+          "zh": "系统需求",
+          "why": "它写得细，有结构，可以当合同。"
+        },
+        {
+          "en": "Domain requirements",
+          "zh": "领域需求",
+          "why": "它说的是这一行的规矩，不看写给谁。"
+        },
+        {
+          "en": "Process requirements",
+          "zh": "过程需求",
+          "why": "它是对开发过程的限制。"
+        }
+      ],
+      "answer": 0,
+      "explain": "给客户看 → **user**。",
+      "pages": "6",
+      "topic": "用户需求和系统需求",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which requirements may be part of the contract between the client and the contractor?",
+            "zh": "哪一种需求，可以是客户和承包商之间合同的一部分？"
+          },
+          "options": [
+            {
+              "en": "System requirements",
+              "zh": "系统需求",
+              "why": "对。写得**细**，说清楚要做什么。"
+            },
+            {
+              "en": "User requirements",
+              "zh": "用户需求",
+              "why": "名字里有“用户”，但它写得粗，是给客户**看懂**的。"
+            },
+            {
+              "en": "User stories",
+              "zh": "用户故事",
+              "why": "那是敏捷的写法，很短。"
+            },
+            {
+              "en": "Usability goals for the users",
+              "zh": "给用户的、好不好用的目标",
+              "why": "目标没法检验，不能当合同。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**detailed + contract** → system。"
+        },
+        {
+          "stem": {
+            "en": "Siti reads: \"The system shall let students order food before 11 a.m.\" She understands it without any technical training. What is it?",
+            "zh": "Siti 读到：“系统要让学生在上午 11 点以前点餐。”Siti 没学过技术也看得懂。这是什么？"
+          },
+          "options": [
+            {
+              "en": "A user requirement",
+              "zh": "用户需求",
+              "why": "对。一句日常的话，客户看得懂。"
+            },
+            {
+              "en": "A detailed system requirement",
+              "zh": "很细的系统需求",
+              "why": "它没有写细节。"
+            },
+            {
+              "en": "A design description",
+              "zh": "设计描述",
+              "why": "没有说怎么做。"
+            },
+            {
+              "en": "A piece of source code",
+              "zh": "一段源代码",
+              "why": "这是英文句子，不是代码。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**understandable** 给客户 → user requirement。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "note": "n04",
+      "stem": {
+        "en": "Complete the sentence: a structured document with detailed descriptions of functions, services and constraints contains the ______ requirements.",
+        "zh": "填空：一份有结构的文档，很细地写功能、服务和限制，里面是“系统”需求。"
+      },
+      "answers": [
+        "system"
+      ],
+      "max": 1,
+      "explain": "**detailed** → **system** requirements。",
+      "pages": "6",
+      "topic": "用户需求和系统需求"
+    },
+    {
+      "id": "q06",
+      "note": "n05",
+      "stem": {
+        "en": "\"The system shall print a sales report every month\" is one user requirement. What will the system requirements add?",
+        "zh": "“系统每个月要印一份销售报告”是一条用户需求。系统需求会加上什么？"
+      },
+      "options": [
+        {
+          "en": "The exact day, time and content of the report",
+          "zh": "报告在哪天、几点、写什么",
+          "why": "对。把一条**拆细**。"
+        },
+        {
+          "en": "The opinion of every single customer about reports",
+          "zh": "每一个客户对报告的看法",
+          "why": "那不是需求。"
+        },
+        {
+          "en": "A shorter sentence with fewer facts",
+          "zh": "一句更短、内容更少的话",
+          "why": "反了，是更细。"
+        },
+        {
+          "en": "The name of the programmer who writes it",
+          "zh": "写它的程序员的名字",
+          "why": "和需求无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "1 条粗的 → **1.1、1.2……** 几条细的。",
+      "pages": "7",
+      "topic": "一条拆成几条"
+    },
+    {
+      "id": "q07",
+      "note": "n06",
+      "stem": {
+        "en": "Who reads the system requirements but NOT the user requirements?",
+        "zh": "谁读系统需求，但不读用户需求？"
+      },
+      "options": [
+        {
+          "en": "Software developers",
+          "zh": "软件开发者",
+          "why": "对。要照着写代码，需要**细节**。"
+        },
+        {
+          "en": "Managers on the client side",
+          "zh": "客户那边的经理",
+          "why": "反了，经理**只读**粗的用户需求。"
+        },
+        {
+          "en": "System end-users",
+          "zh": "最终用户",
+          "why": "他们两种都读。"
+        },
+        {
+          "en": "System architects",
+          "zh": "系统架构师",
+          "why": "他们两种都读。"
+        }
+      ],
+      "answer": 0,
+      "explain": "只在细的那边：**developers**。只在粗的那边：两种 **managers**。",
+      "trap": "很多人觉得经理才要读细的。经理不写代码，读粗的就够。",
+      "pages": "8",
+      "topic": "谁读哪种需求",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who reads the user requirements but NOT the system requirements?",
+            "zh": "谁读用户需求，但不读系统需求？"
+          },
+          "options": [
+            {
+              "en": "Contractor managers",
+              "zh": "承包商经理",
+              "why": "对。经理看大概就够。"
+            },
+            {
+              "en": "Software developers",
+              "zh": "软件开发者",
+              "why": "它只读**系统**需求。"
+            },
+            {
+              "en": "Client engineers",
+              "zh": "客户的工程师",
+              "why": "两种都读。"
+            },
+            {
+              "en": "System architects",
+              "zh": "系统架构师",
+              "why": "两种都读。"
+            }
+          ],
+          "answer": 0,
+          "explain": "两种经理（client、contractor）→ 只读 **user** requirements。"
+        },
+        {
+          "stem": {
+            "en": "Which group reads BOTH kinds of requirements?",
+            "zh": "哪一组人，两种需求都读？"
+          },
+          "options": [
+            {
+              "en": "End-users, client engineers, architects",
+              "zh": "最终用户、客户的工程师、架构师",
+              "why": "对。3 种都在两边。"
+            },
+            {
+              "en": "Client managers, developers, architects",
+              "zh": "客户经理、开发者、架构师",
+              "why": "经理和开发者各只在**一边**。"
+            },
+            {
+              "en": "Contractor managers, end-users, developers",
+              "zh": "承包商经理、最终用户、开发者",
+              "why": "经理和开发者各只在一边。"
+            },
+            {
+              "en": "Developers, client managers, contractor managers",
+              "zh": "开发者、客户经理、承包商经理",
+              "why": "三种都只在一边。"
+            }
+          ],
+          "answer": 0,
+          "explain": "组合题：里面有 **manager** 或 **developer** 的，都划掉。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n07",
+      "stem": {
+        "en": "What makes a person a stakeholder of a system?",
+        "zh": "什么样的人，算系统的利益相关者？"
+      },
+      "options": [
+        {
+          "en": "The system affects them in some way",
+          "zh": "系统在某方面影响到这个人",
+          "why": "对。**affected by the system**。"
+        },
+        {
+          "en": "They pay for the whole system",
+          "zh": "付了整个系统的钱",
+          "why": "付钱的是一种，但不只这一种。"
+        },
+        {
+          "en": "They write part of the code",
+          "zh": "写了一部分代码",
+          "why": "不是定义。"
+        },
+        {
+          "en": "They use the system every single day",
+          "zh": "每一天都用系统",
+          "why": "很像，但**不用**系统、只是受影响的人也算。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**affected** + **legitimate interest**。",
+      "pages": "9",
+      "topic": "利益相关者",
+      "variants": [
+        {
+          "stem": {
+            "en": "A canteen system sends sales figures to the tax office. The tax office never logs in. What is the tax office?",
+            "zh": "食堂系统把营业额发给税务局。税务局从来不登录。税务局是什么？"
+          },
+          "options": [
+            {
+              "en": "An external stakeholder",
+              "zh": "外面的利益相关者",
+              "why": "对。**组织**也算，不用自己用。"
+            },
+            {
+              "en": "An end user",
+              "zh": "最终用户",
+              "why": "它从不登录。"
+            },
+            {
+              "en": "A system owner",
+              "zh": "系统的主人",
+              "why": "系统是食堂的。"
+            },
+            {
+              "en": "Not a stakeholder at all",
+              "zh": "根本不是利益相关者",
+              "why": "它有正当的理由关心，算。"
+            }
+          ],
+          "answer": 0,
+          "explain": "4 种：end users、managers、owners、**external**。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n08",
+      "stem": {
+        "en": "Patients never log in to the clinic system. Why are they still stakeholders?",
+        "zh": "病人从来不登录诊所系统。为什么还是利益相关者？"
+      },
+      "options": [
+        {
+          "en": "Their information is recorded in it",
+          "zh": "系统里记着病人的资料",
+          "why": "对。受**影响**就算。"
+        },
+        {
+          "en": "They install and maintain it",
+          "zh": "病人装系统、维护系统",
+          "why": "那是 **IT staff**。"
+        },
+        {
+          "en": "They check that the rules are ethical",
+          "zh": "病人检查合不合道德规定",
+          "why": "那是 medical ethics manager。"
+        },
+        {
+          "en": "They get management information",
+          "zh": "病人拿管理数据",
+          "why": "那是 health care managers。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**recorded in the system** → patients。",
+      "pages": "10–11",
+      "topic": "Mentcare 的利益相关者",
+      "variants": [
+        {
+          "stem": {
+            "en": "Who makes sure that the clinic system follows the rules for ethical patient care?",
+            "zh": "谁负责让诊所系统合乎照顾病人的道德规定？"
+          },
+          "options": [
+            {
+              "en": "The medical ethics manager",
+              "zh": "医疗道德经理",
+              "why": "对。名字里就有 **ethics**。"
+            },
+            {
+              "en": "The medical receptionist",
+              "zh": "前台",
+              "why": "前台管**预约**。"
+            },
+            {
+              "en": "The IT staff",
+              "zh": "IT 人员",
+              "why": "管装和维护。"
+            },
+            {
+              "en": "The medical records staff",
+              "zh": "病历人员",
+              "why": "管病历保存得好不好。"
+            }
+          ],
+          "answer": 0,
+          "explain": "人对上**事**就行。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n09",
+      "stem": {
+        "en": "Why do many agile methods avoid detailed requirements documents?",
+        "zh": "很多敏捷方法为什么不写很细的需求文档？"
+      },
+      "options": [
+        {
+          "en": "The requirements change too quickly",
+          "zh": "需求变得太快",
+          "why": "对。写完就**过时**。"
+        },
+        {
+          "en": "Customers are not allowed to read them",
+          "zh": "客户不准看",
+          "why": "没有这回事，敏捷要客户一起来。"
+        },
+        {
+          "en": "Agile systems have no requirements",
+          "zh": "敏捷做的系统没有需求",
+          "why": "有，写成**用户故事**。"
+        },
+        {
+          "en": "The documents are always too expensive to print",
+          "zh": "文档印起来总是太贵",
+          "why": "always 太满，也不是理由。"
+        }
+      ],
+      "answer": 0,
+      "explain": "细文档 = **waste of time**，因为 always **out of date**。",
+      "pages": "12",
+      "topic": "敏捷和需求",
+      "variants": [
+        {
+          "stem": {
+            "en": "For which system is the agile way of handling requirements a problem?",
+            "zh": "敏捷处理需求的办法，对哪一种系统有麻烦？"
+          },
+          "options": [
+            {
+              "en": "A critical system that must be analysed before delivery",
+              "zh": "交付前一定要分析的关键系统",
+              "why": "对。**pre-delivery analysis**。"
+            },
+            {
+              "en": "A small business system whose needs change every few weeks",
+              "zh": "小业务系统，需求每几个星期就变",
+              "why": "这种正合适。"
+            },
+            {
+              "en": "A web page for a local café",
+              "zh": "附近咖啡店的网页",
+              "why": "小，常改，合适。"
+            },
+            {
+              "en": "A system built by one small team",
+              "zh": "一个小团队做的系统",
+              "why": "**几个**团队一起做才有麻烦。"
+            }
+          ],
+          "answer": 0,
+          "explain": "两种麻烦：**critical**、**several teams**。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n10",
+      "stem": {
+        "en": "\"The system shall send a message when the food is ready.\" What kind of requirement is this?",
+        "zh": "“食物好了，系统要发一条信息。”这是哪一种需求？"
+      },
+      "options": [
+        {
+          "en": "Functional",
+          "zh": "功能需求",
+          "why": "对。说的是系统**做什么**、怎么反应。"
+        },
+        {
+          "en": "Non-functional",
+          "zh": "非功能需求",
+          "why": "它没有说多快、多可靠这类限制。"
+        },
+        {
+          "en": "Domain",
+          "zh": "领域需求",
+          "why": "它不是食品业的规矩。"
+        },
+        {
+          "en": "Organizational",
+          "zh": "组织需求",
+          "why": "它不是公司政策带来的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**做什么** → functional。",
+      "pages": "14",
+      "topic": "3 种需求",
+      "variants": [
+        {
+          "stem": {
+            "en": "\"The message shall arrive within three seconds.\" What kind of requirement is this?",
+            "zh": "“信息要在三秒内送到。”这是哪一种需求？"
+          },
+          "options": [
+            {
+              "en": "Non-functional",
+              "zh": "非功能需求",
+              "why": "对。**timing constraint**。"
+            },
+            {
+              "en": "Functional",
+              "zh": "功能需求",
+              "why": "发信息是功能，**三秒内**是对它的限制。"
+            },
+            {
+              "en": "Domain",
+              "zh": "领域需求",
+              "why": "三秒不是这一行的规矩。"
+            },
+            {
+              "en": "User story",
+              "zh": "用户故事",
+              "why": "那是一种写法，不是种类。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**多快** → 限制 → non-functional。"
+        },
+        {
+          "stem": {
+            "en": "Which statement about functional requirements is correct?",
+            "zh": "关于功能需求，哪一句对？"
+          },
+          "options": [
+            {
+              "en": "They may say what the system should not do",
+              "zh": "也可以写系统不该做什么",
+              "why": "对。例如“不能让人看到别人的订单”。"
+            },
+            {
+              "en": "They only describe the speed of the system",
+              "zh": "只写系统的速度",
+              "why": "速度是**非功能**的。"
+            },
+            {
+              "en": "They always come from the law",
+              "zh": "总是从法律来",
+              "why": "always 太满；从法律来的是 external。"
+            },
+            {
+              "en": "They describe the development process",
+              "zh": "写的是开发过程",
+              "why": "那是过程需求，属于非功能。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**should not do** 也是功能需求。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "gap",
+      "note": "n10",
+      "stem": {
+        "en": "Complete the sentence: constraints that come from the area in which a system is used are ______ requirements.",
+        "zh": "填空：从系统所用的那一行来的限制，叫“领域”需求。"
+      },
+      "answers": [
+        "domain"
+      ],
+      "max": 1,
+      "explain": "**domain** = 领域，这一行。",
+      "pages": "14",
+      "topic": "3 种需求"
+    },
+    {
+      "id": "q13",
+      "note": "n11",
+      "stem": {
+        "en": "Which statement about functional requirements is true?",
+        "zh": "关于功能需求，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "Functional user requirements may be high-level",
+          "zh": "功能的用户需求可以是高层次的",
+          "why": "对。写给客户看，粗一点可以。"
+        },
+        {
+          "en": "Functional system requirements must be vague",
+          "zh": "功能的系统需求一定要含糊",
+          "why": "反了，要写**细**。"
+        },
+        {
+          "en": "Functional requirements never depend on the users",
+          "zh": "功能需求从来不看用户是谁",
+          "why": "never 太满；要看**谁会用**。"
+        },
+        {
+          "en": "Functional requirements describe the team's salary",
+          "zh": "功能需求写团队的工资",
+          "why": "和需求无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "user → 可以粗；system → 要细。",
+      "pages": "15",
+      "topic": "功能需求的粗和细"
+    },
+    {
+      "id": "q14",
+      "note": "n12",
+      "stem": {
+        "en": "A requirement says \"show old orders\". Users think of last week, but developers think of last year. What is the problem?",
+        "zh": "一条需求写“显示旧的订单”。用户想的是上星期，开发者想的是去年。问题出在哪？"
+      },
+      "options": [
+        {
+          "en": "The requirement is ambiguous",
+          "zh": "这条需求有歧义",
+          "why": "对。**两种读法**。"
+        },
+        {
+          "en": "The requirement is too detailed",
+          "zh": "这条需求太细",
+          "why": "反了，是没写清楚。"
+        },
+        {
+          "en": "The requirement is a goal of the company",
+          "zh": "这条需求是公司的目标",
+          "why": "没有说到公司。"
+        },
+        {
+          "en": "The requirement costs too much money",
+          "zh": "这条需求太花钱",
+          "why": "没有说到钱。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**interpreted in different ways** → ambiguous。",
+      "pages": "17",
+      "topic": "说不清楚的需求",
+      "variants": [
+        {
+          "stem": {
+            "en": "When do problems with functional requirements arise?",
+            "zh": "功能需求什么时候会出问题？"
+          },
+          "options": [
+            {
+              "en": "When they are not stated precisely",
+              "zh": "没有写准的时候",
+              "why": "对。"
+            },
+            {
+              "en": "When they are stated very precisely",
+              "zh": "写得很准的时候",
+              "why": "少看一个 **not** 就会选它。"
+            },
+            {
+              "en": "When the customer can understand them",
+              "zh": "客户看得懂的时候",
+              "why": "看得懂是好事。"
+            },
+            {
+              "en": "When they are complete and consistent",
+              "zh": "完整又一致的时候",
+              "why": "这正是我们想要的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "问题来自**没写准**。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "gap",
+      "note": "n12",
+      "stem": {
+        "en": "Complete the sentence: a requirement that can be understood in two different ways is ______.",
+        "zh": "填空：一条需求能有两种理解，它是“有歧义的”。"
+      },
+      "answers": [
+        "ambiguous"
+      ],
+      "max": 1,
+      "explain": "名词是 ambiguity。",
+      "pages": "17",
+      "topic": "说不清楚的需求"
+    },
+    {
+      "id": "q16",
+      "note": "n13",
+      "stem": {
+        "en": "One page says orders close at 10 a.m. Another page says they close at 11 a.m. What is missing?",
+        "zh": "一页写上午 10 点截止点餐，另一页写 11 点截止。缺了什么？"
+      },
+      "options": [
+        {
+          "en": "Consistency",
+          "zh": "一致",
+          "why": "对。前后**打架**。"
+        },
+        {
+          "en": "Completeness",
+          "zh": "完整",
+          "why": "它看有没有**漏**。这里两页都写了，没有漏。"
+        },
+        {
+          "en": "Portability",
+          "zh": "可移植性",
+          "why": "它说的是换平台。"
+        },
+        {
+          "en": "Usability",
+          "zh": "好用",
+          "why": "它说的是好不好用。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**conflict / contradiction** → 不一致。",
+      "pages": "18",
+      "topic": "完整和一致",
+      "variants": [
+        {
+          "stem": {
+            "en": "The document describes ordering and payment, but nobody wrote about refunds, which the customer needs. What is missing?",
+            "zh": "文档写了点餐和付款，可是没人写客户要的退款。缺了什么？"
+          },
+          "options": [
+            {
+              "en": "Completeness",
+              "zh": "完整",
+              "why": "对。该有的**漏了**。"
+            },
+            {
+              "en": "Consistency",
+              "zh": "一致",
+              "why": "它看有没有打架。这里没有矛盾。"
+            },
+            {
+              "en": "Security",
+              "zh": "安全",
+              "why": "没有说到安全。"
+            },
+            {
+              "en": "Reliability",
+              "zh": "可靠",
+              "why": "没有说到出故障。"
+            }
+          ],
+          "answer": 0,
+          "explain": "漏了 → 不 **complete**。"
+        },
+        {
+          "stem": {
+            "en": "Why is a fully complete and consistent requirements document impossible in practice?",
+            "zh": "为什么实际上做不出完全完整、完全一致的需求文档？"
+          },
+          "options": [
+            {
+              "en": "The systems are too complex",
+              "zh": "系统太复杂",
+              "why": "对。**complexity**。"
+            },
+            {
+              "en": "Customers do not want one",
+              "zh": "客户不想要",
+              "why": "客户当然想要。"
+            },
+            {
+              "en": "The law does not allow it",
+              "zh": "法律不允许",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "Developers cannot write English",
+              "zh": "开发者不会写英文",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**in principle** 应该；**in practice** 做不到。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "note": "n14",
+      "stem": {
+        "en": "\"The canteen system must be developed with Scrum.\" What is this?",
+        "zh": "“食堂系统一定要用 Scrum 来开发。”这是什么？"
+      },
+      "options": [
+        {
+          "en": "A non-functional process requirement",
+          "zh": "非功能的过程需求",
+          "why": "对。规定**开发方法**。"
+        },
+        {
+          "en": "A functional requirement for the users",
+          "zh": "给用户的功能需求",
+          "why": "它没有说系统做什么。"
+        },
+        {
+          "en": "A domain requirement of the food industry",
+          "zh": "食品业的领域需求",
+          "why": "很像“硬性要求”，但食品业没有规定用 Scrum。"
+        },
+        {
+          "en": "A complete requirements document",
+          "zh": "一份完整的需求文档",
+          "why": "它只是一条，不是整份文档。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**IDE、语言、开发方法** → process requirement → 非功能。",
+      "trap": "“客户硬性要求”不等于 domain。domain 是**这一行**的规矩。",
+      "pages": "19",
+      "topic": "非功能需求",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why may a non-functional requirement be MORE critical than a functional one?",
+            "zh": "为什么非功能需求可能比功能需求更关键？"
+          },
+          "options": [
+            {
+              "en": "If not met, it can make the system useless",
+              "zh": "达不到，整个系统可能没法用",
+              "why": "对。例如每点一次餐要等五分钟。"
+            },
+            {
+              "en": "It is always written before all of the others",
+              "zh": "它总是比别的先写",
+              "why": "always 太满，也不是理由。"
+            },
+            {
+              "en": "It describes a single small feature",
+              "zh": "它说的是一个小功能",
+              "why": "反了，它多半管整个系统。"
+            },
+            {
+              "en": "It is easier for users to ignore",
+              "zh": "用户比较容易不管它",
+              "why": "反了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "少一个功能，还能绕过去；慢到不能用，就全完了。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n15",
+      "stem": {
+        "en": "What do non-functional requirements often affect?",
+        "zh": "非功能需求常常影响什么？"
+      },
+      "options": [
+        {
+          "en": "The system's overall architecture",
+          "zh": "系统的整体架构",
+          "why": "对。"
+        },
+        {
+          "en": "Only the colour of one button",
+          "zh": "只影响一个按钮的颜色",
+          "why": "only 太满；它管的是整体。"
+        },
+        {
+          "en": "Only one individual component",
+          "zh": "只影响单独一个部件",
+          "why": "反了，课件说**不只是**单个部件。"
+        },
+        {
+          "en": "The number of customers in the city",
+          "zh": "城里有多少客户",
+          "why": "和系统无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**overall architecture** rather than individual components。",
+      "pages": "20",
+      "topic": "对架构的影响",
+      "variants": [
+        {
+          "stem": {
+            "en": "A new security requirement leads to a login page, a password check and a record of failed logins. What does this show?",
+            "zh": "一条新的安全需求，带出了登录页、密码检查和登录失败的记录。这说明什么？"
+          },
+          "options": [
+            {
+              "en": "It can generate functional requirements",
+              "zh": "它能带出功能需求",
+              "why": "对。**generate** related functional requirements。"
+            },
+            {
+              "en": "Security requirements are always wrong",
+              "zh": "安全需求总是错的",
+              "why": "always 太满，也没有这回事。"
+            },
+            {
+              "en": "Functional requirements are not needed any more",
+              "zh": "以后不需要功能需求了",
+              "why": "反了，是多了几条。"
+            },
+            {
+              "en": "The requirements are inconsistent",
+              "zh": "需求互相矛盾",
+              "why": "三条并没有打架。"
+            }
+          ],
+          "answer": 0,
+          "explain": "一条 → 带出好几条。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n16",
+      "stem": {
+        "en": "\"All student data shall be kept as set out in the national data protection act.\" What type of non-functional requirement is this?",
+        "zh": "“所有学生资料要照国家资料保护法保存。”这是哪一类非功能需求？"
+      },
+      "options": [
+        {
+          "en": "External",
+          "zh": "外部",
+          "why": "对。规矩从**法律**来。"
+        },
+        {
+          "en": "Product",
+          "zh": "产品",
+          "why": "讲的是资料安全，很容易选它；可是规矩是法律定的。"
+        },
+        {
+          "en": "Organizational",
+          "zh": "组织",
+          "why": "不是公司自己定的。"
+        },
+        {
+          "en": "Functional",
+          "zh": "功能",
+          "why": "它不是非功能的一类。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**as set out in … act** → 外面的法律 → external。",
+      "trap": "看规矩**从哪来**，不看**讲什么话题**。",
+      "pages": "21–23",
+      "topic": "非功能需求的 3 类",
+      "variants": [
+        {
+          "stem": {
+            "en": "\"Every project in this company must follow the company's own coding standard.\" What type is this?",
+            "zh": "“本公司每个项目都要照公司自己的编码标准。”这是哪一类？"
+          },
+          "options": [
+            {
+              "en": "Organizational",
+              "zh": "组织",
+              "why": "对。公司的**政策**。"
+            },
+            {
+              "en": "External",
+              "zh": "外部",
+              "why": "看到 standard 会想选它；可是标准是公司**自己**的。"
+            },
+            {
+              "en": "Product",
+              "zh": "产品",
+              "why": "没有说系统怎么表现。"
+            },
+            {
+              "en": "Domain",
+              "zh": "领域",
+              "why": "不是这一行的规矩。"
+            }
+          ],
+          "answer": 0,
+          "explain": "company's own **policy** → organizational。"
+        },
+        {
+          "stem": {
+            "en": "\"The menu page shall open in less than two seconds.\" What type is this?",
+            "zh": "“菜单页要在两秒以内打开。”这是哪一类？"
+          },
+          "options": [
+            {
+              "en": "Product",
+              "zh": "产品",
+              "why": "对。做出来的东西**多快**。"
+            },
+            {
+              "en": "Organizational",
+              "zh": "组织",
+              "why": "没有说公司的规定。"
+            },
+            {
+              "en": "External",
+              "zh": "外部",
+              "why": "没有说法律。"
+            },
+            {
+              "en": "Ethical",
+              "zh": "道德",
+              "why": "和道德无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**speed** → product。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "gap",
+      "note": "n16",
+      "stem": {
+        "en": "Complete the sentence: a requirement that comes from the policies and procedures of a company is an ______ requirement.",
+        "zh": "填空：从公司的政策和步骤来的需求，是“组织”需求。"
+      },
+      "answers": [
+        "organizational",
+        "organisational"
+      ],
+      "max": 1,
+      "explain": "课件里两种拼法都有：organi**z**ational、organi**s**ational。",
+      "pages": "22",
+      "topic": "非功能需求的 3 类"
+    },
+    {
+      "id": "q21",
+      "note": "n16b",
+      "stem": {
+        "en": "Which one is NOT an external requirement?",
+        "zh": "哪一个不是外部需求？"
+      },
+      "options": [
+        {
+          "en": "Environmental requirements",
+          "zh": "环境需求",
+          "why": "对。它属于**组织**：系统在什么环境里用。"
+        },
+        {
+          "en": "Regulatory requirements",
+          "zh": "审批法规的需求",
+          "why": "它是外部的。"
+        },
+        {
+          "en": "Ethical requirements",
+          "zh": "道德需求",
+          "why": "它是外部的。"
+        },
+        {
+          "en": "Legislative requirements",
+          "zh": "法律需求",
+          "why": "它是外部的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "外部 3 个：**regulatory、ethical、legislative**。",
+      "trap": "**environmental** 听着像“外面”。先背外部那 3 个，再用排除法。",
+      "pages": "21",
+      "topic": "分类树",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which three belong to ORGANIZATIONAL requirements?",
+            "zh": "哪三个属于“组织”需求？"
+          },
+          "options": [
+            {
+              "en": "Environmental, operational, development",
+              "zh": "使用环境、怎么运行、怎么开发",
+              "why": "对。"
+            },
+            {
+              "en": "Environmental, ethical, development",
+              "zh": "使用环境、道德、怎么开发",
+              "why": "ethical 是外部的。"
+            },
+            {
+              "en": "Regulatory, operational, usability",
+              "zh": "审批法规、怎么运行、好不好用",
+              "why": "第一个是外部，最后一个是产品。"
+            },
+            {
+              "en": "Security, dependability, efficiency",
+              "zh": "安全、可信赖、效率",
+              "why": "三个都是**产品**的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "组合题：有**一个**不合，就划掉。"
+        },
+        {
+          "stem": {
+            "en": "Performance and space requirements are two kinds of ______ requirement.",
+            "zh": "性能和空间，是哪一种需求再分出来的？"
+          },
+          "options": [
+            {
+              "en": "Efficiency",
+              "zh": "效率",
+              "why": "对。跑得快、占得少，都是效率。"
+            },
+            {
+              "en": "Usability",
+              "zh": "好不好用",
+              "why": "它下面没有再分。"
+            },
+            {
+              "en": "Legislative",
+              "zh": "法律",
+              "why": "它下面是会计、安全。"
+            },
+            {
+              "en": "Operational",
+              "zh": "怎么运行",
+              "why": "它属于组织，下面没有再分。"
+            }
+          ],
+          "answer": 0,
+          "explain": "product → **efficiency** → performance、space。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "note": "n17",
+      "stem": {
+        "en": "\"Staff shall use their company badge to open the system.\" Why is this an organizational requirement?",
+        "zh": "“职员要用公司的证件打开系统。”为什么是组织需求？"
+      },
+      "options": [
+        {
+          "en": "It comes from a rule of the company",
+          "zh": "它来自公司的规定",
+          "why": "对。"
+        },
+        {
+          "en": "It says how fast the system must be",
+          "zh": "它说系统要多快",
+          "why": "那是**产品**。"
+        },
+        {
+          "en": "It comes from a national law",
+          "zh": "它来自国家的法律",
+          "why": "那是**外部**。"
+        },
+        {
+          "en": "It describes a feature that students like",
+          "zh": "它写学生喜欢的功能",
+          "why": "没有说学生。"
+        }
+      ],
+      "answer": 0,
+      "explain": "证件是**机构自己**的 → organizational。",
+      "pages": "23",
+      "topic": "3 类的例子"
+    },
+    {
+      "id": "q23",
+      "note": "n18",
+      "stem": {
+        "en": "Which requirement can be tested objectively?",
+        "zh": "哪一条需求能客观地测？"
+      },
+      "options": [
+        {
+          "en": "Orders reach the kitchen in five seconds",
+          "zh": "订单五秒内送到厨房",
+          "why": "对。有**数字**，量得出来。"
+        },
+        {
+          "en": "The system should be pleasant for everyone to use",
+          "zh": "系统要让每个人用起来舒服",
+          "why": "每个人感觉不同，是**目标**。"
+        },
+        {
+          "en": "The screen should look modern",
+          "zh": "画面要有现代感",
+          "why": "没有量法。"
+        },
+        {
+          "en": "The staff should be happy with it",
+          "zh": "职员要满意",
+          "why": "没有说怎么量，是目标。"
+        }
+      ],
+      "answer": 0,
+      "explain": "有**量法**（measure）→ verifiable。",
+      "pages": "24",
+      "topic": "目标和能检验的需求",
+      "variants": [
+        {
+          "stem": {
+            "en": "\"The system should be easy to use.\" What is this?",
+            "zh": "“系统要好用。”这是什么？"
+          },
+          "options": [
+            {
+              "en": "A goal",
+              "zh": "目标",
+              "why": "对。用户大概的心愿。"
+            },
+            {
+              "en": "A verifiable requirement",
+              "zh": "能检验的需求",
+              "why": "没有说怎么量。"
+            },
+            {
+              "en": "A functional requirement",
+              "zh": "功能需求",
+              "why": "没有说系统做什么。"
+            },
+            {
+              "en": "A legal contract",
+              "zh": "法律合同",
+              "why": "只是一个心愿。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**ease of use** → goal。"
+        },
+        {
+          "stem": {
+            "en": "Goals cannot be tested. Why are they still helpful?",
+            "zh": "目标没法测。为什么还是有用？"
+          },
+          "options": [
+            {
+              "en": "They tell developers what users want",
+              "zh": "告诉开发者用户想要什么",
+              "why": "对。**convey the intentions**。"
+            },
+            {
+              "en": "They replace all other requirements",
+              "zh": "能代替其他所有需求",
+              "why": "all 太满，还是要有能检验的。"
+            },
+            {
+              "en": "They show the exact speed of the system",
+              "zh": "说出系统准确的速度",
+              "why": "目标没有数字。"
+            },
+            {
+              "en": "They are part of the source code",
+              "zh": "是源代码的一部分",
+              "why": "不是代码。"
+            }
+          ],
+          "answer": 0,
+          "explain": "目标说**心愿**，不是没用。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "gap",
+      "note": "n18",
+      "stem": {
+        "en": "Complete the sentence: \"easy to use\" is only a ______, because nobody can measure it.",
+        "zh": "填空：“好用”只是一个“目标”，因为没法量。"
+      },
+      "answers": [
+        "goal"
+      ],
+      "max": 1,
+      "explain": "**goal** ↔ verifiable requirement。",
+      "pages": "24, 26",
+      "topic": "目标和能检验的需求"
+    },
+    {
+      "id": "q25",
+      "note": "n19",
+      "stem": {
+        "en": "Which measure would you use for RELIABILITY?",
+        "zh": "量可靠性，用哪一个？"
+      },
+      "options": [
+        {
+          "en": "Mean time to failure",
+          "zh": "平均多久坏一次",
+          "why": "对。越久越可靠。"
+        },
+        {
+          "en": "Time to restart after failure",
+          "zh": "坏了以后多久恢复",
+          "why": "那是**健壮性**（robustness）。"
+        },
+        {
+          "en": "Training time",
+          "zh": "训练多久",
+          "why": "那是**好用**。"
+        },
+        {
+          "en": "Number of target systems",
+          "zh": "能在几种系统上跑",
+          "why": "那是**可移植性**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**多久坏一次** → reliability；**坏了多久好** → robustness。",
+      "pages": "25",
+      "topic": "用什么量",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which measure fits \"ease of use\"?",
+            "zh": "“好用”用哪一个来量？"
+          },
+          "options": [
+            {
+              "en": "Training time",
+              "zh": "训练多久才会用",
+              "why": "对。越短越好用。"
+            },
+            {
+              "en": "Mbytes",
+              "zh": "多少 MB",
+              "why": "那是**大小**。"
+            },
+            {
+              "en": "Transactions per second",
+              "zh": "每秒几笔",
+              "why": "那是**速度**。"
+            },
+            {
+              "en": "Rate of failure",
+              "zh": "多常坏",
+              "why": "那是**可靠性**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "好用 → **training time**、几页帮助。"
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "note": "n20",
+      "stem": {
+        "en": "Which activity is NOT one of the generic activities of requirements engineering?",
+        "zh": "哪一个不是需求工程都有的活动？"
+      },
+      "options": [
+        {
+          "en": "Requirements pricing",
+          "zh": "给需求定价",
+          "why": "对。**钱**不在里面。"
+        },
+        {
+          "en": "Requirements elicitation",
+          "zh": "需求获取",
+          "why": "是第 1 个。"
+        },
+        {
+          "en": "Requirements validation",
+          "zh": "需求确认",
+          "why": "是第 3 个。"
+        },
+        {
+          "en": "Requirements management",
+          "zh": "需求管理",
+          "why": "是第 4 个。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 个：**elicitation、analysis、validation、management**。",
+      "pages": "28",
+      "topic": "需求工程的 4 件事",
+      "variants": [
+        {
+          "stem": {
+            "en": "Engineers talk with the canteen staff to find out what the new system should do. Which activity is this?",
+            "zh": "工程师和食堂职员谈，找出新系统该做什么。这是哪一个活动？"
+          },
+          "options": [
+            {
+              "en": "Requirements elicitation",
+              "zh": "需求获取",
+              "why": "对。把需求**问出来**。"
+            },
+            {
+              "en": "Requirements management",
+              "zh": "需求管理",
+              "why": "听着像“什么都管”；它只管需求**变了**以后怎么办。"
+            },
+            {
+              "en": "Requirements validation",
+              "zh": "需求确认",
+              "why": "它是查写好的需求对不对。"
+            },
+            {
+              "en": "Software testing",
+              "zh": "软件测试",
+              "why": "软件还没写。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**find out** → elicitation。"
+        },
+        {
+          "stem": {
+            "en": "How are the activities of requirements engineering done in practice?",
+            "zh": "需求工程的几个活动，实际上怎么做？"
+          },
+          "options": [
+            {
+              "en": "Again and again, mixed together",
+              "zh": "一遍又一遍，交织着做",
+              "why": "对。**iterative、interleaved**。"
+            },
+            {
+              "en": "Once, strictly one after another",
+              "zh": "只做一次，严格地一个接一个",
+              "why": "课件说的是**交织**。"
+            },
+            {
+              "en": "Only after the code is finished",
+              "zh": "代码写完以后才做",
+              "why": "太迟了。"
+            },
+            {
+              "en": "In the same way in every company",
+              "zh": "每家公司都一样",
+              "why": "课件说做法**差很多**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**interleaved** = 交织。"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "type": "gap",
+      "note": "n20",
+      "stem": {
+        "en": "Complete the sentence: finding out from people what the system should do is called requirements ______.",
+        "zh": "填空：从人那里弄清楚系统该做什么，叫需求“获取”。"
+      },
+      "answers": [
+        "elicitation"
+      ],
+      "max": 1,
+      "explain": "**elicit** = 引出来、问出来。和 citation（引用）没关系。",
+      "pages": "28",
+      "topic": "需求工程的 4 件事"
+    },
+    {
+      "id": "q28",
+      "note": "n21",
+      "stem": {
+        "en": "What comes out at the end of the requirements engineering spiral?",
+        "zh": "需求工程的螺旋，最后出来的是什么？"
+      },
+      "options": [
+        {
+          "en": "The system requirements document",
+          "zh": "系统需求文档",
+          "why": "对。"
+        },
+        {
+          "en": "The report of the feasibility study",
+          "zh": "可行性研究的报告",
+          "why": "它在**最里面**一圈。"
+        },
+        {
+          "en": "The finished source code",
+          "zh": "写好的源代码",
+          "why": "还没开始写代码。"
+        },
+        {
+          "en": "The first business idea",
+          "zh": "最初的业务想法",
+          "why": "那是开头。"
+        }
+      ],
+      "answer": 0,
+      "explain": "Start 在中间，出口是**系统需求文档**。",
+      "pages": "29",
+      "topic": "螺旋图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which three parts does the spiral have?",
+            "zh": "螺旋图有哪三块？"
+          },
+          "options": [
+            {
+              "en": "Elicitation, specification, validation",
+              "zh": "获取、写规格、确认",
+              "why": "对。"
+            },
+            {
+              "en": "Elicitation, program coding, unit testing",
+              "zh": "获取、写代码、单元测试",
+              "why": "后两个不是需求工程的。"
+            },
+            {
+              "en": "Management, bidding, specification",
+              "zh": "管理、投标、写规格",
+              "why": "图里没有管理和投标。"
+            },
+            {
+              "en": "Analysis, design, maintenance",
+              "zh": "分析、设计、维护",
+              "why": "后两个不是需求工程的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "问 → 写 → 查，一圈圈往外。"
+        },
+        {
+          "stem": {
+            "en": "In the spiral, reviews and prototyping belong to which part?",
+            "zh": "螺旋图里，审查和做原型属于哪一块？"
+          },
+          "options": [
+            {
+              "en": "Validation",
+              "zh": "确认",
+              "why": "对。都是**查**需求对不对。"
+            },
+            {
+              "en": "Elicitation",
+              "zh": "获取",
+              "why": "它是问用户需求、系统需求。"
+            },
+            {
+              "en": "Specification",
+              "zh": "写规格",
+              "why": "它是把需求写下来。"
+            },
+            {
+              "en": "Management",
+              "zh": "管理",
+              "why": "图里没有这一块。"
+            }
+          ],
+          "answer": 0,
+          "explain": "validation：feasibility study → **prototyping** → **reviews**。"
+        }
+      ]
+    }
+  ]
+}

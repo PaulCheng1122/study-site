@@ -1765,7 +1765,8 @@
       "kind": "word",
       "en": "install",
       "forms": [
-        "installed"
+        "installed",
+        "installation"
       ],
       "zh": "安装"
     },

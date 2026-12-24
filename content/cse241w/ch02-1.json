@@ -1398,7 +1398,9 @@
       "en": "requirements elicitation",
       "forms": [
         "elicitation",
-        "requirements elicitation and analysis"
+        "requirements elicitation and analysis",
+        "elicit",
+        "elicited"
       ],
       "zh": "需求获取：把需求问出来",
       "spell": true

@@ -1367,9 +1367,6 @@
     {
       "id": "t23",
       "en": "environmental adaptation",
-      "forms": [
-        "environmental"
-      ],
       "zh": "适应环境：硬件、系统变了",
       "spell": true
     },

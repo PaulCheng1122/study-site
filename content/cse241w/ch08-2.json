@@ -1252,7 +1252,11 @@
       "id": "w13",
       "kind": "word",
       "en": "vary",
-      "zh": "改变"
+      "forms": [
+        "varies",
+        "varied"
+      ],
+      "zh": "改变；各不相同"
     },
     {
       "id": "w14",
@@ -1264,6 +1268,9 @@
       "id": "w15",
       "kind": "word",
       "en": "out-of-date",
+      "forms": [
+        "out of date"
+      ],
       "zh": "过时的"
     },
     {
