@@ -968,7 +968,7 @@
     {
       "id": "t28",
       "en": "object identification",
-      "zh": "找出对象",
+      "zh": "找出对象；认出东西",
       "spell": true
     },
     {
@@ -1132,9 +1132,6 @@
     {
       "id": "t52",
       "en": "run-time behavior",
-      "forms": [
-        "run-time"
-      ],
       "zh": "运行时的行为"
     },
     {

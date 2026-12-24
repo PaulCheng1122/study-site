@@ -79,6 +79,12 @@
           "pic": "ch05-1/n10"
         },
         {
+          "name": "第 6 章",
+          "zh": "架构设计",
+          "en": "Architectural design",
+          "pic": "ch06-1/n12"
+        },
+        {
           "name": "第 7 章",
           "zh": "设计和实现",
           "en": "Design and implementation",
@@ -202,6 +208,14 @@
           "en": "Interaction, Behavioral Models and Model-Driven Engineering",
           "zh": "用例、时序图、状态图、数据和事件驱动、模型驱动、CIM / PIM / PSM",
           "source": "Lecture 5，第 33–71 页",
+          "scenes": true
+        },
+        {
+          "id": "ch06-1",
+          "label": "第 6 章 ①",
+          "en": "Architectural Design, Decisions, Views and Patterns",
+          "zh": "架构的 3 个好处、5 种特性怎么组织、4 + 1 视图、5 种架构模式",
+          "source": "Lecture 6，第 1–27 页",
           "scenes": true
         },
         {

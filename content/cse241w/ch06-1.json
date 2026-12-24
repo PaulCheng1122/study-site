@@ -1,0 +1,2286 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "架构设计是做什么的",
+      "en": "architectural design",
+      "pages": "1–3",
+      "level": "must",
+      "basis": "定义 · 绿字",
+      "recall": {
+        "ask": "架构设计做出来的东西叫什么？它连接哪两样？",
+        "zh": "叫**架构模型**；连接**需求工程**和**设计**。",
+        "keys": [
+          {
+            "zh": "架构模型",
+            "en": "architectural model"
+          },
+          {
+            "zh": "需求工程",
+            "en": "requirements engineering",
+            "alt": [
+              "requirements"
+            ]
+          }
+        ]
+      },
+      "gist": "定下系统**怎么组织**，画出**整体结构**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Architectural design",
+          "zh": "弄清楚软件系统**该怎么组织**，设计它的**整体结构**。",
+          "en": "You decide how the software is **organized** and what its **overall structure** looks like."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它是**需求工程**和**设计**之间的**关键连接**。",
+              "en": "It is the **critical link** between **requirements engineering** and **design**."
+            },
+            {
+              "zh": "因为它找出**主要的部件**，还有部件之间的关系。",
+              "en": "It identifies the **main structural components** and their **relationships**."
+            },
+            {
+              "zh": "做出来的是**架构模型**：一组互相沟通的部件。",
+              "en": "The output is an **architectural model**: a set of **communicating components**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "它只管**整体**：有哪几大块、怎么连。每个部件**里面**怎么写，是详细设计的事。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "敏捷也要先想架构",
+      "en": "agility and architecture",
+      "pages": "4",
+      "level": "should",
+      "gist": "敏捷的**早期**，就要先设计**整体架构**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "大家普遍认为：敏捷过程的**早期**，要先设计整体架构。",
+              "en": "Most people agree: agile teams should design the **overall architecture** at an **early stage**."
+            },
+            {
+              "zh": "以后再**重构架构**，很贵。",
+              "en": "**Refactoring** the architecture later is **expensive**."
+            },
+            {
+              "zh": "因为会牵动**很多部件**。",
+              "en": "It affects **so many components**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "改一小段代码的重构很便宜；改**整个架构**的重构很贵。两个别混。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "例子：包装机器人的架构",
+      "en": "a packing robot",
+      "pages": "5",
+      "level": "should",
+      "gist": "一张图，看得到**主要部件**，和它们**怎么连**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Vision system",
+              "zh": "摄像头看"
+            },
+            {
+              "en": "Object identification system",
+              "zh": "认出是什么"
+            },
+            {
+              "en": "Packaging selection system",
+              "zh": "选哪种包装"
+            },
+            {
+              "en": "Packing system",
+              "zh": "装起来"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "旁边还有：**手臂控制器**、**夹子控制器**、**输送带控制器**。",
+              "en": "There are also an **arm controller**, a **gripper controller** and a **conveyor controller**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "箭头是**资料或命令**往哪走。框里**不写**怎么实现。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "把架构写清楚，有 3 个好处",
+      "en": "advantages of explicit architecture",
+      "pages": "6",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "有了架构，就能看出系统满不满足什么？第 3 个好处是什么？",
+        "zh": "看得出满不满足**非功能需求**；第 3 个是**大规模复用**。",
+        "keys": [
+          {
+            "zh": "非功能需求",
+            "en": "non-functional requirements",
+            "alt": [
+              "non-functional"
+            ]
+          },
+          {
+            "zh": "复用",
+            "en": "reuse",
+            "alt": [
+              "large-scale reuse"
+            ]
+          }
+        ]
+      },
+      "gist": "**好沟通**、**能分析**、**能大规模复用**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Stakeholder communication",
+              "name": "和利益相关者沟通",
+              "zh": "大家可以**围着它讨论**。",
+              "en": "It can be a **focus of discussion** for stakeholders."
+            },
+            {
+              "term": "System analysis",
+              "name": "系统分析",
+              "zh": "看得出系统**能不能满足非功能需求**。",
+              "en": "You can analyse the system early: can it meet its **non-functional requirements**?"
+            },
+            {
+              "term": "Large-scale reuse",
+              "name": "大规模复用",
+              "zh": "一套架构，**好几个系统**都能用；可以做**产品线**。",
+              "en": "The architecture may be **reusable** across several systems, for example in a **product line**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "只有**这 3 个**。“能直接变成代码”不在里面：架构只是整体结构，代码还是要写。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "框和线：最常用的画法",
+      "en": "box and line diagrams",
+      "pages": "7–8",
+      "level": "should",
+      "gist": "**简单、好懂**，可是**不说清楚**线是什么关系。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "最常用来写架构的，是**简单的框图**：画部件和关系。",
+              "en": "Simple, informal **block diagrams** are the most frequently used method."
+            },
+            {
+              "zh": "被批评：**意思不清楚**，不说是**哪一种关系**，也不说部件**外面看得到的特性**。",
+              "en": "Critics say that they **lack semantics**: they do not show the **types of relationships** or the **visible properties**."
+            },
+            {
+              "zh": "优点：适合**和利益相关者沟通**、**规划项目**。",
+              "en": "They help in **communication with stakeholders** and in **project planning**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**lack semantics** = 没说清楚意思。它是缺点；**abstract**（很抽象）在这里反而方便沟通。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "架构模型的两个用途",
+      "en": "uses of architectural models",
+      "pages": "9",
+      "level": "should",
+      "gist": "拿来**讨论**：粗就好。拿来**存档**：要完整。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Facilitating discussion",
+              "name": "帮忙讨论",
+              "zh": "**没有太多细节**，大家看得懂整个系统。",
+              "en": "A high-level view is **not cluttered with detail**, so stakeholders can discuss the system **as a whole**."
+            },
+            {
+              "term": "Documenting an architecture",
+              "name": "给设计好的架构存档",
+              "zh": "画出**全部**的部件、**接口**和**连接**。",
+              "en": "The aim is a **complete system model** with the components, their **interfaces** and their **connections**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "和第 5 章一样：先看**拿来做什么**，再说要多细。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "架构设计要做很多决定",
+      "en": "design decisions",
+      "pages": "10–11",
+      "level": "should",
+      "gist": "它是**有创意**的过程，没有固定步骤。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "做法**因系统而异**：看是哪一种系统。",
+              "en": "It is a **creative process**, so it **differs** depending on the **type of system**."
+            },
+            {
+              "zh": "可是有一些决定，**每个系统都要做**。",
+              "en": "However, some **common decisions** are part of **every design process**."
+            },
+            {
+              "zh": "这些决定，会影响系统的**非功能特性**。",
+              "en": "They affect the **non-functional characteristics**, for example speed and security."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "影响的是**非功能**（快不快、安不安全），不是**功能**（能不能点餐）。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "要问的 8 个问题",
+      "en": "questions to ask",
+      "pages": "12",
+      "level": "should",
+      "gist": "**模板、分布、模式、结构、拆分、控制、非功能、怎么写**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "有没有**现成的应用架构**，可以当模板？用哪些**架构模式**？",
+              "en": "Is there a **generic architecture** to use as a template? Which **patterns** can be used?"
+            },
+            {
+              "zh": "系统怎么**分布**在几台机器上？",
+              "en": "How will the system be **distributed** across hardware?"
+            },
+            {
+              "zh": "用什么基本办法来**组织**？部件怎么再**拆小**？",
+              "en": "What is the **basic approach**? How are components **decomposed**?"
+            },
+            {
+              "zh": "用什么办法**控制**部件的运作？",
+              "en": "What **strategy controls** how the components work?"
+            },
+            {
+              "zh": "哪种组织最能满足**非功能需求**？架构怎么**写成文档**？",
+              "en": "Which organization is best for the **non-functional requirements**? How is the architecture **documented**?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "这 8 个都在问**整体**。“这个变量叫什么”不在里面。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "架构可以复用",
+      "en": "architecture reuse",
+      "pages": "13",
+      "level": "should",
+      "gist": "**同一行**的系统，架构常常**很像**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "同一个领域的系统，架构**相似**，反映这一行的概念。",
+              "en": "In the **same domain**, the **architectures** of systems are often **similar**."
+            },
+            {
+              "zh": "**产品线**：一个**核心架构**，再为不同客户做**变体**。",
+              "en": "A **product line** has a **core architecture** with **variants** for different customers."
+            },
+            {
+              "zh": "架构可以照一种或几种**架构模式**（也叫 styles）来设计。",
+              "en": "An architecture may be based on one or more **architectural patterns**, or **styles**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**core** 是大家一样的，**variant** 是照客户改的。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "想要什么特性，就怎么组织",
+      "en": "architecture and characteristics",
+      "pages": "14",
+      "level": "must",
+      "basis": "对照 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "想一直能用，要准备什么样的部件？想好维护，要用什么样的部件？",
+        "zh": "一直能用要**多备一份**；好维护要**小而可换**。",
+        "keys": [
+          {
+            "zh": "多备一份的",
+            "en": "redundant",
+            "alt": [
+              "redundant components"
+            ]
+          },
+          {
+            "zh": "小的（或可以换的）",
+            "en": "fine-grain",
+            "alt": [
+              "replaceable",
+              "fine-grained",
+              "fine-grain components"
+            ]
+          }
+        ]
+      },
+      "gist": "**快**用大部件，**好维护**用小部件，**安全**放最里层。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "想要",
+            "怎么组织"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Performance",
+                "zh": "快"
+              },
+              {
+                "en": "localize critical operations; large components",
+                "zh": "关键的事放一起，用大部件，少来回"
+              }
+            ],
+            [
+              {
+                "en": "Security",
+                "zh": "不被入侵"
+              },
+              {
+                "en": "layered; critical assets in the inner layers",
+                "zh": "分层，重要的放最里面"
+              }
+            ],
+            [
+              {
+                "en": "Safety",
+                "zh": "不伤人"
+              },
+              {
+                "en": "safety-critical features in few sub-systems",
+                "zh": "和安全有关的，集中在少数几个子系统"
+              }
+            ],
+            [
+              {
+                "en": "Availability",
+                "zh": "一直能用"
+              },
+              {
+                "en": "redundant components",
+                "zh": "多准备一份，坏了就换"
+              }
+            ],
+            [
+              {
+                "en": "Maintainability",
+                "zh": "好维护"
+              },
+              {
+                "en": "fine-grain, replaceable components",
+                "zh": "小的、换得掉的部件"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**performance** 要**大**部件，**maintainability** 要**小**部件：两个会**打架**，要取舍。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "一张图不够，要几张视图",
+      "en": "architectural views",
+      "pages": "15–16",
+      "level": "should",
+      "gist": "一张架构图**只看一个角度**，所以要画**几张**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "可能画：系统怎么**拆成模块**。",
+              "en": "One view may show the **modules** into which a system is **decomposed**."
+            },
+            {
+              "zh": "也可能画：**跑起来**时，进程怎么互相来往。",
+              "en": "Another may show how the **run-time processes** interact."
+            },
+            {
+              "zh": "还可能画：部件怎么**分布在网络上**。",
+              "en": "Another may show how components are **distributed across a network**."
+            },
+            {
+              "zh": "设计和存档，通常都要**几张视图**。",
+              "en": "For design and documentation, you usually need **multiple views**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**view** 是角度，不是“画面”。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "4 个视图，加上 1",
+      "en": "4 + 1 view model",
+      "pages": "17, 22",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "用对象和类来画关键概念，是哪个视图？画硬件的是哪个？",
+        "zh": "画类的是**逻辑视图**；画硬件的是**物理视图**。",
+        "keys": [
+          {
+            "zh": "逻辑视图",
+            "en": "logical",
+            "alt": [
+              "logical view"
+            ]
+          },
+          {
+            "zh": "物理视图",
+            "en": "physical",
+            "alt": [
+              "physical view"
+            ]
+          }
+        ]
+      },
+      "gist": "**逻辑、进程、开发、物理**，再用**用例**串起来。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Logical view",
+              "name": "逻辑视图",
+              "zh": "系统里的**关键概念**，画成**对象或类**。",
+              "en": "It shows the **key abstractions** as **objects or object classes**."
+            },
+            {
+              "term": "Process view",
+              "name": "进程视图",
+              "zh": "**跑起来**时，有哪些互相来往的**进程**。",
+              "en": "It shows the **interacting processes** at **run-time**."
+            },
+            {
+              "term": "Development view",
+              "name": "开发视图",
+              "zh": "为了**开发**，软件怎么**拆开**。",
+              "en": "It shows the parts into which the software is **decomposed for development**."
+            },
+            {
+              "term": "Physical view",
+              "name": "物理视图",
+              "zh": "**硬件**，和软件部件放在哪台**处理器**上。",
+              "en": "It shows the **system hardware** and where the components run."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**+1**：用**用例或场景**，把 4 个视图连起来。",
+              "en": "The **+1**: **use cases or scenarios** relate the four views."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**logical** 看**类**，**process** 看**跑起来**。最常把这两个对调。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "4 个视图，各看一个例子",
+      "en": "examples of the views",
+      "pages": "18–21",
+      "level": "should",
+      "gist": "看图里画的是**什么东西**，就认得出是哪个视图。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "视图",
+            "图里看到什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Physical",
+                "zh": "物理"
+              },
+              "电脑、服务器，和它们之间的连线"
+            ],
+            [
+              {
+                "en": "Logical",
+                "zh": "逻辑"
+              },
+              "控制器、状态、规则这些概念"
+            ],
+            [
+              {
+                "en": "Process",
+                "zh": "进程"
+              },
+              "标着 «process» 的框，在互相连"
+            ],
+            [
+              {
+                "en": "Development",
+                "zh": "开发"
+              },
+              "文件夹样子的包：API、服务、数据"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到**机器** → physical；看到 **«process»** → process；看到**包、文件夹** → development。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "概念视图：报告里画的那种",
+      "en": "conceptual view",
+      "pages": "23–24",
+      "level": "should",
+      "gist": "从上到下：**用户** → **界面** → **各个模块** → **数据库**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每个大框是一个**模块**，里面放它的**子系统**。",
+              "en": "Each large box is a **module** with its **sub-systems** inside."
+            },
+            {
+              "zh": "**用户界面**连到用得到的模块。",
+              "en": "The **user interfaces** connect to the modules they use."
+            },
+            {
+              "zh": "所有模块，都连到同一个**数据库**。",
+              "en": "All modules connect to one **database**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 23、24 页是老师给的报告范例，两张画法差不多，一张上下倒过来。"
+        },
+        {
+          "type": "trap",
+          "text": "它给**大概**的样子看，不写机器，也不写进程。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "架构模式是什么",
+      "en": "architectural patterns",
+      "pages": "25–26",
+      "level": "should",
+      "gist": "别人**试过、好用**的组织办法，写下来给大家**再用**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Architectural pattern",
+          "zh": "一种好的设计做法，在**不同环境**里**试过、验证过**。",
+          "en": "A description of **good design practice**. It has been **tried and tested** in many **environments**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "模式用来**表示、分享、复用**知识。",
+              "en": "Patterns are a way of **representing, sharing and reusing** knowledge."
+            },
+            {
+              "zh": "要写清楚：**什么时候好用**，**什么时候不好用**。",
+              "en": "A pattern should say when it is **useful** and when it is **not useful**."
+            },
+            {
+              "zh": "用**表格**和**图**来写。",
+              "en": "Patterns may be shown with **tables** and **graphics**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**tried and tested** 是“试过、证明好用”，不是“测试软件”。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "5 种架构模式，看词认",
+      "en": "five patterns",
+      "pages": "27",
+      "level": "must",
+      "basis": "有哪几样 · 老师考过",
+      "recall": {
+        "ask": "数据流过一步步处理，是哪种模式？所有数据放在中间，是哪种？",
+        "zh": "一步步流过是**管道和过滤器**；放中间是**仓库**。",
+        "keys": [
+          {
+            "zh": "管道和过滤器",
+            "en": "pipe and filter",
+            "alt": [
+              "pipe-and-filter"
+            ]
+          },
+          {
+            "zh": "仓库",
+            "en": "repository"
+          }
+        ]
+      },
+      "gist": "**MVC、分层、仓库、客户端–服务器、管道和过滤器**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "看到什么",
+            "选哪个"
+          ],
+          "rows": [
+            [
+              {
+                "en": "several ways to view the data",
+                "zh": "同一份数据，好几种显示"
+              },
+              {
+                "en": "MVC",
+                "zh": "模型–视图–控制器"
+              }
+            ],
+            [
+              {
+                "en": "each layer serves the layer above",
+                "zh": "每层给上一层服务"
+              },
+              {
+                "en": "Layered",
+                "zh": "分层"
+              }
+            ],
+            [
+              {
+                "en": "one central store for all data",
+                "zh": "数据都放中间，大家共用"
+              },
+              {
+                "en": "Repository",
+                "zh": "仓库"
+              }
+            ],
+            [
+              {
+                "en": "separate servers offer services",
+                "zh": "一台台服务器，各给一种服务"
+              },
+              {
+                "en": "Client-server",
+                "zh": "客户端–服务器"
+              }
+            ],
+            [
+              {
+                "en": "data flows through steps",
+                "zh": "数据流过一步步处理"
+              },
+              {
+                "en": "Pipe and filter",
+                "zh": "管道和过滤器"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目举“管数据的服务器”当例子时，别马上选 repository。看到**独立的服务器 + 服务** → client-server。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "critical link",
+      "zh": "关键的连接",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "main structural component",
+      "forms": [
+        "main structural components"
+      ],
+      "zh": "主要的部件"
+    },
+    {
+      "id": "t04",
+      "en": "communicating component",
+      "forms": [
+        "communicating components"
+      ],
+      "zh": "互相沟通的部件"
+    },
+    {
+      "id": "t05",
+      "en": "generally accepted",
+      "zh": "大家普遍同意的"
+    },
+    {
+      "id": "t06",
+      "en": "vision system",
+      "zh": "看东西的系统"
+    },
+    {
+      "id": "t08",
+      "en": "packing robot",
+      "zh": "包装机器人"
+    },
+    {
+      "id": "t09",
+      "en": "gripper",
+      "zh": "夹子"
+    },
+    {
+      "id": "t10",
+      "en": "conveyor",
+      "zh": "输送带"
+    },
+    {
+      "id": "t11",
+      "en": "explicit architecture",
+      "zh": "写清楚的架构",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "stakeholder communication",
+      "zh": "和利益相关者沟通",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "system analysis",
+      "zh": "系统分析：看满不满足非功能需求",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "large-scale reuse",
+      "forms": [
+        "large-scale"
+      ],
+      "zh": "大规模复用",
+      "spell": true
+    },
+    {
+      "id": "t15",
+      "en": "product line",
+      "forms": [
+        "product lines",
+        "application product line",
+        "application product lines"
+      ],
+      "zh": "产品线",
+      "spell": true
+    },
+    {
+      "id": "t16",
+      "en": "focus of discussion",
+      "zh": "讨论的中心"
+    },
+    {
+      "id": "t17",
+      "en": "block diagram",
+      "forms": [
+        "block diagrams"
+      ],
+      "zh": "框图"
+    },
+    {
+      "id": "t18",
+      "en": "box and line diagram",
+      "forms": [
+        "box and line diagrams"
+      ],
+      "zh": "框线图"
+    },
+    {
+      "id": "t19",
+      "en": "lack semantics",
+      "zh": "意思不清楚"
+    },
+    {
+      "id": "t20",
+      "en": "semantics",
+      "zh": "意思",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "visible property",
+      "forms": [
+        "visible properties"
+      ],
+      "zh": "外面看得到的特性"
+    },
+    {
+      "id": "t22",
+      "en": "cluttered with detail",
+      "forms": [
+        "cluttered"
+      ],
+      "zh": "塞满细节"
+    },
+    {
+      "id": "t23",
+      "en": "as a whole",
+      "zh": "整个一起看"
+    },
+    {
+      "id": "t25",
+      "en": "common decision",
+      "forms": [
+        "common decisions"
+      ],
+      "zh": "大家都要做的决定"
+    },
+    {
+      "id": "t26",
+      "en": "architectural style",
+      "forms": [
+        "architectural styles"
+      ],
+      "zh": "架构风格"
+    },
+    {
+      "id": "t27",
+      "en": "core architecture",
+      "zh": "核心架构"
+    },
+    {
+      "id": "t28",
+      "en": "variant",
+      "forms": [
+        "variants"
+      ],
+      "zh": "变体：照客户改过的",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "localize",
+      "forms": [
+        "localise"
+      ],
+      "zh": "集中在一处",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "critical operation",
+      "forms": [
+        "critical operations"
+      ],
+      "zh": "关键的操作"
+    },
+    {
+      "id": "t31",
+      "en": "critical asset",
+      "forms": [
+        "critical assets"
+      ],
+      "zh": "最重要的东西"
+    },
+    {
+      "id": "t32",
+      "en": "inner layer",
+      "forms": [
+        "inner layers"
+      ],
+      "zh": "里面的层",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "safety-critical feature",
+      "forms": [
+        "safety-critical features"
+      ],
+      "zh": "和人身安全有关的功能"
+    },
+    {
+      "id": "t35",
+      "en": "fine-grain",
+      "forms": [
+        "fine-grain components"
+      ],
+      "zh": "细粒度的：小的",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "replaceable",
+      "zh": "换得掉的",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "architectural view",
+      "forms": [
+        "architectural views"
+      ],
+      "zh": "架构视图：一个角度",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "multiple views",
+      "zh": "好几张视图"
+    },
+    {
+      "id": "t39",
+      "en": "decomposed into modules",
+      "forms": [
+        "decomposed into"
+      ],
+      "zh": "拆成模块"
+    },
+    {
+      "id": "t40",
+      "en": "run time",
+      "forms": [
+        "run-time"
+      ],
+      "zh": "跑起来的时候",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "distributed across",
+      "zh": "分布在……上"
+    },
+    {
+      "id": "t42",
+      "en": "logical view",
+      "zh": "逻辑视图：类和对象",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "process view",
+      "zh": "进程视图：跑起来的样子",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "development view",
+      "zh": "开发视图：怎么拆给人做",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "physical view",
+      "zh": "物理视图：硬件",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "key abstraction",
+      "forms": [
+        "key abstractions"
+      ],
+      "zh": "关键概念",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "interacting process",
+      "forms": [
+        "interacting processes"
+      ],
+      "zh": "互相来往的进程"
+    },
+    {
+      "id": "t48",
+      "en": "processor",
+      "forms": [
+        "processors"
+      ],
+      "zh": "处理器"
+    },
+    {
+      "id": "t49",
+      "en": "4 + 1 view model",
+      "zh": "4 + 1 视图模型"
+    },
+    {
+      "id": "t50",
+      "en": "conceptual view",
+      "forms": [
+        "conceptual"
+      ],
+      "zh": "概念视图",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "tried and tested",
+      "zh": "试过、证明好用的",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "good design practice",
+      "zh": "好的设计做法"
+    },
+    {
+      "id": "t53",
+      "en": "Model-View-Controller",
+      "forms": [
+        "MVC"
+      ],
+      "zh": "模型–视图–控制器",
+      "spell": true
+    },
+    {
+      "id": "t54",
+      "en": "layered architecture",
+      "zh": "分层架构",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "pipe and filter",
+      "zh": "管道和过滤器",
+      "spell": true
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "noon",
+      "zh": "中午"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "variable name",
+      "zh": "变量名"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "shop",
+      "zh": "商店"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "secret data",
+      "zh": "机密资料"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "folder",
+      "forms": [
+        "folders"
+      ],
+      "zh": "文件夹"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "resize",
+      "forms": [
+        "resized"
+      ],
+      "zh": "改大小"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "brighter",
+      "zh": "更亮的"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "mail",
+      "zh": "邮件"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "several months",
+      "zh": "好几个月"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "criticism",
+      "zh": "批评的话"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "critic",
+      "forms": [
+        "critics"
+      ],
+      "zh": "批评的人"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "exact type",
+      "zh": "准确的种类"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "hardware core",
+      "zh": "硬件核心"
+    },
+    {
+      "id": "w27",
+      "kind": "word",
+      "en": "directly from",
+      "zh": "直接从"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "template for",
+      "zh": "……的模板"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "agility",
+      "zh": "敏捷"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "robot",
+      "zh": "机器人"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "flow through",
+      "forms": [
+        "flows through"
+      ],
+      "zh": "流过"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "keep running",
+      "zh": "一直跑"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "graphic",
+      "zh": "图"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "store for",
+      "zh": "存放……的地方"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "everybody",
+      "zh": "每个人"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "yesterday",
+      "zh": "昨天"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "sample",
+      "forms": [
+        "samples"
+      ],
+      "zh": "范例"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "central",
+      "zh": "中心的"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "layer",
+      "forms": [
+        "layers"
+      ],
+      "zh": "层"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "inner",
+      "zh": "里面的"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "selection",
+      "zh": "挑选"
+    },
+    {
+      "id": "w46",
+      "kind": "word",
+      "en": "packaging",
+      "zh": "包装"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "decomposed",
+      "zh": "拆开的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Architectural design connects two activities. Which two?",
+        "zh": "架构设计连接两个活动。哪两个？"
+      },
+      "options": [
+        {
+          "en": "Requirements engineering and design",
+          "zh": "需求工程和设计",
+          "why": "对。**critical link**。"
+        },
+        {
+          "en": "Software testing and software maintenance",
+          "zh": "软件测试和软件维护",
+          "why": "都在后面。"
+        },
+        {
+          "en": "Bidding and signing the contract",
+          "zh": "投标和签合同",
+          "why": "那是项目开头的事。"
+        },
+        {
+          "en": "Coding and writing the user manual",
+          "zh": "写代码和写使用手册",
+          "why": "不是它连接的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "先知道要什么（需求）→ **架构** → 再细细设计。",
+      "pages": "3",
+      "topic": "架构设计",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does the architectural design process produce?",
+            "zh": "架构设计的过程，做出什么？"
+          },
+          "options": [
+            {
+              "en": "A model of the main components",
+              "zh": "主要部件的模型",
+              "why": "对。**architectural model**。"
+            },
+            {
+              "en": "The complete source code of the system",
+              "zh": "系统完整的源代码",
+              "why": "代码在后面才写。"
+            },
+            {
+              "en": "A list of errors found by the testers",
+              "zh": "测试人员找到的错误清单",
+              "why": "还没开始测。"
+            },
+            {
+              "en": "A detailed plan for every class method",
+              "zh": "每个类方法的细节",
+              "why": "那是详细设计。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**communicating components**。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "Why should an agile team think about the overall architecture early?",
+        "zh": "敏捷团队为什么要早点想整体架构？"
+      },
+      "options": [
+        {
+          "en": "Changing it later is expensive",
+          "zh": "以后再改很贵",
+          "why": "对。会牵动**很多部件**。"
+        },
+        {
+          "en": "The customer pays per component",
+          "zh": "客户按部件付钱",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "Agile teams never change their code",
+          "zh": "敏捷团队从不改代码",
+          "why": "never 错了，敏捷常常改。"
+        },
+        {
+          "en": "The law requires an architecture first",
+          "zh": "法律规定先有架构",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**refactoring the architecture** → expensive。",
+      "pages": "4",
+      "topic": "敏捷和架构"
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "In the packing robot, which part receives information directly from the vision system?",
+        "zh": "包装机器人里，哪一部分直接收到视觉系统的资料？"
+      },
+      "options": [
+        {
+          "en": "The object identification system",
+          "zh": "认东西的系统",
+          "why": "对。先**看到**，再**认出**。"
+        },
+        {
+          "en": "The conveyor controller",
+          "zh": "输送带控制器",
+          "why": "它在最后，听**装箱系统**的。"
+        },
+        {
+          "en": "The packaging selection system",
+          "zh": "选包装的系统",
+          "why": "它要先知道是什么东西。"
+        },
+        {
+          "en": "The customer database",
+          "zh": "客户数据库",
+          "why": "图里没有。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看 → 认 → 选包装 → 装。",
+      "pages": "5",
+      "topic": "包装机器人"
+    },
+    {
+      "id": "q04",
+      "note": "n04",
+      "stem": {
+        "en": "Raj looks at the architecture and sees that the system will be too slow at noon. Which advantage of explicit architecture is this?",
+        "zh": "Raj 看了架构，发现系统中午会太慢。这是明确架构的哪个好处？"
+      },
+      "options": [
+        {
+          "en": "System analysis",
+          "zh": "系统分析",
+          "why": "对。看得出**非功能需求**满不满足。"
+        },
+        {
+          "en": "Stakeholder communication",
+          "zh": "和利益相关者沟通",
+          "why": "没有说和别人讨论。"
+        },
+        {
+          "en": "Large-scale reuse",
+          "zh": "大规模复用",
+          "why": "没有说拿去别的系统用。"
+        },
+        {
+          "en": "Automatic coding",
+          "zh": "自动写代码",
+          "why": "3 个好处里没有它。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**太慢** = 性能 = 非功能 → system analysis。",
+      "pages": "6",
+      "topic": "明确架构的好处",
+      "variants": [
+        {
+          "stem": {
+            "en": "A company uses the same architecture for its library, hotel and clinic products. Which advantage is this?",
+            "zh": "一家公司的图书馆、酒店、诊所产品，用同一套架构。这是哪个好处？"
+          },
+          "options": [
+            {
+              "en": "Large-scale reuse",
+              "zh": "大规模复用",
+              "why": "对。**across a range of systems**。"
+            },
+            {
+              "en": "System analysis",
+              "zh": "系统分析",
+              "why": "没有说分析能不能做到。"
+            },
+            {
+              "en": "Stakeholder communication",
+              "zh": "和利益相关者沟通",
+              "why": "没有说讨论。"
+            },
+            {
+              "en": "Lower salaries",
+              "zh": "工资比较低",
+              "why": "没有这个好处。"
+            }
+          ],
+          "answer": 0,
+          "explain": "一套用在**好几个系统** → reuse。"
+        },
+        {
+          "stem": {
+            "en": "Which one is NOT an advantage of explicit architecture?",
+            "zh": "哪一个不是明确架构的好处？"
+          },
+          "options": [
+            {
+              "en": "The code no longer has to be written",
+              "zh": "以后不用写代码了",
+              "why": "对。架构**不会**自己变成代码。"
+            },
+            {
+              "en": "Stakeholders have something to discuss",
+              "zh": "利益相关者有东西可以讨论",
+              "why": "这是第 1 个好处。"
+            },
+            {
+              "en": "Non-functional requirements can be analysed",
+              "zh": "可以分析非功能需求",
+              "why": "这是第 2 个好处。"
+            },
+            {
+              "en": "The architecture can be used for other systems",
+              "zh": "架构能用在别的系统",
+              "why": "这是第 3 个好处。"
+            }
+          ],
+          "answer": 0,
+          "explain": "NOT 题：先找课件**没有**的那句。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "note": "n04",
+      "stem": {
+        "en": "Complete the sentence: with an explicit architecture, you can analyse whether the system meets its ______ requirements.",
+        "zh": "填空：有了明确的架构，就能分析系统满不满足“非功能”需求。"
+      },
+      "answers": [
+        "non-functional",
+        "nonfunctional"
+      ],
+      "max": 2,
+      "explain": "**non-functional**：快不快、稳不稳、安不安全。",
+      "pages": "6",
+      "topic": "明确架构的好处"
+    },
+    {
+      "id": "q06",
+      "note": "n05",
+      "stem": {
+        "en": "What is a common criticism of box and line diagrams?",
+        "zh": "框线图常被批评什么？"
+      },
+      "options": [
+        {
+          "en": "The meaning of the lines is unclear",
+          "zh": "线的意思不清楚",
+          "why": "对。**lack semantics**。"
+        },
+        {
+          "en": "They take several months to draw",
+          "zh": "要画好几个月",
+          "why": "反了，它很简单。"
+        },
+        {
+          "en": "Customers can never understand them",
+          "zh": "客户永远看不懂",
+          "why": "反了，它**适合沟通**。"
+        },
+        {
+          "en": "They contain too much source code",
+          "zh": "里面太多源代码",
+          "why": "里面没有代码。"
+        }
+      ],
+      "answer": 0,
+      "explain": "不说**是哪种关系**，也不说部件外面的特性。",
+      "pages": "7–8",
+      "topic": "框线图",
+      "variants": [
+        {
+          "stem": {
+            "en": "What are box and line diagrams good for?",
+            "zh": "框线图适合做什么？"
+          },
+          "options": [
+            {
+              "en": "Talking to stakeholders and planning",
+              "zh": "和利益相关者谈、规划项目",
+              "why": "对。"
+            },
+            {
+              "en": "Generating a complete program from them",
+              "zh": "从它生成完整的程序",
+              "why": "它太粗，生成不了。"
+            },
+            {
+              "en": "Showing the exact type of each relationship",
+              "zh": "写清楚每种关系",
+              "why": "这正是它**没有**的。"
+            },
+            {
+              "en": "Measuring how fast the finished system runs",
+              "zh": "量做好的系统多快",
+              "why": "图量不了速度。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**communication + project planning**。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n06",
+      "stem": {
+        "en": "An architecture has been designed and must now be documented. What should the model contain?",
+        "zh": "架构设计好了，现在要存档。模型里要有什么？"
+      },
+      "options": [
+        {
+          "en": "All components, interfaces and connections",
+          "zh": "全部部件、接口、连接",
+          "why": "对。**complete system model**。"
+        },
+        {
+          "en": "Only one large box with the name of the system",
+          "zh": "只有一个写着系统名的大框",
+          "why": "太粗，存档没用。"
+        },
+        {
+          "en": "A few ideas that may still be wrong",
+          "zh": "几个可能还错的想法",
+          "why": "讨论时才可以。"
+        },
+        {
+          "en": "The opinions of all of the stakeholders",
+          "zh": "所有利益相关者的看法",
+          "why": "不是模型的内容。"
+        }
+      ],
+      "answer": 0,
+      "explain": "讨论 → 粗；**存档 → 完整**。",
+      "pages": "9",
+      "topic": "架构模型的用途"
+    },
+    {
+      "id": "q08",
+      "note": "n07",
+      "stem": {
+        "en": "Why does architectural design differ from system to system?",
+        "zh": "架构设计为什么每个系统都不同？"
+      },
+      "options": [
+        {
+          "en": "It is a creative process",
+          "zh": "它是有创意的过程",
+          "why": "对。看**是哪种系统**。"
+        },
+        {
+          "en": "It is done by a machine",
+          "zh": "由机器来做",
+          "why": "是人做的。"
+        },
+        {
+          "en": "It has no effect on quality",
+          "zh": "它不影响质量",
+          "why": "反了，它影响**非功能**特性。"
+        },
+        {
+          "en": "It is different in each country",
+          "zh": "每个国家不同",
+          "why": "和国家无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "过程不同，可是有些**决定**每个都要做。",
+      "pages": "11",
+      "topic": "架构设计的决定"
+    },
+    {
+      "id": "q09",
+      "note": "n08",
+      "stem": {
+        "en": "Which question belongs to architectural design?",
+        "zh": "哪一个是架构设计要问的？"
+      },
+      "options": [
+        {
+          "en": "How will the system be distributed?",
+          "zh": "系统怎么分布在几台机器上？",
+          "why": "对。问的是**整体**。"
+        },
+        {
+          "en": "What is the best name for this variable?",
+          "zh": "这个变量叫什么最好？",
+          "why": "太细，是写代码的事。"
+        },
+        {
+          "en": "Which test case failed yesterday?",
+          "zh": "昨天哪个测试没过？",
+          "why": "那是测试。"
+        },
+        {
+          "en": "How much does the tester earn?",
+          "zh": "测试的人赚多少？",
+          "why": "和架构无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "8 个问题都在问**整体**。",
+      "pages": "12",
+      "topic": "要问的 8 个问题"
+    },
+    {
+      "id": "q10",
+      "note": "n09",
+      "stem": {
+        "en": "A company has one core architecture for its shop software and changes small parts for each customer. What is this called?",
+        "zh": "一家公司的商店软件有一个核心架构，再为每个客户改一点。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "An application product line",
+          "zh": "应用产品线",
+          "why": "对。**core + variants**。"
+        },
+        {
+          "en": "An architectural view",
+          "zh": "架构视图",
+          "why": "它是看的**角度**。"
+        },
+        {
+          "en": "A throw-away prototype",
+          "zh": "用完就扔的原型",
+          "why": "核心架构一直用着。"
+        },
+        {
+          "en": "A box and line diagram",
+          "zh": "框线图",
+          "why": "它是画法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "大家一样的 = **core**；照客户改的 = **variant**。",
+      "pages": "13",
+      "topic": "架构复用"
+    },
+    {
+      "id": "q11",
+      "note": "n10",
+      "stem": {
+        "en": "A train control system must keep running even if one computer breaks. What should the architecture include?",
+        "zh": "火车控制系统，一台电脑坏了也要继续跑。架构里要有什么？"
+      },
+      "options": [
+        {
+          "en": "Redundant components",
+          "zh": "多备一份的部件",
+          "why": "对。**availability**。"
+        },
+        {
+          "en": "Fine-grain components",
+          "zh": "小部件",
+          "why": "那是为了**好维护**。"
+        },
+        {
+          "en": "Large components only",
+          "zh": "只有大部件",
+          "why": "那是为了**快**。"
+        },
+        {
+          "en": "Fewer inner layers",
+          "zh": "里面少几层",
+          "why": "分层是为了**不被入侵**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "坏了一个，还有另一个 → **redundant**。",
+      "pages": "14",
+      "topic": "想要什么特性",
+      "variants": [
+        {
+          "stem": {
+            "en": "A bank stores its most secret data. Which organization gives the best SECURITY?",
+            "zh": "银行存着最机密的资料。哪种组织最安全（security）？"
+          },
+          "options": [
+            {
+              "en": "Layers, with the data in the inner one",
+              "zh": "分层，资料放最里层",
+              "why": "对。外人要**穿过好几层**。"
+            },
+            {
+              "en": "One layer that everybody can reach",
+              "zh": "只有一层，谁都碰得到",
+              "why": "最不安全。"
+            },
+            {
+              "en": "Many copies on public computers",
+              "zh": "在公共电脑上放很多份",
+              "why": "更容易被偷。"
+            },
+            {
+              "en": "Small components that are easy to change",
+              "zh": "容易换的小部件",
+              "why": "那是为了好维护。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**critical assets → inner layers**。"
+        },
+        {
+          "stem": {
+            "en": "Why can performance and maintainability conflict?",
+            "zh": "性能和好维护，为什么会打架？"
+          },
+          "options": [
+            {
+              "en": "One wants large components, the other small ones",
+              "zh": "一个要大部件，一个要小部件",
+              "why": "对。要**取舍**。"
+            },
+            {
+              "en": "One is a function and the other one is a legal rule",
+              "zh": "一个是功能，一个是法律",
+              "why": "两个都是非功能特性。"
+            },
+            {
+              "en": "They can never be measured in any software system at all",
+              "zh": "两个都永远量不了",
+              "why": "never 太满，量得了。"
+            },
+            {
+              "en": "Both of them need more and more redundant hardware",
+              "zh": "两个都要更多备用硬件",
+              "why": "那是 availability。"
+            }
+          ],
+          "answer": 0,
+          "explain": "快：**大**，少来回。好改：**小**，换得掉。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "gap",
+      "note": "n10",
+      "stem": {
+        "en": "Complete the sentence: to make a system easy to maintain, use ______-grain, replaceable components.",
+        "zh": "填空：想让系统好维护，要用“细”粒度、换得掉的部件。"
+      },
+      "answers": [
+        "fine"
+      ],
+      "max": 1,
+      "explain": "**fine-grain** = 细的、小的。",
+      "pages": "14",
+      "topic": "想要什么特性"
+    },
+    {
+      "id": "q13",
+      "note": "n11",
+      "stem": {
+        "en": "Why do you normally need several views of an architecture?",
+        "zh": "一个架构，为什么通常要画几张视图？"
+      },
+      "options": [
+        {
+          "en": "Each model shows only one perspective",
+          "zh": "每张只看一个角度",
+          "why": "对。"
+        },
+        {
+          "en": "Each customer must pay for one view",
+          "zh": "每个客户要付一张的钱",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "The first view is always completely wrong",
+          "zh": "第一张总是全错",
+          "why": "always 太满。"
+        },
+        {
+          "en": "The computer can show only small pictures",
+          "zh": "电脑只能显示小图",
+          "why": "和电脑无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**one view or perspective** → 要 multiple views。",
+      "pages": "16",
+      "topic": "为什么要几张视图"
+    },
+    {
+      "id": "q14",
+      "note": "n12",
+      "stem": {
+        "en": "A diagram shows which computers are used and which software runs on each of them. Which view is this?",
+        "zh": "一张图画出用哪些电脑、每台上跑什么软件。这是哪个视图？"
+      },
+      "options": [
+        {
+          "en": "Physical view",
+          "zh": "物理视图",
+          "why": "对。**hardware + processors**。"
+        },
+        {
+          "en": "Process view",
+          "zh": "进程视图",
+          "why": "它画**跑起来**的进程，不画机器。"
+        },
+        {
+          "en": "Logical view",
+          "zh": "逻辑视图",
+          "why": "它画对象和类。"
+        },
+        {
+          "en": "Development view",
+          "zh": "开发视图",
+          "why": "它画开发时怎么拆。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看到**机器** → physical。",
+      "trap": "process 不是“做事的步骤”，是跑起来的**进程**。",
+      "pages": "22",
+      "topic": "4 个视图",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which view shows the key ideas of the system as object classes?",
+            "zh": "哪个视图，把系统的关键概念画成类？"
+          },
+          "options": [
+            {
+              "en": "Logical view",
+              "zh": "逻辑视图",
+              "why": "对。**key abstractions**。"
+            },
+            {
+              "en": "Process view",
+              "zh": "进程视图",
+              "why": "它画**run-time** 的进程。"
+            },
+            {
+              "en": "Physical view",
+              "zh": "物理视图",
+              "why": "它画硬件。"
+            },
+            {
+              "en": "Development view",
+              "zh": "开发视图",
+              "why": "它画怎么拆给人开发。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**objects / classes** → logical。"
+        },
+        {
+          "stem": {
+            "en": "Three teams want to know which part of the software each team will write. Which view helps most?",
+            "zh": "三个团队想知道各自写软件的哪一部分。哪个视图最有用？"
+          },
+          "options": [
+            {
+              "en": "Development view",
+              "zh": "开发视图",
+              "why": "对。**decomposed for development**。"
+            },
+            {
+              "en": "Physical view",
+              "zh": "物理视图",
+              "why": "它画机器。"
+            },
+            {
+              "en": "Process view",
+              "zh": "进程视图",
+              "why": "它画跑起来的样子。"
+            },
+            {
+              "en": "Logical view",
+              "zh": "逻辑视图",
+              "why": "它画关键概念，不看怎么分工。"
+            }
+          ],
+          "answer": 0,
+          "explain": "为了**开发**而拆 → development。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "gap",
+      "note": "n12",
+      "stem": {
+        "en": "Complete the sentence: the ______ view shows how the system consists of interacting processes at run-time.",
+        "zh": "填空：“进程”视图画系统跑起来时，由哪些互相来往的进程组成。"
+      },
+      "answers": [
+        "process"
+      ],
+      "max": 1,
+      "explain": "**run-time** → process view。",
+      "pages": "22",
+      "topic": "4 个视图"
+    },
+    {
+      "id": "q16",
+      "note": "n13",
+      "stem": {
+        "en": "A diagram contains packages that look like folders, such as \"API\" and \"Data driver\". Which view is this?",
+        "zh": "图里有像文件夹的包，比如“API”“Data driver”。这是哪个视图？"
+      },
+      "options": [
+        {
+          "en": "Development view",
+          "zh": "开发视图",
+          "why": "对。**包**是开发时的单位。"
+        },
+        {
+          "en": "Physical view",
+          "zh": "物理视图",
+          "why": "它画机器和连线。"
+        },
+        {
+          "en": "Process view",
+          "zh": "进程视图",
+          "why": "它的框上写 «process»。"
+        },
+        {
+          "en": "Context view",
+          "zh": "上下文视图",
+          "why": "4 个里没有它。"
+        }
+      ],
+      "answer": 0,
+      "explain": "包、文件夹 → **development**。",
+      "pages": "21",
+      "topic": "4 个视图的例子"
+    },
+    {
+      "id": "q17",
+      "note": "n14",
+      "stem": {
+        "en": "In the sample conceptual views, what do all the modules connect to?",
+        "zh": "范例的概念视图里，所有模块都连到什么？"
+      },
+      "options": [
+        {
+          "en": "A database",
+          "zh": "数据库",
+          "why": "对。放在图的一头。"
+        },
+        {
+          "en": "A web camera",
+          "zh": "网络摄像头",
+          "why": "范例里没有。"
+        },
+        {
+          "en": "A project manager",
+          "zh": "项目经理",
+          "why": "图里没有人管项目。"
+        },
+        {
+          "en": "A test report",
+          "zh": "测试报告",
+          "why": "图里没有。"
+        }
+      ],
+      "answer": 0,
+      "explain": "用户 → 界面 → 模块 → **数据库**。",
+      "pages": "23–24",
+      "topic": "概念视图"
+    },
+    {
+      "id": "q18",
+      "note": "n15",
+      "stem": {
+        "en": "What should the description of an architectural pattern include?",
+        "zh": "架构模式的说明里，要写什么？"
+      },
+      "options": [
+        {
+          "en": "When it is useful and when it is not",
+          "zh": "什么时候好用，什么时候不好用",
+          "why": "对。两边都要写。"
+        },
+        {
+          "en": "Only the situations where it works well",
+          "zh": "只写好用的情况",
+          "why": "only 错了，不好用的也要写。"
+        },
+        {
+          "en": "The names of all companies that use it",
+          "zh": "用过它的公司名字",
+          "why": "不用写。"
+        },
+        {
+          "en": "The price of the tools that support it",
+          "zh": "支持它的工具多少钱",
+          "why": "不用写。"
+        }
+      ],
+      "answer": 0,
+      "explain": "模式 = **good practice**，加上适用的条件。",
+      "pages": "26",
+      "topic": "架构模式",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does \"tried and tested\" mean for a pattern?",
+            "zh": "说模式“tried and tested”，是什么意思？"
+          },
+          "options": [
+            {
+              "en": "It has worked in different environments",
+              "zh": "在不同环境里都好用过",
+              "why": "对。"
+            },
+            {
+              "en": "It has been run by the software testers",
+              "zh": "测试人员跑过它",
+              "why": "模式不是程序，按字面联想了。"
+            },
+            {
+              "en": "It must be tested again before each use",
+              "zh": "每次用以前都要再测",
+              "why": "没有这么说。"
+            },
+            {
+              "en": "It is old and should not be used any more",
+              "zh": "太旧，不该再用",
+              "why": "反了，是**证明好用**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "试过、证明**好用**。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n16",
+      "stem": {
+        "en": "Weather data can be shown as a table, a map or a chart, and new ways may be added later. Which pattern fits best?",
+        "zh": "天气数据可以显示成表格、地图或图表，以后还可能加新的。哪种模式最合适？"
+      },
+      "options": [
+        {
+          "en": "Model-View-Controller",
+          "zh": "模型–视图–控制器",
+          "why": "对。**multiple ways to view** data。"
+        },
+        {
+          "en": "Pipe and filter",
+          "zh": "管道和过滤器",
+          "why": "没有说一步步处理。"
+        },
+        {
+          "en": "Client-server",
+          "zh": "客户端–服务器",
+          "why": "没有说一台台服务器。"
+        },
+        {
+          "en": "Layered architecture",
+          "zh": "分层架构",
+          "why": "没有说一层给一层服务。"
+        }
+      ],
+      "answer": 0,
+      "explain": "同一份数据，**好几种显示** → MVC。",
+      "pages": "27–28",
+      "topic": "5 种架构模式",
+      "variants": [
+        {
+          "stem": {
+            "en": "A photo is first resized, then made brighter, then saved. The result of each step goes to the next step. Which pattern is this?",
+            "zh": "一张照片先缩小，再调亮，再存起来。每一步的结果交给下一步。这是哪种模式？"
+          },
+          "options": [
+            {
+              "en": "Pipe and filter",
+              "zh": "管道和过滤器",
+              "why": "对。数据**流过**一步步。"
+            },
+            {
+              "en": "Repository",
+              "zh": "仓库",
+              "why": "没有放在中间共用。"
+            },
+            {
+              "en": "Model-View-Controller",
+              "zh": "模型–视图–控制器",
+              "why": "没有说好几种显示。"
+            },
+            {
+              "en": "Client-server",
+              "zh": "客户端–服务器",
+              "why": "没有说服务器。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**step → step → step** → pipe and filter。"
+        },
+        {
+          "stem": {
+            "en": "A print server, a mail server and a file server offer their services to all the computers in an office. Which pattern is this?",
+            "zh": "打印服务器、邮件服务器、文件服务器，给办公室所有电脑提供服务。这是哪种模式？"
+          },
+          "options": [
+            {
+              "en": "Client-server",
+              "zh": "客户端–服务器",
+              "why": "对。**独立的服务器 + 服务**。"
+            },
+            {
+              "en": "Repository",
+              "zh": "仓库",
+              "why": "看到“文件”容易选它；可是这里有**好几台**各管各的。"
+            },
+            {
+              "en": "Layered architecture",
+              "zh": "分层架构",
+              "why": "没有上下层。"
+            },
+            {
+              "en": "Pipe and filter",
+              "zh": "管道和过滤器",
+              "why": "数据没有流过一步步。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**servers + services** → client-server。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "gap",
+      "note": "n16",
+      "stem": {
+        "en": "Complete the sentence: when all the data is kept in one central place and all components share it, the pattern is called ______.",
+        "zh": "填空：所有数据放在一个中心，部件都共用，这种模式叫“仓库”。"
+      },
+      "answers": [
+        "repository",
+        "a repository"
+      ],
+      "max": 2,
+      "explain": "**repository** = 仓库。",
+      "pages": "27",
+      "topic": "5 种架构模式"
+    }
+  ]
+}
