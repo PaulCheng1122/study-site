@@ -1,0 +1,3233 @@
+{
+  "notes": [
+    {
+      "id": "n18",
+      "title": "这一章讲什么",
+      "en": "topics covered",
+      "pages": "1–2",
+      "level": "extra",
+      "gist": "三块：**专业的软件开发**、**道德**、几个**案例**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "专业的软件开发：什么是软件工程。",
+              "en": "**Professional software development**: what software engineering means."
+            },
+            {
+              "zh": "软件工程的道德。",
+              "en": "**Software engineering ethics**."
+            },
+            {
+              "zh": "案例：后面几章会反复用到。",
+              "en": "**Case studies** that come back in later chapters."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这一份讲第一块；道德和案例在“第 1 章 ②”。"
+        }
+      ]
+    },
+    {
+      "id": "n01",
+      "title": "软件工程是什么",
+      "en": "software engineering",
+      "pages": "3, 5",
+      "level": "must",
+      "basis": "定义 · 绿字",
+      "recall": {
+        "ask": "软件工程管软件生产的哪些部分？它是一门什么？",
+        "zh": "它是一门**工程学科**，管软件生产的**所有方面**，从规格一直到维护。",
+        "keys": [
+          {
+            "zh": "工程学科",
+            "en": "engineering discipline"
+          },
+          {
+            "zh": "所有方面",
+            "en": "all aspects"
+          }
+        ]
+      },
+      "gist": "它是一门**工程学科**，管软件生产的**所有方面**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software engineering",
+          "zh": "从最早写规格，到用了以后的维护，全都管。",
+          "en": "An **engineering discipline** that covers **all aspects of software production**, from early **specification** to **maintenance** after release."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Engineering discipline",
+              "name": "工程学科",
+              "zh": "用合适的**理论和方法**解决问题，还要顾到**组织和钱**的限制。",
+              "en": "Engineers use suitable **theories and methods**, within **organizational and financial constraints**."
+            },
+            {
+              "term": "All aspects",
+              "name": "所有方面",
+              "zh": "不只是写程序，还有**项目管理**，还有做**工具和方法**。",
+              "en": "It is not only the **technical process**: it also includes **project management** and developing **tools and methods**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到“**only** 写代码”“only 技术过程”就是错的。关键词是 **all aspects**。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "为什么需要软件工程",
+      "en": "importance of software engineering",
+      "pages": "4, 7",
+      "level": "should",
+      "gist": "大家都靠软件，所以要做得**可靠**，还要**省钱、快**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "发达国家的经济都**靠软件**；花在软件上的钱占国民生产总值很大一块。",
+              "en": "**Developed countries** depend on software, and spending on it is a big part of the **GNP**."
+            },
+            {
+              "zh": "越来越多的系统由软件**控制**。",
+              "en": "More and more systems are **software controlled**."
+            },
+            {
+              "zh": "要做出**可靠、让人信得过**的系统，还要又省又快。",
+              "en": "We need **reliable and trustworthy** systems, produced **economically and quickly**."
+            },
+            {
+              "zh": "**长远看**，用软件工程的方法通常**更便宜**。",
+              "en": "**In the long run**, using software engineering methods is usually **cheaper**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "便宜是**长远看**。大多数系统，花钱最多的是**用了以后的修改**。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "软件不只是程序",
+      "en": "what is software",
+      "pages": "5",
+      "level": "should",
+      "gist": "软件 = **程序** + 相关的**文档**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Software",
+          "zh": "程序，加上和它配套的文档。",
+          "en": "**Computer programs** together with the **associated documentation**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "可以给**某一个客户**做。",
+              "en": "It can be developed for **a particular customer**."
+            },
+            {
+              "zh": "也可以给**整个市场**做。",
+              "en": "It can also be developed for **a general market**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "食堂点餐系统：代码是软件，安装说明、使用手册也算软件的一部分。"
+        },
+        {
+          "type": "trap",
+          "text": "只说“程序”不完整，**documentation** 不能漏。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "三门长得像的学科",
+      "en": "SE, computer science, system engineering",
+      "pages": "5",
+      "level": "should",
+      "gist": "计算机科学讲**理论**，软件工程讲**做出来**，系统工程**连硬件都管**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Computer science",
+              "name": "计算机科学",
+              "zh": "**理论和基础**。",
+              "en": "It is about **theory and fundamentals**."
+            },
+            {
+              "term": "Software engineering",
+              "name": "软件工程",
+              "zh": "怎么把有用的软件**做出来、交出去**。",
+              "en": "It is about the **practicalities**: how to build useful software and **deliver** it."
+            },
+            {
+              "term": "System engineering",
+              "name": "系统工程",
+              "zh": "整个计算机系统：**硬件、软件、流程**都管。",
+              "en": "It covers the whole computer-based system: **hardware, software and process** engineering."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "谁包含谁：软件工程是**系统工程的一部分**，不是反过来。看到 **hardware** 就想系统工程。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "软件过程的 4 项活动",
+      "en": "fundamental software engineering activities",
+      "pages": "5, 8, 55",
+      "level": "must",
+      "basis": "列表 · 绿字 · 老师练过",
+      "recall": {
+        "ask": "软件工程的 4 项基本活动，按顺序是哪 4 项？",
+        "zh": "先写**规格**，再**开发**，再**确认**，最后**演化**。",
+        "keys": [
+          {
+            "zh": "第一项：定要做什么",
+            "en": "specification",
+            "alt": [
+              "software specification"
+            ]
+          },
+          {
+            "zh": "最后一项：跟着需要改",
+            "en": "evolution",
+            "alt": [
+              "software evolution"
+            ]
+          }
+        ]
+      },
+      "gist": "**定要求 → 做出来 → 查对不对 → 跟着改**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Software specification",
+              "zh": "规格：定要做什么"
+            },
+            {
+              "en": "Software development",
+              "zh": "开发：设计和写程序"
+            },
+            {
+              "en": "Software validation",
+              "zh": "验证：查是不是客户要的"
+            },
+            {
+              "en": "Software evolution",
+              "zh": "演化：跟着需要改"
+            }
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Specification",
+              "name": "规格说明",
+              "zh": "客户和工程师一起定：做什么、运行时有什么**限制**。",
+              "en": "**Customers and engineers** agree on the software and on the **constraints** on how it works."
+            },
+            {
+              "term": "Development",
+              "name": "开发",
+              "zh": "**设计**，加上写程序。",
+              "en": "The software is **designed and programmed**."
+            },
+            {
+              "term": "Validation",
+              "name": "确认",
+              "zh": "查它是不是**客户要的**。",
+              "en": "The software is **checked** against what the **customer requires**."
+            },
+            {
+              "term": "Evolution",
+              "name": "演化",
+              "zh": "客户和市场的要求变了，软件**跟着改**。",
+              "en": "The software is **modified** as **customer and market** requirements change."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“客户和工程师一起定”听着像**访谈**（interview），但问的是**活动**，答案是 **specification**。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "钱花在哪",
+      "en": "software costs",
+      "pages": "6–7, 24",
+      "level": "should",
+      "gist": "开发约 **60%**，测试约 **40%**；用得久的，**维护**比开发更贵。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "大约 **60%** 是开发，**40%** 是测试。",
+              "en": "About **60%** goes to **development** and **40%** to **testing**."
+            },
+            {
+              "zh": "定制软件：**演化**的钱常常**超过**开发的钱。",
+              "en": "For **custom software**, **evolution** often costs more than development."
+            },
+            {
+              "zh": "用很多年的系统：维护的钱可能是开发的**好几倍**。",
+              "en": "For a **long-life** system, maintenance can cost **several times** as much as development."
+            },
+            {
+              "zh": "一台电脑上，软件常常比**硬件**还贵。",
+              "en": "On a PC, the software often costs more than the **hardware**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "60 是**开发**，40 是**测试**，别记反。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "三个大难题",
+      "en": "key challenges",
+      "pages": "6",
+      "level": "must",
+      "basis": "有哪几样 · 老师练过",
+      "recall": {
+        "ask": "软件工程现在的三个大难题是哪三个？",
+        "zh": "**种类越来越多**，**交付时间缩短**，还要做出**信得过**的软件。",
+        "keys": [
+          {
+            "zh": "多样（名词）",
+            "en": "diversity",
+            "alt": [
+              "increasing diversity"
+            ]
+          },
+          {
+            "zh": "信得过的",
+            "en": "trustworthy"
+          }
+        ]
+      },
+      "gist": "**种类越来越多**、**交得越来越快**、**还要让人信得过**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Increasing diversity",
+              "name": "越来越多样",
+              "zh": "系统的种类、设备越来越**多**，都要应付。",
+              "en": "Engineers must cope with **more and more kinds** of systems."
+            },
+            {
+              "term": "Reduced delivery times",
+              "name": "交付时间缩短",
+              "zh": "客户要得越来越**急**。",
+              "en": "Customers want the software **sooner**."
+            },
+            {
+              "term": "Trustworthy software",
+              "name": "信得过的软件",
+              "zh": "要让人**放心用**。",
+              "en": "The software must be one that people can **trust**."
+            }
+          ]
+        },
+        {
+          "type": "eg",
+          "text": "Siti 要食堂系统在手机、平板、大屏上都能用（多样），下个月就要（快），还不能算错钱（信得过）。"
+        },
+        {
+          "type": "trap",
+          "text": "难题是交付时间要**缩短**（reduced），不是变长。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "没有一种方法什么都管用",
+      "en": "software engineering diversity",
+      "pages": "6, 11, 56",
+      "level": "should",
+      "gist": "系统种类不一样，**方法也要跟着换**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "没有一套方法**适合所有**系统。",
+              "en": "There is **no universal set** of techniques that fits every system."
+            },
+            {
+              "zh": "选哪种，看 3 样：**应用的类型**、**客户的要求**、**团队的背景**。",
+              "en": "The choice depends on the **type of application**, the **customer's requirements** and the **team's background**."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "系统",
+            "用什么办法"
+          ],
+          "rows": [
+            [
+              {
+                "en": "games",
+                "zh": "游戏"
+              },
+              {
+                "en": "a series of prototypes",
+                "zh": "一个接一个做原型"
+              }
+            ],
+            [
+              {
+                "en": "safety-critical control systems",
+                "zh": "安全攸关的控制系统"
+              },
+              {
+                "en": "a complete, analyzable specification",
+                "zh": "先写完整、能分析的规格"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "不能说“甲方法**比**乙方法好”。看到 **the best method for all systems** 就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "影响软件的 4 个大问题",
+      "en": "general issues that affect software",
+      "pages": "9–10",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "影响软件的 4 个大问题是哪 4 个？",
+        "zh": "**异构性**、**商业和社会的变化**、**安全和信任**、**规模**。",
+        "keys": [
+          {
+            "zh": "设备种类不一样",
+            "en": "heterogeneity"
+          },
+          {
+            "zh": "有大有小",
+            "en": "scale"
+          }
+        ]
+      },
+      "gist": "**设备不一样**、**世界变得快**、**要信得过**、**有大有小**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Heterogeneity",
+              "name": "异构性",
+              "zh": "系统是**分布**的，要在**不同种类**的电脑和手机上跑。",
+              "en": "**Distributed** systems must work across **different types** of computers and mobile devices."
+            },
+            {
+              "term": "Business and social change",
+              "name": "商业和社会的变化",
+              "zh": "社会变得很快，旧软件要**改**，新软件要**快点做**。",
+              "en": "Society changes quickly, so companies must **change** old software and **rapidly develop** new software."
+            },
+            {
+              "term": "Security and trust",
+              "name": "安全和信任",
+              "zh": "软件到处都是，一定要**信得过**。",
+              "en": "Software is everywhere, so we must be able to **trust** it."
+            },
+            {
+              "term": "Scale",
+              "name": "规模",
+              "zh": "从很小的**嵌入式**，到全球用的**云系统**。",
+              "en": "From **tiny embedded** systems to **Internet-scale** cloud systems."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**heterogeneity** 是“种类不一样”；**scale** 是“大小不一样”。设备多种 → 前一个；从手表到全球 → 后一个。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "8 种应用：前 4 种",
+      "en": "application types (1–4)",
+      "pages": "12–13",
+      "level": "should",
+      "gist": "先认：**单机**、**联网交易**、**嵌入式**、**批处理**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Stand-alone applications",
+              "name": "单机应用",
+              "zh": "在**自己的电脑**上跑，**不用联网**。",
+              "en": "They run on a **local computer** and need **no network**."
+            },
+            {
+              "term": "Interactive transaction-based applications",
+              "name": "交互式事务应用",
+              "zh": "在**远处的电脑**上跑，用户从自己的电脑连过去，比如**网店**。",
+              "en": "They run on a **remote computer**; users connect from their own PCs, as in **e-commerce**."
+            },
+            {
+              "term": "Embedded control systems",
+              "name": "嵌入式控制系统",
+              "zh": "控制**硬件设备**。**数量**可能最多。",
+              "en": "They **control hardware devices**, and are probably the **most numerous** type."
+            },
+            {
+              "term": "Batch processing systems",
+              "name": "批处理系统",
+              "zh": "把**一大批数据**一起处理。",
+              "en": "They process data in **large batches**: many inputs, many outputs."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**stand-alone** 正好和联网相反。网店不是单机应用。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "8 种应用：后 4 种",
+      "en": "application types (5–8)",
+      "pages": "13–14",
+      "level": "should",
+      "gist": "再认：**娱乐**、**建模模拟**、**收集数据**、**系统的系统**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Entertainment systems",
+              "name": "娱乐系统",
+              "zh": "给**个人**玩的。",
+              "en": "They are for **personal use** and fun."
+            },
+            {
+              "term": "Systems for modeling and simulation",
+              "name": "建模和模拟系统",
+              "zh": "科学家用来**模拟**真实的过程。",
+              "en": "Scientists and engineers use them to **model physical processes**."
+            },
+            {
+              "term": "Data collection systems",
+              "name": "数据采集系统",
+              "zh": "用**传感器**从周围收集数据，再送出去。",
+              "en": "They use **sensors** to collect data from the **environment** and send it on."
+            },
+            {
+              "term": "Systems of systems",
+              "name": "系统的系统",
+              "zh": "由**好几个软件系统**合起来。",
+              "en": "They are **composed of** several other software systems."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **sensors** 先问在做什么：只**收集**数据 → data collection；还**控制**设备 → embedded control。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "通用产品和定制产品",
+      "en": "generic vs customized products",
+      "pages": "15–16",
+      "level": "must",
+      "basis": "对照 · 绿字",
+      "recall": {
+        "ask": "通用产品和定制产品，规格各归谁？",
+        "zh": "通用产品的规格归**开发者**，定制产品的规格归**客户**。",
+        "keys": [
+          {
+            "zh": "通用产品",
+            "en": "generic product",
+            "alt": [
+              "generic"
+            ]
+          },
+          {
+            "zh": "定制产品",
+            "en": "customized product",
+            "alt": [
+              "customized",
+              "customised"
+            ]
+          }
+        ]
+      },
+      "gist": "**generic product** 卖给谁都行；**customized product** 给一个客户做。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "通用产品",
+            "定制产品"
+          ],
+          "rows": [
+            [
+              {
+                "en": "sold to any customer",
+                "zh": "卖给任何人"
+              },
+              {
+                "en": "commissioned by one customer",
+                "zh": "一个客户订做"
+              }
+            ],
+            [
+              {
+                "en": "the developer owns the specification",
+                "zh": "规格归开发者"
+              },
+              {
+                "en": "the customer owns the specification",
+                "zh": "规格归客户"
+              }
+            ],
+            [
+              {
+                "en": "the developer decides on changes",
+                "zh": "开发者决定怎么改"
+              },
+              {
+                "en": "the customer decides on changes",
+                "zh": "客户决定怎么改"
+              }
+            ],
+            [
+              {
+                "en": "graphics programs, CAD",
+                "zh": "画图软件、CAD"
+              },
+              {
+                "en": "air traffic control",
+                "zh": "空中交通管制"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "关键在**规格归谁**。给牙医用的预约软件也是**通用**产品：只是市场窄，买的人还是很多。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "网络、网络服务、云",
+      "en": "web, web services, cloud computing",
+      "pages": "6, 17",
+      "level": "should",
+      "gist": "网络成了**跑程序的平台**，不只是看网页的地方。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "The Web",
+              "name": "万维网",
+              "zh": "现在是跑应用的**平台**，公司越来越多做网页系统。",
+              "en": "It is now a **platform** for running applications."
+            },
+            {
+              "term": "Web services",
+              "name": "网络服务",
+              "zh": "通过网络**用到别人的功能**。",
+              "en": "They let you **access application functionality** over the web."
+            },
+            {
+              "term": "Cloud computing",
+              "name": "云计算",
+              "zh": "应用在**远处**跑；不用买，**用多少付多少**。",
+              "en": "Applications **run remotely**, and users **pay according to use**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "课件第 17 页最后一行有错字：“buy pay”应该是“**but** pay”（不买软件，**而是**按用量付钱）。"
+        },
+        {
+          "type": "trap",
+          "text": "云：不是买下软件，是**按用量付钱**。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "网页系统怎么做",
+      "en": "web software engineering",
+      "pages": "18–20",
+      "level": "should",
+      "gist": "网页系统是**复杂的分布式系统**，但基本原则**照样适用**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Software reuse",
+              "name": "软件复用",
+              "zh": "最主要的办法：用**现成的部件**拼起来。",
+              "en": "The **dominant approach**: **assemble** the system from **existing components**."
+            },
+            {
+              "term": "Incremental and agile development",
+              "name": "增量和敏捷开发",
+              "zh": "一点一点做。**一开始写全所有需求，不现实**。",
+              "en": "Build and deliver in **increments**; listing all requirements **in advance** is **impractical**."
+            },
+            {
+              "term": "Service-oriented systems",
+              "name": "面向服务的系统",
+              "zh": "部件就是一个个**独立的网络服务**。",
+              "en": "The components are **stand-alone web services**."
+            },
+            {
+              "term": "Rich interfaces",
+              "name": "丰富的界面",
+              "zh": "用 **AJAX、HTML5** 在浏览器里做。",
+              "en": "**AJAX and HTML5** support them inside a web browser."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "网页系统**不需要**另一套原则。看到 completely different principles 就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "好软件的 4 个特征",
+      "en": "essential attributes of good software",
+      "pages": "5, 21, 55",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师练过",
+      "recall": {
+        "ask": "好软件的 4 个特征是哪 4 个？",
+        "zh": "**可维护性**、**可信赖性和安全性**、**效率**、**可接受性**。",
+        "keys": [
+          {
+            "zh": "能跟着改",
+            "en": "maintainability"
+          },
+          {
+            "zh": "用户看得懂、会用",
+            "en": "acceptability"
+          }
+        ]
+      },
+      "gist": "**好改**、**可信又安全**、**不浪费**、**用户接受**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Maintainability",
+              "name": "可维护性",
+              "zh": "需要变了，能**跟着改**。",
+              "en": "It can **evolve** to meet customers' **changing needs**."
+            },
+            {
+              "term": "Dependability and security",
+              "name": "可信赖性和安全性",
+              "zh": "坏了也**不伤人、不亏钱**；坏人进不来。",
+              "en": "A failure causes no **physical or economic damage**, and **malicious users** cannot get in."
+            },
+            {
+              "term": "Efficiency",
+              "name": "效率",
+              "zh": "不**浪费**内存和处理器。",
+              "en": "It does not **waste** memory or processor cycles."
+            },
+            {
+              "term": "Acceptability",
+              "name": "可接受性",
+              "zh": "用户**看得懂、会用**，还和别的系统**合得来**。",
+              "en": "It is **understandable, usable and compatible** with other systems."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**dependability** 是大词，里面有 **reliability、security、safety**。**反应快**（responsiveness）算 **efficiency**，不是 acceptability。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "什么系统都适用的 4 条原则",
+      "en": "software engineering fundamentals",
+      "pages": "18, 22, 55–56",
+      "level": "should",
+      "gist": "不管用什么方法做，这 4 条**都适用**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用一个**管得住、大家都懂**的开发过程。",
+              "en": "Use a **managed and understood** development **process**."
+            },
+            {
+              "zh": "**可信赖**和**性能**，对所有系统都重要。",
+              "en": "**Dependability and performance** matter for **all** systems."
+            },
+            {
+              "zh": "弄懂并管好**规格和需求**。",
+              "en": "Understand and manage the **specification and requirements**."
+            },
+            {
+              "zh": "合适的时候，**复用**现成的软件，不要重写。",
+              "en": "Where it fits, **reuse** existing software instead of writing new code."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "原则**都一样**，过程**可以不一样**：不同种类的软件用不同的过程。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "软件项目为什么失败",
+      "en": "software project failure",
+      "pages": "23",
+      "level": "should",
+      "gist": "两个原因：系统**越来越复杂**，或者**没用软件工程的方法**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Increasing system complexity",
+              "name": "系统越来越复杂",
+              "zh": "方法进步了，**要求也跟着涨**：更大、更快、还要新功能。",
+              "en": "Better techniques let us build more, so the **demands change**: larger systems, **delivered more quickly**, with **new capabilities**."
+            },
+            {
+              "term": "Failure to use software engineering methods",
+              "name": "没用软件工程的方法",
+              "zh": "不用这些方法也写得出程序，结果常常**更贵、更不可靠**。",
+              "en": "Programs written without these methods are often **more expensive** and **less reliable**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "第二条不是“不会写程序”。写程序不难，难的是**平时就用**这些方法。"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "software engineering",
+      "zh": "软件工程：管软件生产的所有方面",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "engineering discipline",
+      "forms": [
+        "discipline"
+      ],
+      "zh": "工程学科",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "all aspects",
+      "forms": [
+        "aspect"
+      ],
+      "zh": "所有方面"
+    },
+    {
+      "id": "t04",
+      "en": "software production",
+      "zh": "软件的生产"
+    },
+    {
+      "id": "t05",
+      "en": "theories and methods",
+      "forms": [
+        "theory"
+      ],
+      "zh": "理论和方法"
+    },
+    {
+      "id": "t06",
+      "en": "gross national product",
+      "abbr": "GNP",
+      "forms": [
+        "GNP"
+      ],
+      "zh": "国民生产总值"
+    },
+    {
+      "id": "t07",
+      "en": "software controlled",
+      "zh": "由软件控制的"
+    },
+    {
+      "id": "t08",
+      "en": "trustworthy",
+      "zh": "信得过的",
+      "spell": true
+    },
+    {
+      "id": "t09",
+      "en": "economically",
+      "zh": "省钱地"
+    },
+    {
+      "id": "t10",
+      "en": "computer program",
+      "zh": "计算机程序"
+    },
+    {
+      "id": "t11",
+      "en": "associated documentation",
+      "zh": "相关的文档",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "computer science",
+      "zh": "计算机科学：讲理论和基础",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "system engineering",
+      "zh": "系统工程：硬件、软件、流程都管",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "fundamentals",
+      "forms": [
+        "fundamental"
+      ],
+      "zh": "基础、基本原则"
+    },
+    {
+      "id": "t15",
+      "en": "practicalities",
+      "zh": "实际怎么做的那些事"
+    },
+    {
+      "id": "t16",
+      "en": "software specification",
+      "zh": "规格：定要做什么、有什么限制",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "software development",
+      "zh": "软件开发：设计和写程序",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "software validation",
+      "zh": "确认：查是不是客户要的",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "key challenge",
+      "forms": [
+        "challenge"
+      ],
+      "zh": "主要的难题"
+    },
+    {
+      "id": "t20",
+      "en": "diversity",
+      "zh": "多样性：种类很多",
+      "spell": true
+    },
+    {
+      "id": "t21",
+      "en": "delivery time",
+      "zh": "交付时间"
+    },
+    {
+      "id": "t22",
+      "en": "prototype",
+      "forms": [
+        "prototyping"
+      ],
+      "zh": "原型：先做出来试的样子",
+      "spell": true
+    },
+    {
+      "id": "t23",
+      "en": "universal",
+      "zh": "到处都适用的"
+    },
+    {
+      "id": "t24",
+      "en": "heterogeneity",
+      "zh": "异构性：设备种类不一样",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "social change",
+      "forms": [
+        "business and social change"
+      ],
+      "zh": "社会的变化"
+    },
+    {
+      "id": "t26",
+      "en": "security and trust",
+      "zh": "安全和信任"
+    },
+    {
+      "id": "t27",
+      "en": "scale",
+      "zh": "规模：有多大",
+      "spell": true
+    },
+    {
+      "id": "t28",
+      "en": "embedded system",
+      "forms": [
+        "embedded systems"
+      ],
+      "zh": "嵌入式系统：装在设备里的"
+    },
+    {
+      "id": "t29",
+      "en": "cloud-based system",
+      "zh": "云上的系统"
+    },
+    {
+      "id": "t30",
+      "en": "application type",
+      "zh": "应用的种类"
+    },
+    {
+      "id": "t31",
+      "en": "stand-alone application",
+      "forms": [
+        "stand-alone"
+      ],
+      "zh": "单机应用：不用联网",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "transaction-based",
+      "forms": [
+        "interactive transaction-based",
+        "interactive transaction-based application"
+      ],
+      "zh": "一笔一笔处理的",
+      "spell": true
+    },
+    {
+      "id": "t33",
+      "en": "e-commerce",
+      "zh": "电子商务、网店"
+    },
+    {
+      "id": "t34",
+      "en": "embedded control system",
+      "forms": [
+        "embedded control"
+      ],
+      "zh": "嵌入式控制系统：控制硬件设备",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "batch processing",
+      "forms": [
+        "batch processing system",
+        "batch"
+      ],
+      "zh": "批处理：一大批一起处理",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "entertainment system",
+      "forms": [
+        "entertainment"
+      ],
+      "zh": "娱乐系统"
+    },
+    {
+      "id": "t37",
+      "en": "simulation",
+      "forms": [
+        "modeling and simulation",
+        "simulate"
+      ],
+      "zh": "模拟",
+      "spell": true
+    },
+    {
+      "id": "t38",
+      "en": "data collection system",
+      "zh": "数据采集系统：用传感器收集数据"
+    },
+    {
+      "id": "t39",
+      "en": "system of systems",
+      "forms": [
+        "systems of systems"
+      ],
+      "zh": "系统的系统：几个系统合成一个"
+    },
+    {
+      "id": "t40",
+      "en": "customized product",
+      "forms": [
+        "customized",
+        "customised",
+        "customised product"
+      ],
+      "zh": "定制产品：给一个客户订做",
+      "spell": true
+    },
+    {
+      "id": "t41",
+      "en": "commission",
+      "forms": [
+        "commissioned"
+      ],
+      "zh": "出钱订做"
+    },
+    {
+      "id": "t42",
+      "en": "web service",
+      "zh": "网络服务：通过网络用别人的功能",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "cloud computing",
+      "zh": "云计算：在远处跑，按用量付钱",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "web-based system",
+      "forms": [
+        "web-based"
+      ],
+      "zh": "网页系统",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "distributed system",
+      "zh": "分布式系统：分在几台电脑上",
+      "spell": true
+    },
+    {
+      "id": "t46",
+      "en": "dominant approach",
+      "forms": [
+        "dominant"
+      ],
+      "zh": "最主要的办法"
+    },
+    {
+      "id": "t47",
+      "en": "service-oriented",
+      "forms": [
+        "service-oriented system"
+      ],
+      "zh": "面向服务的",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "rich interface",
+      "zh": "丰富的界面"
+    },
+    {
+      "id": "t49",
+      "en": "acceptability",
+      "zh": "可接受性：看得懂、会用、合得来",
+      "spell": true
+    },
+    {
+      "id": "t50",
+      "en": "dependability and security",
+      "zh": "可信赖性和安全性"
+    },
+    {
+      "id": "t51",
+      "en": "responsiveness",
+      "zh": "反应有多快"
+    },
+    {
+      "id": "t52",
+      "en": "processor cycle",
+      "forms": [
+        "processor"
+      ],
+      "zh": "处理器的时间"
+    },
+    {
+      "id": "t53",
+      "en": "malicious",
+      "zh": "有恶意的"
+    },
+    {
+      "id": "t54",
+      "en": "development process",
+      "zh": "开发过程"
+    },
+    {
+      "id": "t55",
+      "en": "project failure",
+      "zh": "项目失败"
+    },
+    {
+      "id": "t56",
+      "en": "developed country",
+      "forms": [
+        "developed countries"
+      ],
+      "zh": "发达国家"
+    },
+    {
+      "id": "t57",
+      "en": "general market",
+      "zh": "大众市场"
+    },
+    {
+      "id": "t58",
+      "en": "air traffic control",
+      "zh": "空中交通管制"
+    },
+    {
+      "id": "t59",
+      "en": "smart watch",
+      "forms": [
+        "smart watches"
+      ],
+      "zh": "智能手表"
+    },
+    {
+      "id": "t60",
+      "en": "case study",
+      "forms": [
+        "case studies"
+      ],
+      "zh": "案例"
+    },
+    {
+      "id": "t61",
+      "en": "ethics",
+      "zh": "道德、伦理",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "professional",
+      "zh": "专业的；专业人员"
+    },
+    {
+      "id": "t63",
+      "en": "AJAX",
+      "zh": "网页技术：不用刷新整页"
+    },
+    {
+      "id": "t64",
+      "en": "HTML5",
+      "zh": "写网页用的语言"
+    },
+    {
+      "id": "t65",
+      "en": "safety-critical system",
+      "zh": "安全攸关的系统：出错会伤人"
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "economy",
+      "forms": [
+        "economies"
+      ],
+      "zh": "经济"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "spending",
+      "zh": "花的钱"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "society",
+      "zh": "社会"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "advanced",
+      "zh": "先进的"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "cinema",
+      "zh": "电影院"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "door",
+      "zh": "门"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "wall",
+      "zh": "墙"
+    },
+    {
+      "id": "w10",
+      "kind": "word",
+      "en": "cable",
+      "zh": "线、电缆"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "agree on",
+      "forms": [
+        "agrees on"
+      ],
+      "zh": "商量好"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "try",
+      "forms": [
+        "tries"
+      ],
+      "zh": "试"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "brake",
+      "forms": [
+        "brakes"
+      ],
+      "zh": "刹车"
+    },
+    {
+      "id": "w24",
+      "kind": "word",
+      "en": "smart",
+      "zh": "智能的"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "hearing aid",
+      "zh": "助听器"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "million",
+      "forms": [
+        "millions"
+      ],
+      "zh": "百万"
+    },
+    {
+      "id": "w28",
+      "kind": "word",
+      "en": "midnight",
+      "zh": "半夜"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "phone",
+      "zh": "手机、电话"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "forest",
+      "zh": "森林"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "wind",
+      "forms": [
+        "winds"
+      ],
+      "zh": "风"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "rain",
+      "zh": "雨"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "parking",
+      "zh": "停车"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "bridge",
+      "zh": "桥"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "airport",
+      "zh": "机场"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "baggage",
+      "zh": "行李"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "pilot",
+      "zh": "飞行员"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "vet",
+      "zh": "兽医"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "photo editor",
+      "forms": [
+        "editor"
+      ],
+      "zh": "修图软件"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "vote",
+      "forms": [
+        "voting"
+      ],
+      "zh": "投票"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "nobody",
+      "zh": "没有人"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "travel",
+      "zh": "旅行"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "map",
+      "zh": "地图"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "toy",
+      "forms": [
+        "toys"
+      ],
+      "zh": "玩具"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "sooner",
+      "zh": "更早"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "fun",
+      "zh": "好玩"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "tiny",
+      "zh": "很小的"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "numerous",
+      "zh": "数量很多的"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "composed of",
+      "zh": "由几部分组成"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "budget",
+      "zh": "预算"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "ticket",
+      "zh": "票"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "well-tested",
+      "zh": "测得很好的"
+    },
+    {
+      "id": "w72",
+      "kind": "word",
+      "en": "website",
+      "zh": "网站"
+    },
+    {
+      "id": "w73",
+      "kind": "word",
+      "en": "long-life",
+      "zh": "用得很久的"
+    },
+    {
+      "id": "w74",
+      "kind": "word",
+      "en": "scientist",
+      "zh": "科学家"
+    },
+    {
+      "id": "w75",
+      "kind": "word",
+      "en": "buyer",
+      "zh": "买的人"
+    },
+    {
+      "id": "w76",
+      "kind": "word",
+      "en": "database",
+      "zh": "数据库"
+    },
+    {
+      "id": "w77",
+      "kind": "word",
+      "en": "demand",
+      "forms": [
+        "demands"
+      ],
+      "zh": "要求"
+    },
+    {
+      "id": "w78",
+      "kind": "word",
+      "en": "game",
+      "zh": "游戏"
+    },
+    {
+      "id": "w79",
+      "kind": "word",
+      "en": "series",
+      "zh": "一连串"
+    },
+    {
+      "id": "w80",
+      "kind": "word",
+      "en": "quick",
+      "zh": "快的"
+    },
+    {
+      "id": "w81",
+      "kind": "word",
+      "en": "safer",
+      "zh": "更安全的"
+    },
+    {
+      "id": "w82",
+      "kind": "word",
+      "en": "thousand",
+      "forms": [
+        "thousands"
+      ],
+      "zh": "千"
+    },
+    {
+      "id": "w83",
+      "kind": "word",
+      "en": "analyzable",
+      "zh": "能拿来分析的"
+    },
+    {
+      "id": "w84",
+      "kind": "word",
+      "en": "assemble",
+      "zh": "拼起来、组装"
+    },
+    {
+      "id": "w85",
+      "kind": "word",
+      "en": "background",
+      "zh": "背景：学过什么、做过什么"
+    },
+    {
+      "id": "w86",
+      "kind": "word",
+      "en": "cope with",
+      "zh": "应付"
+    },
+    {
+      "id": "w87",
+      "kind": "word",
+      "en": "economic",
+      "zh": "经济上的"
+    },
+    {
+      "id": "w88",
+      "kind": "word",
+      "en": "graphics",
+      "zh": "图形、画图的"
+    },
+    {
+      "id": "w89",
+      "kind": "word",
+      "en": "local computer",
+      "zh": "自己这边的电脑"
+    },
+    {
+      "id": "w90",
+      "kind": "word",
+      "en": "mobile",
+      "zh": "手机的、能带着走的"
+    },
+    {
+      "id": "w91",
+      "kind": "word",
+      "en": "understandable",
+      "zh": "看得懂的"
+    },
+    {
+      "id": "w92",
+      "kind": "word",
+      "en": "usable",
+      "zh": "好用的"
+    },
+    {
+      "id": "w93",
+      "kind": "word",
+      "en": "rich",
+      "zh": "富的；丰富的"
+    },
+    {
+      "id": "w94",
+      "kind": "word",
+      "en": "chapter",
+      "zh": "章"
+    },
+    {
+      "id": "w95",
+      "kind": "word",
+      "en": "teacher",
+      "zh": "老师"
+    },
+    {
+      "id": "w96",
+      "kind": "word",
+      "en": "taxi",
+      "zh": "出租车"
+    },
+    {
+      "id": "w97",
+      "kind": "word",
+      "en": "basic",
+      "zh": "基本的"
+    },
+    {
+      "id": "w98",
+      "kind": "word",
+      "en": "barcode",
+      "zh": "条码"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Which sentence describes software engineering best?",
+        "zh": "哪一句最能说明软件工程？"
+      },
+      "options": [
+        {
+          "en": "It covers every part of producing software",
+          "zh": "它管软件生产的每一个部分",
+          "why": "对。**all aspects** of software production。"
+        },
+        {
+          "en": "It is only about writing and testing program code",
+          "zh": "它只管写代码和测试代码",
+          "why": "看到 code 很顺眼，但 **only** 就错了：还有项目管理、工具、方法。"
+        },
+        {
+          "en": "It is the theory of how computers calculate things",
+          "zh": "它是讲计算机怎么计算的理论",
+          "why": "这是**计算机科学**。"
+        },
+        {
+          "en": "It is the design of computers and other hardware",
+          "zh": "它是设计计算机和别的硬件",
+          "why": "硬件属于**系统工程**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "关键词：engineering discipline + **all aspects**。",
+      "trap": "选项里有 **only**，先怀疑。",
+      "pages": "3, 5",
+      "topic": "软件工程的定义",
+      "variants": [
+        {
+          "stem": {
+            "en": "Raj plans the budget and the schedule for a new ticket app. Is this part of software engineering?",
+            "zh": "Raj 给一个新的订票应用定预算、排时间。这算软件工程吗？"
+          },
+          "options": [
+            {
+              "en": "Yes, it includes project management",
+              "zh": "算，它包括项目管理",
+              "why": "对。不只是技术过程。"
+            },
+            {
+              "en": "No, it covers only technical work",
+              "zh": "不算，它只管技术上的工作",
+              "why": "**only** 错了。"
+            },
+            {
+              "en": "No, this belongs to computer science",
+              "zh": "不算，这属于计算机科学",
+              "why": "计算机科学讲理论，不讲预算。"
+            },
+            {
+              "en": "Yes, but only after the release",
+              "zh": "算，但只有发布以后才算",
+              "why": "从最早的规格就开始了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**all aspects** 里有项目管理，也有工具和方法。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "gap",
+      "note": "n01",
+      "stem": {
+        "en": "Complete the sentence: software engineering is an engineering ______ that covers all aspects of software production.",
+        "zh": "填空：软件工程是一门工程“学科”，管软件生产的所有方面。"
+      },
+      "answers": [
+        "discipline"
+      ],
+      "max": 1,
+      "explain": "engineering **discipline**：工程学科。",
+      "pages": "3, 5",
+      "topic": "软件工程的定义"
+    },
+    {
+      "id": "q03",
+      "note": "n02",
+      "stem": {
+        "en": "Why is it usually cheaper to use software engineering methods?",
+        "zh": "为什么用软件工程的方法通常更便宜？"
+      },
+      "options": [
+        {
+          "en": "Most of the cost comes from later changes",
+          "zh": "大部分的钱花在以后的修改上",
+          "why": "对。所以要**长远看**。"
+        },
+        {
+          "en": "The first version is always finished in half the time",
+          "zh": "第一版总是只用一半时间就做完",
+          "why": "课件没有这么说；always 说得太满。"
+        },
+        {
+          "en": "The team does not need to test the program",
+          "zh": "团队不用测试程序",
+          "why": "测试约占 40% 的钱，少不了。"
+        },
+        {
+          "en": "Customers pay for the tools that the team uses",
+          "zh": "团队用的工具由客户付钱",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**in the long run** 更便宜，因为多数系统最花钱的是用了以后的修改。",
+      "pages": "7",
+      "topic": "为什么需要软件工程",
+      "variants": [
+        {
+          "stem": {
+            "en": "Aina says: \"Writing it quickly without any method is cheaper.\" What is the best answer?",
+            "zh": "Aina 说：“什么方法都不用，赶快写完更便宜。”怎么回答最好？"
+          },
+          "options": [
+            {
+              "en": "Not in the long run, because changes cost a lot",
+              "zh": "长远看不是，因为修改很花钱",
+              "why": "对。"
+            },
+            {
+              "en": "Yes, because methods are only for large companies",
+              "zh": "对，因为方法只给大公司用",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "Yes, because software is cheaper than hardware",
+              "zh": "对，因为软件比硬件便宜",
+              "why": "反了，软件常常更贵，而且和这个问题无关。"
+            },
+            {
+              "en": "No, because the law asks for a formal method every time",
+              "zh": "不对，因为法律每次都要求正式的方法",
+              "why": "和法律无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "看到便宜、贵，先想 **in the long run**。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "Which item is part of the \"software\" of a cinema ticket system, besides the programs?",
+        "zh": "一个电影院售票系统的“软件”，除了程序还包括哪一样？"
+      },
+      "options": [
+        {
+          "en": "The user guide",
+          "zh": "使用说明",
+          "why": "对。**associated documentation** 也算软件。"
+        },
+        {
+          "en": "The barcode scanner at the door",
+          "zh": "门口的条码枪",
+          "why": "这是硬件。"
+        },
+        {
+          "en": "The manager who uses it",
+          "zh": "用它的经理",
+          "why": "人是用户。"
+        },
+        {
+          "en": "The network cable in the wall",
+          "zh": "墙里的网线",
+          "why": "这也是硬件。"
+        }
+      ],
+      "answer": 0,
+      "explain": "software = programs + **documentation**。",
+      "pages": "5",
+      "topic": "软件是什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "Software may be made for two kinds of buyers. Which two?",
+            "zh": "软件可以给两种买家做。哪两种？"
+          },
+          "options": [
+            {
+              "en": "One customer, or a general market",
+              "zh": "一个客户，或者整个市场",
+              "why": "对。"
+            },
+            {
+              "en": "Only companies, or only governments",
+              "zh": "只给公司，或者只给政府",
+              "why": "课件不是这样分的。"
+            },
+            {
+              "en": "Programmers, or computer scientists",
+              "zh": "程序员，或者计算机科学家",
+              "why": "这是做的人，不是买的人。"
+            },
+            {
+              "en": "Rich countries, or poor countries",
+              "zh": "富的国家，或者穷的国家",
+              "why": "课件说的是经济，不是这样分买家。"
+            }
+          ],
+          "answer": 0,
+          "explain": "particular customer / **general market**。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "note": "n04",
+      "stem": {
+        "en": "A team chooses the hardware, writes the software and plans how staff will work with the new system. What is this called?",
+        "zh": "一个团队选硬件、写软件，还设计员工怎么用这个新系统工作。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "System engineering",
+          "zh": "系统工程",
+          "why": "对。**硬件 + 软件 + 流程**都管。"
+        },
+        {
+          "en": "Software engineering",
+          "zh": "软件工程",
+          "why": "它只是其中的**一部分**。"
+        },
+        {
+          "en": "Computer science",
+          "zh": "计算机科学",
+          "why": "它讲理论和基础。"
+        },
+        {
+          "en": "Software evolution",
+          "zh": "软件演化",
+          "why": "这是用了以后的修改。"
+        }
+      ],
+      "answer": 0,
+      "explain": "看到 **hardware** 也在里面 → system engineering。",
+      "pages": "5",
+      "topic": "三门学科",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which of these is mainly about theory and fundamentals?",
+            "zh": "下面哪一门主要讲理论和基础？"
+          },
+          "options": [
+            {
+              "en": "Computer science",
+              "zh": "计算机科学",
+              "why": "对。"
+            },
+            {
+              "en": "Software engineering",
+              "zh": "软件工程",
+              "why": "它讲的是怎么**做出来、交出去**。"
+            },
+            {
+              "en": "System engineering",
+              "zh": "系统工程",
+              "why": "它管整个计算机系统。"
+            },
+            {
+              "en": "Project management",
+              "zh": "项目管理",
+              "why": "它是软件工程里的一块。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**theory** → computer science；**practicalities** → software engineering。"
+        },
+        {
+          "stem": {
+            "en": "How are software engineering and system engineering related?",
+            "zh": "软件工程和系统工程是什么关系？"
+          },
+          "options": [
+            {
+              "en": "Software engineering is part of system engineering",
+              "zh": "软件工程是系统工程的一部分",
+              "why": "对。"
+            },
+            {
+              "en": "System engineering is part of software engineering",
+              "zh": "系统工程是软件工程的一部分",
+              "why": "正好反了。"
+            },
+            {
+              "en": "They are two names for the same thing",
+              "zh": "它们是同一样东西的两个名字",
+              "why": "系统工程还管硬件和流程。"
+            },
+            {
+              "en": "They have nothing in common",
+              "zh": "它们没有共同点",
+              "why": "两个都管软件。"
+            }
+          ],
+          "answer": 0,
+          "explain": "大的是 **system**，里面有 software。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "note": "n05",
+      "stem": {
+        "en": "A clinic and a software company agree on what the new booking system must do and what limits it has. Which activity is this?",
+        "zh": "一家诊所和一家软件公司商量好：新的预约系统要做什么，有什么限制。这是哪一项活动？"
+      },
+      "options": [
+        {
+          "en": "Specification",
+          "zh": "规格说明",
+          "why": "对。定**做什么**和**限制**。"
+        },
+        {
+          "en": "Validation",
+          "zh": "确认",
+          "why": "那是做出来以后，查是不是客户要的。"
+        },
+        {
+          "en": "Interview",
+          "zh": "访谈",
+          "why": "两边在说话，很容易选它。但访谈是**一种办法**，不是 4 项活动之一。"
+        },
+        {
+          "en": "Evolution",
+          "zh": "演化",
+          "why": "那是以后跟着需要改。"
+        }
+      ],
+      "answer": 0,
+      "explain": "4 项活动：specification → development → validation → evolution。",
+      "trap": "问的是**活动**（activity），先想那 4 个词，再选。",
+      "pages": "5, 8",
+      "topic": "4 项活动",
+      "variants": [
+        {
+          "stem": {
+            "en": "Two years later, the law about patient data changes and the booking system is updated. Which activity is this?",
+            "zh": "两年以后，病人资料的法律变了，预约系统跟着更新。这是哪一项活动？"
+          },
+          "options": [
+            {
+              "en": "Evolution",
+              "zh": "演化",
+              "why": "对。要求变了，软件**跟着改**。"
+            },
+            {
+              "en": "Specification",
+              "zh": "规格说明",
+              "why": "那是一开始定要做什么。"
+            },
+            {
+              "en": "Validation",
+              "zh": "确认",
+              "why": "那是查对不对。"
+            },
+            {
+              "en": "Design",
+              "zh": "设计",
+              "why": "设计算在 **development** 里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**changing** requirements → evolution。"
+        },
+        {
+          "stem": {
+            "en": "Before release, the clinic tries the system to see whether it does what they asked for. Which activity is this?",
+            "zh": "发布以前，诊所试用系统，看它做的是不是他们要的。这是哪一项活动？"
+          },
+          "options": [
+            {
+              "en": "Validation",
+              "zh": "确认",
+              "why": "对。查是不是**客户要的**。"
+            },
+            {
+              "en": "Development",
+              "zh": "开发",
+              "why": "那是设计和写程序。"
+            },
+            {
+              "en": "Evolution",
+              "zh": "演化",
+              "why": "那是用了以后的修改。"
+            },
+            {
+              "en": "Specification",
+              "zh": "规格说明",
+              "why": "要什么早就定好了，现在是在查。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**checked** against what the customer wants → validation。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "Complete the list of the four activities: specification, development, ______, evolution.",
+        "zh": "填空，4 项活动：规格、开发、“确认”、演化。"
+      },
+      "answers": [
+        "validation",
+        "software validation"
+      ],
+      "max": 2,
+      "explain": "第三项是 **validation**。别写成 verification：这一章的 4 项里用的是 validation。",
+      "pages": "5, 8, 55",
+      "topic": "4 项活动"
+    },
+    {
+      "id": "q08",
+      "note": "n06",
+      "stem": {
+        "en": "About how are software costs divided?",
+        "zh": "软件的花费大约怎么分？"
+      },
+      "options": [
+        {
+          "en": "60% development, 40% testing",
+          "zh": "60% 开发，40% 测试",
+          "why": "对。"
+        },
+        {
+          "en": "40% development, 60% testing",
+          "zh": "40% 开发，60% 测试",
+          "why": "数字反了。"
+        },
+        {
+          "en": "60% hardware, 40% software",
+          "zh": "60% 硬件，40% 软件",
+          "why": "问的是软件自己的花费。"
+        },
+        {
+          "en": "90% development, 10% testing",
+          "zh": "90% 开发，10% 测试",
+          "why": "测试没有这么少。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**60 开发 / 40 测试**。",
+      "pages": "6",
+      "topic": "花费",
+      "variants": [
+        {
+          "stem": {
+            "en": "A bank has used a custom system for fifteen years. Which cost is probably the largest?",
+            "zh": "一家银行用一个定制系统用了十五年。哪一项花费大概最大？"
+          },
+          "options": [
+            {
+              "en": "Changing it after release",
+              "zh": "发布以后的修改",
+              "why": "对。定制、又用得久：**evolution** 的钱常常超过开发。"
+            },
+            {
+              "en": "Writing the first version",
+              "zh": "写第一版",
+              "why": "用得久的系统，维护可能是它的好几倍。"
+            },
+            {
+              "en": "Buying the computers that run it",
+              "zh": "买跑它的电脑",
+              "why": "软件的钱常常比硬件多。"
+            },
+            {
+              "en": "Printing the user guide",
+              "zh": "印使用手册",
+              "why": "这点钱很小。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**long life** + custom → 维护、演化最贵。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n07",
+      "stem": {
+        "en": "Which is one of the three key challenges for software engineering?",
+        "zh": "哪一个是软件工程的三个大难题之一？"
+      },
+      "options": [
+        {
+          "en": "Demands for shorter delivery times",
+          "zh": "要求交付时间更短",
+          "why": "对。**reduced delivery times**。"
+        },
+        {
+          "en": "A growing number of programming teachers",
+          "zh": "教编程的老师越来越多",
+          "why": "课件没有说这个。"
+        },
+        {
+          "en": "Longer time allowed for each project",
+          "zh": "每个项目给的时间更长",
+          "why": "反了，是**更短**。"
+        },
+        {
+          "en": "Fewer kinds of devices to support",
+          "zh": "要支持的设备种类更少",
+          "why": "反了，是越来越**多样**（diversity）。"
+        }
+      ],
+      "answer": 0,
+      "explain": "三个：**diversity**、**reduced delivery times**、**trustworthy**。",
+      "pages": "6",
+      "topic": "三个大难题",
+      "variants": [
+        {
+          "stem": {
+            "en": "A health app must run on phones, smart watches and hospital computers. Which challenge does this show?",
+            "zh": "一个健康应用要在手机、智能手表和医院电脑上都能跑。这是哪一个难题？"
+          },
+          "options": [
+            {
+              "en": "Increasing diversity",
+              "zh": "越来越多样",
+              "why": "对。种类越来越**多**。"
+            },
+            {
+              "en": "Reduced delivery times",
+              "zh": "交付时间缩短",
+              "why": "题目没有说时间。"
+            },
+            {
+              "en": "Trustworthy software",
+              "zh": "信得过的软件",
+              "why": "“医院”容易让人想到它，但题目说的是**设备种类**。"
+            },
+            {
+              "en": "Higher hardware prices",
+              "zh": "硬件更贵",
+              "why": "这不在三个难题里。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**many kinds** → diversity。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "gap",
+      "note": "n07",
+      "stem": {
+        "en": "Complete the sentence: people must be able to rely on the program, so engineers have to develop ______ software.",
+        "zh": "填空：人们要能依靠这个程序，所以工程师要做出“信得过的”软件。"
+      },
+      "answers": [
+        "trustworthy"
+      ],
+      "max": 1,
+      "explain": "**trustworthy** = trust + worthy，值得信任。",
+      "pages": "6",
+      "topic": "三个大难题"
+    },
+    {
+      "id": "q11",
+      "note": "n08",
+      "stem": {
+        "en": "Which statement about software engineering methods is correct?",
+        "zh": "关于软件工程的方法，哪一句是对的？"
+      },
+      "options": [
+        {
+          "en": "The right method depends on the type of system",
+          "zh": "用哪种方法合适，要看系统的类型",
+          "why": "对。"
+        },
+        {
+          "en": "One modern method is now the best for all systems",
+          "zh": "现在有一种新方法，对所有系统都最好",
+          "why": "**best for all** 就是错的：没有万能的方法。"
+        },
+        {
+          "en": "Every team should always start with a prototype",
+          "zh": "每个团队都应该先做原型",
+          "why": "游戏是这样，安全攸关的系统不是。"
+        },
+        {
+          "en": "Small systems do not need any method at all",
+          "zh": "小系统什么方法都不用",
+          "why": "课件没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**no universal set** of techniques。",
+      "trap": "every、always、best for all：先怀疑。",
+      "pages": "6, 11",
+      "topic": "没有万能的方法",
+      "variants": [
+        {
+          "stem": {
+            "en": "A team builds software that controls a car's brakes. What do they need first?",
+            "zh": "一个团队做控制汽车刹车的软件。他们先要有什么？"
+          },
+          "options": [
+            {
+              "en": "A complete specification they can analyze",
+              "zh": "一份能拿来分析的完整规格",
+              "why": "对。**safety-critical** → 完整、能分析的规格。"
+            },
+            {
+              "en": "A series of quick prototypes for players",
+              "zh": "给玩家试的一连串原型",
+              "why": "这是做**游戏**的办法。"
+            },
+            {
+              "en": "A web page with a rich interface",
+              "zh": "一个界面丰富的网页",
+              "why": "和刹车无关。"
+            },
+            {
+              "en": "A list of similar products on the market today",
+              "zh": "一份今天市场上同类产品的清单",
+              "why": "课件没有说要先做这个。"
+            }
+          ],
+          "answer": 0,
+          "explain": "出错会伤人 → **先写清楚、能分析**。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n09",
+      "stem": {
+        "en": "A weather app must work on old computers, new phones and smart watches, all connected by a network. Which general issue is this?",
+        "zh": "一个天气应用，要在旧电脑、新手机、智能手表上都能用，它们都连着网。这是哪一个大问题？"
+      },
+      "options": [
+        {
+          "en": "Heterogeneity",
+          "zh": "异构性",
+          "why": "对。**不同种类**的设备。"
+        },
+        {
+          "en": "Scale",
+          "zh": "规模",
+          "why": "它说的是**大小**：从很小到全球。这里说的是种类。"
+        },
+        {
+          "en": "Security and trust",
+          "zh": "安全和信任",
+          "why": "题目没有说信不信得过。"
+        },
+        {
+          "en": "Business and social change",
+          "zh": "商业和社会的变化",
+          "why": "题目没有说世界在变。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**different types** of devices → heterogeneity。",
+      "trap": "heterogeneity 说**种类**，scale 说**大小**。",
+      "pages": "9",
+      "topic": "4 个大问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "One company writes software for a hearing aid and also for a cloud service with millions of users. Which issue is this?",
+            "zh": "一家公司给助听器写软件，也给几百万人用的云服务写软件。这是哪一个大问题？"
+          },
+          "options": [
+            {
+              "en": "Scale",
+              "zh": "规模",
+              "why": "对。从**很小**到**很大**。"
+            },
+            {
+              "en": "Heterogeneity",
+              "zh": "异构性",
+              "why": "它说的是设备**种类**不同，要一起工作。"
+            },
+            {
+              "en": "Security and trust",
+              "zh": "安全和信任",
+              "why": "没有说信任。"
+            },
+            {
+              "en": "Business and social change",
+              "zh": "商业和社会的变化",
+              "why": "没有说变化。"
+            }
+          ],
+          "answer": 0,
+          "explain": "很小 ↔ 很大 → **scale**。"
+        },
+        {
+          "stem": {
+            "en": "New payment laws and new shops appear every month, so old systems must be changed fast. Which issue is this?",
+            "zh": "每个月都有新的付款法规和新的店，旧系统要赶快改。这是哪一个大问题？"
+          },
+          "options": [
+            {
+              "en": "Business and social change",
+              "zh": "商业和社会的变化",
+              "why": "对。世界变得快。"
+            },
+            {
+              "en": "Scale",
+              "zh": "规模",
+              "why": "没有说大小。"
+            },
+            {
+              "en": "Heterogeneity",
+              "zh": "异构性",
+              "why": "没有说设备种类。"
+            },
+            {
+              "en": "Security and trust",
+              "zh": "安全和信任",
+              "why": "“付款”会让人想到安全，但题目说的是**变得快**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**changed fast** → business and social change。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "gap",
+      "note": "n09",
+      "stem": {
+        "en": "Complete the sentence: when a system must run on many different types of computers and phones, this issue is called ______.",
+        "zh": "填空：一个系统要在很多不同种类的电脑和手机上跑，这个问题叫“异构性”。"
+      },
+      "answers": [
+        "heterogeneity"
+      ],
+      "max": 1,
+      "explain": "hetero-（不同的）+ gene（种类）+ -ity。",
+      "pages": "9",
+      "topic": "4 个大问题"
+    },
+    {
+      "id": "q14",
+      "note": "n10",
+      "stem": {
+        "en": "People open a browser at home and buy tickets from a system that runs on a company's server. Which type of application is it?",
+        "zh": "大家在家里打开浏览器，从公司服务器上的系统买票。这是哪一种应用？"
+      },
+      "options": [
+        {
+          "en": "Interactive transaction-based",
+          "zh": "交互式事务应用",
+          "why": "对。在**远处的电脑**上跑，用户连过去。"
+        },
+        {
+          "en": "Stand-alone",
+          "zh": "单机应用",
+          "why": "单机的**不用联网**，正好相反。"
+        },
+        {
+          "en": "Batch processing",
+          "zh": "批处理",
+          "why": "它是一大批一起处理，不是一个个人在用。"
+        },
+        {
+          "en": "Embedded control",
+          "zh": "嵌入式控制",
+          "why": "它控制硬件设备。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**remote computer** + 自己的电脑连过去 → transaction-based。",
+      "pages": "12",
+      "topic": "应用的种类",
+      "variants": [
+        {
+          "stem": {
+            "en": "At midnight, a phone company prints two million bills together. Which type of system is it?",
+            "zh": "半夜，一家电话公司把两百万张账单一起印出来。这是哪一种系统？"
+          },
+          "options": [
+            {
+              "en": "Batch processing",
+              "zh": "批处理",
+              "why": "对。**一大批**输入，一起处理。"
+            },
+            {
+              "en": "Data collection",
+              "zh": "数据采集",
+              "why": "它是用传感器收集数据。"
+            },
+            {
+              "en": "Stand-alone",
+              "zh": "单机应用",
+              "why": "重点不在联不联网，在**一大批**。"
+            },
+            {
+              "en": "Entertainment",
+              "zh": "娱乐系统",
+              "why": "账单不是拿来玩的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**large batches** → batch processing。"
+        },
+        {
+          "stem": {
+            "en": "Which type is probably the largest in number?",
+            "zh": "哪一种的数量大概最多？"
+          },
+          "options": [
+            {
+              "en": "Embedded control systems",
+              "zh": "嵌入式控制系统",
+              "why": "对。洗衣机、汽车里都有。"
+            },
+            {
+              "en": "Stand-alone applications",
+              "zh": "单机应用",
+              "why": "平时看得到的多，但数量不是最多。"
+            },
+            {
+              "en": "Systems of systems",
+              "zh": "系统的系统",
+              "why": "它们很大，但是不多。"
+            },
+            {
+              "en": "Batch processing systems used by banks",
+              "zh": "银行用的批处理系统",
+              "why": "课件说数量最多的是嵌入式。"
+            }
+          ],
+          "answer": 0,
+          "explain": "Numerically → **embedded**。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n11",
+      "stem": {
+        "en": "A system in a forest uses sensors to record rain and wind, then sends the numbers to another system. Which type is it?",
+        "zh": "森林里的一个系统，用传感器记录雨和风，再把数字送给另一个系统。这是哪一种？"
+      },
+      "options": [
+        {
+          "en": "Data collection system",
+          "zh": "数据采集系统",
+          "why": "对。**传感器**收集，再**送出去**。"
+        },
+        {
+          "en": "Embedded control system",
+          "zh": "嵌入式控制系统",
+          "why": "它要**控制**设备。这里只是收集。"
+        },
+        {
+          "en": "Modeling and simulation system",
+          "zh": "建模和模拟系统",
+          "why": "它是模拟，不是去现场收集。"
+        },
+        {
+          "en": "Entertainment system",
+          "zh": "娱乐系统",
+          "why": "不是拿来玩的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**sensors + send** → data collection。",
+      "trap": "有传感器不一定是 embedded control，看它**控不控制**。",
+      "pages": "14",
+      "topic": "应用的种类",
+      "variants": [
+        {
+          "stem": {
+            "en": "A city joins its bus, taxi and parking systems into one large system. Which type is it?",
+            "zh": "一个城市把公交、出租车、停车三个系统合成一个大系统。这是哪一种？"
+          },
+          "options": [
+            {
+              "en": "System of systems",
+              "zh": "系统的系统",
+              "why": "对。由**好几个软件系统**组成。"
+            },
+            {
+              "en": "Batch processing system",
+              "zh": "批处理系统",
+              "why": "没有说一大批一起处理。"
+            },
+            {
+              "en": "Stand-alone application",
+              "zh": "单机应用",
+              "why": "单机的不和别的连。"
+            },
+            {
+              "en": "Data collection system",
+              "zh": "数据采集系统",
+              "why": "没有说传感器。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**composed of** other systems。"
+        },
+        {
+          "stem": {
+            "en": "Engineers use a program to see how a bridge moves in high wind before they build it. Which type is it?",
+            "zh": "工程师造桥以前，用一个程序看桥在大风里怎么动。这是哪一种？"
+          },
+          "options": [
+            {
+              "en": "Modeling and simulation",
+              "zh": "建模和模拟",
+              "why": "对。模拟**真实的过程**。"
+            },
+            {
+              "en": "Data collection",
+              "zh": "数据采集",
+              "why": "桥还没造，没有数据可以收集。"
+            },
+            {
+              "en": "Embedded control",
+              "zh": "嵌入式控制",
+              "why": "它没有控制设备。"
+            },
+            {
+              "en": "Interactive transaction-based",
+              "zh": "交互式事务应用",
+              "why": "这是网店那一类。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**model physical processes** → simulation。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "note": "n12",
+      "stem": {
+        "en": "A company sells the same photo editor to anyone who wants it. Who decides what the next version will do?",
+        "zh": "一家公司把同一个修图软件卖给任何想买的人。下一版要做什么，由谁决定？"
+      },
+      "options": [
+        {
+          "en": "The developer",
+          "zh": "开发者",
+          "why": "对。**通用产品**，规格归开发者。"
+        },
+        {
+          "en": "The first customer",
+          "zh": "第一个买的客户",
+          "why": "通用产品不归哪一个客户管。"
+        },
+        {
+          "en": "The government",
+          "zh": "政府",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "All the customers together, by voting",
+          "zh": "所有客户一起投票",
+          "why": "开发者会听意见，但决定的是它自己。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**any customer** → generic → 规格归 **developer**。",
+      "pages": "15–16",
+      "topic": "通用和定制",
+      "variants": [
+        {
+          "stem": {
+            "en": "An airport orders its own baggage system from a software company. Who owns the specification?",
+            "zh": "一个机场向软件公司订做自己的行李系统。规格归谁？"
+          },
+          "options": [
+            {
+              "en": "The airport",
+              "zh": "机场",
+              "why": "对。**定制产品**，规格归客户。"
+            },
+            {
+              "en": "The software company",
+              "zh": "软件公司",
+              "why": "那是**通用产品**的情况。"
+            },
+            {
+              "en": "The pilots",
+              "zh": "飞行员",
+              "why": "他们只是用户。"
+            },
+            {
+              "en": "Nobody, because it changes too often",
+              "zh": "谁都不归，因为常常改",
+              "why": "一定有人管：客户。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**一个客户订做** → customized → 归 **customer**。"
+        },
+        {
+          "stem": {
+            "en": "A program that manages appointments is sold to thousands of vets. What kind of product is it?",
+            "zh": "一个管预约的软件，卖给几千个兽医。它是哪一种产品？"
+          },
+          "options": [
+            {
+              "en": "Generic",
+              "zh": "通用产品",
+              "why": "对。市场窄，但是**谁都能买**。"
+            },
+            {
+              "en": "Customized",
+              "zh": "定制产品",
+              "why": "“兽医专用”容易让人选它。但它不是**一个客户**订做的。"
+            },
+            {
+              "en": "Embedded",
+              "zh": "嵌入式",
+              "why": "它不控制设备。"
+            },
+            {
+              "en": "Service-oriented",
+              "zh": "面向服务",
+              "why": "题目没有说网络服务。"
+            }
+          ],
+          "answer": 0,
+          "explain": "看**谁能买**，不是看给哪一行用。"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "gap",
+      "note": "n12",
+      "stem": {
+        "en": "Complete the sentence: a product that is commissioned by one customer to meet their own needs is called a ______ product.",
+        "zh": "填空：由一个客户订做、满足自己需要的产品，叫“定制”产品。"
+      },
+      "answers": [
+        "customized",
+        "customised"
+      ],
+      "max": 1,
+      "explain": "**customized**：custom（定制的）+ -ized。英式写 customised 也算对。",
+      "pages": "15",
+      "topic": "通用和定制"
+    },
+    {
+      "id": "q18",
+      "note": "n13",
+      "stem": {
+        "en": "How do users normally pay for software in the cloud?",
+        "zh": "用云里的软件，用户一般怎么付钱？"
+      },
+      "options": [
+        {
+          "en": "They pay for what they use",
+          "zh": "用多少，付多少",
+          "why": "对。**pay according to use**。"
+        },
+        {
+          "en": "They buy one copy for each computer",
+          "zh": "每台电脑买一份",
+          "why": "那是以前买软件的办法。"
+        },
+        {
+          "en": "They pay only when it fails",
+          "zh": "只有坏了才付钱",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "They buy the server that runs it",
+          "zh": "买下跑它的服务器",
+          "why": "应用在远处跑，不用买服务器。"
+        }
+      ],
+      "answer": 0,
+      "explain": "cloud：**run remotely** + **pay by use**。",
+      "pages": "17",
+      "topic": "网络和云",
+      "variants": [
+        {
+          "stem": {
+            "en": "A travel website uses another company's map functions over the web. What does it use?",
+            "zh": "一个旅游网站，通过网络用另一家公司的地图功能。它用的是什么？"
+          },
+          "options": [
+            {
+              "en": "A web service",
+              "zh": "网络服务",
+              "why": "对。通过网络**用到功能**。"
+            },
+            {
+              "en": "A stand-alone application",
+              "zh": "单机应用",
+              "why": "单机的不联网。"
+            },
+            {
+              "en": "A batch system",
+              "zh": "批处理系统",
+              "why": "没有说一大批一起处理。"
+            },
+            {
+              "en": "A customized product",
+              "zh": "定制产品",
+              "why": "功能是别人的，不是订做的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**access functionality over the web** → web service。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n14",
+      "stem": {
+        "en": "What is the main way to build web-based systems today?",
+        "zh": "现在做网页系统，最主要的办法是什么？"
+      },
+      "options": [
+        {
+          "en": "Reusing existing components",
+          "zh": "复用现成的部件",
+          "why": "对。**reuse** 是 dominant approach。"
+        },
+        {
+          "en": "Writing all the code from the beginning",
+          "zh": "所有代码从头写",
+          "why": "正好相反。"
+        },
+        {
+          "en": "Listing every requirement before any design starts",
+          "zh": "设计以前，先列出每一条需求",
+          "why": "课件说这样做**不现实**（impractical）。"
+        },
+        {
+          "en": "Using one very large program",
+          "zh": "用一个很大的程序",
+          "why": "现在是一个个部件、一个个服务。"
+        }
+      ],
+      "answer": 0,
+      "explain": "拼**现成的**：assemble from existing components。",
+      "pages": "19",
+      "topic": "网页系统",
+      "variants": [
+        {
+          "stem": {
+            "en": "Web-based systems are complex distributed systems. What does this mean for the basic ideas of software engineering?",
+            "zh": "网页系统是复杂的分布式系统。对软件工程的基本想法来说，这意味着什么？"
+          },
+          "options": [
+            {
+              "en": "They still apply to these systems",
+              "zh": "对这些系统照样适用",
+              "why": "对。和别的系统**一样适用**。"
+            },
+            {
+              "en": "They must all be replaced",
+              "zh": "全都要换掉",
+              "why": "all 说得太满，而且正好相反。"
+            },
+            {
+              "en": "They apply only to small websites",
+              "zh": "只适用于小网站",
+              "why": "only 错了。"
+            },
+            {
+              "en": "They apply only after the website is finished",
+              "zh": "网站做完以后才适用",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "基本原则对**所有**系统都适用，网页系统也一样。"
+        },
+        {
+          "stem": {
+            "en": "Why are web systems usually built in increments?",
+            "zh": "网页系统为什么通常一点一点地做？"
+          },
+          "options": [
+            {
+              "en": "Nobody can list all requirements at the start",
+              "zh": "一开始没有人列得全需求",
+              "why": "对。**impractical** to specify in advance。"
+            },
+            {
+              "en": "Browsers can open only one page at a time",
+              "zh": "浏览器一次只能开一页",
+              "why": "和这个无关。"
+            },
+            {
+              "en": "Increments need no testing",
+              "zh": "一点一点做就不用测试",
+              "why": "每一块都要测。"
+            },
+            {
+              "en": "The customers do not want to see it early",
+              "zh": "客户不想早点看到",
+              "why": "正好相反。"
+            }
+          ],
+          "answer": 0,
+          "explain": "需求**没法一次写全** → incremental。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n15",
+      "stem": {
+        "en": "A bank app is easy to understand and works well with the user's other programs. Which attribute is this?",
+        "zh": "一个银行应用很容易看懂，和用户的其他程序也合得来。这是哪一个特征？"
+      },
+      "options": [
+        {
+          "en": "Acceptability",
+          "zh": "可接受性",
+          "why": "对。**看得懂、会用、合得来**。"
+        },
+        {
+          "en": "Efficiency",
+          "zh": "效率",
+          "why": "它说的是不浪费内存、反应快。"
+        },
+        {
+          "en": "Maintainability",
+          "zh": "可维护性",
+          "why": "它说的是好不好改。"
+        },
+        {
+          "en": "Dependability",
+          "zh": "可信赖性",
+          "why": "看到“银行”容易选它，但题目说的是看得懂、合得来。"
+        }
+      ],
+      "answer": 0,
+      "explain": "understandable + usable + **compatible** → acceptability。",
+      "trap": "看**句子说了什么**，不要看是什么行业。",
+      "pages": "21",
+      "topic": "好软件的特征",
+      "variants": [
+        {
+          "stem": {
+            "en": "A game uses too much memory and reacts slowly. Which attribute is poor?",
+            "zh": "一个游戏用太多内存，反应又慢。哪一个特征不好？"
+          },
+          "options": [
+            {
+              "en": "Efficiency",
+              "zh": "效率",
+              "why": "对。**responsiveness** 和内存都算效率。"
+            },
+            {
+              "en": "Acceptability",
+              "zh": "可接受性",
+              "why": "“反应慢，用户不喜欢”听着像它。但课件把反应快慢放在 **efficiency**。"
+            },
+            {
+              "en": "Maintainability",
+              "zh": "可维护性",
+              "why": "没有说改不改。"
+            },
+            {
+              "en": "Security",
+              "zh": "安全性",
+              "why": "没有说坏人。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**memory、processor、response** → efficiency。"
+        },
+        {
+          "stem": {
+            "en": "Which attribute includes reliability, security and safety?",
+            "zh": "哪一个特征里面包括可靠性、安全性和不伤人？"
+          },
+          "options": [
+            {
+              "en": "Dependability",
+              "zh": "可信赖性",
+              "why": "对。它是**大词**。"
+            },
+            {
+              "en": "Acceptability",
+              "zh": "可接受性",
+              "why": "它是看得懂、会用、合得来。"
+            },
+            {
+              "en": "Efficiency",
+              "zh": "效率",
+              "why": "它是不浪费。"
+            },
+            {
+              "en": "Reusability",
+              "zh": "可复用性",
+              "why": "它不在这 4 个里面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "大词 **dependability** ⊃ reliability、security、safety。"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "gap",
+      "note": "n15",
+      "stem": {
+        "en": "Complete the sentence: software that can evolve easily when customers' needs change has good ______.",
+        "zh": "填空：客户的需要变了，软件能轻松跟着改，说明它的“可维护性”好。"
+      },
+      "answers": [
+        "maintainability"
+      ],
+      "max": 1,
+      "explain": "maintain → maintain**ability**。注意中间是 **ai**。",
+      "pages": "21",
+      "topic": "好软件的特征"
+    },
+    {
+      "id": "q22",
+      "note": "n16",
+      "stem": {
+        "en": "Which principle is true for every type of software system?",
+        "zh": "哪一条原则，对每一种软件系统都对？"
+      },
+      "options": [
+        {
+          "en": "Use a process that is managed and understood",
+          "zh": "用一个管得住、大家都懂的过程",
+          "why": "对。"
+        },
+        {
+          "en": "Use the same process for every system",
+          "zh": "每个系统都用同一个过程",
+          "why": "过程**可以不一样**，every 是陷阱。"
+        },
+        {
+          "en": "Write new code whenever possible",
+          "zh": "能写新代码就写新代码",
+          "why": "反了，合适的时候要**复用**。"
+        },
+        {
+          "en": "Think about performance only at the end",
+          "zh": "最后才想性能",
+          "why": "可信赖和性能一直都重要。"
+        }
+      ],
+      "answer": 0,
+      "explain": "原则一样，**过程可以不同**。",
+      "pages": "22",
+      "topic": "4 条原则",
+      "variants": [
+        {
+          "stem": {
+            "en": "Raj's team needs a payment part. A well-tested one already exists. What do the fundamentals suggest?",
+            "zh": "Raj 的团队需要一个付款的部件，已经有一个测得很好的。基本原则建议怎么做？"
+          },
+          "options": [
+            {
+              "en": "Reuse it if it fits",
+              "zh": "合适就复用",
+              "why": "对。**where appropriate**，复用现成的。"
+            },
+            {
+              "en": "Write a new one to learn more",
+              "zh": "重新写一个，多学一点",
+              "why": "现成的合适，就不用重写。"
+            },
+            {
+              "en": "Reuse it even when it does not fit",
+              "zh": "不合适也要用",
+              "why": "要**合适**才用。"
+            },
+            {
+              "en": "Remove payment from the requirements",
+              "zh": "把付款从需求里去掉",
+              "why": "需求要弄懂、管好，不是随便去掉。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**where appropriate** + reuse。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "note": "n17",
+      "stem": {
+        "en": "New techniques help teams build larger systems. Why can projects still fail?",
+        "zh": "新方法帮团队做出更大的系统。为什么项目还是会失败？"
+      },
+      "options": [
+        {
+          "en": "The demands grow as well",
+          "zh": "要求也跟着涨",
+          "why": "对。更大、更快、还要新功能。"
+        },
+        {
+          "en": "The techniques make systems smaller",
+          "zh": "新方法让系统变小了",
+          "why": "反了。"
+        },
+        {
+          "en": "Hardware is no longer available",
+          "zh": "硬件买不到了",
+          "why": "课件没有这么说。"
+        },
+        {
+          "en": "Engineers are not allowed to use them",
+          "zh": "工程师不准用这些方法",
+          "why": "没有不准。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**increasing complexity**：方法进步，**demands** 也变。",
+      "pages": "23",
+      "topic": "项目为什么失败",
+      "variants": [
+        {
+          "stem": {
+            "en": "A toy company slowly started to write software for its toys, without any engineering methods. What is the likely result?",
+            "zh": "一家玩具公司慢慢开始给玩具写软件，没用什么工程方法。结果多半会怎样？"
+          },
+          "options": [
+            {
+              "en": "Its software costs more and is less reliable",
+              "zh": "软件更贵，也更不可靠",
+              "why": "对。"
+            },
+            {
+              "en": "Its programmers cannot write any program",
+              "zh": "它的程序员一个程序都写不出来",
+              "why": "写得出来，写程序**不难**。"
+            },
+            {
+              "en": "Its software is cheaper and safer",
+              "zh": "软件更便宜、更安全",
+              "why": "正好反了。"
+            },
+            {
+              "en": "Its toys become too large to sell in shops",
+              "zh": "玩具太大，店里卖不了",
+              "why": "和玩具大小无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "不用方法 → **more expensive, less reliable**。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "note": "n18",
+      "stem": {
+        "en": "Which topic belongs to this chapter besides professional development and case studies?",
+        "zh": "这一章除了专业开发和案例，还讲哪一个？"
+      },
+      "options": [
+        {
+          "en": "Ethics",
+          "zh": "道德",
+          "why": "对。"
+        },
+        {
+          "en": "Testing tools",
+          "zh": "测试工具",
+          "why": "那是测试那一章。"
+        },
+        {
+          "en": "Risk planning",
+          "zh": "风险规划",
+          "why": "那是项目管理。"
+        },
+        {
+          "en": "Database design",
+          "zh": "数据库设计",
+          "why": "这门课不讲。"
+        }
+      ],
+      "answer": 0,
+      "explain": "三块：professional development、**ethics**、case studies。",
+      "pages": "2",
+      "topic": "这一章讲什么"
+    }
+  ]
+}

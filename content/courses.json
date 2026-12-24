@@ -48,6 +48,12 @@
       "exam": "Test 有选择题；期末全是简答题和大题",
       "groups": [
         {
+          "name": "第 1 章",
+          "zh": "软件工程导论",
+          "en": "Introduction",
+          "pic": "ch01-1/n09"
+        },
+        {
           "name": "第 7 章",
           "zh": "设计和实现",
           "en": "Design and implementation",
@@ -85,6 +91,14 @@
         }
       ],
       "chapters": [
+        {
+          "id": "ch01-1",
+          "label": "第 1 章 ①",
+          "en": "Introduction to Software Engineering",
+          "zh": "软件工程是什么、4 项活动、好软件的 4 个特征、通用和定制产品",
+          "source": "Lecture 1，第 1–24 页",
+          "scenes": true
+        },
         {
           "id": "ch07-1",
           "label": "第 7 章 ①",
