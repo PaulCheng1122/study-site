@@ -144,6 +144,14 @@
           "scenes": true
         },
         {
+          "id": "ch03-2",
+          "label": "第 3 章 ②",
+          "en": "Scrum and Scaling Agile Methods",
+          "zh": "Scrum、冲刺循环、敏捷和维护、10 个因素、大型系统的 6 个因素",
+          "source": "Lecture 3，第 31–64 页",
+          "scenes": true
+        },
+        {
           "id": "ch07-1",
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",

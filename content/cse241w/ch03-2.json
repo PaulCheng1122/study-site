@@ -1,0 +1,3281 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "敏捷怎么管项目",
+      "en": "agile project management",
+      "pages": "31–32",
+      "level": "should",
+      "gist": "目标都一样：**按时、不超预算**。敏捷的管法**配合增量开发**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Standard approach",
+              "name": "一般的管法",
+              "zh": "**计划驱动**：先定好交什么、什么时候交、谁来做。",
+              "en": "Managers draw up a **plan**: **what** to deliver, **when**, and **who** will do the work."
+            },
+            {
+              "term": "Agile approach",
+              "name": "敏捷的管法",
+              "zh": "换一种办法，配合**增量开发**和敏捷的做法。",
+              "en": "It is **adapted to incremental development** and to agile practices."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "经理的主要责任：软件**按时**交，**不超出预算**。",
+              "en": "The main job of a manager is to deliver **on time** and **within budget**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "敏捷也**要管**项目，不是“不用管理”。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "Scrum 分 3 个阶段",
+      "en": "three phases in Scrum",
+      "pages": "33, 64",
+      "level": "must",
+      "basis": "过程 · 绿字",
+      "recall": {
+        "ask": "Scrum 的 3 个阶段是哪 3 个？",
+        "zh": "**大概计划**、一轮轮**冲刺**、**项目收尾**。",
+        "keys": [
+          {
+            "zh": "冲刺",
+            "en": "sprint",
+            "alt": [
+              "sprint cycles",
+              "sprints"
+            ]
+          },
+          {
+            "zh": "收尾",
+            "en": "closure",
+            "alt": [
+              "project closure"
+            ]
+          }
+        ]
+      },
+      "gist": "**大概计划** → 一轮轮**冲刺** → **收尾**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Scrum",
+          "zh": "管**迭代开发**的敏捷方法，不规定怎么写代码。",
+          "en": "An agile method that **manages iterative development**; it does not prescribe **specific agile practices**."
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Outline planning",
+              "zh": "定大目标，设计架构"
+            },
+            {
+              "en": "Sprint cycles",
+              "zh": "一轮轮做，每轮一个增量"
+            },
+            {
+              "en": "Project closure",
+              "zh": "收尾：补文档、总结经验"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "XP 讲**怎么写代码**，Scrum 讲**怎么管项目**。说“Scrum 重点在具体的敏捷做法”就反了。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "Scrum 的词：清单和时间",
+      "en": "Scrum terminology: items",
+      "pages": "34–35, 37",
+      "level": "must",
+      "basis": "术语 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "要做的事的清单叫什么？一个冲刺能做多少叫什么？",
+        "zh": "清单叫**产品待办清单**；能做多少叫**速度**。",
+        "keys": [
+          {
+            "zh": "待办清单",
+            "en": "product backlog",
+            "alt": [
+              "backlog"
+            ]
+          },
+          {
+            "zh": "速度",
+            "en": "velocity"
+          }
+        ]
+      },
+      "gist": "**待办清单** → 挑进**冲刺** → 做出**能交付的增量**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Product backlog",
+              "name": "产品待办清单",
+              "zh": "整个项目**要做的事**：功能、需求、故事、文档。",
+              "en": "The **to-do list** for the project: features, requirements, user stories and other tasks."
+            },
+            {
+              "term": "Sprint",
+              "name": "冲刺",
+              "zh": "一轮开发，固定 **2–4 周**。",
+              "en": "One **development iteration** of a **fixed length**, usually **2–4 weeks**."
+            },
+            {
+              "term": "Potentially shippable increment",
+              "name": "可以交付的增量",
+              "zh": "一轮做出来的，**已经做完**，不用再测。",
+              "en": "The result of a sprint, in a **finished state**: no more work, such as testing, is needed."
+            },
+            {
+              "term": "Scrum",
+              "name": "每日例会",
+              "zh": "每天开的**短会**：说进度，排今天的事。",
+              "en": "A short **daily meeting** that reviews progress and sets the work for the day."
+            },
+            {
+              "term": "Velocity",
+              "name": "速度",
+              "zh": "一个冲刺能做完**多少**待办的量。",
+              "en": "An estimate of **how much backlog** the team finishes in **one sprint**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**velocity** 是“一轮做得完多少”，不是写代码打字多快。它也用来看表现有没有进步。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "Scrum 的 3 种人",
+      "en": "Scrum roles",
+      "pages": "34–35, 38–39",
+      "level": "must",
+      "basis": "有哪几样 · 绿字",
+      "recall": {
+        "ask": "谁排优先级？谁挡住外面的干扰？",
+        "zh": "**产品负责人**排优先级；**Scrum Master** 挡干扰。",
+        "keys": [
+          {
+            "zh": "排优先级的人",
+            "en": "product owner"
+          },
+          {
+            "zh": "挡干扰的人",
+            "en": "ScrumMaster",
+            "alt": [
+              "scrum master"
+            ]
+          }
+        ]
+      },
+      "gist": "**团队**做，**产品负责人**定先后，**Scrum Master** 护着团队。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Development team",
+              "name": "开发团队",
+              "zh": "**自己组织自己**，最多 **7 个人**。做软件，也写必要的文档。",
+              "en": "A **self-organizing** group of **no more than 7** people."
+            },
+            {
+              "term": "Product owner",
+              "name": "产品负责人",
+              "zh": "找出要什么功能，**排先后**，一直**检查待办清单**。可以是客户。",
+              "en": "This person **identifies** features, **prioritizes** them and **reviews the product backlog**. It can be a customer."
+            },
+            {
+              "term": "ScrumMaster",
+              "name": "Scrum 引导人",
+              "zh": "让大家照 Scrum 做，**挡住外面的干扰**，对外联络。",
+              "en": "This person makes sure that the **Scrum process is followed** and **protects** the team from **outside interference**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "ScrumMaster 是**引导人**（facilitator），课件说**不应该**当成项目经理。**排优先级**的是 product owner，不是 ScrumMaster。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "Scrum 冲刺循环的图",
+      "en": "Scrum sprint cycle",
+      "pages": "36–38",
+      "level": "must",
+      "basis": "过程图 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "冲刺循环图里，从哪张清单挑条目？最后一步是什么？",
+        "zh": "从**产品待办清单**挑；最后是**评审冲刺**。",
+        "keys": [
+          {
+            "zh": "挑条目的清单",
+            "en": "product backlog"
+          },
+          {
+            "zh": "最后一步",
+            "en": "review sprint",
+            "alt": [
+              "sprint review",
+              "review the sprint"
+            ]
+          }
+        ]
+      },
+      "gist": "**检查要做的** → **挑、计划** → **冲刺** → **评审**，再回到开头。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Review work to be done",
+              "name": "检查要做的事",
+              "zh": "看一遍，把改动写进**产品待办清单**。",
+              "en": "Changes go into the **product backlog**."
+            },
+            {
+              "term": "Select items | Plan sprint",
+              "name": "挑条目、计划冲刺",
+              "zh": "**全队和客户**一起，从清单里挑这一轮要做的。",
+              "en": "The **whole team and the customer** choose items from the backlog."
+            },
+            {
+              "term": "Sprint",
+              "name": "冲刺",
+              "zh": "照**冲刺待办清单**做；每天开 Scrum。",
+              "en": "The team works from the **sprint backlog** and holds a daily Scrum."
+            },
+            {
+              "term": "Review sprint",
+              "name": "评审冲刺",
+              "zh": "做完的给**利益相关者**看，然后下一轮开始。",
+              "en": "The work is **presented to stakeholders**; then the next cycle begins."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "图下面 3 个方框：两张清单，加上做出来的软件。",
+              "en": "The three boxes below: **product backlog**, **sprint backlog** and **potentially shippable software**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "两张清单别混：**product** backlog 是整个项目的，**sprint** backlog 只是**这一轮**的。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "冲刺的时候，团队怎么工作",
+      "en": "teamwork in Scrum",
+      "pages": "38–39",
+      "level": "should",
+      "gist": "冲刺时**不受打扰**；每天**短会**，大家都知道进展。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "冲刺中，团队和客户、公司**隔开**，话都通过 **Scrum Master**。",
+              "en": "During the sprint, the team is **isolated**, and messages go through the **Scrum master**."
+            },
+            {
+              "zh": "Scrum Master：安排例会、**跟踪待办**、记下决定、**对照清单量进度**。",
+              "en": "The Scrum master **arranges** meetings, **tracks the backlog**, records decisions and **measures progress**."
+            },
+            {
+              "zh": "每日例会**全队都来**，说 3 样：**做了什么、碰到什么问题、明天做什么**。",
+              "en": "In the daily meeting, everyone tells **progress**, **problems** and the **plan** for the next day."
+            },
+            {
+              "zh": "有问题，能**马上重排**短期的活。",
+              "en": "If a problem appears, the team can **re-plan short-term work**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "冲刺**当中**客户不能直接加需求；要等下一轮**挑条目**的时候。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "Scrum 的 5 个好处",
+      "en": "Scrum benefits",
+      "pages": "40",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师练过",
+      "recall": {
+        "ask": "需求不稳定时，Scrum 有什么好处？客户和开发者之间会建立什么？",
+        "zh": "不会**卡住进度**；会建立**信任**。",
+        "keys": [
+          {
+            "zh": "进度",
+            "en": "progress"
+          },
+          {
+            "zh": "信任",
+            "en": "trust"
+          }
+        ]
+      },
+      "gist": "**拆小块**、**需求没定也能走**、**看得见**、**准时交**、**有信任**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "产品拆成**好管、好懂的小块**。",
+              "en": "The product is split into **manageable and understandable chunks**."
+            },
+            {
+              "zh": "需求**不稳定**，也不会**卡住进度**。",
+              "en": "**Unstable requirements** do not **hold up progress**."
+            },
+            {
+              "zh": "全队**什么都看得到**，沟通更好。",
+              "en": "The team can **see everything**, so **communication improves**."
+            },
+            {
+              "zh": "客户**准时**拿到增量，也有**反馈**。",
+              "en": "Customers get increments **on time** and can give **feedback**."
+            },
+            {
+              "zh": "客户和开发者之间有**信任**，大家都觉得会成功。",
+              "en": "**Trust** grows between customers and developers, in a **positive culture**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**hold up** 是“耽误、卡住”，不是“举起来、支持”。"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "团队分在几地，Scrum 怎么做",
+      "en": "distributed Scrum",
+      "pages": "41",
+      "level": "should",
+      "gist": "靠**视频、即时消息**、**共用环境**，还有人要**常见面**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "Scrum Master 要和开发团队**在一起**。",
+              "en": "The ScrumMaster should be **located with the development team**."
+            },
+            {
+              "zh": "产品负责人要**去看**开发者，建立**信任**；平时用**视频会议**。",
+              "en": "The product owner should **visit** the developers to build **trust**, and use **videoconferencing**."
+            },
+            {
+              "zh": "组员之间**实时**沟通：即时消息、视频通话。",
+              "en": "Members use **real-time** communication, such as **instant messaging** and video calls."
+            },
+            {
+              "zh": "所有团队用**同一个开发环境**。",
+              "en": "All teams share a **common development environment**."
+            },
+            {
+              "zh": "**持续集成**，谁都随时知道产品的状况。",
+              "en": "With **continuous integration**, everyone knows the **state of the product**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "和团队坐在一起的是 **ScrumMaster**；去探望团队的是 **product owner**。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "放大敏捷：往上，往外",
+      "en": "scaling up and scaling out",
+      "pages": "42–44",
+      "level": "should",
+      "gist": "**往上**：做更**大的系统**。**往外**：推到整个**大公司**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Scaling up",
+              "name": "往上放大",
+              "zh": "用敏捷做**大系统**，小团队做不来的那种。",
+              "en": "Use agile methods for **large systems** that a small team cannot develop."
+            },
+            {
+              "term": "Scaling out",
+              "name": "往外放大",
+              "zh": "让有多年经验的**大公司**也用起来。",
+              "en": "Introduce agile methods **across a large organization**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "敏捷成功的地方：**小到中型**项目，小团队在**同一个地方**。",
+              "en": "Agile works well for **small and medium** projects with a **small co-located team**."
+            },
+            {
+              "zh": "放大时要保住 5 样：**灵活计划、常发布、持续集成、测试驱动、沟通好**。",
+              "en": "Keep the fundamentals: **flexible planning**, **frequent releases**, **good communication**, **continuous integration** and **test-driven development**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**up** 看**系统**多大，**out** 看**公司**多大。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "敏捷实际用起来的 3 个问题",
+      "en": "practical problems with agile methods",
+      "pages": "45",
+      "level": "should",
+      "gist": "**合同**对不上，**维护**不拿手，**团队分散**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Contracts",
+              "name": "合同",
+              "zh": "敏捷**不正式**，和大公司**法律上**定合同的办法合不来。",
+              "en": "Its **informality** is **incompatible** with the **legal approach** to contracts."
+            },
+            {
+              "term": "Maintenance",
+              "name": "维护",
+              "zh": "最适合**做新软件**，可是大公司的钱多半花在**维护**旧的。",
+              "en": "It suits **new software** best, yet most money goes on **maintaining** existing systems."
+            },
+            {
+              "term": "Distributed teams",
+              "name": "分散的团队",
+              "zh": "为**同一地方的小团队**设计，可是现在团队在**世界各地**。",
+              "en": "It is designed for **small co-located teams**, but many teams are **distributed worldwide**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**incompatible** = 合不来。**in-** 是“不”。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "合同为什么难写",
+      "en": "contractual issues",
+      "pages": "46",
+      "level": "should",
+      "gist": "合同要写清**交什么**，敏捷一开始**说不准**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "定制系统的合同，通常照着一份**规格**来写。",
+              "en": "Contracts for custom systems are usually based on a **specification**."
+            },
+            {
+              "zh": "这样就**不能**边写规格边开发了。",
+              "en": "This does not allow specification and development to be **interleaved**."
+            },
+            {
+              "zh": "敏捷要的合同：**按开发时间付钱**，不是按功能付。",
+              "en": "Agile needs a contract that **pays for developer time**, not for **functionality**."
+            },
+            {
+              "zh": "法律部门觉得**风险高**：**保证不了**会交什么。",
+              "en": "Legal departments see a **high risk**, because the result **cannot be guaranteed**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "按**时间**付（time），不是按**功能**付（functionality）。两个别对调。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "敏捷和维护：3 个难处",
+      "en": "agile maintenance",
+      "pages": "47–48",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师练过",
+      "recall": {
+        "ask": "敏捷做的系统，维护时有哪 3 个难处？",
+        "zh": "**缺少文档**、**客户难继续参与**、**团队的连续性**保不住。",
+        "keys": [
+          {
+            "zh": "文档",
+            "en": "documentation"
+          },
+          {
+            "zh": "连续性",
+            "en": "continuity"
+          }
+        ]
+      },
+      "gist": "**没有文档**、**客户不再参与**、**原来的人走了**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Lack of documentation",
+              "name": "缺少文档",
+              "zh": "敏捷文档少，后来的人**看不懂**。",
+              "en": "There is little **product documentation** for the people who come later."
+            },
+            {
+              "term": "Keeping customers involved",
+              "name": "让客户继续参与",
+              "zh": "系统已经能用了，客户**没有理由**天天来。",
+              "en": "It is hard to **keep customers involved** after delivery."
+            },
+            {
+              "term": "Team continuity",
+              "name": "团队的连续性",
+              "zh": "敏捷靠**原来的人记得**，可是人会走。",
+              "en": "Agile relies on what the **original developers** know, but they will not **always** stay."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "两个要问的问题：少写文档，还**好不好维护**？客户一直提改动，敏捷**合不合用**？",
+              "en": "Two key issues: is the system **maintainable** with little documentation, and does agile work for **customer change requests**?"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "用得越**久**的系统，问题越大：原来的开发者早就不在了。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "选计划驱动还是敏捷：3 个问题",
+      "en": "agile or plan-driven",
+      "pages": "49, 64",
+      "level": "should",
+      "gist": "问三件事：要**很细的规格**吗？能**一块块交**吗？系统**多大**？",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "先问",
+            "答案是“是”"
+          ],
+          "rows": [
+            [
+              {
+                "en": "need a very detailed specification first?",
+                "zh": "要先有很细的规格吗？"
+              },
+              {
+                "en": "plan-driven",
+                "zh": "计划驱动"
+              }
+            ],
+            [
+              {
+                "en": "can we deliver in increments and get rapid feedback?",
+                "zh": "能一块块交、很快有反馈吗？"
+              },
+              {
+                "en": "agile",
+                "zh": "敏捷"
+              }
+            ],
+            [
+              {
+                "en": "a small co-located team?",
+                "zh": "小团队，在一起吗？"
+              },
+              {
+                "en": "agile; large → plan-driven",
+                "zh": "敏捷；很大就计划驱动"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "多数项目**两种都用**，要决定的是**比例**（balance），不是二选一。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "5 条原则，公司里为什么难做到",
+      "en": "agile principles in practice",
+      "pages": "50–51",
+      "level": "should",
+      "gist": "原则很好，可是**客户没空、大家意见不一、赶时间**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Customer involvement",
+              "name": "客户参与",
+              "zh": "要有**愿意又有空**的客户，还能代表所有人。",
+              "en": "The customer must be **willing and able** to help and must **represent everyone**."
+            },
+            {
+              "term": "Embrace change",
+              "name": "拥抱变化",
+              "zh": "利益相关者多，**排先后很难**：每个人想的不一样。",
+              "en": "With **many stakeholders**, it is **difficult to prioritize** changes."
+            },
+            {
+              "term": "Incremental delivery",
+              "name": "增量交付",
+              "zh": "市场部要**提早几个月**知道有什么功能。",
+              "en": "**Marketing** may need to know the features **months in advance**."
+            },
+            {
+              "term": "Maintain simplicity",
+              "name": "保持简单",
+              "zh": "赶着交，**没时间**把系统弄简单。",
+              "en": "Under **schedule pressure**, there is no time to simplify."
+            },
+            {
+              "term": "People not process",
+              "name": "人，不是过程",
+              "zh": "有的人**性格不适合**这么紧密地合作。",
+              "en": "Some people's **personalities** do not suit such **intense involvement**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "题目给“市场部要提早准备广告”，对的是 **incremental delivery**，不是 customer involvement。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "选方法要看的 10 个因素",
+      "en": "agile and plan-based factors",
+      "pages": "52",
+      "level": "should",
+      "gist": "分三类：**系统 4 个**、**团队 3 个**、**组织 3 个**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "System",
+              "zh": "系统",
+              "items": [
+                {
+                  "term": "Type",
+                  "name": "种类"
+                },
+                {
+                  "term": "Lifetime",
+                  "name": "用多久"
+                },
+                {
+                  "term": "Scale",
+                  "name": "多大"
+                },
+                {
+                  "term": "Regulation",
+                  "name": "法规"
+                }
+              ]
+            },
+            {
+              "en": "Team",
+              "zh": "团队",
+              "items": [
+                {
+                  "term": "Technology",
+                  "name": "技术"
+                },
+                {
+                  "term": "Distribution",
+                  "name": "分散"
+                },
+                {
+                  "term": "Competence",
+                  "name": "能力"
+                }
+              ]
+            },
+            {
+              "en": "Organization",
+              "zh": "组织",
+              "items": [
+                {
+                  "term": "Contracts",
+                  "name": "合同"
+                },
+                {
+                  "term": "Delivery",
+                  "name": "交付"
+                },
+                {
+                  "term": "Culture",
+                  "name": "文化"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**distribution** 归**团队**（人在不在一起），**regulation** 归**系统**（要不要审批），**contracts** 归**组织**。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "系统的 4 个问题",
+      "en": "system issues",
+      "pages": "53",
+      "level": "should",
+      "gist": "**大**、**要先分析**、**用很久**、**有法规** → 偏向计划驱动。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**多大**？小团队能随时聊，敏捷最好用。",
+              "en": "**Scale**: agile is best with a **small co-located team**."
+            },
+            {
+              "zh": "**哪一种**？要先做很多分析的，就要**比较细的设计**。",
+              "en": "**Type**: a system that needs much **analysis** first also needs a **detailed design**."
+            },
+            {
+              "zh": "**用多久**？用得久，就要**文档**告诉后来的人。",
+              "en": "**Lifetime**: a **long-lifetime** system needs **documentation** for the support team."
+            },
+            {
+              "zh": "**有没有法规**？有，就要**很细的文档**证明安全。",
+              "en": "**Regulation**: a regulated system needs **detailed documentation** for its **safety case**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“用很久”和“有法规”都要**文档**，理由不同：一个给**后来的人**看，一个给**审批的人**看。"
+        }
+      ]
+    },
+    {
+      "id": "n16b",
+      "title": "团队和组织的 6 个问题",
+      "en": "team and organizational issues",
+      "pages": "54–55",
+      "level": "should",
+      "gist": "看**人的本事**、**在不在一起**、**工具**；还有公司的**习惯**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "People and teams",
+              "zh": "团队",
+              "items": [
+                {
+                  "term": "Skill level",
+                  "name": "本事",
+                  "zh": "有人说敏捷要的**本事更高**。",
+                  "en": "Agile may need **higher skill levels**."
+                },
+                {
+                  "term": "Distribution",
+                  "name": "分散",
+                  "zh": "团队分散，就可能要**设计文档**。",
+                  "en": "A **distributed** team may need **design documents**."
+                },
+                {
+                  "term": "Support technology",
+                  "name": "工具",
+                  "zh": "没有设计文档，**IDE** 的分析工具就很要紧。",
+                  "en": "Without design documents, **IDE support** is essential."
+                }
+              ]
+            },
+            {
+              "en": "Organization",
+              "zh": "组织",
+              "items": [
+                {
+                  "term": "Contract",
+                  "name": "合同",
+                  "zh": "公司规定要写**详细规格**吗？",
+                  "en": "Is a **detailed specification** standard practice?"
+                },
+                {
+                  "term": "Delivery",
+                  "name": "交付",
+                  "zh": "有没有客户代表来**给反馈**？",
+                  "en": "Are customer representatives there to give **feedback**?"
+                },
+                {
+                  "term": "Culture",
+                  "name": "文化",
+                  "zh": "不拘形式的敏捷，合不合公司的**文化**？",
+                  "en": "Does **informal** agile development fit the **culture**?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "传统工程公司习惯**照计划**做（plan-based），所以“文化”偏向计划驱动。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "大型系统的 6 个因素",
+      "en": "factors in large systems",
+      "pages": "56–58",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师练过",
+      "recall": {
+        "ask": "要和很多旧系统打交道，叫什么？采购拖很久，叫什么？",
+        "zh": "叫**棕地开发**；叫**采购时间长**。",
+        "keys": [
+          {
+            "zh": "棕地",
+            "en": "brownfield",
+            "alt": [
+              "brownfield development"
+            ]
+          },
+          {
+            "zh": "拖长的（采购）",
+            "en": "prolonged",
+            "alt": [
+              "prolonged procurement"
+            ]
+          }
+        ]
+      },
+      "gist": "大系统难用敏捷，有 **6 个**原因。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "System of systems",
+              "name": "系统的系统",
+              "zh": "由**好几个系统**组成，各有各的团队，常常不在一个地方。",
+              "en": "**Separate systems** built by **separate teams**, often in different places."
+            },
+            {
+              "term": "Brownfield development",
+              "name": "棕地开发",
+              "zh": "要和一堆**旧系统**打交道，不是从空地开始。",
+              "en": "It must **interact with existing systems**."
+            },
+            {
+              "term": "System configuration",
+              "name": "系统配置",
+              "zh": "很多力气花在**设置、拼接**，不是写新代码。",
+              "en": "Much of the work is **configuration**, not original code."
+            },
+            {
+              "term": "Regulatory constraints",
+              "name": "法规限制",
+              "zh": "**外部的规定**限制了怎么开发。",
+              "en": "**External rules** limit how it can be developed."
+            },
+            {
+              "term": "Prolonged procurement",
+              "name": "采购时间长",
+              "zh": "采购和开发拖**很多年**，团队**留不住**。",
+              "en": "**Long** procurement and development; it is hard to keep a **coherent team**."
+            },
+            {
+              "term": "Diverse stakeholders",
+              "name": "各种利益相关者",
+              "zh": "人太多太杂，**不可能**全部请来参与。",
+              "en": "It is **practically impossible** to involve them all."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**brownfield** = 已经有旧东西的地；从零开始的叫 greenfield。**prolonged** 是“拖长的”。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "IBM 的三层模型",
+      "en": "IBM's agility at scale",
+      "pages": "59",
+      "level": "extra",
+      "gist": "从里到外 3 层：**核心敏捷** → **有纪律的交付** → **大规模敏捷**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Core agile development",
+              "name": "核心敏捷开发",
+              "zh": "最里面：自组织的团队，专心**做**。",
+              "en": "The centre: **self-organizing teams** that focus on **construction**."
+            },
+            {
+              "term": "Disciplined agile delivery",
+              "name": "有纪律的敏捷交付",
+              "zh": "中间：加上**风险**和**管理框架**，管完整个交付。",
+              "en": "The middle: it adds **risk** and a **governance framework**."
+            },
+            {
+              "term": "Agility at scale",
+              "name": "大规模敏捷",
+              "zh": "最外面：团队大、分散、有法规时用。",
+              "en": "The outer ring: for **large, distributed** teams and **regulatory compliance**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "大系统里，敏捷要改哪里",
+      "en": "scaling up to large systems",
+      "pages": "60",
+      "level": "should",
+      "gist": "需求**不能全靠增量**，也**没有单独一个**产品负责人。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "需求工程**完全**靠增量，做不到。",
+              "en": "A **completely incremental** approach to requirements is **impossible**."
+            },
+            {
+              "zh": "不可能只有**一个**产品负责人或客户代表。",
+              "en": "There cannot be a **single** product owner."
+            },
+            {
+              "zh": "不能只看代码，还要**先做一些设计**和文档。",
+              "en": "You **cannot focus only on the code**: some **up-front design** is needed."
+            },
+            {
+              "zh": "要设计好**跨团队**的沟通办法。",
+              "en": "**Cross-team communication** must be designed."
+            },
+            {
+              "zh": "**持续集成**几乎做不到，但要**常常构建、定期发布**。",
+              "en": "**Continuous integration** is practically impossible, but keep **frequent builds** and **regular releases**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“持续集成做不到”不等于“不用集成”：还是要**常常**构建。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "好几个团队一起做 Scrum",
+      "en": "multi-team Scrum",
+      "pages": "61",
+      "level": "should",
+      "gist": "**角色各有一份**、**架构师合作**、**日期对齐**、**例会的例会**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Role replication",
+              "name": "角色各有一份",
+              "zh": "每个团队都有自己的**产品负责人**和 ScrumMaster。",
+              "en": "**Each team** has its own **Product Owner** and ScrumMaster."
+            },
+            {
+              "term": "Product architects",
+              "name": "产品架构师",
+              "zh": "每队选一个，**一起**设计整体架构。",
+              "en": "Each team chooses one; together they design the **overall architecture**."
+            },
+            {
+              "term": "Release alignment",
+              "name": "发布日期对齐",
+              "zh": "各队的发布**同一天**，才拼得成完整的系统。",
+              "en": "Release dates are **aligned**, so that a **complete system** can be shown."
+            },
+            {
+              "term": "Scrum of Scrums",
+              "name": "例会的例会",
+              "zh": "每天，各队的**代表**再开一个会。",
+              "en": "**Representatives** of each team meet **daily**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Scrum of Scrums** 只有**代表**来，不是所有人都来。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "大公司用敏捷的 4 个难处",
+      "en": "agile methods across organizations",
+      "pages": "62",
+      "level": "should",
+      "gist": "**怕风险**、**规矩多**、**本事不齐**、**文化抗拒**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "没做过敏捷的项目经理，**不太敢冒险**。",
+              "en": "Managers without agile experience may be **reluctant to accept the risk**."
+            },
+            {
+              "zh": "公司的质量**步骤和标准**很多，**官僚**，和敏捷合不来。",
+              "en": "**Quality procedures** are **bureaucratic** and likely to be **incompatible** with agile."
+            },
+            {
+              "zh": "敏捷要本事高的人，大公司里**高低都有**。",
+              "en": "Agile works best with **high skill levels**, but large companies have a **wide range** of skills."
+            },
+            {
+              "zh": "用惯旧办法的公司，会有**文化上的抗拒**。",
+              "en": "There may be **cultural resistance** where conventional processes have a **long history**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“规矩多、步骤多” → **bureaucratic**；“不习惯、不想改” → **cultural resistance**。两个别混。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "这一章的要点",
+      "en": "key points",
+      "pages": "63–64",
+      "level": "extra",
+      "gist": "敏捷：**快、常发布、文档少、代码好**；大系统**很难**照搬。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "敏捷是**增量**开发，看重常发布、少额外的事。",
+              "en": "Agile methods are **incremental** and aim at **frequent releases** and few overheads."
+            },
+            {
+              "zh": "Scrum 给的是**管项目的框架**，中心是**冲刺**。",
+              "en": "Scrum is a **project management framework** built around **sprints**."
+            },
+            {
+              "zh": "实际的方法，多半是**计划和敏捷混着**。",
+              "en": "Practical methods **mix** plan-based and agile development."
+            },
+            {
+              "zh": "大系统要**先做设计**、写一些文档。",
+              "en": "For large systems, some **up-front design** and documentation are necessary."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "agile project management",
+      "zh": "敏捷项目管理",
+      "spell": true
+    },
+    {
+      "id": "t03",
+      "en": "Scrum",
+      "zh": "管迭代开发的敏捷方法；也指每日例会",
+      "spell": true
+    },
+    {
+      "id": "t04",
+      "en": "outline planning",
+      "forms": [
+        "outline planning phase"
+      ],
+      "zh": "大概计划：定大目标、设计架构",
+      "spell": true
+    },
+    {
+      "id": "t05",
+      "en": "sprint",
+      "zh": "冲刺：固定 2–4 周的一轮",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "sprint cycle",
+      "forms": [
+        "sprint cycles"
+      ],
+      "zh": "冲刺循环"
+    },
+    {
+      "id": "t07",
+      "en": "project closure",
+      "forms": [
+        "closure"
+      ],
+      "zh": "项目收尾",
+      "spell": true
+    },
+    {
+      "id": "t08",
+      "en": "lessons learned",
+      "zh": "学到的经验"
+    },
+    {
+      "id": "t09",
+      "en": "prescribe",
+      "zh": "规定要怎么做"
+    },
+    {
+      "id": "t10",
+      "en": "product backlog",
+      "forms": [
+        "backlog"
+      ],
+      "zh": "产品待办清单：整个项目要做的事",
+      "spell": true
+    },
+    {
+      "id": "t11",
+      "en": "sprint backlog",
+      "zh": "冲刺待办清单：这一轮要做的事",
+      "spell": true
+    },
+    {
+      "id": "t12",
+      "en": "potentially shippable",
+      "forms": [
+        "shippable",
+        "potentially shippable increment",
+        "potentially shippable software"
+      ],
+      "zh": "做完了、可以交付的",
+      "spell": true
+    },
+    {
+      "id": "t13",
+      "en": "velocity",
+      "zh": "速度：一个冲刺能做完多少",
+      "spell": true
+    },
+    {
+      "id": "t14",
+      "en": "daily meeting",
+      "zh": "每日例会"
+    },
+    {
+      "id": "t15",
+      "en": "to-do list",
+      "zh": "要做的事的清单"
+    },
+    {
+      "id": "t16",
+      "en": "self-organizing",
+      "zh": "自己组织自己的",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "product owner",
+      "zh": "产品负责人：定功能、排先后",
+      "spell": true
+    },
+    {
+      "id": "t18",
+      "en": "Scrum master",
+      "zh": "Scrum 引导人：护着团队",
+      "spell": true
+    },
+    {
+      "id": "t19",
+      "en": "outside interference",
+      "forms": [
+        "interference"
+      ],
+      "zh": "外面的干扰"
+    },
+    {
+      "id": "t20",
+      "en": "facilitator",
+      "zh": "引导的人"
+    },
+    {
+      "id": "t21",
+      "en": "select items",
+      "zh": "挑条目"
+    },
+    {
+      "id": "t22",
+      "en": "plan sprint",
+      "zh": "计划冲刺"
+    },
+    {
+      "id": "t23",
+      "en": "review sprint",
+      "zh": "评审冲刺",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "review work to be done",
+      "zh": "检查要做的事"
+    },
+    {
+      "id": "t25",
+      "en": "isolated from",
+      "zh": "和……隔开"
+    },
+    {
+      "id": "t26",
+      "en": "short-term",
+      "zh": "短期的"
+    },
+    {
+      "id": "t27",
+      "en": "re-plan",
+      "zh": "重新计划"
+    },
+    {
+      "id": "t28",
+      "en": "chunk",
+      "zh": "一小块",
+      "spell": true
+    },
+    {
+      "id": "t29",
+      "en": "unstable",
+      "zh": "不稳定的"
+    },
+    {
+      "id": "t30",
+      "en": "hold up",
+      "forms": [
+        "held up"
+      ],
+      "zh": "耽误、卡住"
+    },
+    {
+      "id": "t31",
+      "en": "visibility",
+      "zh": "看得见",
+      "spell": true
+    },
+    {
+      "id": "t32",
+      "en": "positive culture",
+      "zh": "好的气氛"
+    },
+    {
+      "id": "t33",
+      "en": "distributed Scrum",
+      "zh": "分布式 Scrum：人在几个地方"
+    },
+    {
+      "id": "t34",
+      "en": "videoconferencing",
+      "zh": "视频会议"
+    },
+    {
+      "id": "t35",
+      "en": "instant messaging",
+      "zh": "即时消息"
+    },
+    {
+      "id": "t36",
+      "en": "real-time",
+      "zh": "实时的"
+    },
+    {
+      "id": "t37",
+      "en": "common development environment",
+      "zh": "共用的开发环境"
+    },
+    {
+      "id": "t38",
+      "en": "scaling up",
+      "forms": [
+        "scaled"
+      ],
+      "zh": "往上放大：做更大的系统",
+      "spell": true
+    },
+    {
+      "id": "t39",
+      "en": "scaling out",
+      "zh": "往外放大：推到整个大公司",
+      "spell": true
+    },
+    {
+      "id": "t40",
+      "en": "flexible planning",
+      "zh": "灵活的计划"
+    },
+    {
+      "id": "t41",
+      "en": "test-driven development",
+      "zh": "测试驱动开发",
+      "spell": true
+    },
+    {
+      "id": "t42",
+      "en": "informality",
+      "zh": "不正式",
+      "spell": true
+    },
+    {
+      "id": "t43",
+      "en": "incompatible",
+      "zh": "合不来的",
+      "spell": true
+    },
+    {
+      "id": "t44",
+      "en": "legal approach",
+      "zh": "法律上的做法"
+    },
+    {
+      "id": "t45",
+      "en": "worldwide",
+      "zh": "世界各地"
+    },
+    {
+      "id": "t46",
+      "en": "contractual",
+      "zh": "合同上的"
+    },
+    {
+      "id": "t47",
+      "en": "guarantee",
+      "forms": [
+        "guaranteed"
+      ],
+      "zh": "保证"
+    },
+    {
+      "id": "t48",
+      "en": "legal department",
+      "forms": [
+        "legal departments"
+      ],
+      "zh": "法律部门"
+    },
+    {
+      "id": "t49",
+      "en": "lack of",
+      "zh": "没有、缺少……"
+    },
+    {
+      "id": "t50",
+      "en": "original developer",
+      "forms": [
+        "original developers"
+      ],
+      "zh": "原来的开发者"
+    },
+    {
+      "id": "t51",
+      "en": "team continuity",
+      "zh": "团队的连续性"
+    },
+    {
+      "id": "t52",
+      "en": "schedule pressure",
+      "zh": "赶进度的压力"
+    },
+    {
+      "id": "t53",
+      "en": "advertisement",
+      "zh": "广告"
+    },
+    {
+      "id": "t54",
+      "en": "lifetime of a system",
+      "zh": "系统用多久"
+    },
+    {
+      "id": "t55",
+      "en": "competence of a team",
+      "zh": "团队的能力"
+    },
+    {
+      "id": "t56",
+      "en": "safety case",
+      "zh": "证明系统安全的文件"
+    },
+    {
+      "id": "t57",
+      "en": "regulated",
+      "zh": "有法规管的"
+    },
+    {
+      "id": "t59",
+      "en": "skill level",
+      "forms": [
+        "skill levels"
+      ],
+      "zh": "本事的高低"
+    },
+    {
+      "id": "t60",
+      "en": "brownfield",
+      "forms": [
+        "brownfield development"
+      ],
+      "zh": "棕地：要和旧系统打交道",
+      "spell": true
+    },
+    {
+      "id": "t61",
+      "en": "diverse stakeholders",
+      "zh": "各种各样的利益相关者",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "prolonged",
+      "forms": [
+        "prolonged procurement"
+      ],
+      "zh": "拖长的",
+      "spell": true
+    },
+    {
+      "id": "t63",
+      "en": "regulatory constraint",
+      "forms": [
+        "regulatory constraints",
+        "regulatory"
+      ],
+      "zh": "法规上的限制",
+      "spell": true
+    },
+    {
+      "id": "t64",
+      "en": "regulatory compliance",
+      "zh": "符合法规"
+    },
+    {
+      "id": "t65",
+      "en": "core agile development",
+      "zh": "核心敏捷开发"
+    },
+    {
+      "id": "t66",
+      "en": "disciplined",
+      "zh": "有纪律的"
+    },
+    {
+      "id": "t67",
+      "en": "governance",
+      "zh": "管治"
+    },
+    {
+      "id": "t68",
+      "en": "agility at scale",
+      "forms": [
+        "agility"
+      ],
+      "zh": "大规模敏捷"
+    },
+    {
+      "id": "t69",
+      "en": "up-front design",
+      "forms": [
+        "up-front"
+      ],
+      "zh": "一开始就做的设计"
+    },
+    {
+      "id": "t70",
+      "en": "cross-team",
+      "zh": "跨团队的"
+    },
+    {
+      "id": "t71",
+      "en": "role replication",
+      "zh": "角色各有一份"
+    },
+    {
+      "id": "t72",
+      "en": "product architect",
+      "forms": [
+        "product architects"
+      ],
+      "zh": "产品架构师"
+    },
+    {
+      "id": "t73",
+      "en": "release alignment",
+      "forms": [
+        "aligned"
+      ],
+      "zh": "发布日期对齐"
+    },
+    {
+      "id": "t74",
+      "en": "Scrum of Scrums",
+      "zh": "例会的例会：各队代表开会"
+    },
+    {
+      "id": "t75",
+      "en": "wide range",
+      "zh": "高低都有、范围很大"
+    },
+    {
+      "id": "t76",
+      "en": "cultural resistance",
+      "forms": [
+        "resistance"
+      ],
+      "zh": "文化上的抗拒",
+      "spell": true
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "draw up a plan",
+      "zh": "写出计划"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "fifty",
+      "zh": "五十"
+    },
+    {
+      "id": "w03",
+      "kind": "word",
+      "en": "point",
+      "forms": [
+        "points"
+      ],
+      "zh": "一点；分数"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "favour",
+      "forms": [
+        "favours"
+      ],
+      "zh": "小忙"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "recommended",
+      "zh": "建议的"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "seven",
+      "zh": "七"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "twenty",
+      "zh": "二十"
+    },
+    {
+      "id": "w08",
+      "kind": "word",
+      "en": "alone",
+      "zh": "一个人、单独"
+    },
+    {
+      "id": "w09",
+      "kind": "word",
+      "en": "message for the team",
+      "zh": "给团队的话"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "although",
+      "zh": "虽然"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "speak for",
+      "zh": "支持、适合"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "regulator",
+      "zh": "审批机关"
+    },
+    {
+      "id": "w14",
+      "kind": "word",
+      "en": "forty",
+      "zh": "四十"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "fear",
+      "zh": "害怕"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "get paid",
+      "zh": "拿到钱"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "per page",
+      "zh": "每一页"
+    },
+    {
+      "id": "w19",
+      "kind": "word",
+      "en": "willing",
+      "zh": "愿意的"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "intense",
+      "zh": "很紧密的"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "room",
+      "zh": "房间"
+    },
+    {
+      "id": "w25",
+      "kind": "word",
+      "en": "free",
+      "zh": "免费的"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "nine",
+      "zh": "九"
+    },
+    {
+      "id": "w29",
+      "kind": "word",
+      "en": "have an interest in",
+      "zh": "和……有关系"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "adapted to",
+      "zh": "配合……调整过的"
+    },
+    {
+      "id": "w31",
+      "kind": "word",
+      "en": "arrange",
+      "forms": [
+        "arranges"
+      ],
+      "zh": "安排"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "centre",
+      "zh": "中心"
+    },
+    {
+      "id": "w33",
+      "kind": "word",
+      "en": "construction",
+      "zh": "建造、把东西做出来"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "located with",
+      "forms": [
+        "located"
+      ],
+      "zh": "和……在同一个地方"
+    },
+    {
+      "id": "w35",
+      "kind": "word",
+      "en": "manageable",
+      "zh": "好管的"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "outer",
+      "zh": "外面的"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "ring",
+      "zh": "圈"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "terminology",
+      "zh": "专用的词"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "presented to",
+      "zh": "展示给"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "news",
+      "zh": "新消息"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "track the backlog",
+      "forms": [
+        "tracks the backlog"
+      ],
+      "zh": "盯着待办清单"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "software money",
+      "zh": "花在软件上的钱"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "What is the main responsibility of a software project manager?",
+        "zh": "软件项目经理的主要责任是什么？"
+      },
+      "options": [
+        {
+          "en": "Delivering on time and within budget",
+          "zh": "按时、不超预算地交付",
+          "why": "对。敏捷也一样。"
+        },
+        {
+          "en": "Writing the most difficult code",
+          "zh": "写最难的代码",
+          "why": "这是程序员的事。"
+        },
+        {
+          "en": "Avoiding every change to the plan",
+          "zh": "不让计划有任何改动",
+          "why": "every 太满，敏捷更不会这样。"
+        },
+        {
+          "en": "Choosing the programming language",
+          "zh": "选编程语言",
+          "why": "不是主要责任。"
+        }
+      ],
+      "answer": 0,
+      "explain": "目标一样，只是**管法**不同。",
+      "pages": "32",
+      "topic": "敏捷项目管理"
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "What does Scrum focus on?",
+        "zh": "Scrum 的重点是什么？"
+      },
+      "options": [
+        {
+          "en": "Managing iterative development",
+          "zh": "管理迭代开发",
+          "why": "对。它**管项目**。"
+        },
+        {
+          "en": "Detailed rules for writing code",
+          "zh": "写代码的详细规则",
+          "why": "那更像 XP，讲具体的做法。"
+        },
+        {
+          "en": "Complete documents before design",
+          "zh": "设计以前写好全部文档",
+          "why": "那是计划驱动。"
+        },
+        {
+          "en": "Testing with the customer's data",
+          "zh": "用客户的数据测试",
+          "why": "那是客户测试。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**managing** iterative development rather than specific practices。",
+      "trap": "Scrum 和 XP 都是敏捷：一个**管**，一个**写**。",
+      "pages": "33",
+      "topic": "Scrum 的 3 个阶段",
+      "variants": [
+        {
+          "stem": {
+            "en": "In which phase of Scrum are the general goals set and the architecture designed?",
+            "zh": "Scrum 的哪个阶段，定大目标、设计架构？"
+          },
+          "options": [
+            {
+              "en": "Outline planning",
+              "zh": "大概计划",
+              "why": "对。第 1 阶段。"
+            },
+            {
+              "en": "Repeated sprint cycles",
+              "zh": "一轮轮的冲刺循环",
+              "why": "这时每一轮做一个增量。"
+            },
+            {
+              "en": "Project closure",
+              "zh": "项目收尾",
+              "why": "这时补文档、总结经验。"
+            },
+            {
+              "en": "Daily Scrum",
+              "zh": "每日例会",
+              "why": "它是一个会，不是阶段。"
+            }
+          ],
+          "answer": 0,
+          "explain": "outline planning → sprints → closure。"
+        },
+        {
+          "stem": {
+            "en": "A Scrum project is almost over. The team finishes the user manual and discusses what it has learned. Which phase is this?",
+            "zh": "一个 Scrum 项目快结束了。团队写完使用手册，讨论学到了什么。这是哪个阶段？"
+          },
+          "options": [
+            {
+              "en": "Project closure",
+              "zh": "项目收尾",
+              "why": "对。补文档 + **lessons learned**。"
+            },
+            {
+              "en": "Sprint review",
+              "zh": "冲刺评审",
+              "why": "它在**每一轮**的最后，不是整个项目的最后。"
+            },
+            {
+              "en": "Outline planning",
+              "zh": "大概计划",
+              "why": "那是最开头。"
+            },
+            {
+              "en": "Release alignment",
+              "zh": "发布对齐",
+              "why": "那是好几个团队一起时的做法。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**wrap up** the project → closure。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "gap",
+      "note": "n02",
+      "stem": {
+        "en": "Complete the sentence: in Scrum, each ______ is a fixed period in which one increment is developed.",
+        "zh": "填空：在 Scrum 里，每个“冲刺”是一段固定的时间，做出一个增量。"
+      },
+      "answers": [
+        "sprint"
+      ],
+      "max": 1,
+      "explain": "**sprint**：短跑、冲刺。一般 2–4 周。",
+      "pages": "33, 37",
+      "topic": "Scrum 的 3 个阶段"
+    },
+    {
+      "id": "q04",
+      "note": "n03",
+      "stem": {
+        "en": "A team can usually finish 30 points of backlog work in one sprint. What is this number called?",
+        "zh": "一个团队，一个冲刺通常做得完 30 点的待办工作。这个数叫什么？"
+      },
+      "options": [
+        {
+          "en": "Velocity",
+          "zh": "速度",
+          "why": "对。一轮能做完**多少**。"
+        },
+        {
+          "en": "Sprint length",
+          "zh": "冲刺长度",
+          "why": "它是几周，不是做多少。"
+        },
+        {
+          "en": "Priority",
+          "zh": "优先级",
+          "why": "它是先后，不是数量。"
+        },
+        {
+          "en": "Product increment",
+          "zh": "产品增量",
+          "why": "它是做出来的**东西**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "velocity = 一轮的**量**。",
+      "pages": "35",
+      "topic": "Scrum 的词",
+      "variants": [
+        {
+          "stem": {
+            "en": "What does \"potentially shippable\" mean for an increment?",
+            "zh": "一个增量是“potentially shippable”，意思是什么？"
+          },
+          "options": [
+            {
+              "en": "It is finished and needs no more work",
+              "zh": "已经做完，不用再加工",
+              "why": "对。**finished state**，连测试都做完了。"
+            },
+            {
+              "en": "It must be sent by ship",
+              "zh": "一定要用船运",
+              "why": "ship 在这里是“交付”。"
+            },
+            {
+              "en": "It will be tested again in the next sprint",
+              "zh": "下一个冲刺再测一次",
+              "why": "**不用**再测，才叫可以交付。"
+            },
+            {
+              "en": "It is only a plan for the customer",
+              "zh": "只是给客户的计划",
+              "why": "它是能用的软件。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**shippable** = 可以交出去的。"
+        },
+        {
+          "stem": {
+            "en": "Where does the team find the list of all the work for the project?",
+            "zh": "团队在哪里看整个项目所有要做的事？"
+          },
+          "options": [
+            {
+              "en": "In the product backlog",
+              "zh": "产品待办清单",
+              "why": "对。"
+            },
+            {
+              "en": "In the current sprint backlog",
+              "zh": "现在这一轮的冲刺待办清单",
+              "why": "它只有**这一轮**的。"
+            },
+            {
+              "en": "In the test report",
+              "zh": "测试报告",
+              "why": "它写的是测试结果。"
+            },
+            {
+              "en": "In the user manual",
+              "zh": "使用手册",
+              "why": "它是给用户看的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**product** = 整个；**sprint** = 这一轮。"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "gap",
+      "note": "n03",
+      "stem": {
+        "en": "Complete the sentence: the list of things that a Scrum team still has to do for the project is the product ______.",
+        "zh": "填空：Scrum 团队在这个项目里还要做的事，写在产品“待办清单”里。"
+      },
+      "answers": [
+        "backlog"
+      ],
+      "max": 1,
+      "explain": "**backlog**：积着还没做的工作。",
+      "pages": "34",
+      "topic": "Scrum 的词"
+    },
+    {
+      "id": "q06",
+      "note": "n04",
+      "stem": {
+        "en": "Who decides the order in which features will be developed in Scrum?",
+        "zh": "在 Scrum 里，功能先做哪个、后做哪个，由谁来定？"
+      },
+      "options": [
+        {
+          "en": "The product owner",
+          "zh": "产品负责人",
+          "why": "对。**prioritize** 是产品负责人的工作。"
+        },
+        {
+          "en": "The ScrumMaster",
+          "zh": "Scrum Master",
+          "why": "名字像“老大”，很容易选它。它负责**过程**和挡干扰。"
+        },
+        {
+          "en": "The tester",
+          "zh": "测试的人",
+          "why": "没有这个权力。"
+        },
+        {
+          "en": "The oldest developer",
+          "zh": "年纪最大的开发者",
+          "why": "和年纪无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**owner** 定先后，**master** 护团队。",
+      "pages": "34",
+      "topic": "Scrum 的 3 种人",
+      "variants": [
+        {
+          "stem": {
+            "en": "A sales manager keeps asking a Scrum team for small favours during a sprint. Who should stop this?",
+            "zh": "冲刺的时候，销售经理一直找 Scrum 团队帮小忙。谁该挡下来？"
+          },
+          "options": [
+            {
+              "en": "The ScrumMaster",
+              "zh": "Scrum Master",
+              "why": "对。挡住**外面的干扰**。"
+            },
+            {
+              "en": "The product owner",
+              "zh": "产品负责人",
+              "why": "它管的是功能和先后。"
+            },
+            {
+              "en": "The customer",
+              "zh": "客户",
+              "why": "客户不管这件事。"
+            },
+            {
+              "en": "Nobody, because the team must always help",
+              "zh": "没有人，团队一定要帮忙",
+              "why": "always 太满，冲刺时团队要**隔开**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**outside interference** → ScrumMaster。"
+        },
+        {
+          "stem": {
+            "en": "What is the largest recommended size of a Scrum development team?",
+            "zh": "Scrum 开发团队，建议最多几个人？"
+          },
+          "options": [
+            {
+              "en": "Seven people",
+              "zh": "7 个人",
+              "why": "对。**no more than 7**。"
+            },
+            {
+              "en": "Two people",
+              "zh": "2 个人",
+              "why": "那是**结对编程**。"
+            },
+            {
+              "en": "Twenty people",
+              "zh": "20 个人",
+              "why": "太多了，要分成几个团队。"
+            },
+            {
+              "en": "Any number of people",
+              "zh": "多少人都行",
+              "why": "有上限。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**≤ 7**，自己组织自己。"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "note": "n05",
+      "stem": {
+        "en": "In the Scrum sprint cycle, what is the starting point for planning a sprint?",
+        "zh": "在 Scrum 冲刺循环里，计划一个冲刺，从什么开始？"
+      },
+      "options": [
+        {
+          "en": "The product backlog",
+          "zh": "产品待办清单",
+          "why": "对。从里面**挑**。"
+        },
+        {
+          "en": "The sprint backlog",
+          "zh": "冲刺待办清单",
+          "why": "它是计划**出来**的结果。"
+        },
+        {
+          "en": "The shippable software",
+          "zh": "可以交付的软件",
+          "why": "它是冲刺**做出来**的。"
+        },
+        {
+          "en": "The daily meeting",
+          "zh": "每日例会",
+          "why": "它在冲刺**当中**开。"
+        }
+      ],
+      "answer": 0,
+      "explain": "product backlog →（挑）→ sprint backlog →（做）→ software。",
+      "pages": "36–37",
+      "topic": "冲刺循环的图",
+      "variants": [
+        {
+          "stem": {
+            "en": "What happens in the last step of a sprint cycle?",
+            "zh": "冲刺循环的最后一步做什么？"
+          },
+          "options": [
+            {
+              "en": "The finished work is shown to stakeholders",
+              "zh": "把做完的给利益相关者看",
+              "why": "对。**review sprint**。"
+            },
+            {
+              "en": "The items for the whole next year are selected",
+              "zh": "挑明年一整年要做的事",
+              "why": "挑条目是**下一轮**的开头，也只挑一轮的。"
+            },
+            {
+              "en": "The architecture is designed",
+              "zh": "设计架构",
+              "why": "那是第 1 阶段，大概计划。"
+            },
+            {
+              "en": "The team is closed down",
+              "zh": "解散团队",
+              "why": "还有下一轮。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**review** and present → 下一轮。"
+        },
+        {
+          "stem": {
+            "en": "Who selects the features for the next sprint?",
+            "zh": "下一个冲刺要做的功能，由谁来挑？"
+          },
+          "options": [
+            {
+              "en": "The whole team together with the customer",
+              "zh": "全队和客户一起",
+              "why": "对。**all of the project team** + customer。"
+            },
+            {
+              "en": "The ScrumMaster alone",
+              "zh": "Scrum Master 一个人",
+              "why": "它只是引导人。"
+            },
+            {
+              "en": "The customer alone, without the team",
+              "zh": "只有客户，没有团队",
+              "why": "要一起挑：团队知道做不做得完。"
+            },
+            {
+              "en": "The legal department",
+              "zh": "法律部门",
+              "why": "和它无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**selection phase**：全队 + 客户。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "Complete the sentence: the items chosen for one sprint are written in the ______ backlog.",
+        "zh": "填空：为一个冲刺挑出来的条目，写在“冲刺”待办清单里。"
+      },
+      "answers": [
+        "sprint"
+      ],
+      "max": 1,
+      "explain": "**sprint** backlog：只有这一轮的。",
+      "pages": "36",
+      "topic": "冲刺循环的图"
+    },
+    {
+      "id": "q09",
+      "note": "n06",
+      "stem": {
+        "en": "During a sprint, a customer wants to tell the team something. How should the message reach the team?",
+        "zh": "冲刺当中，客户想跟团队说一件事。话应该怎么传到团队？"
+      },
+      "options": [
+        {
+          "en": "Through the Scrum master",
+          "zh": "通过 Scrum Master",
+          "why": "对。冲刺时团队是**隔开**的。"
+        },
+        {
+          "en": "Directly to each developer",
+          "zh": "直接找每个开发者",
+          "why": "会打断大家。"
+        },
+        {
+          "en": "Through a new contract",
+          "zh": "通过一份新合同",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "It cannot be sent at all",
+          "zh": "完全不能传",
+          "why": "可以，只是要**经过** Scrum Master。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**channelled through** the Scrum master。",
+      "pages": "38",
+      "topic": "冲刺时的团队",
+      "variants": [
+        {
+          "stem": {
+            "en": "What do team members share in the daily Scrum?",
+            "zh": "每日例会上，组员说什么？"
+          },
+          "options": [
+            {
+              "en": "Progress, problems and the next day's plan",
+              "zh": "进展、问题、明天的计划",
+              "why": "对。3 样。"
+            },
+            {
+              "en": "Their salaries and holidays",
+              "zh": "工资和假期",
+              "why": "和会议无关。"
+            },
+            {
+              "en": "The complete design of the system",
+              "zh": "系统的完整设计",
+              "why": "会很短，不讲这么多。"
+            },
+            {
+              "en": "Only good news for the manager",
+              "zh": "只给经理报好消息",
+              "why": "**问题**也要说，才能马上重排。"
+            }
+          ],
+          "answer": 0,
+          "explain": "done、problems、next。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n07",
+      "stem": {
+        "en": "Which one is a benefit of Scrum?",
+        "zh": "哪一个是 Scrum 的好处？"
+      },
+      "options": [
+        {
+          "en": "Progress continues although requirements change",
+          "zh": "需求在变，进度照样走",
+          "why": "对。**不会卡住**。"
+        },
+        {
+          "en": "The customer never needs to give feedback",
+          "zh": "客户永远不用给反馈",
+          "why": "反了，客户**会**给反馈。"
+        },
+        {
+          "en": "The team can have fifty members",
+          "zh": "团队可以有五十个人",
+          "why": "最多 7 个。"
+        },
+        {
+          "en": "Every document is written before coding",
+          "zh": "写代码以前写好每份文档",
+          "why": "那不是敏捷。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**unstable requirements do not hold up progress**。",
+      "pages": "40",
+      "topic": "Scrum 的好处",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a Scrum team, everyone can see what the others are doing. What does this improve?",
+            "zh": "在 Scrum 团队里，人人看得到别人在做什么。这让什么变好？"
+          },
+          "options": [
+            {
+              "en": "Team communication",
+              "zh": "团队的沟通",
+              "why": "对。**visibility** → communication。"
+            },
+            {
+              "en": "The speed of the computers",
+              "zh": "电脑的速度",
+              "why": "和电脑无关。"
+            },
+            {
+              "en": "The length of the contract",
+              "zh": "合同的长度",
+              "why": "和合同无关。"
+            },
+            {
+              "en": "The number of overtime hours",
+              "zh": "加班的小时数",
+              "why": "不是好处。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**visibility of everything**。"
+        },
+        {
+          "stem": {
+            "en": "Which list contains only benefits of Scrum?",
+            "zh": "哪一组全都是 Scrum 的好处？"
+          },
+          "options": [
+            {
+              "en": "Small chunks, on-time increments, trust",
+              "zh": "小块、准时的增量、信任",
+              "why": "对。"
+            },
+            {
+              "en": "Long phases, fixed plans, trust",
+              "zh": "长阶段、固定的计划、信任",
+              "why": "前两个是瀑布的样子。"
+            },
+            {
+              "en": "Small chunks, more overtime, trust",
+              "zh": "小块、更多加班、信任",
+              "why": "加班不是好处。"
+            },
+            {
+              "en": "On-time increments, large teams, many documents",
+              "zh": "准时的增量、大团队、很多文档",
+              "why": "后两个不是敏捷。"
+            }
+          ],
+          "answer": 0,
+          "explain": "5 个：小块、不卡住、看得见、准时、信任。"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "note": "n08",
+      "stem": {
+        "en": "A Scrum team works in two cities. Who should work in the same place as the developers?",
+        "zh": "一个 Scrum 团队在两个城市。谁应该和开发者在同一个地方？"
+      },
+      "options": [
+        {
+          "en": "The ScrumMaster",
+          "zh": "Scrum Master",
+          "why": "对。才知道**每天的问题**。"
+        },
+        {
+          "en": "The company's lawyer",
+          "zh": "公司的律师",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "Every customer",
+          "zh": "每一个客户",
+          "why": "every 太满，也做不到。"
+        },
+        {
+          "en": "The product owner, all year",
+          "zh": "产品负责人，一整年",
+          "why": "产品负责人是**去探望**，平时用视频。"
+        }
+      ],
+      "answer": 0,
+      "explain": "ScrumMaster **在一起**；product owner **去探望**。",
+      "pages": "41",
+      "topic": "分布式 Scrum"
+    },
+    {
+      "id": "q12",
+      "note": "n09",
+      "stem": {
+        "en": "A large bank with 40 years of experience wants all its departments to use agile methods. What is this?",
+        "zh": "一家有 40 年经验的大银行，想让所有部门都用敏捷方法。这叫什么？"
+      },
+      "options": [
+        {
+          "en": "Scaling out",
+          "zh": "往外放大",
+          "why": "对。推到整个**组织**。"
+        },
+        {
+          "en": "Scaling up",
+          "zh": "往上放大",
+          "why": "它说的是用敏捷做一个**大系统**。"
+        },
+        {
+          "en": "Refactoring",
+          "zh": "重构",
+          "why": "它是改好代码。"
+        },
+        {
+          "en": "Role replication",
+          "zh": "角色各有一份",
+          "why": "它是多团队 Scrum 的做法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**out** = 组织；**up** = 系统。",
+      "pages": "44",
+      "topic": "放大敏捷",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which one must be kept when agile methods are scaled?",
+            "zh": "放大敏捷时，哪一样一定要保住？"
+          },
+          "options": [
+            {
+              "en": "Frequent releases",
+              "zh": "常常发布",
+              "why": "对。5 样基本的之一。"
+            },
+            {
+              "en": "A team in one room",
+              "zh": "团队在同一个房间",
+              "why": "放大以后常常做不到。"
+            },
+            {
+              "en": "One product owner for all teams",
+              "zh": "所有团队只有一个产品负责人",
+              "why": "大系统里做不到。"
+            },
+            {
+              "en": "A detailed plan for five years",
+              "zh": "五年的详细计划",
+              "why": "要的是**灵活**的计划。"
+            }
+          ],
+          "answer": 0,
+          "explain": "灵活计划、**常发布**、持续集成、测试驱动、沟通好。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "note": "n10",
+      "stem": {
+        "en": "Why do agile methods fit badly with the way many large companies write contracts?",
+        "zh": "很多大公司写合同的办法，为什么和敏捷合不来？"
+      },
+      "options": [
+        {
+          "en": "Agile development is informal",
+          "zh": "敏捷开发不正式",
+          "why": "对。**informality** 对不上法律的做法。"
+        },
+        {
+          "en": "Agile teams refuse to sign anything",
+          "zh": "敏捷团队什么都不肯签",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "Large companies never use contracts",
+          "zh": "大公司从来不用合同",
+          "why": "反了。"
+        },
+        {
+          "en": "Agile software is always free",
+          "zh": "敏捷做的软件都免费",
+          "why": "always 太满，也没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**informality** ↔ **legal approach**。",
+      "pages": "45",
+      "topic": "敏捷的实际问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "Most of a company's software money is spent on old systems. Why is this a problem for agile methods?",
+            "zh": "一家公司的软件钱，多半花在旧系统上。这对敏捷为什么是问题？"
+          },
+          "options": [
+            {
+              "en": "They work best for new development",
+              "zh": "敏捷最适合做新软件",
+              "why": "对。维护不拿手。"
+            },
+            {
+              "en": "They need very expensive development tools",
+              "zh": "敏捷要很贵的开发工具",
+              "why": "课件没有这么说。"
+            },
+            {
+              "en": "They delete old systems first",
+              "zh": "敏捷会先删掉旧系统",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "They do not allow any changes",
+              "zh": "敏捷不准改动",
+              "why": "反了，敏捷欢迎变化。"
+            }
+          ],
+          "answer": 0,
+          "explain": "new development ✓；**maintenance** 难。"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "note": "n11",
+      "stem": {
+        "en": "What should a contract for agile development pay for?",
+        "zh": "敏捷开发的合同，应该照什么付钱？"
+      },
+      "options": [
+        {
+          "en": "The developers' time",
+          "zh": "开发者的时间",
+          "why": "对。**developer time**。"
+        },
+        {
+          "en": "The number of functions",
+          "zh": "功能的数量",
+          "why": "一开始说不准会有哪些功能。"
+        },
+        {
+          "en": "The number of pages in the specification",
+          "zh": "规格有几页",
+          "why": "和页数无关。"
+        },
+        {
+          "en": "The size of the customer's company",
+          "zh": "客户公司的大小",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "按**时间**，不按功能 → 法律部门觉得风险高。",
+      "pages": "46",
+      "topic": "合同问题",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why do legal departments think that such a contract is risky?",
+            "zh": "法律部门为什么觉得这种合同风险高？"
+          },
+          "options": [
+            {
+              "en": "Nobody can guarantee what will be delivered",
+              "zh": "没有人能保证会交什么",
+              "why": "对。**cannot be guaranteed**。"
+            },
+            {
+              "en": "The developers might work too fast",
+              "zh": "开发者可能做得太快",
+              "why": "不是问题。"
+            },
+            {
+              "en": "The law does not allow software contracts",
+              "zh": "法律不允许软件合同",
+              "why": "允许的。"
+            },
+            {
+              "en": "The customer must write the code",
+              "zh": "客户要写代码",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "付了时间的钱，却**不确定**拿到什么。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n12",
+      "stem": {
+        "en": "An agile team finished a system five years ago. All of the developers have left, and little was written down. Which maintenance problem is this?",
+        "zh": "一个敏捷团队五年前做完一个系统。开发者全走了，写下来的也很少。这是哪些维护上的难处？"
+      },
+      "options": [
+        {
+          "en": "No team continuity and little documentation",
+          "zh": "团队没有连续性，文档又少",
+          "why": "对。两个难处**一起**来。"
+        },
+        {
+          "en": "Too many customers in the team",
+          "zh": "团队里客户太多",
+          "why": "反了，难处是客户**不来**了。"
+        },
+        {
+          "en": "Too many releases in one day",
+          "zh": "一天发布太多次",
+          "why": "和维护的难处无关。"
+        },
+        {
+          "en": "A backlog that is much too short",
+          "zh": "待办清单太短",
+          "why": "课件没有说这个。"
+        }
+      ],
+      "answer": 0,
+      "explain": "敏捷靠**人记得**；人走了，又没文档，就难了。",
+      "pages": "47–48",
+      "topic": "敏捷和维护",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is it difficult to keep customers involved during maintenance?",
+            "zh": "维护的时候，为什么很难让客户继续参与？"
+          },
+          "options": [
+            {
+              "en": "The system already works for them",
+              "zh": "系统对他们来说已经能用了",
+              "why": "对。没有理由天天来。"
+            },
+            {
+              "en": "They are not allowed to use the system",
+              "zh": "他们不准用系统",
+              "why": "他们就是用户。"
+            },
+            {
+              "en": "They become developers",
+              "zh": "他们变成开发者了",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "They must sign a new contract every day",
+              "zh": "他们每天要签新合同",
+              "why": "没有这回事。"
+            }
+          ],
+          "answer": 0,
+          "explain": "开发时肯来，**交付以后**就不一定了。"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "gap",
+      "note": "n12",
+      "stem": {
+        "en": "Complete the sentence: when the original developers leave, the team loses its ______.",
+        "zh": "填空：原来的开发者走了，团队就失去“连续性”。"
+      },
+      "answers": [
+        "continuity"
+      ],
+      "max": 1,
+      "explain": "continue → **continuity**。",
+      "pages": "48",
+      "topic": "敏捷和维护"
+    },
+    {
+      "id": "q17",
+      "note": "n13",
+      "stem": {
+        "en": "A project needs a very detailed design before any code can be written. Which approach is more suitable?",
+        "zh": "一个项目，写代码以前要先有很细的设计。哪种办法比较合适？"
+      },
+      "options": [
+        {
+          "en": "Plan-driven",
+          "zh": "计划驱动",
+          "why": "对。先有**很细的规格和设计**。"
+        },
+        {
+          "en": "Agile",
+          "zh": "敏捷",
+          "why": "敏捷是边做边定。"
+        },
+        {
+          "en": "Extreme programming",
+          "zh": "极限编程",
+          "why": "它也是敏捷。"
+        },
+        {
+          "en": "Scrum with two-week sprints",
+          "zh": "两周一轮的 Scrum",
+          "why": "它也是敏捷。"
+        }
+      ],
+      "answer": 0,
+      "explain": "另外三个都是**敏捷**，剩下的就是答案。",
+      "pages": "49",
+      "topic": "计划驱动还是敏捷",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which situation speaks for an agile approach?",
+            "zh": "哪一种情况，适合用敏捷？"
+          },
+          "options": [
+            {
+              "en": "Users can try increments and answer quickly",
+              "zh": "用户能试增量，很快回应",
+              "why": "对。**rapid feedback**。"
+            },
+            {
+              "en": "A regulator must approve the full design first",
+              "zh": "审批机关要先批准完整设计",
+              "why": "要很细的文档，偏向计划驱动。"
+            },
+            {
+              "en": "Six teams work in six countries",
+              "zh": "六个团队在六个国家",
+              "why": "大又分散，偏向计划驱动。"
+            },
+            {
+              "en": "The system will be used for forty years",
+              "zh": "系统要用四十年",
+              "why": "要很多文档，偏向计划驱动。"
+            }
+          ],
+          "answer": 0,
+          "explain": "能一块块交 + 小 + 反馈快 → agile。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "note": "n14",
+      "stem": {
+        "en": "The marketing team must know the features four months early to prepare an advertisement. Which agile principle becomes difficult?",
+        "zh": "市场团队要提早四个月知道有什么功能，才能准备广告。哪一条敏捷原则变得难做到？"
+      },
+      "options": [
+        {
+          "en": "Incremental delivery",
+          "zh": "增量交付",
+          "why": "对。短期的计划，配不上**长期**的市场计划。"
+        },
+        {
+          "en": "People not process",
+          "zh": "人，不是过程",
+          "why": "它说的是团队的人和本事。"
+        },
+        {
+          "en": "Maintain simplicity",
+          "zh": "保持简单",
+          "why": "它难在没时间。"
+        },
+        {
+          "en": "Customer involvement",
+          "zh": "客户参与",
+          "why": "市场团队不是客户，别看混。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**short-term** planning ↔ **months in advance**。",
+      "pages": "50",
+      "topic": "原则在公司里",
+      "variants": [
+        {
+          "stem": {
+            "en": "Five departments want five different changes first. Which agile principle becomes difficult?",
+            "zh": "五个部门想先做五样不同的改动。哪一条敏捷原则变得难做到？"
+          },
+          "options": [
+            {
+              "en": "Embrace change",
+              "zh": "拥抱变化",
+              "why": "对。**排先后**很难。"
+            },
+            {
+              "en": "People not process",
+              "zh": "人，不是过程",
+              "why": "它说的是组员的性格、合作。"
+            },
+            {
+              "en": "Maintain simplicity",
+              "zh": "保持简单",
+              "why": "没有说赶时间。"
+            },
+            {
+              "en": "Incremental delivery",
+              "zh": "增量交付",
+              "why": "没有说长期计划。"
+            }
+          ],
+          "answer": 0,
+          "explain": "many stakeholders → **prioritizing** changes 难。"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "note": "n15",
+      "stem": {
+        "en": "Which factor belongs to the TEAM group?",
+        "zh": "哪一个因素属于“团队”那一类？"
+      },
+      "options": [
+        {
+          "en": "Distribution",
+          "zh": "分散",
+          "why": "对。人**在不在一起**。"
+        },
+        {
+          "en": "Regulation",
+          "zh": "法规",
+          "why": "它属于**系统**。"
+        },
+        {
+          "en": "Culture",
+          "zh": "文化",
+          "why": "它属于**组织**。"
+        },
+        {
+          "en": "Lifetime",
+          "zh": "用多久",
+          "why": "它属于**系统**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "系统 4：type、lifetime、scale、regulation。团队 3：technology、**distribution**、competence。组织 3：contracts、delivery、culture。",
+      "pages": "52",
+      "topic": "10 个因素",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which group contains only SYSTEM factors?",
+            "zh": "哪一组全都是“系统”的因素？"
+          },
+          "options": [
+            {
+              "en": "Type, scale, regulation",
+              "zh": "种类、多大、法规",
+              "why": "对。再加 lifetime。"
+            },
+            {
+              "en": "Type, culture, contracts",
+              "zh": "种类、文化、合同",
+              "why": "后两个是**组织**的。"
+            },
+            {
+              "en": "Scale, competence, technology",
+              "zh": "多大、能力、技术",
+              "why": "后两个是**团队**的。"
+            },
+            {
+              "en": "Lifetime, delivery, distribution",
+              "zh": "用多久、交付、分散",
+              "why": "delivery 是组织，distribution 是团队。"
+            }
+          ],
+          "answer": 0,
+          "explain": "组合题：一个个对，有**一个**不合就划掉。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n16",
+      "stem": {
+        "en": "Why does a system that will be used for a long time need documentation?",
+        "zh": "为什么会用很久的系统需要文档？"
+      },
+      "options": [
+        {
+          "en": "The support team must understand it later",
+          "zh": "以后维护的人要看得懂",
+          "why": "对。告诉他们开发者当时的**想法**。"
+        },
+        {
+          "en": "The documents make the system faster",
+          "zh": "文档让系统更快",
+          "why": "和速度无关。"
+        },
+        {
+          "en": "The developers get paid per page",
+          "zh": "开发者按页数拿钱",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "The customers cannot use it without a contract",
+          "zh": "客户没有合同就不能用",
+          "why": "和合同无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**long lifetime** → 后来的人要看。",
+      "pages": "53",
+      "topic": "系统的问题"
+    },
+    {
+      "id": "q21",
+      "note": "n16b",
+      "stem": {
+        "en": "A team has no design documents. What becomes essential?",
+        "zh": "一个团队没有设计文档。什么就变得很要紧？"
+      },
+      "options": [
+        {
+          "en": "Good tools for analysing programs",
+          "zh": "分析程序的好工具",
+          "why": "对。**IDE support**。"
+        },
+        {
+          "en": "A larger office for the team",
+          "zh": "更大的办公室",
+          "why": "和它无关。"
+        },
+        {
+          "en": "More people in the legal department",
+          "zh": "法律部门多几个人",
+          "why": "和它无关。"
+        },
+        {
+          "en": "A longer daily meeting",
+          "zh": "更长的每日例会",
+          "why": "例会要**短**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "没文档，就靠**工具**看懂代码。",
+      "pages": "54",
+      "topic": "团队和组织的问题"
+    },
+    {
+      "id": "q22",
+      "note": "n17",
+      "stem": {
+        "en": "A new hospital system must exchange data with twelve old systems. Which large-system factor is this?",
+        "zh": "新的医院系统，要和十二个旧系统交换数据。这是大型系统的哪个因素？"
+      },
+      "options": [
+        {
+          "en": "Brownfield development",
+          "zh": "棕地开发",
+          "why": "对。要和**现有的系统**打交道。"
+        },
+        {
+          "en": "Prolonged procurement",
+          "zh": "采购时间长",
+          "why": "没有说拖很多年。"
+        },
+        {
+          "en": "Regulatory constraints",
+          "zh": "法规限制",
+          "why": "“医院”容易想到法规，但题目说的是**旧系统**。"
+        },
+        {
+          "en": "Diverse stakeholders",
+          "zh": "各种利益相关者",
+          "why": "没有说很多不同的人。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**existing systems** → brownfield。",
+      "pages": "57",
+      "topic": "大型系统的 6 个因素",
+      "variants": [
+        {
+          "stem": {
+            "en": "Buying and building the system takes nine years, and most of the team changes. Which factor is this?",
+            "zh": "买和做这个系统花了九年，团队的人换了大半。这是哪个因素？"
+          },
+          "options": [
+            {
+              "en": "Prolonged procurement",
+              "zh": "采购时间长",
+              "why": "对。拖得久，**团队留不住**。"
+            },
+            {
+              "en": "System configuration",
+              "zh": "系统配置",
+              "why": "它说的是设置、拼接的工作多。"
+            },
+            {
+              "en": "System of systems",
+              "zh": "系统的系统",
+              "why": "它说的是由好几个系统组成。"
+            },
+            {
+              "en": "Brownfield development",
+              "zh": "棕地开发",
+              "why": "它说的是和旧系统打交道。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**long time** → prolonged procurement。"
+        },
+        {
+          "stem": {
+            "en": "Doctors, nurses, patients, banks and the government all have an interest in one system. Which factor is this?",
+            "zh": "医生、护士、病人、银行、政府，都和一个系统有关系。这是哪个因素？"
+          },
+          "options": [
+            {
+              "en": "Diverse stakeholders",
+              "zh": "各种利益相关者",
+              "why": "对。**不可能**全部请来参与。"
+            },
+            {
+              "en": "System of systems",
+              "zh": "系统的系统",
+              "why": "说的是系统多，不是**人**多。"
+            },
+            {
+              "en": "Regulatory constraints",
+              "zh": "法规限制",
+              "why": "有“政府”，但没有说外部的规定。"
+            },
+            {
+              "en": "System configuration",
+              "zh": "系统配置",
+              "why": "没有说设置。"
+            }
+          ],
+          "answer": 0,
+          "explain": "很多**不同的人** → diverse stakeholders。"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "gap",
+      "note": "n17",
+      "stem": {
+        "en": "Complete the sentence: when a new system must work with many existing systems, this is called ______ development.",
+        "zh": "填空：新系统要和很多现有的系统一起工作，这叫“棕地”开发。"
+      },
+      "answers": [
+        "brownfield"
+      ],
+      "max": 1,
+      "explain": "brown（棕色）+ field（地）= **brownfield**。",
+      "pages": "56–57",
+      "topic": "大型系统的 6 个因素"
+    },
+    {
+      "id": "q24",
+      "note": "n19",
+      "stem": {
+        "en": "Which agile practice is practically impossible for a very large system?",
+        "zh": "对很大的系统来说，哪个敏捷做法几乎做不到？"
+      },
+      "options": [
+        {
+          "en": "Continuous integration of all the code",
+          "zh": "所有代码持续集成",
+          "why": "对。但还是要**常常构建**。"
+        },
+        {
+          "en": "Regular releases of the system",
+          "zh": "定期发布系统",
+          "why": "这个**要保住**。"
+        },
+        {
+          "en": "Communication between teams",
+          "zh": "团队之间的沟通",
+          "why": "这个一定要设计好。"
+        },
+        {
+          "en": "Some design before coding",
+          "zh": "写代码以前先做一些设计",
+          "why": "大系统正需要它。"
+        }
+      ],
+      "answer": 0,
+      "explain": "做不到持续集成，也要 **frequent builds + regular releases**。",
+      "pages": "60",
+      "topic": "大系统里要改哪里"
+    },
+    {
+      "id": "q25",
+      "note": "n20",
+      "stem": {
+        "en": "In a \"Scrum of Scrums\", who meets every day?",
+        "zh": "在“Scrum of Scrums”里，每天谁来开会？"
+      },
+      "options": [
+        {
+          "en": "Representatives of each team",
+          "zh": "每个团队的代表",
+          "why": "对。"
+        },
+        {
+          "en": "All members of all teams",
+          "zh": "所有团队的所有人",
+          "why": "人太多，不可能天天开。"
+        },
+        {
+          "en": "Only the customers",
+          "zh": "只有客户",
+          "why": "only 错了。"
+        },
+        {
+          "en": "The product architects and lawyers",
+          "zh": "产品架构师和律师",
+          "why": "架构师合作的是**整体架构**，没有律师。"
+        }
+      ],
+      "answer": 0,
+      "explain": "例会的例会：**代表**来。",
+      "pages": "61",
+      "topic": "多团队 Scrum",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why do several Scrum teams choose the same release date?",
+            "zh": "几个 Scrum 团队为什么选同一个发布日期？"
+          },
+          "options": [
+            {
+              "en": "So that a complete system can be shown",
+              "zh": "这样才能展示完整的系统",
+              "why": "对。**release alignment**。"
+            },
+            {
+              "en": "So that all teams can go on holiday together",
+              "zh": "这样大家能一起放假",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "So that one team does all the testing",
+              "zh": "这样一个团队做全部测试",
+              "why": "没有这么说。"
+            },
+            {
+              "en": "So that the backlog can be deleted",
+              "zh": "这样就能删掉待办清单",
+              "why": "清单还要用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**aligned** dates → complete system。"
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "note": "n21",
+      "stem": {
+        "en": "A company has long lists of quality procedures that every project must follow. Which challenge for agile methods is this?",
+        "zh": "一家公司有很长的质量步骤，每个项目都要照做。这是敏捷的哪个难处？"
+      },
+      "options": [
+        {
+          "en": "Bureaucratic procedures",
+          "zh": "官僚的步骤",
+          "why": "对。和敏捷**合不来**。"
+        },
+        {
+          "en": "Cultural resistance",
+          "zh": "文化上的抗拒",
+          "why": "它说的是大家**不习惯、不想改**。"
+        },
+        {
+          "en": "A wide range of skills",
+          "zh": "本事高低不齐",
+          "why": "没有说人的本事。"
+        },
+        {
+          "en": "Fear of risk among managers",
+          "zh": "经理怕风险",
+          "why": "没有说经理怕。"
+        }
+      ],
+      "answer": 0,
+      "explain": "规矩多 → **bureaucratic**；不想改 → **cultural resistance**。",
+      "pages": "62",
+      "topic": "大公司的难处"
+    }
+  ]
+}
