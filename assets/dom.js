@@ -26,10 +26,10 @@ export function shuffle(list) {
   return a;
 }
 
-// 页面最上面的“‹ 上一级”。crumbs([['数据库', '#/c/cmt321w'], ['做题']])：最后一项是这一页，只用在浏览器标签的名字里
-export function crumbs(parts) {
+// 页面最上面的“‹ 上一级”。crumbs([['数据库', '#/c/cmt321w'], ['做题']])：最后一项是这一页，只用在浏览器标签的名字里。
+// up：不是回上一级的，自己写回哪里（设置页是回刚才那一页）
+export function crumbs(parts, up = parts.length > 1 ? parts[parts.length - 2] : null) {
   const nav = document.getElementById('crumbs');
-  const up = parts.length > 1 ? parts[parts.length - 2] : null;
   put(nav, up ? h('a', { href: up[1] }, icon('back', 17), up[0]) : []);
   document.title = parts.length ? `${parts.map(p => p[0]).join(' · ')} · 复习站` : '复习站';
 }

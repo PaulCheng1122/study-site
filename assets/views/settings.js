@@ -5,8 +5,9 @@ import * as store from '../store.js';
 import { applyLook, setTheme } from '../look.js';
 import { say as sayWord, hush } from '../voice.js';
 
-export default async function settings(root) {
-  crumbs([['设置']]);
+// from：从哪一页过来的。回去时那一页还是原来的样子，见 app.js 的 kept。直接打开设置的，没有上一页，就回“今天”
+export default async function settings(root, _, __, from) {
+  crumbs([['设置']], from ? ['返回', from] : ['今天', '#/']);
   const msg = h('p', { class: 'small', role: 'status' });
   const say = (text, bad) => { msg.textContent = text; msg.style.color = bad ? 'var(--bad)' : 'var(--ok)'; };
 

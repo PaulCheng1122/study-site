@@ -61,10 +61,11 @@ export function player(sc, { title, en, gloss, done, first = null, side = () => 
     put(ctl, back, next, side(i === end));
     if (auto) follow();
   }
-  // 自动放：安静地一步一步走，每一步停够看完那句话的时间。不念出来，原因见 voice.js
+  // 自动放：安静地一步一步走，每一步停够看完那句话的时间。不念出来，原因见 voice.js。
+  // 放到一半去了设置（图不在页面上了）就停下
   function follow() {
     clearTimeout(timer);
-    timer = setTimeout(() => { if (!auto) return; if (i < end) go(i + 1); else setAuto(false); }, 1800 + plain(sc.frames[i].say).length * 130);
+    timer = setTimeout(() => { if (!auto) return; if (i < end && st.svg.isConnected) go(i + 1); else setAuto(false); }, 1800 + plain(sc.frames[i].say).length * 130);
   }
   function setAuto(on) {
     auto = on;
