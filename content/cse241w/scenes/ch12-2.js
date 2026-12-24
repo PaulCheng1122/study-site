@@ -1,6 +1,6 @@
 // 第 12 章 ②：软件质量模型和度量。例子：Raj 和 Wei 给食堂做点餐系统，Aina 是学生，Siti 是食堂经理
 import { box, tile, text, label, arrow, line, disc, each } from '../../../assets/draw.js';
-import { W, BIG, D, seq, cue, pair, versus, item } from './parts.js';
+import { W, BIG, D, seq, cue, pair, versus, item, vote } from './parts.js';
 
 // ---- 三种质量：看代码、看运行、看用户 ----
 const LOOK = [['代码', '内部质量', 'a'], ['跑起来', '外部质量', 'l'], ['用户在用', '使用质量', 'b']];
@@ -132,4 +132,221 @@ export const n16 = {
     { say: '看词认是哪一类。', en: 'match the **words** to the metric', draw: cue([['detected\ndefects', '基于缺陷', 'defect-based', 'bad'], ['planned\ntest cases', '基于测试用例', 'test case-based', 'a'], ['code\ncoverage', '基于测试对象', 'test object-based', 'ok']], { w: 120 }) },
   ],
   after: 6, at: { 'q16.0': 4, 'q16.1': 2, 'q16.2': 1 },
+};
+
+// ===== 下面是应会的图 =====
+const DASH = { cls: 'word dash' };
+// 左边一个特征，右边它下面的子特征。kids：[[中文, 英文], …]
+const under = (name, en, tone, kids) => { const y = i => 146 + (i - (kids.length - 1) / 2) * 48; return { p: tile(8, 114, 116, 64, `${name}\n${en}`, tone, W), ...each('l', seq(kids.length), i => line(124, 146, 146, y(i), 'dim')), ...each('k', seq(kids.length), i => tile(146, y(i) - 21, 204, 42, `${kids[i][0]}\n${kids[i][1]}`, tone, { ...W, wait: i * 150 })) }; };
+
+// ---- 细分 ①：功能性、可靠性 ----
+export const n04 = {
+  cover: [1, '2 22 354 248'],
+  frames: [
+    { say: '[a:功能性]看[a:对不对]，[ok:可靠性]看[ok:倒不倒]。', en: '[a:functionality] | [ok:reliability]', draw: { ...pair('功能性', '可靠性', 'a', 'ok'), ...each('a', seq(2), i => tile(22, 60 + i * 88, 138, 70, ['总价算对了', '饭卡扣对了'][i], 'a', W)), ...each('b', seq(2), i => tile(200, 60 + i * 88, 138, 70, ['中午人多，没停', '停电以后，又好了'][i], 'ok', { ...W, wait: i * 200 })) } },
+    { say: '[a:功能性]下面有 5 样。', en: '[a:functionality]: 5 sub-characteristics', draw: under('功能性', 'functionality', 'a', [['功能合不合用', 'suitability'], ['结果准不准', 'accuracy'], ['能不能和别的系统一起用', 'interoperability'], ['数据安不安全', 'security'], ['守不守规定', 'compliance']]) },
+    { say: '[ok:可靠性]下面有 4 样。', en: '[ok:reliability]: 4 sub-characteristics', draw: under('可靠性', 'reliability', 'ok', [['够不够成熟', 'maturity'], ['出了错，还能不能撑住', 'fault tolerance'], ['坏了，能不能恢复', 'recoverability'], ['守不守规定', 'compliance']]) },
+    { say: '这两个最像：[ok:撑住了]没停，还是停了再[l:恢复]？', en: '[ok:fault tolerance] or [l:recoverability]?', draw: { h0: text(14, 58, '撑住 fault tolerance', 'ok', BIG), a0: tile(14, 70, 100, 48, '在点餐', '', W), a1: tile(118, 70, 110, 48, '一台机器坏了\n还在点餐', 'ok', { ...W, wait: 200 }), a2: tile(232, 70, 114, 48, '在点餐', '', W), h1: text(14, 168, '恢复 recoverability', 'l', BIG), b0: tile(14, 180, 100, 48, '在点餐', '', W), b1: tile(118, 180, 110, 48, '停了 10 分钟', 'bad', { ...W, wait: 400 }), b2: tile(232, 180, 114, 48, '又好了', 'l', { ...W, wait: 600 }) } },
+    { say: '[a:安全]、[a:能连别的系统]，都归功能性。', en: '[a:security], [a:interoperability] → **functionality**', draw: { ...each('q', seq(2), i => tile(14, 74 + i * 84, 140, 60, ['数据安不安全\nsecurity', '能连别的系统\ninteroperability'][i], 'a', W)), ...each('g', seq(2), i => arrow(160, 104 + i * 84, 196, 104 + i * 84, 'a')), a: tile(204, 74, 142, 144, '功能性\nfunctionality', 'a', { ...W, wait: 200 }) } },
+    { say: '看词认是哪一个特征。', en: 'match the **words** to the characteristic', draw: cue([['suitability,\naccuracy', '功能性', '', 'a'], ['interoperability', '功能性', '', 'a'], ['security', '功能性', '', 'a'], ['fault tolerance', '可靠性', '', 'ok'], ['maturity,\nrecoverability', '可靠性', '', 'ok']]) },
+  ],
+  after: 5, at: { 'q04.0': 4, 'q04.1': 2 },
+};
+
+// ---- 细分 ③：可维护性、可移植性 ----
+export const n06 = {
+  cover: [1, '2 22 354 248'],
+  frames: [
+    { say: '[b:可维护性]看[b:改]，[a:可移植性]看[a:搬]。', en: '[b:maintainability] | [a:portability]', draw: { ...pair('可维护性', '可移植性', 'b', 'a'), a: tile(22, 90, 138, 100, '加一个“退款”\n好不好改？', 'b', W), b: tile(200, 90, 138, 100, '搬到另一种平板\n还能不能用？', 'a', { ...W, wait: 250 }) } },
+    { say: '[b:可维护性]下面有 5 样。', en: '[b:maintainability]: 5 sub-characteristics', draw: under('可维护性', 'maintainability', 'b', [['好不好查出问题', 'analyzability'], ['好不好改', 'changeability'], ['改了以后稳不稳', 'stability'], ['好不好测', 'testability'], ['守不守规定', 'compliance']]) },
+    { say: '改一次程序，前 4 样正好[b:走一遍]。', en: '[b:analyze] → [b:change] → [b:stable] → [b:test]', draw: { ...each('s', seq(4), i => tile(14, 34 + i * 60, 178, 46, ['先查：毛病在哪一行', '再改：换掉这一行', '看一看：别处稳不稳', '最后：再测一遍'][i], 'b', { ...W, wait: i * 200 })), ...each('g', seq(3), i => arrow(103, 82 + i * 60, 103, 92 + i * 60, 'dim')), ...each('e', seq(4), i => text(210, 62 + i * 60, ['analyzability', 'changeability', 'stability', 'testability'][i], 'b')) } },
+    { say: '[a:可移植性]下面也有 5 样。', en: '[a:portability]: 5 sub-characteristics', draw: under('可移植性', 'portability', 'a', [['能不能适应新环境', 'adaptivity'], ['好不好装', 'installability'], ['能不能和别的软件一起待着', 'co-existence'], ['能不能换掉别的软件', 'replaceability'], ['守不守规定', 'compliance']]) },
+    { say: '[b:stability] 听着像可靠性，其实归[b:可维护性]。', en: '[b:stability]: stable **after a change**', draw: { t: label(142, 62, 'stability 归哪一个？', 'b', BIG), ...vote([['可维护性：改了以后稳不稳\nmaintainability', true], ['可靠性\nreliability', false]], { y: 84, gap: 80, h: 56 }) } },
+    { say: '[l:compliance] 6 个特征下面[l:都有]，不能靠它来认。', en: '[l:compliance] appears under **all six**', draw: each('k', seq(6), i => tile(14 + (i % 3) * 114, 66 + Math.floor(i / 3) * 90, 104, 72, `${['功能性', '可靠性', '可用性', '效率', '可维护性', '可移植性'][i]}\ncompliance`, 'l', { ...W, wait: i * 120 })) },
+    { say: '看词认是哪一个特征。', en: 'match the **words** to the characteristic', draw: cue([['analyzability', '可维护性', '', 'b'], ['stability,\ntestability', '可维护性', '', 'b'], ['installability', '可移植性', '', 'a'], ['co-existence', '可移植性', '', 'a'], ['compliance', '6 个都有', '', 'l']]) },
+  ],
+  after: 6, at: { 'q06.0': 1, 'q06.1': 5 },
+};
+
+// ---- 软件度量是什么 ----
+export const n09 = {
+  cover: [0, '6 60 348 178'],
+  frames: [
+    { say: '[l:软件度量]：给一个属性，[l:量出一个数]。', en: 'a [l:numeric value] for an [l:attribute]', draw: { ...each('a', seq(3), i => tile(14, 66 + i * 60, 170, 46, ['付款的程序有多长', '点一次要等多久', '写付款花了多久'][i], '', W)), ...each('g', seq(3), i => arrow(190, 89 + i * 60, 222, 89 + i * 60, 'l')), ...each('v', seq(3), i => tile(230, 66 + i * 60, 116, 46, ['800 行', '2 秒', '6 天'][i], 'l', { ...W, wait: i * 200 })) } },
+    { say: '[a:产品]可以量，[b:过程]也可以量。', en: 'an attribute of a [a:product] or a [b:process]', draw: { ...pair('产品', '过程', 'a', 'b'), ...each('a', seq(2), i => tile(22, 60 + i * 88, 138, 70, ['程序：800 行', '反应：2 秒'][i], 'a', W)), ...each('b', seq(2), i => tile(200, 60 + i * 88, 138, 70, ['写付款：6 天', '测付款：2 天'][i], 'b', { ...W, wait: i * 200 })) } },
+    { say: '有了数，才能[ok:客观地比]。', en: '[ok:objective comparisons]', draw: { t: label(180, 56, '两种测试办法，一周找到几个错', '', BIG), ...each('n', seq(2), i => text(14, 111 + i * 66, `办法 ${'AB'[i]}`, '', BIG)), ...each('b', seq(2), i => tile(84, 82 + i * 66, [240, 100][i], 48, ['12 个', '5 个'][i], i ? 'dim' : 'ok', { ...W, wait: i * 200 })), r: label(180, 236, '不用猜，看数就知道', 'ok', BIG) } },
+    { say: '可是大多数公司，[bad:还没有系统地用]。', en: 'most organizations: not used [bad:systematically]', draw: { ...each('c', seq(10), i => tile(14 + (i % 5) * 67, 78 + Math.floor(i / 5) * 72, 62, 58, i < 2 ? '在用 ✓' : '还没', i < 2 ? 'ok' : 'dim', W)), t: label(180, 250, '一家公司一格', 'dim') } },
+    { say: '公认的标准，也[bad:没有几个]。', en: '[bad:few established standards]', draw: { t: label(180, 52, '都想量“程序有多大”', '', BIG), ...each('c', seq(3), i => tile(14, 70 + i * 62, 120, 48, `公司 ${'ABC'[i]}`, '', W)), ...each('g', seq(3), i => arrow(140, 94 + i * 62, 170, 94 + i * 62, 'dim')), ...each('v', seq(3), i => tile(178, 70 + i * 62, 168, 48, ['数有几行', '数有几个功能', '数有几个页面'][i], ['a', 'b', 'l'][i], { ...W, wait: i * 200 })) } },
+    { say: '别以为度量[bad:很普遍]。', en: 'most organizations do **not** use it systematically', draw: vote([['大多数还没有系统地用\nnot used systematically', true], ['大多数公司都在用\nused everywhere', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 5, at: { 'q09.0': 0, 'q09.1': 5 },
+};
+
+// ---- 度量指标：能客观量的特征 ----
+const say2 = (l, r, tone, res) => ({ ...each('u', seq(2), i => disc(46, 90 + i * 88, 32, ['Raj', 'Wei'][i], '')), ...each('t', seq(2), i => tile(94, 62 + i * 88, 130, 56, [l, r][i], tone, { ...W, wait: i * 200 })), ...each('g', seq(2), i => arrow(230, [98, 170][i], 252, [122, 146][i], 'dim')), r: tile(260, 100, 88, 68, res, tone, { ...W, wait: 500 }) });
+export const n10 = {
+  cover: [0, '8 52 346 160'],
+  frames: [
+    { say: '[l:度量指标]：能[l:客观地量出来]的特征。', en: 'can be [l:objectively measured]', draw: say2('数了数：800 行', '数了数：800 行', 'l', '一样 ✓') },
+    { say: '“代码写得漂亮”[bad:不是]指标，量不出来。', en: 'not [bad:objective], so **not** a metric', draw: say2('“很漂亮。”', '“一般般。”', 'bad', '说不准 ✕') },
+    { say: '例子：几行代码、几个[a:人天]、花了多少时间。', en: '**lines of code**, [a:person-days], time spent', draw: { ...each('k', seq(3), i => tile(14, 52 + i * 52, 332, 42, ['代码有几行：800 行', '做付款：6 个人天', 'Wei 写测试用的时间：9 小时'][i], i === 1 ? 'a' : '', { ...W, wait: i * 200 })), t: label(180, 238, '2 个人 × 3 天 = 6 个人天', 'a', BIG) } },
+    { say: '[a:软件]能变成数，[b:过程]也能。', en: '**quantify** the [a:software] and the [b:software process]', draw: { h0: text(14, 97, '软件', 'a', BIG), g0: arrow(62, 92, 86, 92, 'a'), a: tile(94, 64, 252, 56, '代码 800 行，说明书 30 页', 'a', W), h1: text(14, 189, '过程', 'b', BIG), g1: arrow(62, 184, 86, 184, 'b'), b: tile(94, 156, 252, 56, '花了 6 个人天，开会 9 小时', 'b', { ...W, wait: 250 }) } },
+    { say: '产品的指标能[a:预测]，也能找出[bad:不正常的部件]。', en: '[a:predictions] and [bad:anomalous] components', draw: { ...pair('预测', '找不正常的', 'a', 'bad'), a0: tile(22, 56, 138, 58, '现在：800 行', '', W), ga: arrow(91, 120, 91, 152, 'a'), a1: tile(22, 160, 138, 62, '明年：\n大概 1200 行', 'a', { ...DASH, wait: 300 }), ...each('b', seq(4), i => tile(200 + i * 36, 222 - [40, 46, 150, 42][i], 30, [40, 46, 150, 42][i], '', i === 2 ? 'bad' : 'dim', { wait: i * 120 })), bt: label(269, 246, '第 3 个不正常', 'bad') } },
+    { say: '是不是指标？先问：[l:客观地量得出来]吗？', en: 'is it [l:objectively] measured?', draw: vote([['程序有几行\nlines in a program', true], ['花了几个人天\nperson-days', true], ['代码写得漂不漂亮\nnice code', false]]) },
+  ],
+  after: 5, at: { 'q10.0': 5, 'q10.1': 3 },
+};
+
+// ---- 指标的两种用法：控制、预测 ----
+export const n11 = {
+  cover: [2, '4 18 352 222'],
+  frames: [
+    { say: '[a:控制指标]：拿来[a:管过程]。', en: '[a:control metrics]: control the **process**', draw: { ...each('s', seq(3), i => tile(28 + i * 112, 56, 80, 46, ['写', '请人看', '测'][i], i === 1 ? 'a' : 'dim', W)), ...each('g', seq(2), i => arrow(112 + i * 112, 79, 136 + i * 112, 79, 'dim')), gd: arrow(180, 106, 180, 134, 'a'), a: tile(80, 142, 200, 42, '量出来：要等 3 天才有人看', 'a', W), ge: arrow(180, 188, 180, 210, 'a'), b: tile(80, 218, 200, 42, '经理：多加一个人来看', '', { ...W, wait: 400 }) } },
+    { say: '[b:预测指标]：拿来[b:猜产品]会怎样。', en: '[b:predictor metrics]: predict **product** attributes', draw: { a: tile(14, 104, 140, 84, '付款的程序\n一层套一层\n套了 6 层', 'b', W), g: arrow(160, 146, 198, 146, 'b'), t: label(179, 132, '猜', 'b', BIG), b: tile(206, 104, 140, 84, '这个部件\n大概很难懂', 'b', { ...DASH, wait: 400 }) } },
+    { say: '左边是[a:控制]，右边是[b:预测]，对着看。', en: '[a:control] | [b:predictor]', draw: versus('控制指标', '预测指标', [['用来做什么', '管过程', '猜产品', 'a', 'b'], ['跟什么有关', '过程\nprocess', '产品\nproduct', 'a', 'b'], ['例子', '修一个错\n要几天', '一个部件\n有几行', 'a', 'b']], { w: 100, top: 44, h: 58, gap: 8 }) },
+    { say: '名字别反：[a:过程]是 control，[b:产品]是 predictor。', en: '[a:process → control], [b:product → predictor]', draw: { ...each('a', seq(2), i => tile(14, 74 + i * 86, 130, 62, ['过程\nprocess', '产品\nproduct'][i], ['a', 'b'][i], W)), ...each('g', seq(2), i => arrow(150, 105 + i * 86, 196, 105 + i * 86, ['a', 'b'][i])), ...each('v', seq(2), i => tile(204, 74 + i * 86, 142, 62, ['控制\ncontrol', '预测\npredictor'][i], ['a', 'b'][i], { ...W, wait: i * 250 })) } },
+    { say: '看词认是哪一种指标。', en: 'match the **words** to the metric', draw: cue([['control the\nprocess', '控制指标', 'control metric', 'a'], ['days to fix\na defect', '控制指标', 'control metric', 'a'], ['predict product\nattributes', '预测指标', 'predictor metric', 'b'], ['lines of code in\na component', '预测指标', 'predictor metric', 'b']], { w: 132 }) },
+  ],
+  after: 4, at: { 'q11.0': 0, 'q11.1': 1 },
+};
+
+// ---- 量了以后，拿来做什么 ----
+const HARD = [30, 26, 34, 28, 150, 32, 27, 31];
+const bars8 = tone => each('b', seq(8), i => tile(20 + i * 41, 232 - HARD[i], 34, HARD[i], '', i === 4 ? tone : 'dim', { wait: i * 80 }));
+export const n12 = {
+  cover: [3, '14 60 336 200'],
+  frames: [
+    { say: '用处一：给[a:整个系统]打分。先量每个部件。', en: '[a:measure] the components', draw: { t: label(180, 74, '每个部件，好改几分？', '', BIG), ...each('k', seq(4), i => tile(14 + i * 85, 96, 77, 84, `${['菜单', '订单', '付款', '小票'][i]}\n${[8, 7, 6, 7][i]} 分`, 'a', { ...W, wait: i * 150 })) } },
+    { say: '再[a:合起来]，看整个系统好不好改。', en: '[a:aggregate] the numbers → **maintainability**', draw: { ...each('k', seq(4), i => tile(14 + i * 85, 50, 77, 70, `${['菜单', '订单', '付款', '小票'][i]}\n${[8, 7, 6, 7][i]} 分`, '', W)), ...each('g', seq(4), i => arrow(52 + i * 85, 124, 132 + i * 32, 172, 'a')), s: tile(90, 180, 180, 62, '整个系统：7 分\nmaintainability', 'a', { ...W, wait: 300 }) } },
+    { say: '用处二：找出[bad:不合格的部件]。先量每个有多复杂。', en: 'find [bad:sub-standard components]', draw: { t: label(180, 60, '8 个部件，各有多复杂', '', BIG), l: line(14, 232, 346, 232, 'dim'), ...bars8('dim') } },
+    { say: '有一个和别的[bad:差太多]。要小心，它最可能藏着 bug。', en: '[bad:deviates from the norm]', draw: { l: line(14, 232, 346, 232, 'dim'), ...bars8('bad'), n: line(14, 196, 180, 196, 'ok'), n1: line(224, 196, 346, 196, 'ok'), nt: text(14, 184, '一般都在这里', 'ok', BIG), t: text(226, 100, '就是这一个', 'bad', BIG) } },
+    { say: '最容易混：[a:合起来]看整体，还是[bad:挑出一个]？', en: '[a:whole system] or [bad:one component]?', draw: { ...pair('合起来', '挑出一个', 'a', 'bad'), ...each('a', seq(4), i => tile(26 + (i % 2) * 68, 52 + Math.floor(i / 2) * 46, 62, 38, '', 'a')), ga: arrow(91, 146, 91, 172, 'a'), a: tile(26, 180, 130, 54, '整个系统 7 分', 'a', W), ...each('b', seq(4), i => tile(204 + (i % 2) * 68, 52 + Math.floor(i / 2) * 46, 62, 38, '', i === 3 ? 'bad' : 'dim')), gb: arrow(303, 146, 303, 172, 'bad'), b: tile(204, 180, 130, 54, '付款要小心', 'bad', W) } },
+    { say: '看词认是哪一种用处。', en: 'match the **words** to the use', draw: cue([['aggregate', '给整个系统打分', 'assign a value', 'a'], ['deviate from\nthe norm', '找不合格的部件', 'identify sub-standard', 'bad'], ['individual\ncomponents', '找不合格的部件', 'identify sub-standard', 'bad']], { w: 126 }) },
+  ],
+  after: 5, at: { 'q12.0': 3, 'q12.1': 1 },
+};
+
+// ---- 用指标，先要相信 3 件事 ----
+export const n13 = {
+  cover: [2, '10 44 340 214'],
+  frames: [
+    { say: '[a:量得到的]，常常不是[b:想知道的]。', en: 'what we [a:can measure] | what we [b:want to know]', draw: { ...pair('量得到：内部的', '想知道：外部的', 'a', 'b'), ...each('a', seq(2), i => tile(22, 60 + i * 88, 138, 70, ['代码有几行', '一层套几层'][i], 'a', W)), ...each('b', seq(2), i => tile(200, 60 + i * 88, 138, 70, ['好不好改？', '可不可靠？'][i], 'b', { ...DASH, wait: i * 200 })) } },
+    { say: '第 1 件：[a:量得准]。', en: '[a:measured accurately]', draw: { t: label(180, 62, '付款的程序，量 3 次', '', BIG), ...each('k', seq(3), i => tile(14 + i * 116, 84, 100, 70, `第 ${i + 1} 次\n812 行`, 'a', { ...W, wait: i * 200 })), r: label(180, 200, '每次都一样，量得准 ✓', 'a', BIG) } },
+    { say: '第 2 件：两样[l:真的有关系]。', en: 'a [l:relationship] exists', draw: { x: arrow(50, 226, 340, 226, 'dim'), y: arrow(50, 226, 50, 62, 'dim'), xt: label(230, 250, '代码越长', '', BIG), yt: text(60, 70, '改一次，要越久', '', BIG), ...each('d', seq(7), i => disc(82 + i * 36, 208 - [2, 14, 36, 44, 72, 88, 104][i], 7, '', 'l', { wait: i * 120 })) } },
+    { say: '第 3 件：关系[ok:写成公式]，还[ok:验证过]。', en: '[ok:formalised] and [ok:validated]', draw: { f: tile(40, 36, 280, 46, '要改几天 = 行数 ÷ 200', 'ok', W), ...each('h', seq(3), i => label([74, 184, 294][i], 112, ['代码', '算出来', '真的花了'][i], 'dim', BIG)), ...each('a', seq(2), i => tile(24, 124 + i * 62, 100, 48, ['400 行', '800 行'][i], '', W)), ...each('b', seq(2), i => tile(134, 124 + i * 62, 100, 48, ['2 天', '4 天'][i], 'ok', { ...W, wait: 200 })), ...each('c', seq(2), i => tile(244, 124 + i * 62, 100, 48, ['2 天 ✓', '4 天 ✓'][i], 'ok', { ...W, wait: 500 })) } },
+    { say: '3 件里[bad:缺一件]，数字就没用。', en: '**not validated**: the number means [bad:nothing]', draw: { a: tile(10, 60, 92, 62, '代码 800 行', 'a', W), l: arrow(108, 91, 250, 91, 'bad'), x: disc(179, 91, 15, '✕', 'bad'), b: tile(258, 60, 92, 62, '好不好改？', 'b', DASH), ...each('k', seq(3), i => tile(14 + i * 116, 170, 100, 56, ['量得准 ✓', '有关系 ✓', '没验证 ✕'][i], i === 2 ? 'bad' : 'ok', { ...W, wait: i * 200 })) } },
+    { say: '看词认。就是这 3 件事。', en: 'match the **words** to the assumption', draw: cue([['accurately', '量得准', '', 'a'], ['relationship\nexists', '两样真的有关系', '', 'l'], ['formalised,\nvalidated', '写成公式，验证过', '', 'ok']]) },
+  ],
+  after: 5, at: { 'q13.0': 2, 'q13.1': 3 },
+};
+
+// ---- 基于缺陷：看 3 张图 ----
+const WEEK = [[8, 3, 5], [6, 7, 4], [3, 5, 2]], KIND = [['新找到', 'a'], ['修好', 'ok'], ['还开着', 'bad']];
+export const n17 = {
+  cover: [0, '14 60 336 196'],
+  frames: [
+    { say: '第 1 张图：每周[a:新找到]几个、[ok:修好]几个、[bad:还开着]几个。', en: '[a:new], [ok:resolved], [bad:open] defects', draw: { ...each('k', seq(3), i => label(68 + i * 112, 50, KIND[i][0], KIND[i][1], BIG)), l: line(14, 224, 346, 224, 'dim'), ...each('b', seq(9), n => { const w = Math.floor(n / 3), j = n % 3, h = WEEK[w][j] * 16; return tile(26 + w * 112 + j * 29, 224 - h, 26, h, `${WEEK[w][j]}`, KIND[j][1], { ...W, wait: w * 200 }); }), ...each('w', seq(3), i => label(68 + i * 112, 246, `第 ${i + 1} 周`, 'dim')) } },
+    { say: '第 2 张图：错分[b:轻重]，从 low 到 critical。', en: 'grouped by [b:severity]: **low** to **critical**', draw: { h0: label(68, 50, '轻重', '', BIG), h1: label(200, 50, '有几个', '', BIG), ...each('n', seq(3), i => tile(14, 66 + i * 62, 108, 48, ['最轻\nlow', '中间几级', '最重\ncritical'][i], ['dim', '', 'bad'][i], W)), ...each('b', seq(3), i => tile(132, 66 + i * 62, [208, 130, 40][i], 48, ['9 个', '6 个', '1 个'][i], ['dim', 'b', 'bad'][i], { ...W, wait: i * 200 })) } },
+    { say: '第 3 张图：[l:走势]。每一天，失败几次？', en: '[l:failure rate]: failures **per unit of time**', draw: { x: arrow(40, 224, 344, 224, 'dim'), y: arrow(40, 224, 40, 58, 'dim'), yt: text(50, 68, '每天失败几次', '', BIG), xt: label(300, 248, '一周一周过去', 'dim'), ...each('l', seq(4), i => line(72 + i * 62, [96, 120, 158, 180, 204][i], 134 + i * 62, [96, 120, 158, 180, 204][i + 1], 'l', { wait: i * 150 })), ...each('d', seq(5), i => disc(72 + i * 62, [96, 120, 158, 180, 204][i], 12, `${[9, 7, 5, 3, 1][i]}`, 'l', { wait: i * 150 })) } },
+    { say: '别看错：测得越久，找到的错[bad:总数]当然越多。', en: 'the [bad:total] always grows', draw: { l: line(14, 224, 346, 224, 'dim'), t: text(20, 62, '一共找到几个', 'bad', BIG), ...each('b', seq(4), i => tile(26 + i * 80, 224 - [60, 104, 136, 154][i], 66, [60, 104, 136, 154][i], ['6 个', '10 个', '13 个', '15 个'][i], 'bad', { ...W, wait: i * 150 })), ...each('w', seq(4), i => label(59 + i * 80, 246, `第 ${i + 1} 小时`, 'dim')) } },
+    { say: '要看[ok:每小时]找到几个：有没有变少？', en: 'fewer new defects [ok:per hour]?', draw: { l: line(14, 224, 346, 224, 'dim'), t: text(150, 92, '这一小时找到几个', 'ok', BIG), ...each('b', seq(4), i => tile(26 + i * 80, 224 - [138, 100, 80, 50][i], 66, [138, 100, 80, 50][i], ['6 个', '4 个', '3 个', '2 个'][i], 'ok', { ...W, wait: i * 150 })), ...each('w', seq(4), i => label(59 + i * 80, 246, `第 ${i + 1} 小时`, 'dim')) } },
+    { say: '看词认是哪一张图。', en: 'match the **words** to the chart', draw: cue([['new, resolved,\nopen', '找到的和修好的', 'found and fixed defects', 'a'], ['severity', '错的种类', 'defect types', 'b'], ['per unit of time', '错的走势', 'defect trends', 'l']]) },
+  ],
+  after: 5, at: { 'q17.0': 2 },
+};
+
+// ---- 基于测试用例：做了多少 ----
+const cases = mark => each('c', seq(15), i => tile(14 + (i % 5) * 67, 76 + Math.floor(i / 5) * 52, 62, 44, ...mark(i)));
+export const n18 = {
+  cover: [1, '8 70 344 162'],
+  frames: [
+    { say: '15 个用例：[a:跑了]几个，还有几个没跑。', en: '[a:executed] or **not executed**', draw: { t0: text(14, 56, '跑了 11 个', 'a', BIG), t1: text(150, 56, '没跑 4 个', 'dim', BIG), ...cases(i => [i < 11 ? '跑了' : '没跑', i < 11 ? 'a' : 'dim', i < 11 ? { ...W, wait: i * 60 } : DASH]) } },
+    { say: '跑了的里面：[ok:过了]几个，[bad:没过]几个。', en: '[ok:passed] or [bad:failed]', draw: { t0: text(14, 56, '过了 9 个', 'ok', BIG), t1: text(150, 56, '没过 2 个', 'bad', BIG), ...cases(i => i > 10 ? ['没跑', 'dim', DASH] : i === 3 || i === 7 ? ['没过 ✕', 'bad', W] : ['过了 ✓', 'ok', W]) } },
+    { say: '用例[l:写好]百分之几了？', en: '[l:test case preparation], in **percent**', draw: { t: label(180, 78, '要写 20 个，写好 14 个', '', BIG), b0: box(14, 104, 332, 60, '', 'dim'), b1: tile(14, 104, 232, 60, '写好 70%', 'l', { ...W, wait: 200 }) } },
+    { say: '[b:测试环境]准备好百分之几了？', en: 'preparation of the [b:test environment], in **percent**', draw: { ...each('k', seq(4), i => tile(14 + (i % 2) * 170, 42 + Math.floor(i / 2) * 60, 162, 48, ['测试用的平板 ✓', '测试用的饭卡 ✓', '打印机：还没到', '服务器：还没装'][i], i < 2 ? 'b' : 'dim', i < 2 ? W : DASH)), b0: box(14, 184, 332, 52, '', 'dim'), b1: tile(14, 184, 166, 52, '准备好 50%', 'b', { ...W, wait: 300 }) } },
+    { say: '这 4 样都算。[b:环境]那一样，最容易漏。', en: '**test case-based** metrics', draw: cue([['executed or not', '跑了几个', '', 'a'], ['passed or failed', '过了几个', '', 'ok'], ['test case\npreparation', '用例写好百分之几', '', 'l'], ['test environment', '环境准备好百分之几', '', 'b']]) },
+  ],
+  after: 4, at: { 'q18.0': 2 },
+};
+
+// ---- 基于测试对象，还有别的 ----
+export const n19 = {
+  cover: [0, '6 44 348 212'],
+  frames: [
+    { say: '看[a:覆盖]到多少：需求、代码、风险。', en: '[a:extent of coverage]: requirements, code, risks', draw: { ...each('n', seq(3), i => text(14, 91 + i * 66, ['需求', '代码', '风险'][i], '', BIG)), ...each('f', seq(3), i => box(62, 62 + i * 66, 284, 48, '', 'dim')), ...each('b', seq(3), i => tile(62, 62 + i * 66, [228, 198, 170][i], 48, ['10 条，测到 8 条', '测到 70%', '5 个，测到 3 个'][i], 'a', { ...W, wait: i * 200 })) } },
+    { say: '测到了，还要看[ok:过]没过。', en: 'with [ok:pass] / [bad:fail] results', draw: { t: label(180, 48, '4 条需求', '', BIG), ...each('k', seq(4), i => tile(14, 62 + i * 50, 170, 40, ['能点餐', '能付款', '能退款', '能预约'][i], i === 3 ? 'dim' : '', i === 3 ? DASH : W)), ...each('r', seq(4), i => text(204, 87 + i * 50, ['✓ 过了', '✓ 过了', '✕ 没过', '还没测到'][i], ['ok', 'ok', 'bad', 'dim'][i], { ...BIG, wait: i * 150 })) } },
+    { say: '别的指标：[l:测试员有多少信心]。各人说的不一样。', en: '[l:level of confidence]: [l:subjective]', draw: { ...each('u', seq(2), i => disc(48, 90 + i * 92, 34, ['Raj', 'Wei'][i], 'l')), ...each('t', seq(2), i => tile(98, 60 + i * 92, 246, 60, ['“我觉得，没什么大问题了。”', '“我觉得，还不太放心。”'][i], 'l', { ...W, wait: i * 300 })) } },
+    { say: '[b:里程碑的日期]：到哪一天，该做完什么。', en: 'the [b:dates] of the [b:milestones]', draw: { l: arrow(14, 160, 350, 160, 'dim'), ...each('d', seq(3), i => disc(66 + i * 112, 160, 9, '', 'b')), ...each('t', seq(3), i => label(66 + i * 112, 192, ['3 月 1 日', '3 月 15 日', '4 月 1 日'][i], 'b', BIG)), ...each('k', seq(3), i => tile(16 + i * 112, 88, 100, 50, ['用例写完', '跑完一遍', '测试结束'][i], '', { ...W, wait: i * 200 })) } },
+    { say: '[bad:花费]：再找一个错，值不值得？', en: 'the [bad:cost] of the **next defect** and the [ok:benefit]', draw: { a: tile(14, 74, 156, 92, '再找一个错\n要花 RM 600', 'bad', W), v: label(180, 126, '＞', '', BIG), b: tile(190, 74, 156, 92, '找到它\n能省 RM 50', 'ok', { ...W, wait: 200 }), r: label(180, 212, '不太值得再测了', 'bad', { ...BIG, wait: 500 }) } },
+    { say: '只有测试员的[l:信心]是主观的。', en: '[l:subjective] or [a:objective]?', draw: cue([['confidence', '主观', 'subjective', 'l'], ['number of defects', '客观', 'objective', 'a'], ['number of\ntest cases', '客观', 'objective', 'a']]) },
+  ],
+  after: 5, at: { 'q19.0': 5, 'q19.1': 4 },
+};
+
+// ---- 数字会骗人 ----
+const ask = (users, tone, more) => ({ h0: label(94, 46, '上个月', 'dim', BIG), h1: label(266, 46, '这个月', '', BIG), a0: tile(24, 60, 140, 46, '要求改的：10 条', 'dim', W), a1: tile(196, 60, 140, 46, '要求改的：30 条', '', W), ...(users ? { b0: tile(24, 118, 140, 46, users[0], 'dim', W), b1: tile(196, 118, 140, 46, users[1], tone, { ...W, wait: 200 }) } : {}), ...more });
+export const n21 = {
+  cover: [2, '16 28 328 220'],
+  frames: [
+    { say: '用户要求改的变多了。是好事，还是坏事？', en: 'one number, **two meanings**?', draw: ask(null, '', { q: label(180, 172, '只看这个数，不知道', 'l', BIG) }) },
+    { say: '可能是[bad:坏事]：软件不好用，大家都在抱怨。', en: 'maybe the software is [bad:poor]', draw: ask(['100 个人在用', '100 个人在用'], '', { r: tile(24, 190, 312, 52, '人没变多，抱怨变多了', 'bad', { ...W, wait: 400 }) }) },
+    { say: '也可能是[ok:好事]：软件很好，用的人多了。', en: 'maybe **more people** use it', draw: ask(['100 个人在用', '600 个人在用'], 'ok', { r: tile(24, 190, 312, 52, '人多了，想要的也多了', 'ok', { ...W, wait: 400 }) }) },
+    { say: '所以要[a:分析]，还要看数是在[b:什么情况]下来的。', en: '[a:analyze] the data and its [b:context]', draw: { a: tile(14, 74, 128, 56, '数：30 条', 'a', W), b: tile(14, 164, 128, 56, '情况：\n多开了 3 个食堂', 'b', W), ga: arrow(148, 102, 196, 134, 'a'), gb: arrow(148, 192, 196, 160, 'b'), r: tile(204, 112, 142, 70, '意思：\n用的人多了', 'ok', { ...W, wait: 400 }) } },
+    { say: '数字高，[bad:不一定]就是不好。', en: 'easy to [bad:misinterpret]', draw: vote([['先看是什么情况\nlook at the context', true], ['数字高，一定不好\nhigh is always bad', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 4, at: { 'q21.0': 3 },
+};
+
+// ---- 软件分析学 ----
+export const n22 = {
+  cover: [0, '8 60 344 172'],
+  frames: [
+    { say: '[l:软件分析学]：[l:自动]分析[l:大量]软件数据。', en: '[l:automated analysis] of a [l:large volume] of data', draw: { ...each('d', seq(30), i => tile(14 + (i % 5) * 25, 68 + Math.floor(i / 5) * 27, 21, 22, '', 'a', { wait: i * 20 })), ga: arrow(146, 146, 170, 146, 'l'), m: tile(176, 112, 74, 68, '自动\n分析', 'l', W), gb: arrow(254, 146, 274, 146, 'l'), r: tile(280, 112, 70, 68, '看出\n关系', 'ok', { ...W, wait: 600 }) } },
+    { say: '给两种人用：[a:经理]和[b:软件工程师]。', en: 'for [a:managers] and [b:software engineers]', draw: { m: tile(124, 114, 112, 68, '分析的结果', 'l', W), ga: arrow(120, 148, 90, 148, 'a'), gb: arrow(240, 148, 270, 148, 'b'), a: disc(50, 148, 34, '经理', 'a'), b: disc(310, 148, 34, 'Raj', 'b'), at: label(50, 206, 'manager', 'a'), bt: label(306, 206, 'engineer', 'b') } },
+    { say: '从数据里[ok:看出门道]，再[ok:分享]给大家。', en: '[ok:gain and share insight]', draw: { a: disc(48, 146, 34, 'Raj', 'ok'), t: tile(94, 108, 150, 76, '“出错最多的，\n是付款这一块。”', 'ok', W), ...each('g', seq(2), i => arrow(250, 146, 280, [98, 194][i], 'ok', { wait: 300 })), ...each('u', seq(2), i => disc(316, 90 + i * 112, 32, ['Wei', '经理'][i], '')) } },
+    { say: '最后，是为了[ok:做更好的决定]。', en: 'make [ok:better decisions]', draw: { a: tile(14, 112, 140, 72, '看出来：\n付款最常出错', '', W), g: arrow(160, 148, 198, 148, 'ok'), b: tile(206, 112, 140, 72, '决定：\n下周先改付款', 'ok', { ...W, wait: 300 }) } },
+    { say: '分析的是[a:软件的数据]，[bad:不是]别的生意数据。', en: 'data about [a:software]', draw: vote([['点餐系统出了几次错\ndata about software', true], ['食堂今天卖了几份饭\nother business data', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 4, at: { 'q22.0': 3, 'q22.1': 1 },
+};
+
+// ---- 为什么现在做得到 ----
+export const n23 = {
+  cover: [0, '8 82 344 132'],
+  frames: [
+    { say: '原因一：软件一边被用，一边[a:自动传回数据]。', en: '[a:automated data collection]', draw: { u: disc(46, 148, 32, 'Aina', ''), ga: line(80, 148, 92, 148, 'dim'), s: tile(94, 116, 84, 64, '点餐系统', 'a', W), gb: arrow(182, 148, 244, 148, 'a'), t: label(213, 134, '网络', 'a', BIG), r: tile(250, 104, 98, 88, '写程序的人\n的服务器', 'a', { ...W, wait: 300 }) } },
+    { say: '[bad:出了错]，也自动报告。', en: 'when software [bad:fails], it reports over the **Internet**', draw: { s: tile(14, 112, 116, 72, '付款失败 ✕', 'bad', W), gb: arrow(136, 148, 196, 148, 'bad'), t: label(166, 134, '网络', 'bad', BIG), r: box(204, 72, 144, 152, '服务器收到', 'a'), ...each('k', seq(2), i => tile(216, 106 + i * 54, 120, 44, ['12 点 05 分', '付款失败'][i], 'a', { ...W, wait: 300 + i * 200 })) } },
+    { say: '是软件自己传，[bad:不是]请用户填问卷。', en: 'sent [ok:automatically]', draw: vote([['软件自己传回来\nsent automatically', true], ['请用户填问卷\nask the users', false]], { y: 84, gap: 80, h: 56 }) },
+    { say: '原因二：[ok:开源软件]的代码，谁都能看。', en: '[ok:open source software]: open **source code**', draw: { b: box(120, 44, 226, 208, 'GitHub 这类平台', 'ok'), ...each('k', seq(3), i => tile(136, 78 + i * 56, 194, 46, `开源软件 ${'ABC'[i]} 的代码`, 'ok', { ...W, wait: i * 150 })), u: disc(44, 148, 32, 'Wei', ''), g: arrow(82, 148, 112, 148, 'dim'), t: label(46, 206, '谁都能看', '', BIG) } },
+    { say: '所以工具能[ok:自动分析]这些代码。', en: '[ok:repositories] are open to [ok:automated analysis]', draw: { ...each('k', seq(3), i => tile(14, 62 + i * 60, 124, 46, `代码 ${'ABC'[i]}`, 'ok', W)), ...each('g', seq(3), i => arrow(144, 85 + i * 60, 186, 125 + i * 20, 'ok')), m: tile(192, 112, 74, 66, '分析\n工具', 'l', W), ga: arrow(270, 145, 286, 145, 'l'), r: tile(292, 112, 58, 66, '结果', 'l', { ...W, wait: 400 }) } },
+    { say: '看词认是哪个原因。', en: 'match the **words** to the reason', draw: cue([['Internet,\nservers', '自动收集数据', 'automated data collection', 'a'], ['GitHub,\nrepositories', '开源软件', 'open source software', 'ok']], { w: 126 }) },
+  ],
+  after: 5, at: { 'q23.0': 0, 'q23.1': 4 },
+};
+
+// ---- 分析工具要怎么样 ----
+export const n24 = {
+  cover: [2, '8 64 344 170'],
+  frames: [
+    { say: '第 1 样：[a:好用]。经理多半没做过数据分析。', en: '[a:easy to use]', draw: { u: disc(50, 146, 36, '经理', ''), t: tile(12, 200, 112, 44, '没做过数据分析', 'dim', W), g: arrow(92, 146, 140, 146, 'a'), b: box(148, 56, 198, 180, '分析工具', 'a'), k: tile(170, 116, 154, 64, '点这里，看结果', 'a', W) } },
+    { say: '第 2 样：[b:快]，给人看的结果要[b:短]。', en: '[b:quick], with [b:concise outputs]', draw: { a: tile(14, 108, 150, 76, '一句话：\n付款最常出错', 'b', W), at: label(89, 214, '✓', 'ok', BIG), ...each('s', seq(4), i => tile(220 - i * 8, 58 + i * 8, 126, 118, i === 3 ? '300 页资料' : '', 'dim', W)), bt: label(268, 226, '✕', 'bad', BIG) } },
+    { say: '第 3 样：[l:量得多]。事先不知道会看出什么。', en: 'nobody can [l:predict] which **insights** will **emerge**', draw: { ...each('k', seq(12), i => tile(14 + (i % 4) * 85, 70 + Math.floor(i / 3.999) * 54, 77, 46, ['几行代码', '几个错', '改了几次', '谁改的', '几点出错', '哪一页慢', '几个人用', '用哪一页', '等了多久', '测了几次', '几天修好', '几条要求'][i], i === 4 ? 'l' : 'dim', W)), t: label(180, 258, '原来，看出门道的是这一个', 'l', { ...BIG, wait: 400 }) } },
+    { say: '第 4 样：[ok:能互动]，让人自己翻、自己找。', en: '[ok:interactive]: users can [ok:explore]', draw: { ...each('k', seq(3), i => tile(14 + i * 118, 104, 96, 72, ['点“出错”', '点“付款”', '12 点\n最多'][i], i === 2 ? 'ok' : '', { ...W, wait: i * 300 })), ...each('g', seq(2), i => arrow(113 + i * 118, 140, 129 + i * 118, 140, 'ok', { wait: i * 300 })), t: label(180, 214, '一层一层，自己往下找', 'ok', BIG) } },
+    { say: '别混：[l:量]的要多，[b:给人看的结果]要短。', en: '[l:many measurements], [b:concise outputs]', draw: { ...pair('量：要多', '给人看：要短', 'l', 'b'), ...each('a', seq(12), i => tile(20 + (i % 3) * 49, 50 + Math.floor(i / 3) * 49, 44, 42, '', 'l', { wait: i * 40 })), b: tile(200, 112, 138, 68, '付款最常出错', 'b', { ...W, wait: 500 }) } },
+    { say: '看词认。分析工具要有这 4 样。', en: 'match the **words**', draw: cue([['managers', '好用', 'easy to use', 'a'], ['concise', '快，结果短', 'quick and concise', 'b'], ['predict insights', '量得多', 'many measurements', 'l'], ['explore', '能互动', 'interactive', 'ok']]) },
+  ],
+  after: 5, at: { 'q24.0': 0, 'q24.1': 2 },
+};
+
+// ---- 软件分析学，现在到哪了 ----
+export const n25 = {
+  cover: [1, '6 40 346 218'],
+  frames: [
+    { say: '软件分析学[bad:还不成熟]。效果怎样，现在说[bad:太早]。', en: 'still [bad:immature], [bad:too early] to judge', draw: { l: arrow(14, 160, 350, 160, 'dim'), d: disc(80, 160, 10, '', 'bad'), dt: label(80, 196, '现在在这里', 'bad', BIG), a: tile(20, 92, 120, 46, '还不成熟', 'bad', W), e: disc(284, 160, 10, '', 'dim'), et: label(284, 196, '以后', 'dim', BIG), b: tile(224, 92, 120, 46, '效果好不好？', 'dim', { ...DASH, wait: 300 }) } },
+    { say: '现在知道的，多半来自[a:大公司]的数据。', en: 'data from [a:large companies]', draw: { ...each('a', seq(3), i => tile(14, 48 + i * 56, 130, 46, `大公司 ${'ABC'[i]}`, 'a', W)), ...each('g', seq(3), i => arrow(150, 71 + i * 56, 204, [118, 133, 148][i], 'a')), s: tile(14, 216, 130, 36, '小公司', 'dim', DASH), b: tile(212, 98, 134, 70, '现在知道的东西', 'a', { ...W, wait: 300 }) } },
+    { say: '那是[a:软件产品]的数据。[b:定制软件]行不行，不清楚。', en: '[b:custom software]: still [b:unclear]', draw: { ...pair('软件产品', '定制软件', 'a', 'b'), a0: tile(22, 58, 138, 70, '做好一个\n卖给很多人', '', W), a1: tile(22, 150, 138, 70, '有数据 ✓', 'a', W), b0: tile(200, 58, 138, 70, '专门给 Siti\n的食堂做', '', W), b1: tile(200, 150, 138, 70, '行不行？\n不清楚', 'b', { ...DASH, wait: 300 }) } },
+    { say: '[l:小公司]多半不会[l:花钱]去收数据。', en: '[l:small companies] are unlikely to [l:invest]', draw: { b: box(60, 40, 240, 210, '小公司的钱，花在哪', 'l'), ...each('k', seq(3), i => tile(78, 74 + i * 56, 204, 46, ['写程序 ✓', '测试 ✓', '收数据：先不花'][i], i === 2 ? 'l' : '', i === 2 ? { ...DASH, wait: 300 } : W)) } },
+    { say: '看到“已经证明很有效”，[bad:不要选]。', en: '**immature**, **too early**', draw: vote([['还不成熟，说不准\nstill immature', true], ['已经证明很有效\nproved to work well', false]], { y: 84, gap: 80, h: 56 }) },
+  ],
+  after: 4, at: { 'q25.0': 4, 'q25.1': 3 },
 };
