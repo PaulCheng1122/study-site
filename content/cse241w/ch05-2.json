@@ -1,0 +1,3451 @@
+{
+  "notes": [
+    {
+      "id": "n01",
+      "title": "交互模型：3 种来往",
+      "en": "interaction models",
+      "pages": "33–34",
+      "level": "should",
+      "gist": "**用户和系统**、**系统和系统**、**部件和部件**。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "User interaction",
+              "name": "用户交互",
+              "zh": "帮忙找出**用户需求**。",
+              "en": "Modeling it helps to **identify user requirements**."
+            },
+            {
+              "term": "System-to-system interaction",
+              "name": "系统之间",
+              "zh": "看得出可能有的**沟通问题**。",
+              "en": "Modeling it **highlights** possible **communication problems**."
+            },
+            {
+              "term": "Component interaction",
+              "name": "部件之间",
+              "zh": "看这个结构**够不够快、够不够可靠**。",
+              "en": "Modeling it shows whether a structure can give the needed **performance and dependability**."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用两种图：**用例图**和**时序图**。",
+              "en": "Two diagrams are used: **use case diagrams** and **sequence diagrams**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "谈**性能**的是 **component** interaction，找**需求**的是 **user** interaction。"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "用例建模",
+      "en": "use case modeling",
+      "pages": "35–37",
+      "level": "should",
+      "gist": "一个用例 = **一件单独的事**，要和**外面**打交道。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Use case",
+          "zh": "一件**单独的事**，要和系统外面来往。",
+          "en": "A **discrete task**; to do it, somebody outside **interacts** with the system."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**参与者**可以是**人**，也可以是**别的系统**。",
+              "en": "**Actors** may be **people** or **other systems**."
+            },
+            {
+              "zh": "当初是为了**获取需求**才有的，后来放进 **UML**。",
+              "en": "Use cases were first developed to support **requirements elicitation** and are now part of the **UML**."
+            },
+            {
+              "zh": "画图给**大概**，再用文字写**细节**。",
+              "en": "A diagram gives an **overview**; a **textual form** gives the details."
+            },
+            {
+              "zh": "例子：**前台**有 5 个用例，登记、注销、看资料、传资料、联系病人。",
+              "en": "The **receptionist** can register, unregister, view, contact and transfer data."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**discrete** = 单独的、分开的。它和 discreet（小心的）长得像。"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "用例之间的虚线",
+      "en": "include, extend, precedes",
+      "pages": "38",
+      "level": "should",
+      "gist": "**include** 每次都做；**extend** 有时才做；**precedes** 先做。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "include",
+              "name": "包含 «include»",
+              "zh": "主用例**每次都要做**它。箭头从**主用例**指出去。",
+              "en": "The base use case **always** uses it. The arrow leaves the **base** use case."
+            },
+            {
+              "term": "extend",
+              "name": "扩展 «extend»",
+              "zh": "**有时候**才做。箭头**指回主用例**。",
+              "en": "It is **optional**. The arrow points **back to the base** use case."
+            },
+            {
+              "term": "precedes",
+              "name": "在前 «precedes»",
+              "zh": "一件要**先做完**，另一件才能做。",
+              "en": "One use case must happen **before** the other."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "把箭头**读成一句话**：“付款 **includes** 查余额”“印收据 **extends** 付款”。读得通，方向就对。"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "用例的表格描述",
+      "en": "tabular description",
+      "pages": "39–40",
+      "level": "should",
+      "gist": "一个用例填一张表：**谁、做什么、什么资料、怎么触发、有什么反应**。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "哪一格",
+            "写什么"
+          ],
+          "rows": [
+            [
+              {
+                "en": "Actors",
+                "zh": "参与者"
+              },
+              "谁参加"
+            ],
+            [
+              {
+                "en": "Description",
+                "zh": "描述"
+              },
+              "这件事怎么做"
+            ],
+            [
+              {
+                "en": "Data",
+                "zh": "资料"
+              },
+              "用到什么资料"
+            ],
+            [
+              {
+                "en": "Stimulus",
+                "zh": "触发"
+              },
+              "什么让它开始，比如按了按钮"
+            ],
+            [
+              {
+                "en": "Response",
+                "zh": "反应"
+              },
+              "系统最后给什么"
+            ],
+            [
+              {
+                "en": "Comments",
+                "zh": "备注"
+              },
+              "要有什么权限"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "例子“传资料”：参与者是**前台**，还有**病历系统**。",
+              "en": "In “Transfer data”, the actors are the **receptionist** and the **patient record system**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**stimulus** 是**开头**的触发，**response** 是**最后**的反应。"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "时序图是什么",
+      "en": "sequence diagrams",
+      "pages": "41",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "时序图画的是什么的先后？对象和参与者写在哪里？",
+        "zh": "**来往**（交互）的先后；写在最**上面**。",
+        "keys": [
+          {
+            "zh": "来往、交互",
+            "en": "interactions",
+            "alt": [
+              "interaction"
+            ]
+          },
+          {
+            "zh": "最上面",
+            "en": "top",
+            "alt": [
+              "at the top"
+            ]
+          }
+        ]
+      },
+      "gist": "画**参与者和对象**之间的来往，**从上到下**就是先后。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Sequence diagram",
+          "zh": "一个用例里，**来往的先后**。",
+          "en": "It shows the **sequence of interactions** in one particular **use case**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**参与者和对象**排在最**上面**。",
+              "en": "The **objects and actors** are listed along the **top**."
+            },
+            {
+              "zh": "每个下面，画一条**竖的虚线**。",
+              "en": "A **dotted line** is drawn **vertically** from each of them."
+            },
+            {
+              "zh": "来往画成**带字的箭头**。",
+              "en": "**Annotated arrows** show the interactions."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "看到 **transition**（状态转换）→ 那是**状态图**；看到 **other systems** → 那是**上下文模型**。"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "时序图怎么画",
+      "en": "drawing a sequence diagram",
+      "pages": "42–43",
+      "level": "must",
+      "basis": "会画",
+      "recall": {
+        "ask": "“二选一”用哪个框？回答用哪种线？",
+        "zh": "用 **alt** 框；回答用**虚线**。",
+        "keys": [
+          {
+            "zh": "二选一的框",
+            "en": "alt",
+            "alt": [
+              "alt box",
+              "alternative"
+            ]
+          },
+          {
+            "zh": "虚线",
+            "en": "dashed",
+            "alt": [
+              "dashed line",
+              "dotted",
+              "dashed arrow"
+            ]
+          }
+        ]
+      },
+      "gist": "**实线**是叫别人做，**虚线**是回答，**alt** 框是二选一。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "画什么",
+            "意思"
+          ],
+          "rows": [
+            [
+              {
+                "en": "P: PatientInfo",
+                "zh": "名字: 类名"
+              },
+              {
+                "en": "an object at the top",
+                "zh": "最上面的对象"
+              }
+            ],
+            [
+              {
+                "en": "solid arrow",
+                "zh": "实线箭头"
+              },
+              {
+                "en": "a message, e.g. ViewInfo (PID)",
+                "zh": "叫别人做事"
+              }
+            ],
+            [
+              {
+                "en": "dashed arrow",
+                "zh": "虚线箭头"
+              },
+              {
+                "en": "a return",
+                "zh": "回答"
+              }
+            ],
+            [
+              {
+                "en": "thin box on the line",
+                "zh": "线上的长条"
+              },
+              {
+                "en": "the object is active",
+                "zh": "正在做事"
+              }
+            ],
+            [
+              {
+                "en": "alt box",
+                "zh": "alt 框"
+              },
+              {
+                "en": "one of the cases, with [conditions]",
+                "zh": "选一种，写 [条件]"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**alt** 是 alternative：两种情况**只走一种**，中间用虚线隔开。"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "另外两张时序图",
+      "en": "more sequence diagrams",
+      "pages": "44–45",
+      "level": "extra",
+      "gist": "搜索商品、传资料：记号一样，只是长一点。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**搜索**：找得到走一格，找不到走 **[else]**。",
+              "en": "A search: one case shows the results; the **[else]** case shows an error."
+            },
+            {
+              "zh": "**传资料**：先登录，再二选一，最后登出。",
+              "en": "Transfer data: **login**, one of two cases, then **logout**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "行为模型：两种刺激",
+      "en": "behavioral models",
+      "pages": "46–47",
+      "level": "must",
+      "basis": "对照 · 绿字",
+      "recall": {
+        "ask": "行为模型的两种刺激是什么？",
+        "zh": "**数据**和**事件**。",
+        "keys": [
+          {
+            "zh": "数据",
+            "en": "data"
+          },
+          {
+            "zh": "事件",
+            "en": "events",
+            "alt": [
+              "event"
+            ]
+          }
+        ]
+      },
+      "gist": "系统**跑起来**怎么反应。刺激有两种：**数据**、**事件**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Behavioral model",
+          "zh": "系统**正在跑**的时候，碰到刺激会**发生什么**。",
+          "en": "It shows **what happens** in a running system when a **stimulus** comes from the environment."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Data",
+              "name": "数据",
+              "zh": "**资料来了**，要处理。",
+              "en": "Some **data arrives** that must be **processed**."
+            },
+            {
+              "term": "Events",
+              "name": "事件",
+              "zh": "**发生了一件事**，触发处理。可以带资料，也可以不带。",
+              "en": "Something **happens** and **triggers** processing. It may or may not have **associated data**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "事件**不一定**带数据（not always）。“事件一定带数据”是错的。"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "数据驱动的模型",
+      "en": "data-driven modeling",
+      "pages": "48",
+      "level": "should",
+      "gist": "画出：**数据进来**，一步步处理，**结果出去**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "很多**业务系统**都这样：主要被**输入的数据**带着走。",
+              "en": "Many **business systems** are mainly **driven by data**."
+            },
+            {
+              "zh": "外面的事件**比较少**。",
+              "en": "They have relatively little **external event processing**."
+            },
+            {
+              "zh": "画的是**一步步的动作**，最后有**输出**。",
+              "en": "These models show the **sequence of actions** that turns **input data** into an **output**."
+            },
+            {
+              "zh": "分析需求时很好用：看得到**从头到尾**。",
+              "en": "They are useful in requirements analysis, because they show **end-to-end processing**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**data-driven** 用**活动图**或时序图画；**event-driven** 用**状态图**画。"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "例子：胰岛素泵、处理订单",
+      "en": "two data-driven examples",
+      "pages": "49–50",
+      "level": "should",
+      "gist": "一张用**活动图**，一张用**时序图**，都在画**数据怎么走**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Blood sugar sensor",
+              "zh": "测血糖"
+            },
+            {
+              "en": "Compute sugar level",
+              "zh": "算出血糖"
+            },
+            {
+              "en": "Calculate insulin delivery",
+              "zh": "算要打多少"
+            },
+            {
+              "en": "Control pump",
+              "zh": "开泵"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "胰岛素泵：**圆角框**是动作，**方框**是数据，一个隔一个。",
+              "en": "Insulin pump: **activities** and **data** take turns."
+            },
+            {
+              "zh": "处理订单：填好 → **检查** → 更新预算 → 存起来 → 送给供应商。",
+              "en": "Order processing: fill in, **validate**, update the budget, save, send to the **supplier**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**活动图**重点在**步骤**；**时序图**重点在**谁和谁**。"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "事件驱动的模型",
+      "en": "event-driven modeling",
+      "pages": "51",
+      "level": "should",
+      "gist": "画系统对**里面、外面的事件**怎么反应。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**实时系统**多半是这种，**数据处理很少**。",
+              "en": "Many **real-time systems** are **event-driven** and do **very little data processing**."
+            },
+            {
+              "zh": "例子：拿起**电话**，就听到**拨号音**。",
+              "en": "Example: you lift the **phone**, and it generates a **dial tone**."
+            },
+            {
+              "zh": "两个假设：状态**数得完**；事件会让它**从一个状态变到另一个**。",
+              "en": "It assumes a **finite number of states**; an event can cause a **transition** to another state."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**finite** = 有限的，数得完。**infinite** 才是无限的。"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "状态机模型",
+      "en": "state machine models",
+      "pages": "52, 70–71",
+      "level": "must",
+      "basis": "定义 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "状态机模型里，状态画成什么？事件画成什么？",
+        "zh": "状态画成**节点**；事件画成**弧**。",
+        "keys": [
+          {
+            "zh": "节点",
+            "en": "nodes",
+            "alt": [
+              "node"
+            ]
+          },
+          {
+            "zh": "弧",
+            "en": "arcs",
+            "alt": [
+              "arc"
+            ]
+          }
+        ]
+      },
+      "gist": "**状态**画成**节点**（框），**事件**画成**弧**（箭头）。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "State machine model",
+          "zh": "系统对**里面和外面的事件**怎么反应。",
+          "en": "It models how a system behaves in response to **internal and external events**."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**状态** = **节点**（nodes）。",
+              "en": "System **states** are shown as **nodes**."
+            },
+            {
+              "zh": "**事件** = 节点之间的**弧**（arcs）。",
+              "en": "**Events** are shown as **arcs** between these nodes."
+            },
+            {
+              "zh": "事件一来，就从一个状态**走到**另一个。UML 里叫 **statechart**。",
+              "en": "When an event occurs, the system **moves** to another state. In the UML, this is a **statechart**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "框里写**状态**（Waiting），不写动作；箭头上写**事件**（Door open）。nodes 和 arcs 是**一对**。"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "微波炉的状态图",
+      "en": "the microwave oven",
+      "pages": "53, 55–56",
+      "level": "should",
+      "gist": "7 个状态：**等、全火、半火、设时间、不能用、能用、在煮**。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Setting it up",
+              "zh": "设定",
+              "items": [
+                {
+                  "term": "Waiting",
+                  "name": "等着",
+                  "zh": "显示现在几点"
+                },
+                {
+                  "term": "Full power",
+                  "name": "全火",
+                  "zh": "600 瓦"
+                },
+                {
+                  "term": "Half power",
+                  "name": "半火",
+                  "zh": "300 瓦"
+                },
+                {
+                  "term": "Set time",
+                  "name": "设时间",
+                  "zh": "按数字"
+                }
+              ]
+            },
+            {
+              "en": "Cooking",
+              "zh": "煮",
+              "items": [
+                {
+                  "term": "Disabled",
+                  "name": "不能用",
+                  "zh": "**门开着**，为了安全"
+                },
+                {
+                  "term": "Enabled",
+                  "name": "能用",
+                  "zh": "**门关好**，显示可以煮"
+                },
+                {
+                  "term": "Operation",
+                  "name": "在煮",
+                  "zh": "计时，煮好会响"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "8 个事件：全火、半火、计时、数字、**门开**、**门关**、**开始**、**取消**。",
+              "en": "The stimuli include **Door open**, **Door closed**, **Start** and **Cancel**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**Disabled / Enabled** 看**门**：门开着 → Disabled；门关了 → Enabled，才按得了 Start。"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "状态里面，还能再画状态",
+      "en": "the Operation state in detail",
+      "pages": "54",
+      "level": "should",
+      "gist": "**Operation** 太复杂，拆开成 **4 个小状态**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Checking",
+              "zh": "检查有没有问题"
+            },
+            {
+              "en": "Cook",
+              "zh": "在煮"
+            },
+            {
+              "en": "Done",
+              "zh": "煮好了，响 5 秒"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "检查出**故障**，就去 **Alarm**，显示出了什么事。",
+              "en": "If there is a **fault**, it moves to **Alarm** and displays the event."
+            },
+            {
+              "zh": "煮到一半**开门** → 外面的 **Disabled**；按**取消** → **Waiting**。",
+              "en": "**Door open** leads to **Disabled**; **Cancel** leads to **Waiting**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "大框里的小状态，是把**一个状态放大**看，不是另一个系统。"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "画状态图，最容易错的地方",
+      "en": "drawing a state diagram",
+      "pages": "57–58",
+      "level": "should",
+      "gist": "框里写**状态**，箭头写**事件**，来回要画**两条**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "先找出**一样东西**，列出它会有的**状态**。",
+              "en": "Choose **one thing** and list its **states**."
+            },
+            {
+              "zh": "每句“**发生什么，就变成什么**”，画一条箭头。",
+              "en": "Draw one arrow for each **event** that changes the state."
+            },
+            {
+              "zh": "变过去又变回来，画**两条**箭头。",
+              "en": "Changes in both directions need **two arrows**."
+            },
+            {
+              "zh": "**开始**是实心圆点，**结束**是圆圈套圆点。",
+              "en": "Show the **start** and the **end**."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "第 57 页是画图练习，第 58 页是延伸阅读的网址。"
+        },
+        {
+          "type": "trap",
+          "text": "状态图的框是**状态**（形容词、名词），活动图的框是**动作**（动词）。"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "模型驱动工程",
+      "en": "model-driven engineering",
+      "pages": "59–60",
+      "level": "must",
+      "basis": "定义 · 绿字",
+      "recall": {
+        "ask": "模型驱动工程，主要做出来的是什么？程序怎么来？",
+        "zh": "主要是**模型**；程序**自动生成**。",
+        "keys": [
+          {
+            "zh": "模型",
+            "en": "models",
+            "alt": [
+              "model"
+            ]
+          },
+          {
+            "zh": "生成",
+            "en": "generated",
+            "alt": [
+              "generate",
+              "generated automatically"
+            ]
+          }
+        ]
+      },
+      "gist": "主要做出来的是**模型**，程序由模型**自动生成**。",
+      "blocks": [
+        {
+          "type": "def",
+          "term": "Model-driven engineering",
+          "zh": "开发过程的主要成果是**模型**，不是程序。",
+          "en": "Here the **principal outputs** of development are **models**, not programs."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "能跑的程序，从模型**自动生成**。",
+              "en": "The programs are **generated automatically** from the models."
+            },
+            {
+              "zh": "支持的人说：**抽象层次更高**，不用管编程语言和平台的细节。",
+              "en": "Supporters say that it **raises the level of abstraction**, so engineers can ignore **language and platform details**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**principal** 是“主要的”。课件写的是 models **rather than** programs：是模型，**而不是**程序。"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "模型驱动：好处和坏处",
+      "en": "pros and cons of MDE",
+      "pages": "61",
+      "level": "should",
+      "gist": "**好处**：想得抽象、换平台便宜。**坏处**：不合适实现、翻译器很贵。",
+      "blocks": [
+        {
+          "type": "groups",
+          "groups": [
+            {
+              "en": "Pros",
+              "zh": "好处",
+              "items": [
+                {
+                  "term": "Higher levels of abstraction",
+                  "name": "抽象层次高",
+                  "zh": "先不管细节来想系统。",
+                  "en": "Systems can be **considered** without the details."
+                },
+                {
+                  "term": "Cheaper to adapt",
+                  "name": "换平台便宜",
+                  "zh": "代码自动生成，**换新平台**比较便宜。",
+                  "en": "**Generated code** makes it cheaper to move to **new platforms**."
+                }
+              ]
+            },
+            {
+              "en": "Cons",
+              "zh": "坏处",
+              "items": [
+                {
+                  "term": "Not right for implementation",
+                  "name": "不一定合适实现",
+                  "zh": "适合讨论的模型，不一定适合**拿来做**。",
+                  "en": "Models for abstraction are **not necessarily right** for building the system."
+                },
+                {
+                  "term": "Cost of translators",
+                  "name": "翻译器要花钱",
+                  "zh": "省下的钱，可能**抵不过**做翻译器的钱。",
+                  "en": "The savings may be **outweighed** by the cost of **developing translators**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "它还在**早期**，以后影响多大，**说不准**。",
+              "en": "It is still at an **early stage**, and its effect is **unclear**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**outweighed by** = 被……压过。是**成本**压过**省下的**，别看反。"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "模型驱动架构 MDA",
+      "en": "model-driven architecture",
+      "pages": "62",
+      "level": "should",
+      "gist": "MDE 的**前身**，做出**几层**抽象不同的模型。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "用 UML 的**一部分**模型来描述系统。",
+              "en": "The system is described with a **subset of UML models**."
+            },
+            {
+              "zh": "做出**不同抽象层次**的模型。",
+              "en": "It creates models at **different levels of abstraction**."
+            },
+            {
+              "zh": "**原则上**，能从高层、和平台无关的模型，直接生成能跑的程序。",
+              "en": "**In principle**, a working program can be generated from a **high-level, platform-independent model**."
+            },
+            {
+              "zh": "中间**不用人动手**。",
+              "en": "This needs no **manual intervention**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**precursor** = 前身。先有 **MDA**，后来才有更一般的 **MDE**。"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "MDA 的 3 种模型",
+      "en": "CIM, PIM and PSM",
+      "pages": "63",
+      "level": "must",
+      "basis": "有哪几样 · 绿字 · 老师考过",
+      "recall": {
+        "ask": "“没提平台的系统模型”缩写是什么？“每个平台一份”的是什么？",
+        "zh": "没提平台的是 **PIM**；每个平台一份的是 **PSM**。",
+        "keys": [
+          {
+            "zh": "和平台无关的",
+            "en": "PIM",
+            "alt": [
+              "platform independent model"
+            ]
+          },
+          {
+            "zh": "某个平台的",
+            "en": "PSM",
+            "alt": [
+              "platform specific model"
+            ]
+          }
+        ]
+      },
+      "gist": "**CIM** 讲这一行，**PIM** 讲系统、不提平台，**PSM** 讲某个平台。",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Computation independent model",
+              "name": "CIM，和计算无关",
+              "zh": "这一行里重要的**概念**。也叫**领域模型**。",
+              "en": "It models important **domain** concepts and is sometimes called a **domain model**.",
+              "abbr": "CIM"
+            },
+            {
+              "term": "Platform independent model",
+              "name": "PIM，和平台无关",
+              "zh": "系统**怎么运作**，不提用什么来做。用 **UML** 画。",
+              "en": "It models the **operation of the system** without its implementation, usually with **UML models**.",
+              "abbr": "PIM"
+            },
+            {
+              "term": "Platform specific model",
+              "name": "PSM，某个平台的",
+              "zh": "由 PIM **变**来，**一个平台一份**。",
+              "en": "It is a **transformation** of the PIM, with a **separate** one for **each platform**.",
+              "abbr": "PSM"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "有结构、有反应，可是**没提平台** → PIM。只讲**行业概念** → CIM。提到 **Java、.NET** → PSM。"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "MDA 转换的图",
+      "en": "MDA transformations",
+      "pages": "64",
+      "level": "should",
+      "gist": "**CIM → PIM → PSM → 代码**，中间靠 **3 个翻译器**。",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "en": "Computation independent model",
+              "zh": "CIM"
+            },
+            {
+              "en": "Platform independent model",
+              "zh": "PIM"
+            },
+            {
+              "en": "Platform specific model",
+              "zh": "PSM"
+            },
+            {
+              "en": "Executable code",
+              "zh": "能跑的代码"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "每两个之间，有一个 **Translator**。",
+              "en": "There is a **translator** between each pair."
+            },
+            {
+              "zh": "第 1 个翻译器，要**人**帮忙，也看**领域的指引**。",
+              "en": "The first translator needs **domain specific guidelines** and a **person**."
+            },
+            {
+              "zh": "第 2 个看**平台的模式和规则**，第 3 个看**语言的模式**。",
+              "en": "The second uses **platform specific patterns and rules**; the third uses **language specific patterns**."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "只有**第 1 个**翻译器旁边画了**人**：从行业概念到系统，机器自己做不来。"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "一个 PIM，变出好几个 PSM",
+      "en": "multiple platform-specific models",
+      "pages": "65",
+      "level": "should",
+      "gist": "同一个 **PIM**，经过不同的翻译器，变成不同**平台**的程序。",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Java 那条",
+            "C# 那条"
+          ],
+          "rows": [
+            [
+              "翻译器",
+              {
+                "en": "J2EE Translator",
+                "zh": "J2EE 翻译器"
+              },
+              {
+                "en": ".NET Translator",
+                "zh": ".NET 翻译器"
+              }
+            ],
+            [
+              "模型",
+              {
+                "en": "J2EE specific model",
+                "zh": "J2EE 的模型"
+              },
+              {
+                "en": ".NET specific model",
+                "zh": ".NET 的模型"
+              }
+            ],
+            [
+              "生成器",
+              {
+                "en": "Java code generator",
+                "zh": "Java 代码生成器"
+              },
+              {
+                "en": "C# code generator",
+                "zh": "C# 代码生成器"
+              }
+            ],
+            [
+              "程序",
+              {
+                "en": "Java program",
+                "zh": "Java 程序"
+              },
+              {
+                "en": "C# program",
+                "zh": "C# 程序"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "**分叉**在 PIM 后面。PIM 只有**一个**，PSM 有**几个**。"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "MDA 能不能用在敏捷里",
+      "en": "agile methods and MDA",
+      "pages": "66",
+      "level": "should",
+      "gist": "做 MDA 的人说可以：它支持**迭代**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "MDA 打算支持**迭代**的开发。",
+              "en": "Its developers claim that it supports an **iterative** approach."
+            },
+            {
+              "zh": "要是转换**全自动**，从 PIM 就能生成**完整程序**……",
+              "en": "If the transformations were **completely automated**, a complete program could come from the PIM."
+            },
+            {
+              "zh": "……那**原则上**可以用在敏捷里，**不用另外写代码**。",
+              "en": "Then, **in principle**, no **separate coding** would be required."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "条件是“**全自动**”。现在还做不到，所以只是 **in principle**。"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "MDA 为什么没有流行",
+      "en": "adoption of MDA",
+      "pages": "67–69",
+      "level": "should",
+      "gist": "**工具少**、**抽象不合适**、**省不了多少**、**敏捷抢了风头**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "要**专门的工具**来转换，这种工具**不多**。",
+              "en": "It needs **specialized tool support**, and **few tools** are available."
+            },
+            {
+              "zh": "公司不想自己做工具，也怕**小公司倒闭**。",
+              "en": "Companies are **reluctant** to build tools or to rely on **small companies** that may close."
+            },
+            {
+              "zh": "适合**讨论**的抽象，不一定适合**实现**。",
+              "en": "Abstractions that are useful for **discussion** may be wrong for **implementation**."
+            },
+            {
+              "zh": "难的常常**不是写代码**，是需求、安全、接旧系统、测试。",
+              "en": "The hard problems are often **requirements**, **security**, **legacy systems** and **testing**."
+            },
+            {
+              "zh": "只有**又大又用很久**的系统才划算。敏捷又**引开了大家的注意**。",
+              "en": "It pays only for **large, long-lifetime systems**, and **agile methods** took the attention away."
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "text": "“**写代码是大系统最难的部分**”是错的：课件说那**不是**主要问题。"
+        }
+      ]
+    },
+    {
+      "id": "n24",
+      "title": "这一章的要点",
+      "en": "key points",
+      "pages": "70–71",
+      "level": "extra",
+      "gist": "上下文、交互、结构、行为：**几种模型合着看**。",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "zh": "**上下文模型**：系统在什么环境里。",
+              "en": "**Context models** show the environment."
+            },
+            {
+              "zh": "**用例图、时序图**：来往。",
+              "en": "**Use case** and **sequence** diagrams show interactions."
+            },
+            {
+              "zh": "**类图**：类和关联。",
+              "en": "**Class diagrams** show classes and associations."
+            },
+            {
+              "zh": "**活动图**画数据处理，**状态图**画对事件的反应。",
+              "en": "**Activity diagrams** model data processing; **state diagrams** model reactions to events."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "t01",
+      "en": "user interaction",
+      "zh": "用户和系统的来往",
+      "spell": true
+    },
+    {
+      "id": "t02",
+      "en": "system-to-system interaction",
+      "zh": "系统和系统的来往"
+    },
+    {
+      "id": "t03",
+      "en": "component interaction",
+      "zh": "部件和部件的来往"
+    },
+    {
+      "id": "t04",
+      "en": "use case modeling",
+      "zh": "用例建模"
+    },
+    {
+      "id": "t05",
+      "en": "discrete task",
+      "forms": [
+        "discrete"
+      ],
+      "zh": "一件单独的事",
+      "spell": true
+    },
+    {
+      "id": "t06",
+      "en": "external interaction",
+      "zh": "和外面的来往"
+    },
+    {
+      "id": "t07",
+      "en": "textual form",
+      "zh": "用文字写的"
+    },
+    {
+      "id": "t08",
+      "en": "include relationship",
+      "zh": "include：每次都做"
+    },
+    {
+      "id": "t09",
+      "en": "extend relationship",
+      "zh": "extend：有时候才做"
+    },
+    {
+      "id": "t10",
+      "en": "base use case",
+      "zh": "主要的用例"
+    },
+    {
+      "id": "t11",
+      "en": "precede",
+      "forms": [
+        "precedes"
+      ],
+      "zh": "在……之前"
+    },
+    {
+      "id": "t12",
+      "en": "tabular description",
+      "zh": "用表格来描述"
+    },
+    {
+      "id": "t14",
+      "en": "security permission",
+      "forms": [
+        "permission",
+        "permissions"
+      ],
+      "zh": "安全上的权限"
+    },
+    {
+      "id": "t15",
+      "en": "sequence of interactions",
+      "zh": "来往的先后"
+    },
+    {
+      "id": "t16",
+      "en": "dotted line",
+      "zh": "点线、虚线",
+      "spell": true
+    },
+    {
+      "id": "t17",
+      "en": "vertically",
+      "zh": "竖着"
+    },
+    {
+      "id": "t18",
+      "en": "annotated arrow",
+      "forms": [
+        "annotated arrows",
+        "annotated"
+      ],
+      "zh": "写了字的箭头"
+    },
+    {
+      "id": "t19",
+      "en": "alternative box",
+      "forms": [
+        "alt"
+      ],
+      "zh": "alt 框：二选一"
+    },
+    {
+      "id": "t20",
+      "en": "return message",
+      "zh": "回答的信息"
+    },
+    {
+      "id": "t21",
+      "en": "behavioral model",
+      "forms": [
+        "behavioral models"
+      ],
+      "zh": "行为模型：跑起来怎么反应",
+      "spell": true
+    },
+    {
+      "id": "t22",
+      "en": "associated data",
+      "zh": "跟着来的数据"
+    },
+    {
+      "id": "t23",
+      "en": "trigger",
+      "forms": [
+        "triggers"
+      ],
+      "zh": "触发",
+      "spell": true
+    },
+    {
+      "id": "t24",
+      "en": "data-driven modeling",
+      "forms": [
+        "data-driven",
+        "data-driven model",
+        "data-driven models"
+      ],
+      "zh": "数据驱动的建模",
+      "spell": true
+    },
+    {
+      "id": "t25",
+      "en": "end-to-end processing",
+      "forms": [
+        "end-to-end"
+      ],
+      "zh": "从头到尾的处理"
+    },
+    {
+      "id": "t26",
+      "en": "event processing",
+      "zh": "处理事件"
+    },
+    {
+      "id": "t27",
+      "en": "sensor",
+      "zh": "感应器"
+    },
+    {
+      "id": "t29",
+      "en": "event-driven modeling",
+      "forms": [
+        "event-driven"
+      ],
+      "zh": "事件驱动的建模",
+      "spell": true
+    },
+    {
+      "id": "t30",
+      "en": "real-time system",
+      "forms": [
+        "real-time systems"
+      ],
+      "zh": "实时系统：要马上反应"
+    },
+    {
+      "id": "t31",
+      "en": "dial tone",
+      "zh": "拨号音"
+    },
+    {
+      "id": "t32",
+      "en": "finite",
+      "zh": "有限的、数得完的",
+      "spell": true
+    },
+    {
+      "id": "t35",
+      "en": "node",
+      "forms": [
+        "nodes"
+      ],
+      "zh": "节点：图上的点",
+      "spell": true
+    },
+    {
+      "id": "t36",
+      "en": "arc",
+      "forms": [
+        "arcs"
+      ],
+      "zh": "弧：连着节点的线",
+      "spell": true
+    },
+    {
+      "id": "t37",
+      "en": "statechart",
+      "forms": [
+        "statecharts"
+      ],
+      "zh": "状态图（UML 的叫法）"
+    },
+    {
+      "id": "t38",
+      "en": "microwave oven",
+      "forms": [
+        "oven"
+      ],
+      "zh": "微波炉"
+    },
+    {
+      "id": "t39",
+      "en": "disabled",
+      "zh": "不能用的"
+    },
+    {
+      "id": "t40",
+      "en": "enabled",
+      "zh": "能用的"
+    },
+    {
+      "id": "t41",
+      "en": "full power",
+      "zh": "全火"
+    },
+    {
+      "id": "t42",
+      "en": "half power",
+      "zh": "半火"
+    },
+    {
+      "id": "t43",
+      "en": "fault in a machine",
+      "zh": "机器的毛病"
+    },
+    {
+      "id": "t44",
+      "en": "model-driven engineering",
+      "forms": [
+        "MDE",
+        "model-driven"
+      ],
+      "zh": "模型驱动工程 MDE",
+      "spell": true
+    },
+    {
+      "id": "t45",
+      "en": "principal output",
+      "forms": [
+        "principal outputs"
+      ],
+      "zh": "主要做出来的东西"
+    },
+    {
+      "id": "t46",
+      "en": "level of abstraction",
+      "forms": [
+        "levels of abstraction"
+      ],
+      "zh": "抽象的层次",
+      "spell": true
+    },
+    {
+      "id": "t47",
+      "en": "translator",
+      "forms": [
+        "translators"
+      ],
+      "zh": "翻译器",
+      "spell": true
+    },
+    {
+      "id": "t48",
+      "en": "outweigh",
+      "forms": [
+        "outweighed"
+      ],
+      "zh": "压过、比……重"
+    },
+    {
+      "id": "t49",
+      "en": "savings",
+      "zh": "省下来的钱"
+    },
+    {
+      "id": "t50",
+      "en": "model-driven architecture",
+      "forms": [
+        "MDA"
+      ],
+      "zh": "模型驱动架构 MDA",
+      "spell": true
+    },
+    {
+      "id": "t51",
+      "en": "subset",
+      "zh": "一部分",
+      "spell": true
+    },
+    {
+      "id": "t52",
+      "en": "precursor",
+      "zh": "前身"
+    },
+    {
+      "id": "t53",
+      "en": "manual intervention",
+      "zh": "人动手"
+    },
+    {
+      "id": "t54",
+      "en": "computation independent model",
+      "forms": [
+        "CIM"
+      ],
+      "zh": "CIM：和计算无关，讲行业",
+      "spell": true
+    },
+    {
+      "id": "t55",
+      "en": "platform independent model",
+      "forms": [
+        "PIM",
+        "platform-independent model",
+        "platform-independent"
+      ],
+      "zh": "PIM：不提平台",
+      "spell": true
+    },
+    {
+      "id": "t56",
+      "en": "platform specific model",
+      "forms": [
+        "PSM",
+        "PSMs",
+        "platform-specific model",
+        "platform-specific models"
+      ],
+      "zh": "PSM：某个平台的",
+      "spell": true
+    },
+    {
+      "id": "t57",
+      "en": "transformation",
+      "forms": [
+        "transformations"
+      ],
+      "zh": "转换",
+      "spell": true
+    },
+    {
+      "id": "t58",
+      "en": "domain specific guidelines",
+      "zh": "这一行的指引"
+    },
+    {
+      "id": "t59",
+      "en": "platform specific patterns",
+      "zh": "这个平台的模式"
+    },
+    {
+      "id": "t60",
+      "en": "language specific patterns",
+      "zh": "这种语言的模式"
+    },
+    {
+      "id": "t61",
+      "en": "executable code",
+      "zh": "可以执行的代码",
+      "spell": true
+    },
+    {
+      "id": "t62",
+      "en": "specialized tool support",
+      "zh": "专门的工具"
+    },
+    {
+      "id": "t63",
+      "en": "long-lifetime system",
+      "forms": [
+        "long-lifetime systems",
+        "long-lifetime"
+      ],
+      "zh": "用很久的系统"
+    },
+    {
+      "id": "t64",
+      "en": "adoption",
+      "forms": [
+        "adopted",
+        "adopt"
+      ],
+      "zh": "采用、开始用",
+      "spell": true
+    },
+    {
+      "id": "w01",
+      "kind": "word",
+      "en": "work together",
+      "zh": "配合"
+    },
+    {
+      "id": "w02",
+      "kind": "word",
+      "en": "guest",
+      "forms": [
+        "guests"
+      ],
+      "zh": "客人"
+    },
+    {
+      "id": "w04",
+      "kind": "word",
+      "en": "breakfast",
+      "zh": "早餐"
+    },
+    {
+      "id": "w05",
+      "kind": "word",
+      "en": "give back",
+      "forms": [
+        "gives back"
+      ],
+      "zh": "给回来"
+    },
+    {
+      "id": "w06",
+      "kind": "word",
+      "en": "permission to",
+      "zh": "……的许可"
+    },
+    {
+      "id": "w07",
+      "kind": "word",
+      "en": "below",
+      "zh": "在……下面"
+    },
+    {
+      "id": "w11",
+      "kind": "word",
+      "en": "working hours",
+      "zh": "工时"
+    },
+    {
+      "id": "w12",
+      "kind": "word",
+      "en": "pay",
+      "zh": "付钱；工资"
+    },
+    {
+      "id": "w13",
+      "kind": "word",
+      "en": "sensor is touched",
+      "zh": "碰到感应器"
+    },
+    {
+      "id": "w15",
+      "kind": "word",
+      "en": "infinite",
+      "zh": "无限的"
+    },
+    {
+      "id": "w16",
+      "kind": "word",
+      "en": "move up",
+      "forms": [
+        "moving up"
+      ],
+      "zh": "往上走"
+    },
+    {
+      "id": "w17",
+      "kind": "word",
+      "en": "move down",
+      "forms": [
+        "moving down"
+      ],
+      "zh": "往下走"
+    },
+    {
+      "id": "w18",
+      "kind": "word",
+      "en": "locked",
+      "zh": "锁着的"
+    },
+    {
+      "id": "w20",
+      "kind": "word",
+      "en": "gate",
+      "zh": "大门"
+    },
+    {
+      "id": "w21",
+      "kind": "word",
+      "en": "closed",
+      "zh": "关着的"
+    },
+    {
+      "id": "w23",
+      "kind": "word",
+      "en": "machine",
+      "zh": "机器"
+    },
+    {
+      "id": "w26",
+      "kind": "word",
+      "en": "disadvantage",
+      "forms": [
+        "disadvantages"
+      ],
+      "zh": "不好的地方"
+    },
+    {
+      "id": "w30",
+      "kind": "word",
+      "en": "translate",
+      "forms": [
+        "translated"
+      ],
+      "zh": "翻译"
+    },
+    {
+      "id": "w32",
+      "kind": "word",
+      "en": "night",
+      "zh": "夜里"
+    },
+    {
+      "id": "w34",
+      "kind": "word",
+      "en": "thirty",
+      "zh": "三十"
+    },
+    {
+      "id": "w36",
+      "kind": "word",
+      "en": "app",
+      "zh": "应用程序"
+    },
+    {
+      "id": "w37",
+      "kind": "word",
+      "en": "opening hours",
+      "zh": "营业时间"
+    },
+    {
+      "id": "w38",
+      "kind": "word",
+      "en": "family party",
+      "zh": "家庭聚会"
+    },
+    {
+      "id": "w39",
+      "kind": "word",
+      "en": "hardest",
+      "zh": "最难的"
+    },
+    {
+      "id": "w40",
+      "kind": "word",
+      "en": "supporter",
+      "forms": [
+        "supporters"
+      ],
+      "zh": "支持的人"
+    },
+    {
+      "id": "w41",
+      "kind": "word",
+      "en": "attention",
+      "zh": "注意力"
+    },
+    {
+      "id": "w42",
+      "kind": "word",
+      "en": "lift the phone",
+      "zh": "拿起电话"
+    },
+    {
+      "id": "w43",
+      "kind": "word",
+      "en": "overview of",
+      "zh": "……的大概"
+    },
+    {
+      "id": "w44",
+      "kind": "word",
+      "en": "take turns",
+      "forms": [
+        "takes turns"
+      ],
+      "zh": "轮流"
+    },
+    {
+      "id": "w45",
+      "kind": "word",
+      "en": "in both directions",
+      "zh": "两个方向"
+    },
+    {
+      "id": "w47",
+      "kind": "word",
+      "en": "raise the level",
+      "forms": [
+        "raises the level"
+      ],
+      "zh": "提高层次"
+    },
+    {
+      "id": "w48",
+      "kind": "word",
+      "en": "fill in",
+      "zh": "填好"
+    },
+    {
+      "id": "w51",
+      "kind": "word",
+      "en": "six",
+      "zh": "六"
+    },
+    {
+      "id": "w52",
+      "kind": "word",
+      "en": "three",
+      "zh": "三"
+    },
+    {
+      "id": "w53",
+      "kind": "word",
+      "en": "logout",
+      "zh": "登出"
+    },
+    {
+      "id": "w54",
+      "kind": "word",
+      "en": "automated",
+      "zh": "自动做的"
+    },
+    {
+      "id": "w55",
+      "kind": "word",
+      "en": "insulin",
+      "zh": "胰岛素"
+    },
+    {
+      "id": "w56",
+      "kind": "word",
+      "en": "optional",
+      "zh": "可做可不做的"
+    },
+    {
+      "id": "w57",
+      "kind": "word",
+      "en": "press",
+      "forms": [
+        "pressed",
+        "presses"
+      ],
+      "zh": "按"
+    },
+    {
+      "id": "w58",
+      "kind": "word",
+      "en": "reaction",
+      "forms": [
+        "reactions"
+      ],
+      "zh": "反应"
+    },
+    {
+      "id": "w59",
+      "kind": "word",
+      "en": "active",
+      "zh": "正在做事的；活跃的"
+    },
+    {
+      "id": "w60",
+      "kind": "word",
+      "en": "claim",
+      "forms": [
+        "claims"
+      ],
+      "zh": "声称、说"
+    },
+    {
+      "id": "w61",
+      "kind": "word",
+      "en": "contact",
+      "zh": "联系"
+    },
+    {
+      "id": "w62",
+      "kind": "word",
+      "en": "necessarily",
+      "zh": "必然地（not necessarily 是“不一定”）"
+    },
+    {
+      "id": "w63",
+      "kind": "word",
+      "en": "multiple",
+      "zh": "多个的"
+    },
+    {
+      "id": "w64",
+      "kind": "word",
+      "en": "unregister",
+      "zh": "注销"
+    },
+    {
+      "id": "w65",
+      "kind": "word",
+      "en": "timer",
+      "zh": "计时器"
+    },
+    {
+      "id": "w66",
+      "kind": "word",
+      "en": "save",
+      "forms": [
+        "saves",
+        "saved"
+      ],
+      "zh": "省下；存起来"
+    },
+    {
+      "id": "w67",
+      "kind": "word",
+      "en": "cooking",
+      "zh": "煮东西"
+    },
+    {
+      "id": "w68",
+      "kind": "word",
+      "en": "little",
+      "zh": "很少的；小的"
+    },
+    {
+      "id": "w69",
+      "kind": "word",
+      "en": "forgotten",
+      "zh": "忘记了的"
+    },
+    {
+      "id": "w70",
+      "kind": "word",
+      "en": "lowest",
+      "zh": "最下面的"
+    },
+    {
+      "id": "w71",
+      "kind": "word",
+      "en": "base",
+      "zh": "主要的；底层的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "note": "n01",
+      "stem": {
+        "en": "Wei models how the menu component and the payment component work together. What can Wei find out from this?",
+        "zh": "Wei 画菜单部件和付款部件怎么配合。能看出什么？"
+      },
+      "options": [
+        {
+          "en": "Whether the structure is fast and reliable enough",
+          "zh": "这个结构够不够快、够不够可靠",
+          "why": "对。**performance and dependability**。"
+        },
+        {
+          "en": "Which requirements the users have forgotten to mention",
+          "zh": "用户忘了说哪些需求",
+          "why": "那要画**用户**的交互。"
+        },
+        {
+          "en": "How much the client has paid for the project",
+          "zh": "客户付了多少钱",
+          "why": "和模型无关。"
+        },
+        {
+          "en": "Which developer should leave the team",
+          "zh": "哪个开发者该离开",
+          "why": "和模型无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**component** interaction → 性能和可信赖。",
+      "pages": "34",
+      "topic": "3 种交互",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why is it useful to model user interaction?",
+            "zh": "为什么要画用户的交互？"
+          },
+          "options": [
+            {
+              "en": "It helps to find user requirements",
+              "zh": "帮忙找出用户需求",
+              "why": "对。"
+            },
+            {
+              "en": "It shows problems between two systems",
+              "zh": "看出两个系统之间的问题",
+              "why": "那是 **system-to-system**。"
+            },
+            {
+              "en": "It makes the program run without users",
+              "zh": "让程序不用人也能跑",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "It replaces the class diagram completely",
+              "zh": "完全代替类图",
+              "why": "两种图看的角度不同。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**user** interaction → requirements。"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "note": "n02",
+      "stem": {
+        "en": "Which one is the best use case for a cinema system?",
+        "zh": "对电影院系统来说，哪一个最适合当用例？"
+      },
+      "options": [
+        {
+          "en": "Buy ticket",
+          "zh": "买票",
+          "why": "对。**一件单独的事**，动词开头。"
+        },
+        {
+          "en": "The cinema system",
+          "zh": "电影院系统",
+          "why": "它是整个系统，是方框的名字。"
+        },
+        {
+          "en": "Ticket",
+          "zh": "票",
+          "why": "它是一样东西，适合当**类**。"
+        },
+        {
+          "en": "Red button on the first page",
+          "zh": "第一页的红色按钮",
+          "why": "它是画面的细节，不是一件事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**discrete task** → 动词 + 名词。",
+      "pages": "35",
+      "topic": "用例建模",
+      "variants": [
+        {
+          "stem": {
+            "en": "The payment company's computer sends a message to the cinema system. What is the payment company's computer in a use case diagram?",
+            "zh": "付款公司的电脑会传信息给电影院系统。在用例图里，这台电脑是什么？"
+          },
+          "options": [
+            {
+              "en": "An actor",
+              "zh": "参与者",
+              "why": "对。**别的系统**也可以是参与者。"
+            },
+            {
+              "en": "A use case",
+              "zh": "用例",
+              "why": "它不是一件事。"
+            },
+            {
+              "en": "A subclass",
+              "zh": "子类",
+              "why": "那是类图的。"
+            },
+            {
+              "en": "Nothing, because it is not a person",
+              "zh": "什么都不是，因为不是人",
+              "why": "人和**系统**都可以。"
+            }
+          ],
+          "answer": 0,
+          "explain": "actors = **people or other systems**。"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "note": "n03",
+      "stem": {
+        "en": "Every time a guest books a room, the hotel system checks the calendar. How are the two use cases connected?",
+        "zh": "每次客人订房，酒店系统都会查日历。这两个用例怎么连？"
+      },
+      "options": [
+        {
+          "en": "Book room includes Check calendar",
+          "zh": "“订房”include“查日历”",
+          "why": "对。**每次都做**，箭头从主用例指出去。"
+        },
+        {
+          "en": "Check calendar includes Book room",
+          "zh": "“查日历”include“订房”",
+          "why": "方向反了：查日历不会顺便订房。"
+        },
+        {
+          "en": "Book room extends Check calendar",
+          "zh": "“订房”extend“查日历”",
+          "why": "extend 是**有时候**才做。"
+        },
+        {
+          "en": "Check calendar inherits from Book room",
+          "zh": "“查日历”继承“订房”",
+          "why": "继承是类图的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**every time** → include。读成一句话：订房**包含**查日历。",
+      "pages": "38",
+      "topic": "include 和 extend",
+      "variants": [
+        {
+          "stem": {
+            "en": "Some guests also order breakfast while they book a room. How is \"Order breakfast\" connected to \"Book room\"?",
+            "zh": "有些客人订房时，还会点早餐。“点早餐”和“订房”怎么连？"
+          },
+          "options": [
+            {
+              "en": "Order breakfast extends Book room",
+              "zh": "“点早餐”extend“订房”",
+              "why": "对。**有时候**才做，箭头指回主用例。"
+            },
+            {
+              "en": "Book room extends Order breakfast",
+              "zh": "“订房”extend“点早餐”",
+              "why": "方向反了。"
+            },
+            {
+              "en": "Book room includes Order breakfast",
+              "zh": "“订房”include“点早餐”",
+              "why": "那表示**每次**都点。"
+            },
+            {
+              "en": "Order breakfast is a class of Book room",
+              "zh": "“点早餐”是“订房”的类",
+              "why": "用例之间没有这种关系。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**some / optional** → extend。"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "note": "n04",
+      "stem": {
+        "en": "In the table for a use case, what does \"Stimulus\" describe?",
+        "zh": "用例的表格里，“Stimulus”写什么？"
+      },
+      "options": [
+        {
+          "en": "What starts the use case",
+          "zh": "什么让它开始",
+          "why": "对。例如按了一个按钮。"
+        },
+        {
+          "en": "What the system finally gives back",
+          "zh": "系统最后给什么",
+          "why": "那是 **Response**。"
+        },
+        {
+          "en": "Who takes part in the use case",
+          "zh": "谁参加",
+          "why": "那是 **Actors**。"
+        },
+        {
+          "en": "Which permissions are needed",
+          "zh": "要有什么权限",
+          "why": "那写在 **Comments**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "stimulus = 刺激、触发；response = 反应。",
+      "pages": "39–40",
+      "topic": "用例的表格"
+    },
+    {
+      "id": "q05",
+      "note": "n05",
+      "stem": {
+        "en": "What does a sequence diagram show?",
+        "zh": "时序图画的是什么？"
+      },
+      "options": [
+        {
+          "en": "The order of interactions in one use case",
+          "zh": "一个用例里，来往的先后",
+          "why": "对。**sequence of interactions**。"
+        },
+        {
+          "en": "The classes and their attributes in a system",
+          "zh": "系统里的类和属性",
+          "why": "那是**类图**。"
+        },
+        {
+          "en": "The states of an object and its transitions",
+          "zh": "一个对象的状态和转换",
+          "why": "那是**状态图**。看到 transition 要小心。"
+        },
+        {
+          "en": "The other systems in the environment",
+          "zh": "环境里的其他系统",
+          "why": "那是**上下文模型**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**interactions + order** → sequence。",
+      "pages": "41",
+      "topic": "时序图是什么",
+      "variants": [
+        {
+          "stem": {
+            "en": "Where are the actors and objects placed in a sequence diagram?",
+            "zh": "时序图里，参与者和对象放在哪？"
+          },
+          "options": [
+            {
+              "en": "Along the top of the diagram",
+              "zh": "图的最上面",
+              "why": "对。横着排一排。"
+            },
+            {
+              "en": "Inside the ellipses of the diagram",
+              "zh": "图的椭圆里",
+              "why": "椭圆是**用例图**的。"
+            },
+            {
+              "en": "On the arrows between two states",
+              "zh": "两个状态之间的箭头上",
+              "why": "那是**状态图**，写的是事件。"
+            },
+            {
+              "en": "In the lowest part of each class box",
+              "zh": "类的最下面一格",
+              "why": "那里写**操作**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "上面一排人和对象，下面拉**竖虚线**。"
+        },
+        {
+          "stem": {
+            "en": "In a sequence diagram, one arrow is drawn below another. What does this mean?",
+            "zh": "时序图里，一条箭头画在另一条下面。什么意思？"
+          },
+          "options": [
+            {
+              "en": "It happens later",
+              "zh": "它后来才发生",
+              "why": "对。**从上到下**是时间。"
+            },
+            {
+              "en": "It is less important",
+              "zh": "它比较不重要",
+              "why": "位置只表示先后。"
+            },
+            {
+              "en": "It is an optional step",
+              "zh": "它可做可不做",
+              "why": "那要用 alt 这类的框。"
+            },
+            {
+              "en": "It goes to a subclass",
+              "zh": "它去子类",
+              "why": "那是类图。"
+            }
+          ],
+          "answer": 0,
+          "explain": "越**下面**，越**晚**。"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "gap",
+      "note": "n05",
+      "stem": {
+        "en": "Complete the sentence: a ______ diagram shows the order of interactions between actors and objects.",
+        "zh": "填空：“时序”图画参与者和对象之间来往的先后。"
+      },
+      "answers": [
+        "sequence"
+      ],
+      "max": 1,
+      "explain": "**sequence** = 先后次序。",
+      "pages": "41",
+      "topic": "时序图是什么"
+    },
+    {
+      "id": "q07",
+      "note": "n06",
+      "stem": {
+        "en": "In a sequence diagram, the password can be right or wrong, and only one of two parts will happen. What is drawn around them?",
+        "zh": "时序图里，密码可能对、可能错，两段只会发生一段。外面画什么？"
+      },
+      "options": [
+        {
+          "en": "A box marked alt",
+          "zh": "写着 alt 的框",
+          "why": "对。**alternative** = 二选一。"
+        },
+        {
+          "en": "A solid black bar",
+          "zh": "粗黑条",
+          "why": "那是**活动图**，同时做。"
+        },
+        {
+          "en": "A filled diamond",
+          "zh": "实心菱形",
+          "why": "那是**类图**的组合。"
+        },
+        {
+          "en": "A big ellipse",
+          "zh": "大椭圆",
+          "why": "那是用例图。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**alt** 框 + [条件]，中间虚线隔开。",
+      "pages": "42",
+      "topic": "时序图怎么画",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a sequence diagram, what does a dashed arrow usually mean?",
+            "zh": "时序图里，虚线箭头通常是什么意思？"
+          },
+          "options": [
+            {
+              "en": "A return",
+              "zh": "回答",
+              "why": "对。做完了，**传回来**。"
+            },
+            {
+              "en": "An error",
+              "zh": "出错",
+              "why": "出错也是一种回答，但虚线不是专指出错。"
+            },
+            {
+              "en": "An inheritance",
+              "zh": "继承",
+              "why": "那是类图，用三角。"
+            },
+            {
+              "en": "A new actor",
+              "zh": "新的参与者",
+              "why": "参与者画在最上面。"
+            }
+          ],
+          "answer": 0,
+          "explain": "实线 = 叫别人做；**虚线 = 回答**。"
+        },
+        {
+          "stem": {
+            "en": "At the top of a sequence diagram you read \"D: Database\". What does this mean?",
+            "zh": "时序图最上面写着“D: Database”。什么意思？"
+          },
+          "options": [
+            {
+              "en": "An object D of the class Database",
+              "zh": "Database 类的一个对象 D",
+              "why": "对。**名字: 类名**。"
+            },
+            {
+              "en": "A message D that is sent to a database",
+              "zh": "送给数据库的信息 D",
+              "why": "信息写在**箭头**上。"
+            },
+            {
+              "en": "A state D that the database can reach",
+              "zh": "数据库能到的状态 D",
+              "why": "状态在状态图里。"
+            },
+            {
+              "en": "A page D of the database manual",
+              "zh": "数据库手册的 D 页",
+              "why": "和页码无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "冒号前面是**名字**，后面是**类**。"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "note": "n08",
+      "stem": {
+        "en": "What do behavioral models show?",
+        "zh": "行为模型画的是什么？"
+      },
+      "options": [
+        {
+          "en": "What happens when a running system reacts",
+          "zh": "跑着的系统，反应时会发生什么",
+          "why": "对。**dynamic behavior**。"
+        },
+        {
+          "en": "Which parts the design of the system consists of",
+          "zh": "系统的设计由哪些部分组成",
+          "why": "那是**结构**模型。"
+        },
+        {
+          "en": "Which other systems lie outside the boundary",
+          "zh": "边界外面有哪些系统",
+          "why": "那是**上下文**模型。"
+        },
+        {
+          "en": "How much the development will cost next year",
+          "zh": "明年开发要花多少",
+          "why": "和模型无关。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**executing + responds to a stimulus** → behavioral。",
+      "pages": "47",
+      "topic": "行为模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which two types of stimuli can a system respond to?",
+            "zh": "系统会回应哪两种刺激？"
+          },
+          "options": [
+            {
+              "en": "Data and events",
+              "zh": "数据和事件",
+              "why": "对。"
+            },
+            {
+              "en": "Classes and objects",
+              "zh": "类和对象",
+              "why": "那是类图的。"
+            },
+            {
+              "en": "Nodes and arcs",
+              "zh": "节点和弧",
+              "why": "那是状态图的画法。"
+            },
+            {
+              "en": "Inputs and salaries",
+              "zh": "输入和工资",
+              "why": "工资和它无关。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**data** 来了要处理；**event** 发生了要反应。"
+        },
+        {
+          "stem": {
+            "en": "Which statement about events is correct?",
+            "zh": "关于事件，哪一句对？"
+          },
+          "options": [
+            {
+              "en": "An event may come without any data",
+              "zh": "事件可以不带数据",
+              "why": "对。**not always** 有数据。"
+            },
+            {
+              "en": "An event must always contain some data",
+              "zh": "事件一定带数据",
+              "why": "always 太满。"
+            },
+            {
+              "en": "An event is the same as an activity diagram",
+              "zh": "事件就是活动图",
+              "why": "一个是发生的事，一个是图。"
+            },
+            {
+              "en": "An event can only come from inside the system",
+              "zh": "事件只会来自系统里面",
+              "why": "only 太满，外面也会来。"
+            }
+          ],
+          "answer": 0,
+          "explain": "例如“门开了”：没有数据，也是事件。"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "note": "n09",
+      "stem": {
+        "en": "A payroll system reads working hours, calculates the pay and prints a list. Which kind of modeling fits it best?",
+        "zh": "工资系统读工时、算工资、印清单。哪种建模最合适？"
+      },
+      "options": [
+        {
+          "en": "Data-driven modeling",
+          "zh": "数据驱动的建模",
+          "why": "对。**输入 → 处理 → 输出**。"
+        },
+        {
+          "en": "Event-driven modeling",
+          "zh": "事件驱动的建模",
+          "why": "它适合**实时系统**，事件多、数据少。"
+        },
+        {
+          "en": "Context modeling",
+          "zh": "上下文建模",
+          "why": "它只画外面有谁。"
+        },
+        {
+          "en": "Aggregation modeling",
+          "zh": "聚合建模",
+          "why": "它画整体和部分。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**input → actions → output** → data-driven。",
+      "pages": "48",
+      "topic": "数据驱动",
+      "variants": [
+        {
+          "stem": {
+            "en": "Why are data-driven models useful when requirements are analysed?",
+            "zh": "分析需求时，数据驱动的模型为什么好用？"
+          },
+          "options": [
+            {
+              "en": "They show the processing from start to end",
+              "zh": "看得到从头到尾的处理",
+              "why": "对。**end-to-end**。"
+            },
+            {
+              "en": "They remove the need to talk with any users",
+              "zh": "不用再和用户谈",
+              "why": "any 太满，还是要谈。"
+            },
+            {
+              "en": "They show the salary of every single user",
+              "zh": "写出每个用户的工资",
+              "why": "和它无关。"
+            },
+            {
+              "en": "They can only be understood by the programmers",
+              "zh": "只有程序员看得懂",
+              "why": "only 太满。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**end-to-end processing**。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "note": "n10",
+      "stem": {
+        "en": "In the activity model of the insulin pump, what takes turns with the activities?",
+        "zh": "胰岛素泵的活动模型里，和动作一个隔一个的是什么？"
+      },
+      "options": [
+        {
+          "en": "The data",
+          "zh": "数据",
+          "why": "对。动作、数据、动作、数据……"
+        },
+        {
+          "en": "The actors",
+          "zh": "参与者",
+          "why": "那是用例图、时序图的。"
+        },
+        {
+          "en": "The classes",
+          "zh": "类",
+          "why": "那是类图的。"
+        },
+        {
+          "en": "The doctors",
+          "zh": "医生",
+          "why": "图里没有医生。"
+        }
+      ],
+      "answer": 0,
+      "explain": "圆角框 = 动作；方框 = **数据**。",
+      "pages": "49",
+      "topic": "两个例子"
+    },
+    {
+      "id": "q11",
+      "note": "n11",
+      "stem": {
+        "en": "Which system is a typical event-driven system?",
+        "zh": "哪一个是典型的事件驱动系统？"
+      },
+      "options": [
+        {
+          "en": "A door that opens when a sensor is touched",
+          "zh": "感应到就打开的门",
+          "why": "对。**实时**反应，数据很少。"
+        },
+        {
+          "en": "A program that prints yearly tax reports",
+          "zh": "印年度税务报告的程序",
+          "why": "它处理**数据**，是 data-driven。"
+        },
+        {
+          "en": "A list of the names of all the students",
+          "zh": "学生名单",
+          "why": "它只是一份资料。"
+        },
+        {
+          "en": "A text that explains the rules of a game",
+          "zh": "说明游戏规则的文字",
+          "why": "它不是系统。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**minimal data processing** + 马上反应 → event-driven。",
+      "pages": "51",
+      "topic": "事件驱动",
+      "variants": [
+        {
+          "stem": {
+            "en": "Event-driven modeling assumes a finite number of states. What does \"finite\" mean?",
+            "zh": "事件驱动的建模，假设状态的数量是 finite。什么意思？"
+          },
+          "options": [
+            {
+              "en": "The number has a limit",
+              "zh": "数量有限",
+              "why": "对。**数得完**。"
+            },
+            {
+              "en": "The number grows for ever",
+              "zh": "数量一直增加",
+              "why": "那是 **infinite**，无限。"
+            },
+            {
+              "en": "The states are very good",
+              "zh": "状态很好",
+              "why": "看成 fine 了。"
+            },
+            {
+              "en": "The states are finished",
+              "zh": "状态做完了",
+              "why": "看成 finish 了。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**in-** 是“不”：infinite = 无限。"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "note": "n12",
+      "stem": {
+        "en": "A lift can be stopped, moving up or moving down. In its state machine model, how are these three drawn?",
+        "zh": "电梯可以是停着、往上、往下。在它的状态机模型里，这三个怎么画？"
+      },
+      "options": [
+        {
+          "en": "As nodes",
+          "zh": "画成节点",
+          "why": "对。它们是**状态**。"
+        },
+        {
+          "en": "As arcs",
+          "zh": "画成弧",
+          "why": "弧是**事件**，例如“按了 5 楼”。"
+        },
+        {
+          "en": "As actors",
+          "zh": "画成参与者",
+          "why": "那是用例图的。"
+        },
+        {
+          "en": "As classes",
+          "zh": "画成类",
+          "why": "那是类图的。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**states = nodes**，**events = arcs**。",
+      "trap": "nodes 和 arcs 是一对：点和连着点的线。",
+      "pages": "52",
+      "topic": "状态机模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "In a state diagram, what makes the system move from one state to another?",
+            "zh": "状态图里，是什么让系统从一个状态变成另一个？"
+          },
+          "options": [
+            {
+              "en": "An event",
+              "zh": "事件",
+              "why": "对。写在**箭头**上。"
+            },
+            {
+              "en": "An actor",
+              "zh": "参与者",
+              "why": "人可能引起事件，但图上写的是**事件**。"
+            },
+            {
+              "en": "An attribute",
+              "zh": "属性",
+              "why": "那是类里的资料。"
+            },
+            {
+              "en": "A subclass",
+              "zh": "子类",
+              "why": "那是类图的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**event occurs → moves to another state**。"
+        },
+        {
+          "stem": {
+            "en": "Which text belongs INSIDE a box of a state diagram?",
+            "zh": "哪一个该写在状态图的框里面？"
+          },
+          "options": [
+            {
+              "en": "Locked",
+              "zh": "锁着",
+              "why": "对。它是**状态**。"
+            },
+            {
+              "en": "Turn the key",
+              "zh": "转钥匙",
+              "why": "它是动作、事件，写在**箭头**上。"
+            },
+            {
+              "en": "Press the button",
+              "zh": "按按钮",
+              "why": "它是事件，写在箭头上。"
+            },
+            {
+              "en": "Enter the code",
+              "zh": "输入密码",
+              "why": "它是事件，写在箭头上。"
+            }
+          ],
+          "answer": 0,
+          "explain": "框里：**是什么样子**；箭头：**发生了什么**。"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "gap",
+      "note": "n12",
+      "stem": {
+        "en": "Complete the sentence: in a state machine model, states are shown as nodes and events as ______.",
+        "zh": "填空：状态机模型里，状态画成节点，事件画成“弧”。"
+      },
+      "answers": [
+        "arcs"
+      ],
+      "max": 1,
+      "explain": "**arc** = 弧，连着两个节点的线。",
+      "pages": "52",
+      "topic": "状态机模型"
+    },
+    {
+      "id": "q14",
+      "note": "n13",
+      "stem": {
+        "en": "In the microwave oven model, why does the oven go to the state Disabled?",
+        "zh": "微波炉的模型里，为什么会到 Disabled 这个状态？"
+      },
+      "options": [
+        {
+          "en": "The door is open",
+          "zh": "门开着",
+          "why": "对。为了**安全**，不能煮。"
+        },
+        {
+          "en": "The power is set to half",
+          "zh": "火力设成半火",
+          "why": "那是 **Half power**。"
+        },
+        {
+          "en": "The food is ready to eat",
+          "zh": "食物好了",
+          "why": "那时会响，然后回到 Waiting。"
+        },
+        {
+          "en": "The user has pressed Start",
+          "zh": "用户按了开始",
+          "why": "那是去 **Operation**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "门开 → **Disabled**；门关 → **Enabled**。",
+      "pages": "53, 55",
+      "topic": "微波炉的状态图",
+      "variants": [
+        {
+          "stem": {
+            "en": "The oven is in the state Enabled. Which event leads to the state Operation?",
+            "zh": "微波炉在 Enabled 状态。哪个事件让它到 Operation？"
+          },
+          "options": [
+            {
+              "en": "Start",
+              "zh": "开始",
+              "why": "对。"
+            },
+            {
+              "en": "Door open",
+              "zh": "门开",
+              "why": "它会让它变成 **Disabled**。"
+            },
+            {
+              "en": "Timer",
+              "zh": "计时",
+              "why": "它是设时间那一步的。"
+            },
+            {
+              "en": "Cancel",
+              "zh": "取消",
+              "why": "它从 Operation 回到 Waiting。"
+            }
+          ],
+          "answer": 0,
+          "explain": "Enabled → **Start** → Operation。"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "note": "n14",
+      "stem": {
+        "en": "Why is the state Operation of the microwave oven drawn again with smaller states inside?",
+        "zh": "微波炉的 Operation 状态，为什么又画一张，里面有更小的状态？"
+      },
+      "options": [
+        {
+          "en": "It is complex and needs more detail",
+          "zh": "它比较复杂，要画细一点",
+          "why": "对。**放大**来看。"
+        },
+        {
+          "en": "The first drawing of it was wrong",
+          "zh": "第一张图画错了",
+          "why": "没有错，只是没写细。"
+        },
+        {
+          "en": "It belongs to another machine",
+          "zh": "它属于另一台机器",
+          "why": "还是同一台。"
+        },
+        {
+          "en": "It has no events of its own",
+          "zh": "它没有自己的事件",
+          "why": "有，比如 Timeout、Cancel。"
+        }
+      ],
+      "answer": 0,
+      "explain": "大状态里面，可以再有**小状态**。",
+      "pages": "54",
+      "topic": "Operation 里面"
+    },
+    {
+      "id": "q16",
+      "note": "n15",
+      "stem": {
+        "en": "A student writes \"Open the gate\" inside a box of a state diagram. What is wrong?",
+        "zh": "有人在状态图的框里写“Open the gate（把门打开）”。错在哪？"
+      },
+      "options": [
+        {
+          "en": "A box must name a state, not an action",
+          "zh": "框里要写状态，不是动作",
+          "why": "对。应该写 Open 或 Closed。"
+        },
+        {
+          "en": "A box must always contain a number",
+          "zh": "框里一定要有数字",
+          "why": "always 太满，没有这个规定。"
+        },
+        {
+          "en": "A box must be connected to an actor",
+          "zh": "框要连着参与者",
+          "why": "那是用例图。"
+        },
+        {
+          "en": "A box must have three separate parts",
+          "zh": "框要有三格",
+          "why": "那是**类图**。"
+        }
+      ],
+      "answer": 0,
+      "explain": "动作开头是动词 → **活动图**；样子 → **状态图**。",
+      "pages": "57",
+      "topic": "画状态图"
+    },
+    {
+      "id": "q17",
+      "note": "n16",
+      "stem": {
+        "en": "What are the main outputs of model-driven engineering?",
+        "zh": "模型驱动工程，主要做出来的是什么？"
+      },
+      "options": [
+        {
+          "en": "Models",
+          "zh": "模型",
+          "why": "对。**principal outputs**。"
+        },
+        {
+          "en": "Programs",
+          "zh": "程序",
+          "why": "程序是从模型**生成**的，不是主要成果。"
+        },
+        {
+          "en": "Contracts",
+          "zh": "合同",
+          "why": "和它无关。"
+        },
+        {
+          "en": "User stories",
+          "zh": "用户故事",
+          "why": "那是敏捷的写法。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**models rather than programs**。",
+      "pages": "60",
+      "topic": "模型驱动工程",
+      "variants": [
+        {
+          "stem": {
+            "en": "Where do the programs come from in model-driven engineering?",
+            "zh": "在模型驱动工程里，程序从哪来？"
+          },
+          "options": [
+            {
+              "en": "They are generated from the models",
+              "zh": "从模型生成",
+              "why": "对。**自动**。"
+            },
+            {
+              "en": "They are bought from another company",
+              "zh": "向别的公司买",
+              "why": "那是买现成的。"
+            },
+            {
+              "en": "They are written by the customers at home",
+              "zh": "客户在家写",
+              "why": "没有这回事。"
+            },
+            {
+              "en": "They are copied from the legacy system",
+              "zh": "从旧系统抄来",
+              "why": "没有这么说。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**generated automatically**。"
+        },
+        {
+          "stem": {
+            "en": "What do supporters of model-driven engineering say about engineers?",
+            "zh": "支持模型驱动工程的人，怎么说工程师？"
+          },
+          "options": [
+            {
+              "en": "They can ignore platform details",
+              "zh": "可以不管平台的细节",
+              "why": "对。**抽象层次更高**。"
+            },
+            {
+              "en": "They must learn more programming languages",
+              "zh": "要学更多编程语言",
+              "why": "反了。"
+            },
+            {
+              "en": "They will not need any requirements",
+              "zh": "不需要任何需求",
+              "why": "any 太满，还是要需求。"
+            },
+            {
+              "en": "They should write the code by hand",
+              "zh": "应该手写代码",
+              "why": "反了，代码是生成的。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**raises the level of abstraction**。"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "gap",
+      "note": "n16",
+      "stem": {
+        "en": "Complete the sentence: in model-driven engineering, programs are ______ automatically from models.",
+        "zh": "填空：在模型驱动工程里，程序是从模型自动“生成”的。"
+      },
+      "answers": [
+        "generated"
+      ],
+      "max": 1,
+      "explain": "**generate** → generated。",
+      "pages": "60",
+      "topic": "模型驱动工程"
+    },
+    {
+      "id": "q19",
+      "note": "n17",
+      "stem": {
+        "en": "A company saves RM 20,000 with generated code but pays RM 50,000 for a new translator. Which disadvantage does this show?",
+        "zh": "一家公司用生成的代码省了两万，可是做新的翻译器花了五万。这是哪个坏处？"
+      },
+      "options": [
+        {
+          "en": "The savings are outweighed by the costs",
+          "zh": "省下的，抵不过花掉的",
+          "why": "对。**outweighed by**。"
+        },
+        {
+          "en": "The models are too easy to understand",
+          "zh": "模型太好懂",
+          "why": "那不是坏处，也不是这里说的。"
+        },
+        {
+          "en": "The abstraction level is always too low",
+          "zh": "抽象层次总是太低",
+          "why": "反了，它的层次**高**。"
+        },
+        {
+          "en": "The code cannot run on any platform",
+          "zh": "代码在哪个平台都跑不了",
+          "why": "没有这么说。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**translators for new platforms** 很贵。",
+      "pages": "61",
+      "topic": "好处和坏处",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which one is an advantage of model-driven engineering?",
+            "zh": "哪一个是模型驱动工程的好处？"
+          },
+          "options": [
+            {
+              "en": "Moving to a new platform is cheaper",
+              "zh": "换新平台比较便宜",
+              "why": "对。代码**重新生成**就好。"
+            },
+            {
+              "en": "Translators for new platforms cost nothing",
+              "zh": "做翻译器不用钱",
+              "why": "反了，很花钱。"
+            },
+            {
+              "en": "Every model is right for the implementation",
+              "zh": "每个模型都适合实现",
+              "why": "every 太满，课件说**不一定**。"
+            },
+            {
+              "en": "Its effect on software practice is certain",
+              "zh": "它对业界的影响很确定",
+              "why": "课件说还**不清楚**。"
+            }
+          ],
+          "answer": 0,
+          "explain": "Pros：抽象层次高、**换平台便宜**。"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "note": "n18",
+      "stem": {
+        "en": "What is the relationship between MDA and MDE?",
+        "zh": "MDA 和 MDE 是什么关系？"
+      },
+      "options": [
+        {
+          "en": "MDA came first and led to MDE",
+          "zh": "先有 MDA，后来有 MDE",
+          "why": "对。**precursor** = 前身。"
+        },
+        {
+          "en": "MDE came first and led to MDA",
+          "zh": "先有 MDE，后来有 MDA",
+          "why": "反了。"
+        },
+        {
+          "en": "They are two UML diagram types",
+          "zh": "它们是两种 UML 图",
+          "why": "都不是图的名字。"
+        },
+        {
+          "en": "They are two programming languages",
+          "zh": "它们是两种编程语言",
+          "why": "不是语言。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**MDA → MDE**。A 是 architecture，E 是 engineering。",
+      "pages": "62",
+      "topic": "模型驱动架构"
+    },
+    {
+      "id": "q21",
+      "note": "n19",
+      "stem": {
+        "en": "A UML model shows the structure of a ticket system and its reactions to events. It does not mention Java or Android. Which model is it?",
+        "zh": "一个 UML 模型画了票务系统的结构和对事件的反应，没提 Java 或 Android。它是哪种模型？"
+      },
+      "options": [
+        {
+          "en": "PIM",
+          "zh": "PIM",
+          "why": "对。有系统，**没提平台**。"
+        },
+        {
+          "en": "PSM",
+          "zh": "PSM",
+          "why": "PSM 会写明平台。"
+        },
+        {
+          "en": "CIM",
+          "zh": "CIM",
+          "why": "CIM 只讲**行业的概念**，不画系统怎么反应。"
+        },
+        {
+          "en": "GUI",
+          "zh": "GUI",
+          "why": "它是图形界面，不是 MDA 的模型。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**P**latform **I**ndependent：和平台无关。",
+      "pages": "63",
+      "topic": "MDA 的 3 种模型",
+      "variants": [
+        {
+          "stem": {
+            "en": "Which model is sometimes called a domain model?",
+            "zh": "哪种模型，有时叫领域模型？"
+          },
+          "options": [
+            {
+              "en": "CIM",
+              "zh": "CIM",
+              "why": "对。**重要的领域概念**。"
+            },
+            {
+              "en": "PIM",
+              "zh": "PIM",
+              "why": "它画系统怎么运作。"
+            },
+            {
+              "en": "PSM",
+              "zh": "PSM",
+              "why": "它写某个平台。"
+            },
+            {
+              "en": "UML",
+              "zh": "UML",
+              "why": "它是画图的语言，不是其中一种模型。"
+            }
+          ],
+          "answer": 0,
+          "explain": "**C**IM = **domain** model。"
+        },
+        {
+          "stem": {
+            "en": "A system will run on three platforms. How many PSMs are normally needed?",
+            "zh": "一个系统要在三个平台上跑。一般要几个 PSM？"
+          },
+          "options": [
+            {
+              "en": "Three",
+              "zh": "三个",
+              "why": "对。**每个平台一份**。"
+            },
+            {
+              "en": "One",
+              "zh": "一个",
+              "why": "一个的是 **PIM**。"
+            },
+            {
+              "en": "None",
+              "zh": "不用",
+              "why": "要有 PSM 才生成得了代码。"
+            },
+            {
+              "en": "Six",
+              "zh": "六个",
+              "why": "没有这样算。"
+            }
+          ],
+          "answer": 0,
+          "explain": "PIM **1** 个 → PSM **每个平台一个**。"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "gap",
+      "note": "n19",
+      "stem": {
+        "en": "Complete the sentence: a model that describes the system without any platform is a platform ______ model.",
+        "zh": "填空：不提任何平台的系统模型，叫平台“无关”模型。"
+      },
+      "answers": [
+        "independent"
+      ],
+      "max": 1,
+      "explain": "**in-** + dependent = 不依赖。",
+      "pages": "63",
+      "topic": "MDA 的 3 种模型"
+    },
+    {
+      "id": "q23",
+      "note": "n20",
+      "stem": {
+        "en": "What is the correct order in the MDA transformations?",
+        "zh": "MDA 转换，正确的顺序是？"
+      },
+      "options": [
+        {
+          "en": "CIM, PIM, PSM, executable code",
+          "zh": "CIM、PIM、PSM、代码",
+          "why": "对。越往后越**具体**。"
+        },
+        {
+          "en": "PIM, CIM, PSM, executable code",
+          "zh": "PIM、CIM、PSM、代码",
+          "why": "先有**行业概念**，才有系统。"
+        },
+        {
+          "en": "CIM, PSM, PIM, executable code",
+          "zh": "CIM、PSM、PIM、代码",
+          "why": "先不提平台，再加平台。"
+        },
+        {
+          "en": "PSM, PIM, CIM, executable code",
+          "zh": "PSM、PIM、CIM、代码",
+          "why": "全反了。"
+        }
+      ],
+      "answer": 0,
+      "explain": "行业 → 系统 → 平台 → 代码。",
+      "pages": "64",
+      "topic": "MDA 转换的图",
+      "variants": [
+        {
+          "stem": {
+            "en": "In the figure of MDA transformations, where is a person needed?",
+            "zh": "MDA 转换的图里，哪里需要人？"
+          },
+          "options": [
+            {
+              "en": "At the first translator",
+              "zh": "第一个翻译器",
+              "why": "对。从行业概念到系统，要人帮忙。"
+            },
+            {
+              "en": "At the third translator",
+              "zh": "第三个翻译器",
+              "why": "它看的是**语言**的模式。"
+            },
+            {
+              "en": "After the code has run",
+              "zh": "代码跑完以后",
+              "why": "图里没有。"
+            },
+            {
+              "en": "At none of the translators",
+              "zh": "哪个都不用",
+              "why": "第一个旁边画了人。"
+            }
+          ],
+          "answer": 0,
+          "explain": "CIM →（**人** + 领域指引）→ PIM。"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "note": "n21",
+      "stem": {
+        "en": "One PIM is translated for J2EE and for .NET. What do the two results share?",
+        "zh": "一个 PIM 翻译给 J2EE，也翻译给 .NET。两个结果有什么一样的？"
+      },
+      "options": [
+        {
+          "en": "They come from the same system model",
+          "zh": "都来自同一个系统模型",
+          "why": "对。**PIM 只有一个**。"
+        },
+        {
+          "en": "They use the same programming language",
+          "zh": "用同一种编程语言",
+          "why": "一个是 Java，一个是 C#。"
+        },
+        {
+          "en": "They use the same code generator",
+          "zh": "用同一个代码生成器",
+          "why": "各有各的。"
+        },
+        {
+          "en": "They run on the same platform",
+          "zh": "在同一个平台上跑",
+          "why": "平台不同。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**分叉**在 PIM 后面。",
+      "pages": "65",
+      "topic": "几个 PSM"
+    },
+    {
+      "id": "q25",
+      "note": "n22",
+      "stem": {
+        "en": "When could MDA be used in an agile process without separate coding?",
+        "zh": "什么时候，MDA 可以用在敏捷里，不用另外写代码？"
+      },
+      "options": [
+        {
+          "en": "If all transformations were automatic",
+          "zh": "转换全自动的话",
+          "why": "对。只是**原则上**。"
+        },
+        {
+          "en": "If the team wrote longer documents first",
+          "zh": "团队先写更长的文档的话",
+          "why": "那就不敏捷了。"
+        },
+        {
+          "en": "If the customer did not need any changes",
+          "zh": "客户什么都不改的话",
+          "why": "any 太满，也不是条件。"
+        },
+        {
+          "en": "If every developer worked at night",
+          "zh": "开发者都晚上做的话",
+          "why": "没有这回事。"
+        }
+      ],
+      "answer": 0,
+      "explain": "**completely automated** → no separate coding。",
+      "pages": "66",
+      "topic": "敏捷和 MDA"
+    },
+    {
+      "id": "q26",
+      "note": "n23",
+      "stem": {
+        "en": "Why have few companies adopted MDA?",
+        "zh": "为什么用 MDA 的公司不多？"
+      },
+      "options": [
+        {
+          "en": "Few suitable tools are available",
+          "zh": "合适的工具不多",
+          "why": "对。**limited tool availability**。"
+        },
+        {
+          "en": "UML models are forbidden in most countries",
+          "zh": "多数国家禁用 UML",
+          "why": "没有这回事。"
+        },
+        {
+          "en": "It can only be used for very small systems",
+          "zh": "只能用在很小的系统",
+          "why": "反了，**又大又用很久**的才划算。"
+        },
+        {
+          "en": "Writing code is the hardest part of every large system",
+          "zh": "写代码是大系统最难的部分",
+          "why": "课件说写代码**不是**主要问题。"
+        }
+      ],
+      "answer": 0,
+      "explain": "工具少、抽象不合适、省得少、敏捷流行。",
+      "pages": "67–69",
+      "topic": "MDA 为什么没流行",
+      "variants": [
+        {
+          "stem": {
+            "en": "For which system could the use of MDA be worth the cost?",
+            "zh": "用 MDA，哪种系统才划算？"
+          },
+          "options": [
+            {
+              "en": "A large system that is used for thirty years",
+              "zh": "用三十年的大系统",
+              "why": "对。**large, long-lifetime**。"
+            },
+            {
+              "en": "A small app that is used for one weekend",
+              "zh": "只用一个周末的小程序",
+              "why": "花的比省的多。"
+            },
+            {
+              "en": "A web page that shows the opening hours",
+              "zh": "写营业时间的网页",
+              "why": "太小了。"
+            },
+            {
+              "en": "A spreadsheet for a family party",
+              "zh": "家庭聚会的表格",
+              "why": "不用。"
+            }
+          ],
+          "answer": 0,
+          "explain": "换很多次平台，才省得回来。"
+        }
+      ]
+    }
+  ]
+}

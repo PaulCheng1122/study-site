@@ -969,7 +969,6 @@
       "id": "t33",
       "en": "insulin pump",
       "forms": [
-        "insulin",
         "pump"
       ],
       "zh": "胰岛素泵"
@@ -1104,7 +1103,7 @@
     {
       "id": "t54",
       "en": "generator",
-      "zh": "发电机"
+      "zh": "发电机；生成器"
     },
     {
       "id": "t55",

@@ -197,6 +197,14 @@
           "scenes": true
         },
         {
+          "id": "ch05-2",
+          "label": "第 5 章 ②",
+          "en": "Interaction, Behavioral Models and Model-Driven Engineering",
+          "zh": "用例、时序图、状态图、数据和事件驱动、模型驱动、CIM / PIM / PSM",
+          "source": "Lecture 5，第 33–71 页",
+          "scenes": true
+        },
+        {
           "id": "ch07-1",
           "label": "第 7 章 ①",
           "en": "Object-Oriented Design Using the UML",
