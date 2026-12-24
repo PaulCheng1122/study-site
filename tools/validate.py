@@ -294,14 +294,14 @@ def check_chapter(cid, ch):
     return len(notes), len(vocab), len(questions), longest, check_points(where, notes, questions)
 
 
-def check_scenes():
-    """会动的图是 js 写的，交给 node 查。没装 node 就跳过。"""
+def check_js(name, script):
+    """会动的图是 js 写的，大题的对照要用网页上同一段程序，都交给 node 查。没装 node 就跳过。"""
     if not shutil.which("node"):
-        print("没装 node，会动的图没查")
+        print(f"没装 node，{name}没查")
         return
-    run = subprocess.run(["node", str(ROOT.parent / "tools" / "check_scenes.mjs")], capture_output=True, text=True)
+    run = subprocess.run(["node", str(ROOT.parent / "tools" / script)], capture_output=True, text=True)
     if run.returncode:
-        err("会动的图", "检查脚本自己出错了：" + run.stderr.strip()[-600:])
+        err(name, "检查脚本自己出错了：" + run.stderr.strip()[-600:])
     for line in run.stdout.splitlines():
         kind, _, msg = line.partition("  ")
         if kind == "错误":
@@ -352,7 +352,8 @@ def main():
                 warn(c["id"], f"{total} 张卡里有 {points['must']} 张必会，超过三分之一。必会太多等于没挑")
         if len(longest) >= 8 and sum(longest) / len(longest) > 0.4:
             warn(c["id"], f"{len(longest)} 道题里有 {sum(longest)} 道的正确答案是最长的选项（超过四成）。没把握的人会挑最长的，别让这招管用")
-    check_scenes()
+    check_js("会动的图", "check_scenes.mjs")
+    check_js("大题", "check_essays.mjs")
     lack = missing_audio()
     if lack:
         warn("录音", f"还有 {len(lack)} 段英文没录音，会用机器声顶上（比如 {lack[0]['id']}）。怎么录见 CLAUDE.md 的“录音”一节")

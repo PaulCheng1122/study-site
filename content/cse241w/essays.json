@@ -1,0 +1,461 @@
+{
+ "essays": [
+  {
+   "id": "e01",
+   "title": "诊所的预约系统：3 种维护",
+   "ch": "ch09-2",
+   "note": "n10",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A clinic has used the same booking system for five years. Explain THREE types of maintenance it may need. Give one example for each. (6 marks)",
+    "zh": "一家诊所用同一个预约系统已经五年了。解释它可能需要的 3 种维护，每种举一个例子。（6 分）"
+   },
+   "how": "先问 3 个问题：是不是有东西**坏了**？外面的**环境**变了吗？用户想要**新的**吗？每个问题就是一种维护。",
+   "points": [
+    {
+     "term": "Fault repairs",
+     "name": "修错",
+     "en": "**Fault repairs** fix bugs and vulnerabilities. For example, a booking is saved with the wrong date.",
+     "zh": "修 bug 和漏洞。比如预约存成了错的日期。",
+     "keys": [
+      "fault repair",
+      "fix* bug",
+      "fix* the bug",
+      "bug",
+      "vulnerabilit*"
+     ]
+    },
+    {
+     "term": "Environmental adaptation",
+     "name": "适应环境",
+     "en": "**Environmental adaptation** makes the software work with new hardware or a new operating system. For example, the clinic buys new tablets.",
+     "zh": "让软件能在新硬件、新操作系统上用。比如诊所换了新平板。",
+     "keys": [
+      "environmental adaptation",
+      "adapt*",
+      "new hardware",
+      "operating system"
+     ]
+    },
+    {
+     "term": "Functionality addition and modification",
+     "name": "加功能、改功能",
+     "en": "**Functionality addition and modification** changes the system to meet new requirements. For example, patients want to pay online.",
+     "zh": "改系统，满足新需求。比如病人想在网上付款。",
+     "keys": [
+      "functionality addition",
+      "functionality modification",
+      "new requirement",
+      "new feature",
+      "new function*"
+     ]
+    }
+   ],
+   "trap": "“换了新系统以后打不开”，起因是**环境变了**，算 environmental adaptation，不算 fault repair。",
+   "pages": "42",
+   "topic": "3 种维护"
+  },
+  {
+   "id": "e02",
+   "title": "健身房 App：敏捷规划的 2 个阶段",
+   "ch": "ch11-1",
+   "note": "n08",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "A team is building a gym app with an agile method. Explain the TWO stages of planning in this project. For each stage, say how far ahead the team looks and what it decides. (4 marks)",
+    "zh": "一个团队用敏捷方法做健身房 App。解释这个项目里规划的 2 个阶段。每个阶段写出：往前看多远、决定什么。（4 分）"
+   },
+   "how": "一个阶段看得**远**，看几个月；另一个看得**近**，只看几周。每个阶段写两件事：看多远，决定什么。",
+   "points": [
+    {
+     "term": "Release planning",
+     "name": "发布规划",
+     "en": "**Release planning** looks several months ahead. The team decides which features will be in the next release.",
+     "zh": "往前看几个月，决定下一次发布有哪些功能。",
+     "keys": [
+      "release planning",
+      "several months",
+      "months",
+      "plan* the release"
+     ]
+    },
+    {
+     "term": "Iteration planning",
+     "name": "迭代规划",
+     "en": "**Iteration planning** has a shorter view. The team only plans the next increment, which is about 2–4 weeks of work.",
+     "zh": "看得比较近，只计划下一个增量，大约 2–4 周的工作。",
+     "keys": [
+      "iteration planning",
+      "next increment",
+      "2-4 weeks",
+      "weeks",
+      "plan* the iteration"
+     ]
+    }
+   ],
+   "trap": "看时间就分得出：**months** 是 release planning，**weeks** 是 iteration planning。",
+   "pages": "11",
+   "topic": "敏捷分两步规划"
+  },
+  {
+   "id": "e03",
+   "title": "公交追踪系统：3 种用户测试",
+   "ch": "ch08-2",
+   "note": "n17",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A company has almost finished a bus tracking system for a city. Real users will now join the testing. Explain THREE types of user testing it can use, and what the users do in each one. (6 marks)",
+    "zh": "一家公司快做完一个给市里用的公交追踪系统，现在要让真正的用户参加测试。解释可以用的 3 种用户测试，以及每一种里用户做什么。（6 分）"
+   },
+   "how": "3 种的差别在**在哪里测**、**为什么测**：一种在开发者那里，一种发给用户自己试，一种决定收不收。",
+   "points": [
+    {
+     "term": "Alpha testing",
+     "name": "alpha 测试",
+     "en": "In **alpha testing**, users test the system together with the development team at the developer's site.",
+     "zh": "用户在开发者那里，和开发团队一起测。",
+     "keys": [
+      "alpha",
+      "developer's site"
+     ]
+    },
+    {
+     "term": "Beta testing",
+     "name": "beta 测试",
+     "en": "In **beta testing**, users get a release and try it on their own. They report the problems to the developers.",
+     "zh": "用户拿到一个版本自己试，把问题告诉开发者。",
+     "keys": [
+      "beta"
+     ]
+    },
+    {
+     "term": "Acceptance testing",
+     "name": "验收测试",
+     "en": "In **acceptance testing**, the customer decides if the system can be accepted and deployed.",
+     "zh": "客户决定系统能不能收下、装上去用。",
+     "keys": [
+      "acceptance",
+      "accept*"
+     ]
+    }
+   ],
+   "trap": "这个系统是给一个客户**定做**的，所以最后一定要写 **acceptance testing**。",
+   "pages": "80",
+   "topic": "3 种用户测试"
+  },
+  {
+   "id": "e04",
+   "title": "重构和再工程：3 点不同",
+   "ch": "ch09-2",
+   "note": "n23",
+   "kind": "explain",
+   "marks": 6,
+   "stem": {
+    "en": "A manager thinks that refactoring and reengineering are the same thing. Write THREE differences between them. (6 marks)",
+    "zh": "一位经理以为重构和再工程是一回事。写出它们的 3 点不同。（6 分）"
+   },
+   "how": "从 3 个方面比：**什么时候**做、**怎么**做、做完**为了什么**。每一点都要两边一起写。",
+   "points": [
+    {
+     "term": "When it is done",
+     "name": "什么时候做",
+     "en": "Refactoring is **continuous**: it goes on during development. Reengineering is done **after some time**, when the costs are increasing.",
+     "zh": "重构一直在做，开发时就在做。再工程是过了一段时间、花费上涨以后才做。",
+     "keys": [
+      "continuous*",
+      "all the time",
+      "after some time",
+      "cost* are increasing",
+      "increasing cost"
+     ]
+    },
+    {
+     "term": "How it is done",
+     "name": "怎么做",
+     "en": "Reengineering uses **automated tools** on a legacy system. Refactoring makes **small improvements** to the code.",
+     "zh": "再工程用自动工具处理旧系统。重构对代码做小的改进。",
+     "keys": [
+      "automated tool",
+      "automat*",
+      "legacy system",
+      "small improvement",
+      "small change"
+     ]
+    },
+    {
+     "term": "Purpose",
+     "name": "为了什么",
+     "en": "After reengineering, the new system is **more maintainable**. Refactoring **avoids degradation** of the code.",
+     "zh": "再工程得到一个更好维护的新系统。重构不让代码变坏。",
+     "keys": [
+      "new system",
+      "more maintainable",
+      "easier to maintain",
+      "degradation"
+     ]
+    }
+   ],
+   "trap": "题目问的是**不同**。“都不改变功能”是一样的地方，写了不算分。",
+   "pages": "59",
+   "topic": "重构和再工程，差在哪"
+  },
+  {
+   "id": "e05",
+   "title": "酒店 App：SQA 的 2 类任务",
+   "ch": "ch12-1",
+   "note": "n17",
+   "kind": "explain",
+   "marks": 4,
+   "stem": {
+    "en": "A team wants its hotel app to meet the quality requirements. Explain the TWO groups of SQA tasks. Give one example for each. (4 marks)",
+    "zh": "一个团队想让自己的酒店 App 达到质量要求。解释 SQA 的 2 类任务，每类举一个例子。（4 分）"
+   },
+   "how": "一类是**查**：东西做出来了，看合不合要求。一类是**防**：开发的时候就保证做得到。",
+   "points": [
+    {
+     "term": "Analytical tasks",
+     "name": "分析类：查",
+     "en": "**Analytical tasks** evaluate and verify the product, to see if it conforms to the requirements. For example, the team tests the app.",
+     "zh": "评估、验证产品，看它合不合要求。比如测试这个 App。",
+     "keys": [
+      "analytical",
+      "evaluat*",
+      "verif*",
+      "conform*"
+     ]
+    },
+    {
+     "term": "Constructive tasks",
+     "name": "建设类：防",
+     "en": "**Constructive tasks** use technical and organizational means during development. For example, the team is trained before it starts.",
+     "zh": "开发的时候用技术和组织上的办法。比如开工前先培训组员。",
+     "keys": [
+      "constructive",
+      "organizational means",
+      "organisational means",
+      "during development"
+     ]
+    }
+   ],
+   "trap": "看时间：已经有东西可以查，是 **analytical**；一边做一边保证，是 **constructive**。",
+   "pages": "20",
+   "topic": "SQA 的两类任务"
+  },
+  {
+   "id": "e06",
+   "title": "风险管理过程",
+   "ch": "ch10-1",
+   "note": "n08",
+   "kind": "steps",
+   "marks": 10,
+   "stem": {
+    "en": "Describe the risk management process. Write its FOUR stages in the right order, say what the team does in each stage, and say where the process goes after the last stage. (10 marks)",
+    "zh": "描述风险管理过程。按正确的顺序写出 4 个阶段，写出团队在每个阶段做什么，再写出最后一个阶段之后回到哪里。（10 分）"
+   },
+   "how": "4 步：先**找出来**，再看**多严重**，再想**怎么办**，最后一直**盯着**。盯着以后不是结束，要回到前面的某一步。",
+   "points": [
+    {
+     "term": "Risk identification",
+     "name": "识别风险",
+     "en": "**Risk identification**: find the possible risks and list them.",
+     "zh": "找出可能的风险，列成清单。",
+     "keys": [
+      "risk identification",
+      "identif*"
+     ]
+    },
+    {
+     "term": "Risk analysis",
+     "name": "分析风险",
+     "en": "**Risk analysis**: decide how likely and how serious each risk is, then put the risks in order of priority.",
+     "zh": "看每个风险多可能、多严重，再排好先后。",
+     "keys": [
+      "risk analysis",
+      "analy*"
+     ]
+    },
+    {
+     "term": "Risk planning",
+     "name": "规划对策",
+     "en": "**Risk planning**: make plans to avoid each risk, and contingency plans in case it happens.",
+     "zh": "想好怎么避开每个风险，再准备万一发生时的应急计划。",
+     "keys": [
+      "risk planning",
+      "planning",
+      "contingency",
+      "plan*"
+     ]
+    },
+    {
+     "term": "Risk monitoring",
+     "name": "监控风险",
+     "en": "**Risk monitoring**: assess the risks again and again during the project.",
+     "zh": "在整个项目里反复评估风险。",
+     "keys": [
+      "risk monitoring",
+      "monitor*"
+     ]
+    },
+    {
+     "term": "Back to risk analysis",
+     "name": "回到分析",
+     "en": "After the last stage, the process goes **back to risk analysis**.",
+     "zh": "最后一个阶段做完，回到风险分析。",
+     "keys": [
+      "back to risk analysis",
+      "back to analysis",
+      "back to the analysis",
+      "return* to risk analysis",
+      "return* to analysis"
+     ]
+    }
+   ],
+   "trap": "回头的那条线是从 monitoring 回到 **analysis**，不是回到 identification。",
+   "pages": "15",
+   "topic": "风险管理过程",
+   "step": 4
+  },
+  {
+   "id": "e07",
+   "title": "软件演化过程",
+   "ch": "ch09-1",
+   "note": "n08",
+   "kind": "steps",
+   "marks": 10,
+   "stem": {
+    "en": "A shopping app has been released, and people keep asking the team to change it. Describe the software evolution process. Write its FIVE steps in the right order and say what happens in each step. (10 marks)",
+    "zh": "一个购物 App 已经发布了，大家一直要求团队改它。描述软件演化过程。按正确的顺序写出 5 步，并写出每一步做什么。（10 分）"
+   },
+   "how": "有人**要求改** → 先算**影响** → 排进**哪一版** → **动手改** → **发出去**。每一步写名字，再写一句做什么。",
+   "points": [
+    {
+     "term": "Change requests",
+     "name": "改动请求",
+     "en": "**Change requests**: users or developers say what they want to change.",
+     "zh": "用户或开发者提出想改什么。",
+     "keys": [
+      "change request",
+      "request*"
+     ]
+    },
+    {
+     "term": "Impact analysis",
+     "name": "影响分析",
+     "en": "**Impact analysis**: find which modules are affected, how much effort is needed, and if the change is feasible.",
+     "zh": "找出影响哪些模块、要花多少力气、做不做得到。",
+     "keys": [
+      "impact analysis",
+      "impact",
+      "affected"
+     ]
+    },
+    {
+     "term": "Release planning",
+     "name": "发布计划",
+     "en": "**Release planning**: prioritise the changes and decide which release each one goes into.",
+     "zh": "给改动排先后，决定每个改动放进哪一版。",
+     "keys": [
+      "release planning",
+      "prioriti*",
+      "plan* the release"
+     ]
+    },
+    {
+     "term": "Change implementation",
+     "name": "实现改动",
+     "en": "**Change implementation**: modify the code, update the documentation and test the system.",
+     "zh": "改代码、更新文档、测试系统。",
+     "keys": [
+      "change implementation",
+      "implement*",
+      "modify the code"
+     ]
+    },
+    {
+     "term": "System release",
+     "name": "发布系统",
+     "en": "**System release**: give the new version to the users.",
+     "zh": "把新版本交给用户。",
+     "keys": [
+      "system release",
+      "release the system",
+      "release the new version",
+      "new version"
+     ]
+    }
+   ],
+   "trap": "**Impact analysis** 在动手改之前。先算清影响和花费，再决定做不做。",
+   "pages": "10",
+   "topic": "软件演化过程"
+  },
+  {
+   "id": "e08",
+   "title": "软件测试过程",
+   "ch": "ch08-1",
+   "note": "n14",
+   "kind": "steps",
+   "marks": 8,
+   "stem": {
+    "en": "Describe the software testing process. Write its FOUR steps in the right order. For each step, say what it produces. (8 marks)",
+    "zh": "描述软件测试过程。按正确的顺序写出 4 步，每一步写出它产出什么。（8 分）"
+   },
+   "how": "先**设计**，再**准备**，再**运行**，最后**比对**。每一步都会交出一样东西，写在箭头后面，比如 step → output。",
+   "points": [
+    {
+     "term": "Design test cases",
+     "name": "设计测试用例",
+     "en": "**Design test cases**. The output is the test cases.",
+     "zh": "设计测试用例，产出是测试用例。",
+     "keys": [
+      "design test case",
+      "design the test case",
+      "design*"
+     ]
+    },
+    {
+     "term": "Prepare test data",
+     "name": "准备测试数据",
+     "en": "**Prepare test data**. The output is the test data.",
+     "zh": "准备测试数据，产出是测试数据。",
+     "keys": [
+      "prepare test data",
+      "prepare the test data",
+      "prepar*"
+     ]
+    },
+    {
+     "term": "Run program with test data",
+     "name": "用数据运行程序",
+     "en": "**Run the program** with the test data. The output is the test results.",
+     "zh": "用测试数据运行程序，产出是测试结果。",
+     "keys": [
+      "run the program",
+      "run program",
+      "run*",
+      "execut*",
+      "test result"
+     ]
+    },
+    {
+     "term": "Compare results to test cases",
+     "name": "拿结果和用例比对",
+     "en": "**Compare the results** to the test cases. The output is the test reports.",
+     "zh": "拿结果和测试用例比对，产出是测试报告。",
+     "keys": [
+      "compare the results",
+      "compare results",
+      "compar*",
+      "test report"
+     ]
+    }
+   ],
+   "trap": "**Test cases** 用两次：第 2 步用它准备数据，最后一步再拿它来比对。",
+   "pages": "28",
+   "topic": "软件测试过程",
+   "step": 4
+  }
+ ]
+}

@@ -30,14 +30,16 @@ assets/content.js       读 content/
 assets/gloss.js         点词看中文、读音
 assets/voice.js         放英文录音（单词和雅思听力共用），没录的才用机器声顶上
 assets/qtypes.js        题型：选择、判断、填空，怎么判对错
+assets/essay.js         大题的对照：在自己写的英文里找每个得分点的说法
 assets/stimulus.js      题目带的材料：文章、录音
-assets/views/           每个页面一个文件：home round courses course notes quiz review vocab words settings
+assets/views/           每个页面一个文件：home round courses course notes quiz essays review vocab words settings
 content/courses.json    课程和章节的目录
 content/<课程 id>/<章 id>.json   一章的讲解、词、题
 content/<课程 id>/scenes/<章 id>.js   这一章会动的图
+content/<课程 id>/essays.json   这门课的大题
 audio/                  录好的英文：us/ 美音、uk/ 英音、ielts/ 听力，made.json 记着每段照什么念的
 tools/voice/            录音用的工具，见“录音”一节
-tools/validate.py       内容检查（会叫 check_scenes.mjs 查图，要装 node）
+tools/validate.py       内容检查（会叫 check_scenes.mjs 查图、check_essays.mjs 查大题，要装 node）
 ```
 
 ## 不能破的规矩（都是用户定过的）
@@ -255,6 +257,27 @@ export const n10 = {                      // 名字就是卡的 id
 - 生词全部 `"kind": "word"`。听力、阅读填空要自己写的词标 `"spell": true`。
 - 网站做不到的事要老实告诉用户：听力是电脑合成的，不是真题录音；写作、口语没法自动批改。
 
+### 大题（`content/<课>/essays.json`，页面 `assets/views/essays.js`）
+
+期末考简答题和大题的课用。先自己用英文写 → 一条一条对照得分点 → 漏的收起来再补一次。目录里那门课写 `"essays": true`，课程页才有“写大题”。
+
+```json
+{ "id": "e01", "title": "诊所的预约系统：3 种维护", "ch": "ch09-2", "note": "n10", "kind": "explain", "marks": 6,
+  "stem": { "en": "…… (6 marks)", "zh": "……（6 分）" },
+  "how": "先问 3 个问题：……",
+  "points": [ { "term": "Fault repairs", "name": "修错", "en": "**Fault repairs** fix bugs ……", "zh": "……", "keys": ["fault repair", "fix* bug"] } ],
+  "trap": "……", "pages": "42", "topic": "3 种维护", "step": 4 }
+```
+
+- `kind`：`explain` 解释几样；`steps` 按顺序写过程（会查先后，写反了会说）。241 往年和 Test 1 都考“画过程图”，网站上没法画，就练按顺序写出每一步的英文。
+- `ch` `note`：这道题考哪张卡，对照时放那张卡的图；`step` 指定放第几步（从 0 数），不写就用图的 `after`。过程题挑看得到箭头方向的那一步。
+- `points` 是得分点，2–8 个，分数平分。`en` 是考试能直接写的一两句，不超过 28 个词，关键词加粗；讲法和页码只从那张卡来。
+- `keys`：写到其中一种说法就算这一点写到了。词尾加 `*` 表示词尾随便（`identif*`），复数会自动认。题干里已经有的词不能当 key。
+- 只查关键的说法，不懂意思、不改语法，所以每一点都能自己改成“写到了”或“没写到”，另有一个按钮把答案复制给 Claude 改英文。页面上别写成“批改”“得分”。
+- 提示一次给一层：先是中文的怎么答（`how`），再是英文词。看了英文词、漏了一点、顺序写反、看完再补的，都明天再写；不看提示全写到，隔 3、7、14 天再写（`store.js` 的 `essayDone`）。
+- 题目自己写，不放 tutorial、往年卷的原题，也不能只换个名字。用新的场景，别用图里已经用过的例子。
+- 清单上只写中文短名，不摆整道题。
+
 ### 写一章的工具
 
 一章内容很长，分零件写更稳：每个零件是 `{"notes":[...]}`、`{"vocab":[...]}` 或 `{"questions":[...]}`，放在仓库外面，再合并。
@@ -321,6 +344,6 @@ sh tools/voice/record.sh         # 录，放进 audio/
 还没做、用户提过或可能要的：
 - 其他章和其他课的内容。
 - 雅思：写作训练（句型题 + 限时写作框，写完复制去让 Claude 批改）、口语训练（题库、计时、跟读）、更多阅读和听力单元、分话题的词汇。用户说四项都要练。
-- 简答题、画图题的练法（241、342、321 的期末有大题，现在只有选择题）。
+- 大题：241 现在只有第 8–12 章的 8 道，别的章还没有；342、321 的期末也有大题，还没做。画图题只能练按顺序写出每一步，不能真的画。
 - 换设备同步进度（现在只能在设置里导出、导入文件）。
 - 离线可用（PWA）。

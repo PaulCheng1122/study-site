@@ -24,6 +24,7 @@ export default async function course(root, [cid]) {
 
   root.append(h('div', { class: 'row' },
     c.questions.length ? h('a', { class: 'btn primary', href: `#/c/${cid}/quiz` }, '做题') : null,
+    c.essays ? h('a', { class: 'btn', href: `#/c/${cid}/write` }, '写大题') : null,
     s.book ? h('a', { class: 'btn', href: `#/c/${cid}/review` }, '错题') : null,
     c.vocab.length ? h('a', { class: 'btn', href: `#/c/${cid}/vocab` }, s.due ? `背词 ${s.due}` : '背词') : null));
 

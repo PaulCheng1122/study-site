@@ -107,6 +107,12 @@ export async function scenesOf(c, keys) {
   return new Map(all.filter(([, s]) => s));
 }
 
+// 大题：content/<课>/essays.json，目录里写了 "essays": true 的课才有。打开大题那一页才读
+export async function essaysOf(c) {
+  if (!c.essays) return [];
+  return (await getJSON(`content/${c.id}/essays.json`)).essays.map(e => ({ ...e, key: `${c.id}/essays/${e.id}` }));
+}
+
 export const formId = (q, fi) => `${q.id}.${fi}`;
 export const pointKey = (cid, q, f) => (f.note || q.note ? `${cid}/${q.ch}/${f.note || q.note}` : null);
 

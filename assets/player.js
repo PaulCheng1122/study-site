@@ -25,10 +25,10 @@ export function still(sc, i, part) {
 // 首页清单左边的小图
 export const thumb = sc => { const s = still(sc, ...sc.cover); s.setAttribute('aria-hidden', 'true'); s.classList.add('thumb'); return s; };
 
-// 答完题以后给的那一步。form 是题的问法（q14.1），scenes 文件里用 at 指定，没指定就用 after
-export function answerPic(sc, form, gloss) {
+// 答完题以后给的那一步。form 是题的问法（q14.1），scenes 文件里用 at 指定，没指定就用 after。大题自己写了第几步（step）就用它
+export function answerPic(sc, form, gloss, step) {
   if (!sc) return null;
-  const i = sc.at?.[form] ?? sc.at?.[form.split('.')[0]] ?? sc.after;
+  const i = step ?? sc.at?.[form] ?? sc.at?.[form.split('.')[0]] ?? sc.after;
   return h('figure', { class: 'told-pic' }, still(sc, i), h('figcaption', { class: 'say2' }, saying(sc.frames[i], gloss)));
 }
 

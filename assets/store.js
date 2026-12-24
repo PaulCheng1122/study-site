@@ -8,11 +8,12 @@
 // “今天这一轮”用的（12 月加的字段，老存档里没有也照常读得进来）：
 // p[课程/章/卡 id] = { box 0–4, due 哪天再考, d 上次考是哪天, keep 隔了一天以上还答得对没有, seen {问法: 上次出的时间} }
 //   一张卡是一个“点”。隔几天再出是按点算的，不是按题算：同一个点每次换一道题、换一种问法考，免得背答案。
+// e[大题的 key] = { n 写过几次, box, due, d 同上, was 这一次之前的 box 和 due, last { at 开始的时间, text 写的, hit 写到了哪几点, ok }, draft 写到一半的 }
 // round = 没做完的那一轮（见 plan.js），今天之内可以接着做
 // adopted[课程] = 1：这门课的老做题记录已经换算成点了（见 adopt）
 
 const KEY = 'study-site/v1';
-const fresh = () => ({ v: 1, settings: { scale: 'm', mode: 'learn', theme: 'dark', voice: 'us' }, q: {}, w: {}, days: {}, places: {}, p: {}, round: null, adopted: {} });
+const fresh = () => ({ v: 1, settings: { scale: 'm', mode: 'learn', theme: 'dark', voice: 'us' }, q: {}, w: {}, days: {}, places: {}, p: {}, e: {}, round: null, adopted: {} });
 let state = read();
 
 function read() {
@@ -102,6 +103,28 @@ export function adopt(cid, points) {
   }
   state.adopted[cid] = 1;
   write();
+}
+
+// ---- 大题 ----
+// 不看提示、每一点都写到：隔 3、7、14 天再写。漏了、看了英文词、看完再补的：明天再写。
+// 同一次（at 一样）可以存好几回：自己把“漏了”改成“写到了”，就从这一次之前的样子重算。
+export const essay = key => state.e[key];
+export function essayDraft(key, text) {
+  const r = state.e[key] || (state.e[key] = { n: 0, box: 0, due: 0, d: null });
+  if (text) r.draft = text; else delete r.draft;
+  write();
+}
+export function essayDone(key, { at, text, hit, ok }) {
+  const r = state.e[key] || (state.e[key] = { n: 0, box: 0, due: 0, d: null }), day = today();
+  if (r.last?.at !== at) { r.was = { box: r.box, due: r.due }; r.n++; bump('q'); }
+  Object.assign(r, r.was);
+  if (!ok) { r.box = 0; r.due = day + 1; }
+  else if (r.due <= day) { r.box = Math.min(SPACE.length - 1, Math.max(2, r.box + 1)); r.due = day + SPACE[r.box]; }
+  r.d = day;
+  r.last = { at, text, hit, ok };
+  delete r.draft;
+  write();
+  return r;
 }
 
 // ---- 没做完的一轮 ----

@@ -9,6 +9,7 @@ import courses from './views/courses.js';
 import course from './views/course.js';
 import notes from './views/notes.js';
 import quiz from './views/quiz.js';
+import essays from './views/essays.js';
 import round from './views/round.js';
 import review from './views/review.js';
 import vocab from './views/vocab.js';
@@ -23,6 +24,7 @@ const routes = [
   [/^\/c\/([\w-]+)\/?$/, course],
   [/^\/c\/([\w-]+)\/notes\/([\w-]+)$/, notes],
   [/^\/c\/([\w-]+)\/quiz$/, quiz],
+  [/^\/c\/([\w-]+)\/write$/, essays],
   [/^\/c\/([\w-]+)\/round$/, round],
   [/^\/c\/([\w-]+)\/review$/, review],
   [/^\/c\/([\w-]+)\/vocab$/, vocab],

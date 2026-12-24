@@ -466,6 +466,23 @@ mark { background: var(--hit); color: inherit; padding: .15em .1em; }
 .empty .row { margin-top: 1.3rem; }
 .err code { display: block; margin: .8rem 0 1.2rem; font-size: .9rem; color: var(--ink2); white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* ---- 写大题 ---- */
+.essay-in { min-height: 15rem; padding: .9rem 1rem; font-size: 1.1rem; line-height: 1.7; }
+.tips { margin-top: .9rem; }
+.tips > * + * { margin-top: .7rem; }
+.tips .line { padding: .55rem 0; } .tips .r { color: var(--ink); white-space: normal; text-align: right; }
+.essay-mine { margin: .9rem 0 .8rem; font-size: 1.08rem; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
+.essay-mine mark { background: color-mix(in srgb, var(--ok) 24%, transparent); border-radius: 3px; }
+.points { list-style: none; }
+.points > li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 0 .8rem; padding: .95rem 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.points .name, .points summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .8rem; padding: 0; }
+.points summary .en { font-weight: 650; }
+.points .name .en, .points summary .en { font-size: 1.08rem; }
+.points .std .en { margin-top: .35rem; line-height: 1.7; } .points .std .zh { margin: .15rem 0 .4rem; }
+.points .miss .mark { color: var(--bad); font-weight: 650; }
+.points .warn { margin-top: .25rem; color: var(--warn); }
+.essay-full { font-size: 1.06rem; line-height: 1.85; } .essay-full ol { padding-left: 1.4rem; } .essay-full li + li { margin-top: .5rem; }
+
 /* 没有图的卡，一条一条出：读过的收成一行 */
 .sheet-meta .step-no { margin-left: 1rem; }
 .oneby .terms-bar { display: none; }
